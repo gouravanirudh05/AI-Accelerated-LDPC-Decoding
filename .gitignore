@@ -17,8 +17,8 @@ GAT+BP/Results_GAT_BP/
 # Large trained model artifact; keep locally, but do not commit to GitHub.
 /LDPC__Code_n_49_k_24_ECCT Results/best_model
 # Historical ECCT checkpoints exceed GitHub's 100 MB file limit.
-/Transformer Approaches/ECCT/LDPC__Code_n_49_k_24_ECCT Results/best_model
-/Transformer Approaches/ECCT/LDPC__Code_n_49_k_24__27_07_2026_04_24_37/best_model
+/legacy/Transformer Approaches/ECCT/LDPC__Code_n_49_k_24_ECCT Results/best_model
+/legacy/Transformer Approaches/ECCT/LDPC__Code_n_49_k_24__27_07_2026_04_24_37/best_model
 # Distribution / packaging
 .Python
 build/
@@ -236,14 +236,20 @@ __marimo__/
 !codes/manifest.json
 results/
 
-# SparseGT_BP: track tuning/final results (small; largest file < 500 KB)
-!SparseGT_BP/results/
-!SparseGT_BP/results/**
+# SparseGT_BP: track tuning/final results (small; largest file < 600 KB)
+!projects/SparseGT_BP/results/
+!projects/SparseGT_BP/results/**
 
 # Nvidia_GNN+BP(lLatest): track results and final configs (small; largest file ~1.1 MB)
-!Nvidia_GNN+BP(lLatest)/results/
-!Nvidia_GNN+BP(lLatest)/results/**
-!Nvidia_GNN+BP(lLatest)/final/*.json
+!projects/Nvidia_GNN+BP(lLatest)/results/
+!projects/Nvidia_GNN+BP(lLatest)/results/**
+!projects/Nvidia_GNN+BP(lLatest)/final/*.json
 
 notes/
 Transformer Approaches/
+
+# LatencyHybrid_BP: track experiment results (Kaggle T4 outputs, reports, small models < 200 KB);
+# CPU smoke-run outputs are not results.
+!projects/LatencyHybrid_BP/results/
+!projects/LatencyHybrid_BP/results/**
+projects/LatencyHybrid_BP/results/*_smoke/

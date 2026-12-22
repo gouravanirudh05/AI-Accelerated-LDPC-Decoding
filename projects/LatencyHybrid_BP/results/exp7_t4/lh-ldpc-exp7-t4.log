@@ -1,0 +1,135 @@
+[{"stream_name":"stdout","time":1.297533784,"data":"Tue Dec 22 10:23:11 2026       \n"}
+,{"stream_name":"stdout","time":1.2975747100000001,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.297578825,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.297581586,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.297584056,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.297587431,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.2976065829999999,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.29761124,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.361487306,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.361515769,"data":"| N/A   47C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.3615209529999999,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.361526227,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.361531431,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.361536794,"data":"| N/A   40C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.361542201,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.361547495,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.362264269,"data":"\n"}
+,{"stream_name":"stdout","time":1.36228168,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.362286328,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.362291457,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.362296745,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.362301953,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.363876485,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.363889289,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.692547604,"data":"$ LatencyHybrid_BP/exp7_fused.py\n"}
+,{"stream_name":"stdout","time":11.202675496,"data":"device cuda | torch 2.11.0+cu130 | triton True | Tesla T4\n"}
+,{"stream_name":"stdout","time":11.53390329,"data":"\n"}
+,{"stream_name":"stdout","time":11.533935036,"data":"=== 5G_BG1_k528_n704: n=768 m=240 E=2928 | eval 3.5, 3.75 dB ===\n"}
+,{"stream_name":"stdout","time":23.18458363,"data":"  validation triton vs emulation (SPA): {'frames': 16384, 'frames_with_other_bits': 11, 'frame_errors': [16, 16], 'frames_with_other_iters': 1}\n"}
+,{"stream_name":"stdout","time":23.184644416,"data":"  validation fused vs Runner (SPA): {'frames': 16384, 'frames_with_other_bits': 11, 'frame_errors': [16, 16], 'frames_with_other_iters': 1}\n"}
+,{"stream_name":"stdout","time":23.184650274,"data":"  validation fused vs Runner (NMS): {'frames': 16384, 'frames_with_other_bits': 13, 'frame_errors': [19, 18], 'frames_with_other_iters': 3}\n"}
+,{"stream_name":"stdout","time":49.018264911,"data":"    BP(50) original          FER 7.86e-04 / 1.51e-04 (79 err) it 6.27 | B=1 4.498 ms p95 6.307 p99 7.992 | per-iter 645.3 us | B=64 6,953  B=1024 35,661  B=4096 42,661\n"}
+,{"stream_name":"stdout","time":93.462985868,"data":"    Runner SPA(50)           FER 7.86e-04 / 1.49e-04 (78 err) it 6.27 | B=1 1.299 ms p95 1.518 p99 2.000 | per-iter 121.5 us | B=64 16,273  B=1024 17,119  B=4096 17,467\n"}
+,{"stream_name":"stdout","time":110.160720763,"data":"    Fused SPA(50) check/5    FER 7.78e-04 / 1.54e-04 (81 err) it 6.27 | B=1 0.402 ms p95 0.476 p99 0.536 | per-iter 20.6 us | B=64 41,337  B=1024 48,103  B=4096 47,365\n"}
+,{"stream_name":"stdout","time":126.231889941,"data":"    Fused SPA(50) check/10   FER 7.78e-04 / 1.54e-04 (81 err) it 6.27 | B=1 0.335 ms p95 0.373 p99 0.436 | per-iter 14.0 us | B=64 44,938  B=1024 48,879  B=4096 49,383\n"}
+,{"stream_name":"stdout","time":145.356558054,"data":"    Fused SPA(50) check/25   FER 7.78e-04 / 1.56e-04 (82 err) it 6.27 | B=1 0.381 ms p95 0.423 p99 0.470 | per-iter 10.4 us | B=64 44,891  B=1024 41,201  B=4096 40,743\n"}
+,{"stream_name":"stdout","time":188.373868848,"data":"    Runner NMS(50)           FER 1.05e-03 / 1.81e-04 (95 err) it 6.55 | B=1 1.358 ms p95 1.537 p99 2.062 | per-iter 122.4 us | B=64 19,535  B=1024 17,933  B=4096 18,161\n"}
+,{"stream_name":"stdout","time":205.836122481,"data":"    Fused NMS(50) check/5    FER 1.06e-03 / 1.79e-04 (94 err) it 6.55 | B=1 0.409 ms p95 0.488 p99 0.573 | per-iter 20.5 us | B=64 48,552  B=1024 45,725  B=4096 45,537\n"}
+,{"stream_name":"stdout","time":207.191257978,"data":"\n"}
+,{"stream_name":"stdout","time":207.191295068,"data":"=== 5G_BG1_k1056_n1408: n=1536 m=480 E=5856 | eval 3.0, 3.25 dB ===\n"}
+,{"stream_name":"stdout","time":219.357264895,"data":"  validation triton vs emulation (SPA): {'frames': 16384, 'frames_with_other_bits': 1, 'frame_errors': [9, 9], 'frames_with_other_iters': 1}\n"}
+,{"stream_name":"stdout","time":219.357312011,"data":"  validation fused vs Runner (SPA): {'frames': 16384, 'frames_with_other_bits': 3, 'frame_errors': [9, 9], 'frames_with_other_iters': 1}\n"}
+,{"stream_name":"stdout","time":219.357317055,"data":"  validation fused vs Runner (NMS): {'frames': 16384, 'frames_with_other_bits': 18, 'frame_errors': [26, 26], 'frames_with_other_iters': 2}\n"}
+,{"stream_name":"stdout","time":271.985825175,"data":"    BP(50) original          FER 7.40e-04 / 5.91e-05 (31 err) it 8.34 | B=1 5.993 ms p95 8.241 p99 10.087 | per-iter 651.2 us | B=64 5,030  B=1024 14,611  B=4096 17,068\n"}
+,{"stream_name":"stdout","time":366.959882754,"data":"    Runner SPA(50)           FER 7.40e-04 / 5.91e-05 (31 err) it 8.34 | B=1 1.573 ms p95 2.108 p99 2.257 | per-iter 127.2 us | B=64 8,360  B=1024 7,960  B=4096 8,083\n"}
+,{"stream_name":"stdout","time":407.757538602,"data":"    Fused SPA(50) check/5    FER 7.40e-04 / 5.72e-05 (30 err) it 8.34 | B=1 0.436 ms p95 0.518 p99 0.604 | per-iter 22.0 us | B=64 22,093  B=1024 18,923  B=4096 19,156\n"}
+,{"stream_name":"stdout","time":446.79229736,"data":"    Fused SPA(50) check/10   FER 7.40e-04 / 5.72e-05 (30 err) it 8.34 | B=1 0.371 ms p95 0.475 p99 0.573 | per-iter 15.6 us | B=64 24,335  B=1024 19,749  B=4096 19,852\n"}
+,{"stream_name":"stdout","time":491.641213724,"data":"    Fused SPA(50) check/25   FER 7.40e-04 / 5.72e-05 (30 err) it 8.34 | B=1 0.405 ms p95 0.443 p99 0.489 | per-iter 12.3 us | B=64 20,199  B=1024 16,898  B=4096 17,021\n"}
+,{"stream_name":"stdout","time":586.89064321,"data":"    Runner NMS(50)           FER 1.72e-03 / 9.16e-05 (48 err) it 9.01 | B=1 1.668 ms p95 2.189 p99 2.788 | per-iter 131.6 us | B=64 7,439  B=1024 7,932  B=4096 8,029\n"}
+,{"stream_name":"stdout","time":631.245285586,"data":"    Fused NMS(50) check/5    FER 1.72e-03 / 9.16e-05 (48 err) it 9.01 | B=1 0.448 ms p95 0.549 p99 0.612 | per-iter 22.2 us | B=64 18,194  B=1024 17,566  B=4096 17,635\n"}
+,{"stream_name":"stdout","time":631.787219442,"data":"\n"}
+,{"stream_name":"stdout","time":631.78725674,"data":"=== 5G_BG2_k128_n256: n=304 m=176 E=926 | eval 3.0, 3.5 dB ===\n"}
+,{"stream_name":"stdout","time":635.735635932,"data":"  validation triton vs emulation (SPA): {'frames': 16384, 'frames_with_other_bits': 14, 'frame_errors': [24, 24], 'frames_with_other_iters': 1}\n"}
+,{"stream_name":"stdout","time":635.735671585,"data":"  validation fused vs Runner (SPA): {'frames': 16384, 'frames_with_other_bits': 11, 'frame_errors': [24, 24], 'frames_with_other_iters': 1}\n"}
+,{"stream_name":"stdout","time":635.735677743,"data":"  validation fused vs Runner (NMS): {'frames': 16384, 'frames_with_other_bits': 13, 'frame_errors': [32, 32], 'frames_with_other_iters': 0}\n"}
+,{"stream_name":"stdout","time":649.921902888,"data":"    BP(50) original          FER 1.35e-03 / 1.13e-04 (59 err) it 4.90 | B=1 3.535 ms p95 5.027 p99 6.215 | per-iter 655.8 us | B=64 10,381  B=1024 73,444  B=4096 76,437\n"}
+,{"stream_name":"stdout","time":660.398750307,"data":"    Runner SPA(50)           FER 1.35e-03 / 1.13e-04 (59 err) it 4.90 | B=1 0.991 ms p95 1.413 p99 1.493 | per-iter 114.4 us | B=64 31,354  B=1024 93,574  B=4096 76,560\n"}
+,{"stream_name":"stdout","time":668.946816381,"data":"    Fused SPA(50) check/5    FER 1.35e-03 / 1.14e-04 (60 err) it 4.90 | B=1 0.350 ms p95 0.444 p99 0.575 | per-iter 19.9 us | B=64 61,999  B=1024 96,426  B=4096 93,289\n"}
+,{"stream_name":"stdout","time":678.033541658,"data":"    Fused SPA(50) check/10   FER 1.35e-03 / 1.14e-04 (60 err) it 4.90 | B=1 0.336 ms p95 0.383 p99 0.517 | per-iter 14.0 us | B=64 81,379  B=1024 88,676  B=4096 88,234\n"}
+,{"stream_name":"stdout","time":689.453493584,"data":"    Fused SPA(50) check/25   FER 1.35e-03 / 1.14e-04 (60 err) it 4.90 | B=1 0.361 ms p95 0.402 p99 0.451 | per-iter 9.5 us | B=64 64,583  B=1024 70,208  B=4096 69,406\n"}
+,{"stream_name":"stdout","time":700.819807291,"data":"    Runner NMS(50)           FER 1.79e-03 / 1.28e-04 (67 err) it 5.17 | B=1 1.046 ms p95 1.437 p99 1.509 | per-iter 118.3 us | B=64 30,829  B=1024 83,921  B=4096 82,123\n"}
+,{"stream_name":"stdout","time":709.360955033,"data":"    Fused NMS(50) check/5    FER 1.78e-03 / 1.28e-04 (67 err) it 5.17 | B=1 0.363 ms p95 0.449 p99 0.508 | per-iter 20.0 us | B=64 62,847  B=1024 98,842  B=4096 98,364\n"}
+,{"stream_name":"stdout","time":709.905750329,"data":"\n"}
+,{"stream_name":"stdout","time":709.905789796,"data":"# Experiment 7: fused Triton BP vs lh.engine Runner (one T4 session)\n"}
+,{"stream_name":"stdout","time":709.905796105,"data":"\n"}
+,{"stream_name":"stdout","time":709.905801436,"data":"\n"}
+,{"stream_name":"stdout","time":709.905806417,"data":"\n"}
+,{"stream_name":"stdout","time":709.905811461,"data":"## 5G_BG1_k528_n704\n"}
+,{"stream_name":"stdout","time":709.905816491,"data":"\n"}
+,{"stream_name":"stdout","time":709.905821274,"data":"Eval Eb/N0 3.5 and 3.75 dB; B=1 latency and throughput at 3.75 dB. Learned models: \n"}
+,{"stream_name":"stdout","time":709.905826246,"data":"\n"}
+,{"stream_name":"stdout","time":709.905830986,"data":"![pareto](pareto_5G_BG1_k528_n704.png)\n"}
+,{"stream_name":"stdout","time":709.905846557,"data":"\n"}
+,{"stream_name":"stdout","time":709.905850614,"data":"| decoder | FER @3.5 | FER @3.75 | frame errors @3.75 | mean iters @3.75 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |\n"}
+,{"stream_name":"stdout","time":709.905855167,"data":"|---|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":709.905859386,"data":"| BP(50) original | 7.86e-04 | 1.51e-04 | 79 | 6.27 | 4.498 | 4.292 | 6.307 | 7.992 | 6,953 | 35,661 | 42,661 |\n"}
+,{"stream_name":"stdout","time":709.905863632,"data":"| Runner SPA(50) | 7.86e-04 | 1.49e-04 | 78 | 6.27 | 1.299 | 1.432 | 1.518 | 2.000 | 16,273 | 17,119 | 17,467 |\n"}
+,{"stream_name":"stdout","time":709.90586804,"data":"| Fused SPA(50) check/5 | 7.78e-04 | 1.54e-04 | 81 | 6.27 | 0.402 | 0.405 | 0.476 | 0.536 | 41,337 | 48,103 | 47,365 |\n"}
+,{"stream_name":"stdout","time":709.905872448,"data":"| Fused SPA(50) check/10 | 7.78e-04 | 1.54e-04 | 81 | 6.27 | 0.335 | 0.326 | 0.373 | 0.436 | 44,938 | 48,879 | 49,383 |\n"}
+,{"stream_name":"stdout","time":709.905876897,"data":"| Fused SPA(50) check/25 | 7.78e-04 | 1.56e-04 | 82 | 6.27 | 0.381 | 0.378 | 0.423 | 0.470 | 44,891 | 41,201 | 40,743 |\n"}
+,{"stream_name":"stdout","time":709.905881551,"data":"| Runner NMS(50) | 1.05e-03 | 1.81e-04 | 95 | 6.55 | 1.358 | 1.455 | 1.537 | 2.062 | 19,535 | 17,933 | 18,161 |\n"}
+,{"stream_name":"stdout","time":709.905885683,"data":"| Fused NMS(50) check/5 | 1.06e-03 | 1.79e-04 | 94 | 6.55 | 0.409 | 0.412 | 0.488 | 0.573 | 48,552 | 45,725 | 45,537 |\n"}
+,{"stream_name":"stdout","time":709.905889936,"data":"\n"}
+,{"stream_name":"stdout","time":709.90589413,"data":"Per-iteration latency at B=1 (frames that never converge): BP(50) original: 645.3 us; Runner SPA(50): 121.5 us; Fused SPA(50) check/5: 20.6 us; Fused SPA(50) check/10: 14.0 us; Fused SPA(50) check/25: 10.4 us; Runner NMS(50): 122.4 us; Fused NMS(50) check/5: 20.5 us\n"}
+,{"stream_name":"stdout","time":709.905899447,"data":"\n"}
+,{"stream_name":"stdout","time":709.905902815,"data":"Validation: triton vs emulation (SPA): {'frames': 16384, 'frames_with_other_bits': 11, 'frame_errors': [16, 16], 'frames_with_other_iters': 1}; fused vs Runner (SPA): {'frames': 16384, 'frames_with_other_bits': 11, 'frame_errors': [16, 16], 'frames_with_other_iters': 1}; fused vs Runner (NMS): {'frames': 16384, 'frames_with_other_bits': 13, 'frame_errors': [19, 18], 'frames_with_other_iters': 3}\n"}
+,{"stream_name":"stdout","time":709.905907031,"data":"\n"}
+,{"stream_name":"stdout","time":709.905914865,"data":"## 5G_BG1_k1056_n1408\n"}
+,{"stream_name":"stdout","time":709.905918806,"data":"\n"}
+,{"stream_name":"stdout","time":709.905922571,"data":"Eval Eb/N0 3.0 and 3.25 dB; B=1 latency and throughput at 3.25 dB. Learned models: \n"}
+,{"stream_name":"stdout","time":709.90592656,"data":"\n"}
+,{"stream_name":"stdout","time":709.905931691,"data":"![pareto](pareto_5G_BG1_k1056_n1408.png)\n"}
+,{"stream_name":"stdout","time":709.905935797,"data":"\n"}
+,{"stream_name":"stdout","time":709.905939065,"data":"| decoder | FER @3.0 | FER @3.25 | frame errors @3.25 | mean iters @3.25 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |\n"}
+,{"stream_name":"stdout","time":709.905942769,"data":"|---|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":709.905947743,"data":"| BP(50) original | 7.40e-04 | 5.91e-05 | 31 | 8.34 | 5.993 | 5.730 | 8.241 | 10.087 | 5,030 | 14,611 | 17,068 |\n"}
+,{"stream_name":"stdout","time":709.905951694,"data":"| Runner SPA(50) | 7.40e-04 | 5.91e-05 | 31 | 8.34 | 1.573 | 1.500 | 2.108 | 2.257 | 8,360 | 7,960 | 8,083 |\n"}
+,{"stream_name":"stdout","time":709.905960538,"data":"| Fused SPA(50) check/5 | 7.40e-04 | 5.72e-05 | 30 | 8.34 | 0.436 | 0.421 | 0.518 | 0.604 | 22,093 | 18,923 | 19,156 |\n"}
+,{"stream_name":"stdout","time":709.905965769,"data":"| Fused SPA(50) check/10 | 7.40e-04 | 5.72e-05 | 30 | 8.34 | 0.371 | 0.358 | 0.475 | 0.573 | 24,335 | 19,749 | 19,852 |\n"}
+,{"stream_name":"stdout","time":709.90597037,"data":"| Fused SPA(50) check/25 | 7.40e-04 | 5.72e-05 | 30 | 8.34 | 0.405 | 0.401 | 0.443 | 0.489 | 20,199 | 16,898 | 17,021 |\n"}
+,{"stream_name":"stdout","time":709.905975904,"data":"| Runner NMS(50) | 1.72e-03 | 9.16e-05 | 48 | 9.01 | 1.668 | 1.542 | 2.189 | 2.788 | 7,439 | 7,932 | 8,029 |\n"}
+,{"stream_name":"stdout","time":709.905980477,"data":"| Fused NMS(50) check/5 | 1.72e-03 | 9.16e-05 | 48 | 9.01 | 0.448 | 0.431 | 0.549 | 0.612 | 18,194 | 17,566 | 17,635 |\n"}
+,{"stream_name":"stdout","time":709.905984606,"data":"\n"}
+,{"stream_name":"stdout","time":709.905989261,"data":"Per-iteration latency at B=1 (frames that never converge): BP(50) original: 651.2 us; Runner SPA(50): 127.2 us; Fused SPA(50) check/5: 22.0 us; Fused SPA(50) check/10: 15.6 us; Fused SPA(50) check/25: 12.3 us; Runner NMS(50): 131.6 us; Fused NMS(50) check/5: 22.2 us\n"}
+,{"stream_name":"stdout","time":709.905994497,"data":"\n"}
+,{"stream_name":"stdout","time":709.905998754,"data":"Validation: triton vs emulation (SPA): {'frames': 16384, 'frames_with_other_bits': 1, 'frame_errors': [9, 9], 'frames_with_other_iters': 1}; fused vs Runner (SPA): {'frames': 16384, 'frames_with_other_bits': 3, 'frame_errors': [9, 9], 'frames_with_other_iters': 1}; fused vs Runner (NMS): {'frames': 16384, 'frames_with_other_bits': 18, 'frame_errors': [26, 26], 'frames_with_other_iters': 2}\n"}
+,{"stream_name":"stdout","time":709.906003741,"data":"\n"}
+,{"stream_name":"stdout","time":709.906008121,"data":"## 5G_BG2_k128_n256\n"}
+,{"stream_name":"stdout","time":709.906012573,"data":"\n"}
+,{"stream_name":"stdout","time":709.906016746,"data":"Eval Eb/N0 3.0 and 3.5 dB; B=1 latency and throughput at 3.5 dB. Learned models: \n"}
+,{"stream_name":"stdout","time":709.906020897,"data":"\n"}
+,{"stream_name":"stdout","time":709.906025678,"data":"![pareto](pareto_5G_BG2_k128_n256.png)\n"}
+,{"stream_name":"stdout","time":709.906029558,"data":"\n"}
+,{"stream_name":"stdout","time":709.906034097,"data":"| decoder | FER @3.0 | FER @3.5 | frame errors @3.5 | mean iters @3.5 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |\n"}
+,{"stream_name":"stdout","time":709.906039406,"data":"|---|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":709.906043382,"data":"| BP(50) original | 1.35e-03 | 1.13e-04 | 59 | 4.90 | 3.535 | 3.484 | 5.027 | 6.215 | 10,381 | 73,444 | 76,437 |\n"}
+,{"stream_name":"stdout","time":709.906047663,"data":"| Runner SPA(50) | 1.35e-03 | 1.13e-04 | 59 | 4.90 | 0.991 | 0.839 | 1.413 | 1.493 | 31,354 | 93,574 | 76,560 |\n"}
+,{"stream_name":"stdout","time":709.906054057,"data":"| Fused SPA(50) check/5 | 1.35e-03 | 1.14e-04 | 60 | 4.90 | 0.350 | 0.327 | 0.444 | 0.575 | 61,999 | 96,426 | 93,289 |\n"}
+,{"stream_name":"stdout","time":709.906064471,"data":"| Fused SPA(50) check/10 | 1.35e-03 | 1.14e-04 | 60 | 4.90 | 0.336 | 0.327 | 0.383 | 0.517 | 81,379 | 88,676 | 88,234 |\n"}
+,{"stream_name":"stdout","time":709.906067511,"data":"| Fused SPA(50) check/25 | 1.35e-03 | 1.14e-04 | 60 | 4.90 | 0.361 | 0.356 | 0.402 | 0.451 | 64,583 | 70,208 | 69,406 |\n"}
+,{"stream_name":"stdout","time":709.906070304,"data":"| Runner NMS(50) | 1.79e-03 | 1.28e-04 | 67 | 5.17 | 1.046 | 0.855 | 1.437 | 1.509 | 30,829 | 83,921 | 82,123 |\n"}
+,{"stream_name":"stdout","time":709.906073062,"data":"| Fused NMS(50) check/5 | 1.78e-03 | 1.28e-04 | 67 | 5.17 | 0.363 | 0.341 | 0.449 | 0.508 | 62,847 | 98,842 | 98,364 |\n"}
+,{"stream_name":"stdout","time":709.906079422,"data":"\n"}
+,{"stream_name":"stdout","time":709.906082126,"data":"Per-iteration latency at B=1 (frames that never converge): BP(50) original: 655.8 us; Runner SPA(50): 114.4 us; Fused SPA(50) check/5: 19.9 us; Fused SPA(50) check/10: 14.0 us; Fused SPA(50) check/25: 9.5 us; Runner NMS(50): 118.3 us; Fused NMS(50) check/5: 20.0 us\n"}
+,{"stream_name":"stdout","time":709.906085203,"data":"\n"}
+,{"stream_name":"stdout","time":709.906087764,"data":"Validation: triton vs emulation (SPA): {'frames': 16384, 'frames_with_other_bits': 14, 'frame_errors': [24, 24], 'frames_with_other_iters': 1}; fused vs Runner (SPA): {'frames': 16384, 'frames_with_other_bits': 11, 'frame_errors': [24, 24], 'frames_with_other_iters': 1}; fused vs Runner (NMS): {'frames': 16384, 'frames_with_other_bits': 13, 'frame_errors': [32, 32], 'frames_with_other_iters': 0}\n"}
+,{"stream_name":"stdout","time":709.906091485,"data":"done\n"}
+,{"stream_name":"stdout","time":713.029702919,"data":"exit code 0\n"}
+,{"stream_name":"stderr","time":715.428611163,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":715.428646797,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":715.737928957,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":715.737971812,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":716.680391137,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":717.801792716,"data":"[NbConvertApp] Writing 381989 bytes to __results__.html\n"}
+]

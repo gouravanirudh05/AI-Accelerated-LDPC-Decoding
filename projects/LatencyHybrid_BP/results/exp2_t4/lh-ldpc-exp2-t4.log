@@ -1,0 +1,474 @@
+[{"stream_name":"stdout","time":1.209609775,"data":"Mon Dec 21 14:06:03 2026       \n"}
+,{"stream_name":"stdout","time":1.209651176,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.209656419,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.209660091,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.209682779,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.20969211,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.209695588,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.209698392,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.267449867,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.267475133,"data":"| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.267480482,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.267486013,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.2674914259999999,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.267511098,"data":"| N/A   58C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.26751576,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.267520472,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.268228246,"data":"\n"}
+,{"stream_name":"stdout","time":1.268239666,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.268245786,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.268250978,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.268256173,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.268261433,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.269761181,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.269778162,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.5937466040000001,"data":"$ LatencyHybrid_BP/exp2_hybrid.py --rule spa --minutes 15\n"}
+,{"stream_name":"stdout","time":9.796465853,"data":"device cuda | torch 2.11.0+cu130 | Tesla T4\n"}
+,{"stream_name":"stdout","time":9.796530467,"data":"args {'codes': '5G_BG1_k528_n704,5G_BG1_k1056_n1408,5G_BG2_k128_n256', 'rule': 'spa', 'groups': '1', 'base_dir': '/kaggle/input', 'base_minutes': 12.0, 'minutes': 15.0, 'T0': 20, 'R': 4, 'Tr': 5, 'd': 24, 'variants': 'pooled,local,restart', 'check_every': 5, 'fer_frames': 204800, 'fer_frames_lo': 40960, 'tune_frames': 40960, 'b1_frames': 300, 'batches': '64,1024,4096', 'quick': False, 'out': None}\n"}
+,{"stream_name":"stdout","time":10.115799872,"data":"\n"}
+,{"stream_name":"stdout","time":10.115830826,"data":"=== 5G_BG1_k528_n704: n=768 m=240 E=2928 | eval 3.5, 3.75 dB ===\n"}
+,{"stream_name":"stdout","time":10.551850059,"data":"  training PT-learned pooled: 8417 params, 15.0 min\n"}
+,{"stream_name":"stdout","time":43.920243059,"data":"    failure pool: 8192 frames; BP(20) failure rate in band 3.33e-02\n"}
+,{"stream_name":"stdout","time":44.528005679,"data":"    step      1    0.5 min  loss 0.1171\n"}
+,{"stream_name":"stdout","time":68.353678404,"data":"    step    200    0.9 min  loss 0.1094\n"}
+,{"stream_name":"stdout","time":100.141622237,"data":"    step    400    1.4 min  loss 0.0895\n"}
+,{"stream_name":"stdout","time":132.139149041,"data":"    step    600    1.9 min  loss 0.0896\n"}
+,{"stream_name":"stdout","time":164.398093175,"data":"    step    800    2.5 min  loss 0.0881\n"}
+,{"stream_name":"stdout","time":196.685935992,"data":"    step   1000    3.0 min  loss 0.0959\n"}
+,{"stream_name":"stdout","time":228.136908012,"data":"    step   1200    3.5 min  loss 0.0866\n"}
+,{"stream_name":"stdout","time":259.567151298,"data":"    step   1400    4.1 min  loss 0.0869\n"}
+,{"stream_name":"stdout","time":290.980725083,"data":"    step   1600    4.6 min  loss 0.1055\n"}
+,{"stream_name":"stdout","time":322.875270871,"data":"    step   1800    5.1 min  loss 0.0969\n"}
+,{"stream_name":"stdout","time":354.775682574,"data":"    step   2000    5.7 min  loss 0.0978\n"}
+,{"stream_name":"stdout","time":386.211759126,"data":"    step   2200    6.2 min  loss 0.0979\n"}
+,{"stream_name":"stdout","time":417.632971593,"data":"    step   2400    6.7 min  loss 0.0832\n"}
+,{"stream_name":"stdout","time":449.047004452,"data":"    step   2600    7.2 min  loss 0.1064\n"}
+,{"stream_name":"stdout","time":480.453848668,"data":"    step   2800    7.7 min  loss 0.0847\n"}
+,{"stream_name":"stdout","time":512.302969995,"data":"    step   3000    8.3 min  loss 0.0821\n"}
+,{"stream_name":"stdout","time":544.139962862,"data":"    step   3200    8.8 min  loss 0.0969\n"}
+,{"stream_name":"stdout","time":575.499836331,"data":"    step   3400    9.3 min  loss 0.0914\n"}
+,{"stream_name":"stdout","time":607.307350019,"data":"    step   3600    9.9 min  loss 0.0994\n"}
+,{"stream_name":"stdout","time":638.672876255,"data":"    step   3800   10.4 min  loss 0.0810\n"}
+,{"stream_name":"stdout","time":670.049293786,"data":"    step   4000   10.9 min  loss 0.0923\n"}
+,{"stream_name":"stdout","time":701.444190032,"data":"    step   4200   11.4 min  loss 0.0815\n"}
+,{"stream_name":"stdout","time":733.325850075,"data":"    step   4400   12.0 min  loss 0.0930\n"}
+,{"stream_name":"stdout","time":764.731122072,"data":"    step   4600   12.5 min  loss 0.0985\n"}
+,{"stream_name":"stdout","time":797.115850913,"data":"    step   4800   13.0 min  loss 0.0743\n"}
+,{"stream_name":"stdout","time":828.559093545,"data":"    step   5000   13.5 min  loss 0.0781\n"}
+,{"stream_name":"stdout","time":860.015901446,"data":"    step   5200   14.1 min  loss 0.0944\n"}
+,{"stream_name":"stdout","time":891.40293972,"data":"    step   5400   14.6 min  loss 0.0970\n"}
+,{"stream_name":"stdout","time":915.799335143,"data":"  training PT-learned local: 3665 params, 15.0 min\n"}
+,{"stream_name":"stdout","time":943.492565672,"data":"    failure pool: 8192 frames; BP(20) failure rate in band 3.36e-02\n"}
+,{"stream_name":"stdout","time":943.573921569,"data":"    step      1    0.5 min  loss 0.1029\n"}
+,{"stream_name":"stdout","time":966.215366159,"data":"    step    200    0.8 min  loss 0.1024\n"}
+,{"stream_name":"stdout","time":995.877830273,"data":"    step    400    1.3 min  loss 0.0914\n"}
+,{"stream_name":"stdout","time":1026.468859369,"data":"    step    600    1.8 min  loss 0.0883\n"}
+,{"stream_name":"stdout","time":1056.145593206,"data":"    step    800    2.3 min  loss 0.1027\n"}
+,{"stream_name":"stdout","time":1086.747950375,"data":"    step   1000    2.8 min  loss 0.0897\n"}
+,{"stream_name":"stdout","time":1116.893273492,"data":"    step   1200    3.3 min  loss 0.1117\n"}
+,{"stream_name":"stdout","time":1147.505137292,"data":"    step   1400    3.9 min  loss 0.0896\n"}
+,{"stream_name":"stdout","time":1177.210301177,"data":"    step   1600    4.4 min  loss 0.0957\n"}
+,{"stream_name":"stdout","time":1206.915380534,"data":"    step   1800    4.9 min  loss 0.0931\n"}
+,{"stream_name":"stdout","time":1236.616895442,"data":"    step   2000    5.3 min  loss 0.0930\n"}
+,{"stream_name":"stdout","time":1266.312034246,"data":"    step   2200    5.8 min  loss 0.0792\n"}
+,{"stream_name":"stdout","time":1296.435158514,"data":"    step   2400    6.3 min  loss 0.0937\n"}
+,{"stream_name":"stdout","time":1326.54152752,"data":"    step   2600    6.8 min  loss 0.0975\n"}
+,{"stream_name":"stdout","time":1357.088579556,"data":"    step   2800    7.4 min  loss 0.0901\n"}
+,{"stream_name":"stdout","time":1386.73997963,"data":"    step   3000    7.8 min  loss 0.0927\n"}
+,{"stream_name":"stdout","time":1416.867613049,"data":"    step   3200    8.3 min  loss 0.0978\n"}
+,{"stream_name":"stdout","time":1446.530901055,"data":"    step   3400    8.8 min  loss 0.0903\n"}
+,{"stream_name":"stdout","time":1476.670691066,"data":"    step   3600    9.3 min  loss 0.0977\n"}
+,{"stream_name":"stdout","time":1506.355307899,"data":"    step   3800    9.8 min  loss 0.0877\n"}
+,{"stream_name":"stdout","time":1536.035872462,"data":"    step   4000   10.3 min  loss 0.0827\n"}
+,{"stream_name":"stdout","time":1566.649364669,"data":"    step   4200   10.8 min  loss 0.0777\n"}
+,{"stream_name":"stdout","time":1596.80923516,"data":"    step   4400   11.3 min  loss 0.0869\n"}
+,{"stream_name":"stdout","time":1626.523374146,"data":"    step   4600   11.8 min  loss 0.1009\n"}
+,{"stream_name":"stdout","time":1657.162280328,"data":"    step   4800   12.4 min  loss 0.0911\n"}
+,{"stream_name":"stdout","time":1687.782102488,"data":"    step   5000   12.9 min  loss 0.0914\n"}
+,{"stream_name":"stdout","time":1718.39407089,"data":"    step   5200   13.4 min  loss 0.0819\n"}
+,{"stream_name":"stdout","time":1748.079951182,"data":"    step   5400   13.9 min  loss 0.0959\n"}
+,{"stream_name":"stdout","time":1777.74793445,"data":"    step   5600   14.4 min  loss 0.0912\n"}
+,{"stream_name":"stdout","time":1808.328720113,"data":"    step   5800   14.9 min  loss 0.0889\n"}
+,{"stream_name":"stdout","time":1815.997619774,"data":"  training PT-learned restart: 8417 params, 15.0 min\n"}
+,{"stream_name":"stdout","time":1843.231632443,"data":"    failure pool: 8192 frames; BP(20) failure rate in band 3.44e-02\n"}
+,{"stream_name":"stdout","time":1843.320965718,"data":"    step      1    0.5 min  loss 0.1714\n"}
+,{"stream_name":"stdout","time":1868.016267648,"data":"    step    200    0.9 min  loss 0.1263\n"}
+,{"stream_name":"stdout","time":1899.286281592,"data":"    step    400    1.4 min  loss 0.1145\n"}
+,{"stream_name":"stdout","time":1930.572227289,"data":"    step    600    1.9 min  loss 0.1112\n"}
+,{"stream_name":"stdout","time":1962.353095981,"data":"    step    800    2.4 min  loss 0.1116\n"}
+,{"stream_name":"stdout","time":1993.688973498,"data":"    step   1000    3.0 min  loss 0.1034\n"}
+,{"stream_name":"stdout","time":2025.043319353,"data":"    step   1200    3.5 min  loss 0.1001\n"}
+,{"stream_name":"stdout","time":2057.304548373,"data":"    step   1400    4.0 min  loss 0.1074\n"}
+,{"stream_name":"stdout","time":2089.082501573,"data":"    step   1600    4.5 min  loss 0.1167\n"}
+,{"stream_name":"stdout","time":2120.853782783,"data":"    step   1800    5.1 min  loss 0.1026\n"}
+,{"stream_name":"stdout","time":2152.147591645,"data":"    step   2000    5.6 min  loss 0.1103\n"}
+,{"stream_name":"stdout","time":2183.439064861,"data":"    step   2200    6.1 min  loss 0.0999\n"}
+,{"stream_name":"stdout","time":2215.175323966,"data":"    step   2400    6.7 min  loss 0.1006\n"}
+,{"stream_name":"stdout","time":2246.90908037,"data":"    step   2600    7.2 min  loss 0.1098\n"}
+,{"stream_name":"stdout","time":2278.641864835,"data":"    step   2800    7.7 min  loss 0.1146\n"}
+,{"stream_name":"stdout","time":2310.372681228,"data":"    step   3000    8.2 min  loss 0.1181\n"}
+,{"stream_name":"stdout","time":2341.627623976,"data":"    step   3200    8.8 min  loss 0.1044\n"}
+,{"stream_name":"stdout","time":2373.347806547,"data":"    step   3400    9.3 min  loss 0.1107\n"}
+,{"stream_name":"stdout","time":2405.068975934,"data":"    step   3600    9.8 min  loss 0.0944\n"}
+,{"stream_name":"stdout","time":2437.258856831,"data":"    step   3800   10.4 min  loss 0.0963\n"}
+,{"stream_name":"stdout","time":2469.00889933,"data":"    step   4000   10.9 min  loss 0.1037\n"}
+,{"stream_name":"stdout","time":2500.774770963,"data":"    step   4200   11.4 min  loss 0.1131\n"}
+,{"stream_name":"stdout","time":2532.095458592,"data":"    step   4400   11.9 min  loss 0.1028\n"}
+,{"stream_name":"stdout","time":2563.427372018,"data":"    step   4600   12.5 min  loss 0.1170\n"}
+,{"stream_name":"stdout","time":2594.752275662,"data":"    step   4800   13.0 min  loss 0.1130\n"}
+,{"stream_name":"stdout","time":2626.07820989,"data":"    step   5000   13.5 min  loss 0.0931\n"}
+,{"stream_name":"stdout","time":2657.858171145,"data":"    step   5200   14.0 min  loss 0.0972\n"}
+,{"stream_name":"stdout","time":2689.144478891,"data":"    step   5400   14.6 min  loss 0.1052\n"}
+,{"stream_name":"stdout","time":2789.098113737,"data":"  hand PriorTilt tuned on 40960 frames at 3.5 dB: {'theta': 1.0, 'pi': 0.4, 'c1': 0.5, 'c2': 0.5} (FER 2.71e-03)\n"}
+,{"stream_name":"stdout","time":2808.076994349,"data":"    BP spa (20)                        FER 2.93e-03 / 5.32e-04 (109 err) it 6.27 | B=1 1.362 ms p95 1.586 | B=64 16,356  B=1024 16,753  B=4096 17,462\n"}
+,{"stream_name":"stdout","time":2827.483912486,"data":"    BP spa (40)                        FER 1.15e-03 / 1.56e-04 (32 err) it 6.27 | B=1 1.373 ms p95 1.559 | B=64 16,345  B=1024 16,740  B=4096 17,174\n"}
+,{"stream_name":"stdout","time":2847.060126622,"data":"    BP spa (50)                        FER 8.54e-04 / 1.07e-04 (22 err) it 6.27 | B=1 1.358 ms p95 1.536 | B=64 16,146  B=1024 16,726  B=4096 17,081\n"}
+,{"stream_name":"stdout","time":2867.482864471,"data":"    PriorTilt hand (20+4x5)            FER 2.73e-03 / 4.98e-04 (102 err) it 6.28 | B=1 1.581 ms p95 1.803 | B=64 14,481  B=1024 16,068  B=4096 16,423\n"}
+,{"stream_name":"stdout","time":2888.045267145,"data":"    PT-learned pooled (20+4x5)         FER 1.10e-03 / 1.12e-04 (23 err) it 6.27 | B=1 1.592 ms p95 1.791 | B=64 14,313  B=1024 16,048  B=4096 16,356\n"}
+,{"stream_name":"stdout","time":2908.496888259,"data":"    PT-learned local (20+4x5)          FER 1.15e-03 / 1.17e-04 (24 err) it 6.27 | B=1 1.591 ms p95 1.769 | B=64 14,348  B=1024 16,059  B=4096 16,359\n"}
+,{"stream_name":"stdout","time":2929.061753444,"data":"    PT-learned restart (20+4x5)        FER 1.44e-03 / 1.95e-04 (40 err) it 6.27 | B=1 1.606 ms p95 1.808 | B=64 14,355  B=1024 16,041  B=4096 16,340\n"}
+,{"stream_name":"stdout","time":2949.778196756,"data":"    PT-learned pooled (20+6x5)         FER 9.03e-04 / 7.81e-05 (16 err) it 6.27 | B=1 1.573 ms p95 1.763 | B=64 14,497  B=1024 16,065  B=4096 16,346\n"}
+,{"stream_name":"stdout","time":2951.376280689,"data":"\n"}
+,{"stream_name":"stdout","time":2951.376310615,"data":"=== 5G_BG1_k1056_n1408: n=1536 m=480 E=5856 | eval 3.0, 3.25 dB ===\n"}
+,{"stream_name":"stdout","time":2951.38044001,"data":"  training PT-learned pooled: 8417 params, 15.0 min\n"}
+,{"stream_name":"stdout","time":2995.716273447,"data":"    failure pool: 4096 frames; BP(20) failure rate in band 2.17e-02\n"}
+,{"stream_name":"stdout","time":2995.813690285,"data":"    step      1    0.7 min  loss 0.0583\n"}
+,{"stream_name":"stdout","time":3025.701970678,"data":"    step    200    1.2 min  loss 0.0437\n"}
+,{"stream_name":"stdout","time":3068.886434678,"data":"    step    400    2.0 min  loss 0.0504\n"}
+,{"stream_name":"stdout","time":3111.094518425,"data":"    step    600    2.7 min  loss 0.0370\n"}
+,{"stream_name":"stdout","time":3153.328034732,"data":"    step    800    3.4 min  loss 0.0500\n"}
+,{"stream_name":"stdout","time":3195.55329985,"data":"    step   1000    4.1 min  loss 0.0536\n"}
+,{"stream_name":"stdout","time":3238.741384414,"data":"    step   1200    4.8 min  loss 0.0537\n"}
+,{"stream_name":"stdout","time":3280.05890276,"data":"    step   1400    5.5 min  loss 0.0426\n"}
+,{"stream_name":"stdout","time":3322.325582717,"data":"    step   1600    6.2 min  loss 0.0346\n"}
+,{"stream_name":"stdout","time":3363.628957317,"data":"    step   1800    6.9 min  loss 0.0429\n"}
+,{"stream_name":"stdout","time":3404.902834224,"data":"    step   2000    7.6 min  loss 0.0473\n"}
+,{"stream_name":"stdout","time":3446.147004824,"data":"    step   2200    8.2 min  loss 0.0403\n"}
+,{"stream_name":"stdout","time":3488.361311896,"data":"    step   2400    8.9 min  loss 0.0405\n"}
+,{"stream_name":"stdout","time":3530.604568619,"data":"    step   2600    9.7 min  loss 0.0435\n"}
+,{"stream_name":"stdout","time":3571.920426684,"data":"    step   2800   10.3 min  loss 0.0282\n"}
+,{"stream_name":"stdout","time":3613.202970023,"data":"    step   3000   11.0 min  loss 0.0529\n"}
+,{"stream_name":"stdout","time":3655.443433343,"data":"    step   3200   11.7 min  loss 0.0409\n"}
+,{"stream_name":"stdout","time":3695.76015156,"data":"    step   3400   12.4 min  loss 0.0387\n"}
+,{"stream_name":"stdout","time":3737.965969604,"data":"    step   3600   13.1 min  loss 0.0361\n"}
+,{"stream_name":"stdout","time":3779.222083316,"data":"    step   3800   13.8 min  loss 0.0577\n"}
+,{"stream_name":"stdout","time":3822.359690253,"data":"    step   4000   14.5 min  loss 0.0450\n"}
+,{"stream_name":"stdout","time":3856.3845437640002,"data":"  training PT-learned local: 3665 params, 15.0 min\n"}
+,{"stream_name":"stdout","time":3901.595555814,"data":"    failure pool: 4096 frames; BP(20) failure rate in band 2.09e-02\n"}
+,{"stream_name":"stdout","time":3901.684237839,"data":"    step      1    0.8 min  loss 0.0447\n"}
+,{"stream_name":"stdout","time":3929.879539443,"data":"    step    200    1.2 min  loss 0.0553\n"}
+,{"stream_name":"stdout","time":3970.433149552,"data":"    step    400    1.9 min  loss 0.0313\n"}
+,{"stream_name":"stdout","time":4010.043486232,"data":"    step    600    2.6 min  loss 0.0410\n"}
+,{"stream_name":"stdout","time":4049.63555173,"data":"    step    800    3.2 min  loss 0.0376\n"}
+,{"stream_name":"stdout","time":4090.167319164,"data":"    step   1000    3.9 min  loss 0.0361\n"}
+,{"stream_name":"stdout","time":4130.678235314,"data":"    step   1200    4.6 min  loss 0.0451\n"}
+,{"stream_name":"stdout","time":4170.265254184,"data":"    step   1400    5.2 min  loss 0.0397\n"}
+,{"stream_name":"stdout","time":4210.787164247,"data":"    step   1600    5.9 min  loss 0.0311\n"}
+,{"stream_name":"stdout","time":4250.372739655,"data":"    step   1800    6.6 min  loss 0.0264\n"}
+,{"stream_name":"stdout","time":4289.935451571,"data":"    step   2000    7.2 min  loss 0.0381\n"}
+,{"stream_name":"stdout","time":4330.439152849,"data":"    step   2200    7.9 min  loss 0.0421\n"}
+,{"stream_name":"stdout","time":4369.979704829,"data":"    step   2400    8.6 min  loss 0.0483\n"}
+,{"stream_name":"stdout","time":4409.530682897,"data":"    step   2600    9.2 min  loss 0.0479\n"}
+,{"stream_name":"stdout","time":4449.080745304,"data":"    step   2800    9.9 min  loss 0.0433\n"}
+,{"stream_name":"stdout","time":4488.652911251,"data":"    step   3000   10.5 min  loss 0.0388\n"}
+,{"stream_name":"stdout","time":4528.240056688,"data":"    step   3200   11.2 min  loss 0.0375\n"}
+,{"stream_name":"stdout","time":4567.861057344,"data":"    step   3400   11.9 min  loss 0.0309\n"}
+,{"stream_name":"stdout","time":4608.415374394,"data":"    step   3600   12.5 min  loss 0.0465\n"}
+,{"stream_name":"stdout","time":4648.940829493,"data":"    step   3800   13.2 min  loss 0.0369\n"}
+,{"stream_name":"stdout","time":4688.497053564,"data":"    step   4000   13.9 min  loss 0.0322\n"}
+,{"stream_name":"stdout","time":4728.050446341,"data":"    step   4200   14.5 min  loss 0.0386\n"}
+,{"stream_name":"stdout","time":4759.344390903,"data":"  training PT-learned restart: 8417 params, 15.0 min\n"}
+,{"stream_name":"stdout","time":4804.545773002,"data":"    failure pool: 4096 frames; BP(20) failure rate in band 2.09e-02\n"}
+,{"stream_name":"stdout","time":4804.642531216,"data":"    step      1    0.8 min  loss 0.1684\n"}
+,{"stream_name":"stdout","time":4834.472314308,"data":"    step    200    1.3 min  loss 0.0681\n"}
+,{"stream_name":"stdout","time":4876.633566873,"data":"    step    400    2.0 min  loss 0.0658\n"}
+,{"stream_name":"stdout","time":4918.831203515,"data":"    step    600    2.7 min  loss 0.0773\n"}
+,{"stream_name":"stdout","time":4960.076299967,"data":"    step    800    3.3 min  loss 0.0644\n"}
+,{"stream_name":"stdout","time":5001.314486729,"data":"    step   1000    4.0 min  loss 0.0748\n"}
+,{"stream_name":"stdout","time":5043.491333878,"data":"    step   1200    4.7 min  loss 0.0435\n"}
+,{"stream_name":"stdout","time":5084.706533009,"data":"    step   1400    5.4 min  loss 0.0480\n"}
+,{"stream_name":"stdout","time":5126.858034131,"data":"    step   1600    6.1 min  loss 0.0680\n"}
+,{"stream_name":"stdout","time":5168.073783487,"data":"    step   1800    6.8 min  loss 0.0422\n"}
+,{"stream_name":"stdout","time":5210.217001724,"data":"    step   2000    7.5 min  loss 0.0502\n"}
+,{"stream_name":"stdout","time":5251.430422051,"data":"    step   2200    8.2 min  loss 0.0610\n"}
+,{"stream_name":"stdout","time":5294.52036964,"data":"    step   2400    8.9 min  loss 0.0738\n"}
+,{"stream_name":"stdout","time":5335.718880479,"data":"    step   2600    9.6 min  loss 0.0450\n"}
+,{"stream_name":"stdout","time":5377.851373482,"data":"    step   2800   10.3 min  loss 0.0522\n"}
+,{"stream_name":"stdout","time":5420.933411604,"data":"    step   3000   11.0 min  loss 0.0637\n"}
+,{"stream_name":"stdout","time":5463.078180428,"data":"    step   3200   11.7 min  loss 0.0488\n"}
+,{"stream_name":"stdout","time":5504.252317041,"data":"    step   3400   12.4 min  loss 0.0560\n"}
+,{"stream_name":"stdout","time":5547.312175686,"data":"    step   3600   13.1 min  loss 0.0609\n"}
+,{"stream_name":"stdout","time":5588.5383108,"data":"    step   3800   13.8 min  loss 0.0431\n"}
+,{"stream_name":"stdout","time":5630.741031542,"data":"    step   4000   14.5 min  loss 0.0499\n"}
+,{"stream_name":"stdout","time":5835.524938354,"data":"  hand PriorTilt tuned on 40960 frames at 3.0 dB: {'theta': 1.0, 'pi': 0.4, 'c1': 1.0, 'c2': 0.5} (FER 5.40e-03)\n"}
+,{"stream_name":"stdout","time":5875.261590333,"data":"    BP spa (20)                        FER 6.10e-03 / 4.83e-04 (99 err) it 8.33 | B=1 1.584 ms p95 2.100 | B=64 8,411  B=1024 8,079  B=4096 8,137\n"}
+,{"stream_name":"stdout","time":5915.413589126,"data":"    BP spa (40)                        FER 1.10e-03 / 4.88e-05 (10 err) it 8.33 | B=1 1.589 ms p95 2.124 | B=64 8,315  B=1024 8,006  B=4096 8,082\n"}
+,{"stream_name":"stdout","time":5955.699118727,"data":"    BP spa (50)                        FER 7.81e-04 / 4.39e-05 (9 err) it 8.34 | B=1 1.585 ms p95 2.117 | B=64 8,222  B=1024 8,008  B=4096 8,079\n"}
+,{"stream_name":"stdout","time":5997.795173526,"data":"    PriorTilt hand (20+4x5)            FER 5.88e-03 / 4.54e-04 (93 err) it 8.34 | B=1 1.831 ms p95 2.428 | B=64 7,576  B=1024 7,489  B=4096 7,754\n"}
+,{"stream_name":"stdout","time":6039.891874513,"data":"    PT-learned pooled (20+4x5)         FER 1.15e-03 / 5.37e-05 (11 err) it 8.33 | B=1 1.822 ms p95 2.405 | B=64 7,675  B=1024 7,634  B=4096 7,733\n"}
+,{"stream_name":"stdout","time":6081.942542695,"data":"    PT-learned local (20+4x5)          FER 1.15e-03 / 5.37e-05 (11 err) it 8.33 | B=1 1.839 ms p95 2.421 | B=64 7,658  B=1024 7,649  B=4096 7,747\n"}
+,{"stream_name":"stdout","time":6124.084425853,"data":"    PT-learned restart (20+4x5)        FER 1.66e-03 / 1.12e-04 (23 err) it 8.34 | B=1 1.835 ms p95 2.418 | B=64 7,690  B=1024 7,552  B=4096 7,769\n"}
+,{"stream_name":"stdout","time":6166.38514087,"data":"    PT-learned pooled (20+6x5)         FER 9.77e-04 / 4.39e-05 (9 err) it 8.34 | B=1 1.840 ms p95 2.432 | B=64 7,684  B=1024 7,628  B=4096 7,701\n"}
+,{"stream_name":"stdout","time":6167.076971569,"data":"\n"}
+,{"stream_name":"stdout","time":6167.077022365,"data":"=== 5G_BG2_k128_n256: n=304 m=176 E=926 | eval 3.0, 3.5 dB ===\n"}
+,{"stream_name":"stdout","time":6167.08187401,"data":"  training PT-learned pooled: 8305 params, 15.0 min\n"}
+,{"stream_name":"stdout","time":6175.31671263,"data":"    failure pool: 8192 frames; BP(20) failure rate in band 3.05e-02\n"}
+,{"stream_name":"stdout","time":6175.382629865,"data":"    step      1    0.1 min  loss 0.2367\n"}
+,{"stream_name":"stdout","time":6189.200022906,"data":"    step    200    0.4 min  loss 0.2303\n"}
+,{"stream_name":"stdout","time":6205.151072476,"data":"    step    400    0.6 min  loss 0.2189\n"}
+,{"stream_name":"stdout","time":6221.203251986,"data":"    step    600    0.9 min  loss 0.2054\n"}
+,{"stream_name":"stdout","time":6237.027321542,"data":"    step    800    1.2 min  loss 0.2239\n"}
+,{"stream_name":"stdout","time":6252.840817411,"data":"    step   1000    1.4 min  loss 0.2138\n"}
+,{"stream_name":"stdout","time":6268.753870019,"data":"    step   1200    1.7 min  loss 0.2129\n"}
+,{"stream_name":"stdout","time":6284.657840254,"data":"    step   1400    2.0 min  loss 0.1871\n"}
+,{"stream_name":"stdout","time":6300.628576676,"data":"    step   1600    2.2 min  loss 0.2192\n"}
+,{"stream_name":"stdout","time":6316.598151527,"data":"    step   1800    2.5 min  loss 0.1925\n"}
+,{"stream_name":"stdout","time":6332.619342381,"data":"    step   2000    2.8 min  loss 0.2033\n"}
+,{"stream_name":"stdout","time":6348.503355875,"data":"    step   2200    3.0 min  loss 0.2216\n"}
+,{"stream_name":"stdout","time":6364.501836472,"data":"    step   2400    3.3 min  loss 0.2057\n"}
+,{"stream_name":"stdout","time":6380.399321416,"data":"    step   2600    3.6 min  loss 0.1999\n"}
+,{"stream_name":"stdout","time":6396.208910288,"data":"    step   2800    3.8 min  loss 0.2162\n"}
+,{"stream_name":"stdout","time":6412.204922331,"data":"    step   3000    4.1 min  loss 0.2052\n"}
+,{"stream_name":"stdout","time":6428.191994654,"data":"    step   3200    4.4 min  loss 0.1723\n"}
+,{"stream_name":"stdout","time":6444.133239808,"data":"    step   3400    4.6 min  loss 0.2153\n"}
+,{"stream_name":"stdout","time":6460.00618197,"data":"    step   3600    4.9 min  loss 0.2388\n"}
+,{"stream_name":"stdout","time":6475.650421947,"data":"    step   3800    5.1 min  loss 0.1952\n"}
+,{"stream_name":"stdout","time":6491.653248609,"data":"    step   4000    5.4 min  loss 0.2189\n"}
+,{"stream_name":"stdout","time":6507.608787691,"data":"    step   4200    5.7 min  loss 0.2041\n"}
+,{"stream_name":"stdout","time":6523.594388766,"data":"    step   4400    5.9 min  loss 0.2115\n"}
+,{"stream_name":"stdout","time":6539.487273396,"data":"    step   4600    6.2 min  loss 0.2001\n"}
+,{"stream_name":"stdout","time":6555.427814347,"data":"    step   4800    6.5 min  loss 0.2057\n"}
+,{"stream_name":"stdout","time":6571.27546516,"data":"    step   5000    6.7 min  loss 0.2195\n"}
+,{"stream_name":"stdout","time":6587.02776315,"data":"    step   5200    7.0 min  loss 0.1974\n"}
+,{"stream_name":"stdout","time":6602.938025358,"data":"    step   5400    7.3 min  loss 0.1854\n"}
+,{"stream_name":"stdout","time":6618.693247961,"data":"    step   5600    7.5 min  loss 0.1921\n"}
+,{"stream_name":"stdout","time":6634.671237202,"data":"    step   5800    7.8 min  loss 0.2083\n"}
+,{"stream_name":"stdout","time":6650.574939845,"data":"    step   6000    8.1 min  loss 0.1866\n"}
+,{"stream_name":"stdout","time":6666.65678632,"data":"    step   6200    8.3 min  loss 0.2207\n"}
+,{"stream_name":"stdout","time":6682.615867935,"data":"    step   6400    8.6 min  loss 0.1952\n"}
+,{"stream_name":"stdout","time":6698.527959383,"data":"    step   6600    8.9 min  loss 0.2091\n"}
+,{"stream_name":"stdout","time":6714.340042716,"data":"    step   6800    9.1 min  loss 0.2205\n"}
+,{"stream_name":"stdout","time":6730.269879389,"data":"    step   7000    9.4 min  loss 0.2219\n"}
+,{"stream_name":"stdout","time":6746.108779409,"data":"    step   7200    9.6 min  loss 0.2115\n"}
+,{"stream_name":"stdout","time":6761.965590432,"data":"    step   7400    9.9 min  loss 0.2309\n"}
+,{"stream_name":"stdout","time":6777.822908427,"data":"    step   7600   10.2 min  loss 0.2048\n"}
+,{"stream_name":"stdout","time":6793.754900946,"data":"    step   7800   10.4 min  loss 0.2085\n"}
+,{"stream_name":"stdout","time":6809.620935277,"data":"    step   8000   10.7 min  loss 0.1887\n"}
+,{"stream_name":"stdout","time":6825.534862801,"data":"    step   8200   11.0 min  loss 0.2178\n"}
+,{"stream_name":"stdout","time":6841.545334047,"data":"    step   8400   11.2 min  loss 0.2261\n"}
+,{"stream_name":"stdout","time":6857.26283557,"data":"    step   8600   11.5 min  loss 0.1879\n"}
+,{"stream_name":"stdout","time":6873.185229911,"data":"    step   8800   11.8 min  loss 0.2275\n"}
+,{"stream_name":"stdout","time":6889.063144016,"data":"    step   9000   12.0 min  loss 0.2147\n"}
+,{"stream_name":"stdout","time":6904.965177325,"data":"    step   9200   12.3 min  loss 0.1997\n"}
+,{"stream_name":"stdout","time":6920.770326204,"data":"    step   9400   12.6 min  loss 0.2074\n"}
+,{"stream_name":"stdout","time":6936.643144071,"data":"    step   9600   12.8 min  loss 0.2212\n"}
+,{"stream_name":"stdout","time":6952.545910749,"data":"    step   9800   13.1 min  loss 0.1943\n"}
+,{"stream_name":"stdout","time":6968.269797045,"data":"    step  10000   13.4 min  loss 0.2227\n"}
+,{"stream_name":"stdout","time":6984.197688428,"data":"    step  10200   13.6 min  loss 0.2014\n"}
+,{"stream_name":"stdout","time":6999.923370194,"data":"    step  10400   13.9 min  loss 0.2006\n"}
+,{"stream_name":"stdout","time":7015.721871145,"data":"    step  10600   14.1 min  loss 0.2054\n"}
+,{"stream_name":"stdout","time":7031.595589566,"data":"    step  10800   14.4 min  loss 0.1987\n"}
+,{"stream_name":"stdout","time":7047.399216195,"data":"    step  11000   14.7 min  loss 0.2107\n"}
+,{"stream_name":"stdout","time":7063.223244804,"data":"    step  11200   14.9 min  loss 0.1910\n"}
+,{"stream_name":"stdout","time":7067.264908829,"data":"  training PT-learned local: 3553 params, 15.0 min\n"}
+,{"stream_name":"stdout","time":7075.48790263,"data":"    failure pool: 8192 frames; BP(20) failure rate in band 3.06e-02\n"}
+,{"stream_name":"stdout","time":7075.540304563,"data":"    step      1    0.1 min  loss 0.2535\n"}
+,{"stream_name":"stdout","time":7087.49817343,"data":"    step    200    0.3 min  loss 0.2182\n"}
+,{"stream_name":"stdout","time":7101.562111911,"data":"    step    400    0.6 min  loss 0.1978\n"}
+,{"stream_name":"stdout","time":7115.774550486,"data":"    step    600    0.8 min  loss 0.2206\n"}
+,{"stream_name":"stdout","time":7129.834035238,"data":"    step    800    1.0 min  loss 0.2334\n"}
+,{"stream_name":"stdout","time":7144.07173544,"data":"    step   1000    1.3 min  loss 0.2236\n"}
+,{"stream_name":"stdout","time":7158.383733097,"data":"    step   1200    1.5 min  loss 0.2039\n"}
+,{"stream_name":"stdout","time":7172.443525664,"data":"    step   1400    1.8 min  loss 0.2194\n"}
+,{"stream_name":"stdout","time":7186.602580162,"data":"    step   1600    2.0 min  loss 0.2173\n"}
+,{"stream_name":"stdout","time":7200.764999687,"data":"    step   1800    2.2 min  loss 0.2066\n"}
+,{"stream_name":"stdout","time":7214.88845145,"data":"    step   2000    2.5 min  loss 0.2028\n"}
+,{"stream_name":"stdout","time":7228.957174981,"data":"    step   2200    2.7 min  loss 0.1987\n"}
+,{"stream_name":"stdout","time":7243.106641856,"data":"    step   2400    2.9 min  loss 0.2141\n"}
+,{"stream_name":"stdout","time":7257.084861959,"data":"    step   2600    3.2 min  loss 0.2150\n"}
+,{"stream_name":"stdout","time":7271.255147366,"data":"    step   2800    3.4 min  loss 0.1938\n"}
+,{"stream_name":"stdout","time":7285.193192982,"data":"    step   3000    3.6 min  loss 0.2063\n"}
+,{"stream_name":"stdout","time":7299.278097276,"data":"    step   3200    3.9 min  loss 0.2131\n"}
+,{"stream_name":"stdout","time":7313.541195197,"data":"    step   3400    4.1 min  loss 0.1989\n"}
+,{"stream_name":"stdout","time":7327.711898653,"data":"    step   3600    4.3 min  loss 0.1923\n"}
+,{"stream_name":"stdout","time":7341.887682851,"data":"    step   3800    4.6 min  loss 0.2104\n"}
+,{"stream_name":"stdout","time":7356.039696028,"data":"    step   4000    4.8 min  loss 0.2008\n"}
+,{"stream_name":"stdout","time":7370.095597359,"data":"    step   4200    5.0 min  loss 0.2002\n"}
+,{"stream_name":"stdout","time":7384.145691825,"data":"    step   4400    5.3 min  loss 0.2172\n"}
+,{"stream_name":"stdout","time":7398.270793137,"data":"    step   4600    5.5 min  loss 0.2054\n"}
+,{"stream_name":"stdout","time":7412.455290888,"data":"    step   4800    5.8 min  loss 0.2242\n"}
+,{"stream_name":"stdout","time":7426.468602318,"data":"    step   5000    6.0 min  loss 0.2081\n"}
+,{"stream_name":"stdout","time":7440.520205687,"data":"    step   5200    6.2 min  loss 0.2082\n"}
+,{"stream_name":"stdout","time":7454.75533215,"data":"    step   5400    6.5 min  loss 0.2209\n"}
+,{"stream_name":"stdout","time":7468.953609039,"data":"    step   5600    6.7 min  loss 0.1971\n"}
+,{"stream_name":"stdout","time":7483.060471052,"data":"    step   5800    6.9 min  loss 0.2082\n"}
+,{"stream_name":"stdout","time":7497.120885348,"data":"    step   6000    7.2 min  loss 0.2173\n"}
+,{"stream_name":"stdout","time":7511.361377392,"data":"    step   6200    7.4 min  loss 0.2041\n"}
+,{"stream_name":"stdout","time":7525.372097376,"data":"    step   6400    7.6 min  loss 0.2084\n"}
+,{"stream_name":"stdout","time":7539.402364924,"data":"    step   6600    7.9 min  loss 0.2275\n"}
+,{"stream_name":"stdout","time":7553.379200707,"data":"    step   6800    8.1 min  loss 0.1889\n"}
+,{"stream_name":"stdout","time":7567.427759418,"data":"    step   7000    8.3 min  loss 0.1918\n"}
+,{"stream_name":"stdout","time":7581.484137415,"data":"    step   7200    8.6 min  loss 0.1829\n"}
+,{"stream_name":"stdout","time":7595.401565275,"data":"    step   7400    8.8 min  loss 0.2273\n"}
+,{"stream_name":"stdout","time":7609.590994936,"data":"    step   7600    9.0 min  loss 0.2156\n"}
+,{"stream_name":"stdout","time":7623.749280749,"data":"    step   7800    9.3 min  loss 0.2138\n"}
+,{"stream_name":"stdout","time":7637.830313776,"data":"    step   8000    9.5 min  loss 0.2070\n"}
+,{"stream_name":"stdout","time":7652.09803643,"data":"    step   8200    9.7 min  loss 0.2072\n"}
+,{"stream_name":"stdout","time":7666.230656321,"data":"    step   8400   10.0 min  loss 0.1994\n"}
+,{"stream_name":"stdout","time":7680.404091216,"data":"    step   8600   10.2 min  loss 0.2059\n"}
+,{"stream_name":"stdout","time":7694.500167988,"data":"    step   8800   10.5 min  loss 0.2099\n"}
+,{"stream_name":"stdout","time":7708.675030257,"data":"    step   9000   10.7 min  loss 0.2027\n"}
+,{"stream_name":"stdout","time":7722.820421588,"data":"    step   9200   10.9 min  loss 0.1906\n"}
+,{"stream_name":"stdout","time":7736.950770734,"data":"    step   9400   11.2 min  loss 0.2021\n"}
+,{"stream_name":"stdout","time":7751.172004866,"data":"    step   9600   11.4 min  loss 0.2094\n"}
+,{"stream_name":"stdout","time":7765.357251502,"data":"    step   9800   11.6 min  loss 0.1999\n"}
+,{"stream_name":"stdout","time":7779.627102932,"data":"    step  10000   11.9 min  loss 0.1899\n"}
+,{"stream_name":"stdout","time":7793.648410852,"data":"    step  10200   12.1 min  loss 0.2266\n"}
+,{"stream_name":"stdout","time":7807.827640987,"data":"    step  10400   12.3 min  loss 0.2142\n"}
+,{"stream_name":"stdout","time":7822.038155251,"data":"    step  10600   12.6 min  loss 0.2230\n"}
+,{"stream_name":"stdout","time":7836.053426093,"data":"    step  10800   12.8 min  loss 0.1912\n"}
+,{"stream_name":"stdout","time":7850.446913794,"data":"    step  11000   13.1 min  loss 0.2056\n"}
+,{"stream_name":"stdout","time":7864.619975741,"data":"    step  11200   13.3 min  loss 0.2130\n"}
+,{"stream_name":"stdout","time":7878.860199548,"data":"    step  11400   13.5 min  loss 0.2178\n"}
+,{"stream_name":"stdout","time":7892.88664058,"data":"    step  11600   13.8 min  loss 0.2258\n"}
+,{"stream_name":"stdout","time":7907.047244987,"data":"    step  11800   14.0 min  loss 0.2020\n"}
+,{"stream_name":"stdout","time":7921.194706703,"data":"    step  12000   14.2 min  loss 0.1972\n"}
+,{"stream_name":"stdout","time":7935.32181652,"data":"    step  12200   14.5 min  loss 0.1830\n"}
+,{"stream_name":"stdout","time":7949.455122168,"data":"    step  12400   14.7 min  loss 0.2233\n"}
+,{"stream_name":"stdout","time":7963.414498169,"data":"    step  12600   14.9 min  loss 0.1787\n"}
+,{"stream_name":"stdout","time":7967.435372996,"data":"  training PT-learned restart: 8305 params, 15.0 min\n"}
+,{"stream_name":"stdout","time":7975.660145663,"data":"    failure pool: 8192 frames; BP(20) failure rate in band 3.03e-02\n"}
+,{"stream_name":"stdout","time":7975.720953692,"data":"    step      1    0.1 min  loss 0.3299\n"}
+,{"stream_name":"stdout","time":7989.371046184,"data":"    step    200    0.4 min  loss 0.2544\n"}
+,{"stream_name":"stdout","time":8005.305437167,"data":"    step    400    0.6 min  loss 0.2457\n"}
+,{"stream_name":"stdout","time":8021.135804039,"data":"    step    600    0.9 min  loss 0.2410\n"}
+,{"stream_name":"stdout","time":8037.050325664,"data":"    step    800    1.2 min  loss 0.2315\n"}
+,{"stream_name":"stdout","time":8052.998048983,"data":"    step   1000    1.4 min  loss 0.2322\n"}
+,{"stream_name":"stdout","time":8068.80854375,"data":"    step   1200    1.7 min  loss 0.2134\n"}
+,{"stream_name":"stdout","time":8084.727763879,"data":"    step   1400    2.0 min  loss 0.2401\n"}
+,{"stream_name":"stdout","time":8100.524490825,"data":"    step   1600    2.2 min  loss 0.2106\n"}
+,{"stream_name":"stdout","time":8116.134739584,"data":"    step   1800    2.5 min  loss 0.2473\n"}
+,{"stream_name":"stdout","time":8132.004418638,"data":"    step   2000    2.7 min  loss 0.2432\n"}
+,{"stream_name":"stdout","time":8147.856943356,"data":"    step   2200    3.0 min  loss 0.2352\n"}
+,{"stream_name":"stdout","time":8163.629522819,"data":"    step   2400    3.3 min  loss 0.2260\n"}
+,{"stream_name":"stdout","time":8179.558173505,"data":"    step   2600    3.5 min  loss 0.2247\n"}
+,{"stream_name":"stdout","time":8195.404386616,"data":"    step   2800    3.8 min  loss 0.2191\n"}
+,{"stream_name":"stdout","time":8211.337147207,"data":"    step   3000    4.1 min  loss 0.2396\n"}
+,{"stream_name":"stdout","time":8227.034728588,"data":"    step   3200    4.3 min  loss 0.2507\n"}
+,{"stream_name":"stdout","time":8242.887884084,"data":"    step   3400    4.6 min  loss 0.2364\n"}
+,{"stream_name":"stdout","time":8258.763327626,"data":"    step   3600    4.9 min  loss 0.2268\n"}
+,{"stream_name":"stdout","time":8274.718049372,"data":"    step   3800    5.1 min  loss 0.2231\n"}
+,{"stream_name":"stdout","time":8290.415858957,"data":"    step   4000    5.4 min  loss 0.2172\n"}
+,{"stream_name":"stdout","time":8306.266982495,"data":"    step   4200    5.6 min  loss 0.2553\n"}
+,{"stream_name":"stdout","time":8322.147653218,"data":"    step   4400    5.9 min  loss 0.2019\n"}
+,{"stream_name":"stdout","time":8337.901883745,"data":"    step   4600    6.2 min  loss 0.2245\n"}
+,{"stream_name":"stdout","time":8353.828157354,"data":"    step   4800    6.4 min  loss 0.2291\n"}
+,{"stream_name":"stdout","time":8369.719165416,"data":"    step   5000    6.7 min  loss 0.2355\n"}
+,{"stream_name":"stdout","time":8385.428787654,"data":"    step   5200    7.0 min  loss 0.2182\n"}
+,{"stream_name":"stdout","time":8401.616392521,"data":"    step   5400    7.2 min  loss 0.2118\n"}
+,{"stream_name":"stdout","time":8417.472085094,"data":"    step   5600    7.5 min  loss 0.2245\n"}
+,{"stream_name":"stdout","time":8433.409702353,"data":"    step   5800    7.8 min  loss 0.2295\n"}
+,{"stream_name":"stdout","time":8449.304264015,"data":"    step   6000    8.0 min  loss 0.2188\n"}
+,{"stream_name":"stdout","time":8465.168483099,"data":"    step   6200    8.3 min  loss 0.2296\n"}
+,{"stream_name":"stdout","time":8481.001998282,"data":"    step   6400    8.6 min  loss 0.2131\n"}
+,{"stream_name":"stdout","time":8496.830150591,"data":"    step   6600    8.8 min  loss 0.2138\n"}
+,{"stream_name":"stdout","time":8512.659534043,"data":"    step   6800    9.1 min  loss 0.2351\n"}
+,{"stream_name":"stdout","time":8528.532394783,"data":"    step   7000    9.4 min  loss 0.2222\n"}
+,{"stream_name":"stdout","time":8544.508336571,"data":"    step   7200    9.6 min  loss 0.2394\n"}
+,{"stream_name":"stdout","time":8560.343231946,"data":"    step   7400    9.9 min  loss 0.2330\n"}
+,{"stream_name":"stdout","time":8576.165087807,"data":"    step   7600   10.1 min  loss 0.2460\n"}
+,{"stream_name":"stdout","time":8591.896021927,"data":"    step   7800   10.4 min  loss 0.2164\n"}
+,{"stream_name":"stdout","time":8607.638412736,"data":"    step   8000   10.7 min  loss 0.2306\n"}
+,{"stream_name":"stdout","time":8623.530456638,"data":"    step   8200   10.9 min  loss 0.2261\n"}
+,{"stream_name":"stdout","time":8639.240722247,"data":"    step   8400   11.2 min  loss 0.2389\n"}
+,{"stream_name":"stdout","time":8654.978893305,"data":"    step   8600   11.5 min  loss 0.2314\n"}
+,{"stream_name":"stdout","time":8670.86310553,"data":"    step   8800   11.7 min  loss 0.2106\n"}
+,{"stream_name":"stdout","time":8686.702081941,"data":"    step   9000   12.0 min  loss 0.2421\n"}
+,{"stream_name":"stdout","time":8702.755096586,"data":"    step   9200   12.3 min  loss 0.2289\n"}
+,{"stream_name":"stdout","time":8718.50448449,"data":"    step   9400   12.5 min  loss 0.2234\n"}
+,{"stream_name":"stdout","time":8734.459315547,"data":"    step   9600   12.8 min  loss 0.2186\n"}
+,{"stream_name":"stdout","time":8750.1752401,"data":"    step   9800   13.0 min  loss 0.2216\n"}
+,{"stream_name":"stdout","time":8766.007955829,"data":"    step  10000   13.3 min  loss 0.2223\n"}
+,{"stream_name":"stdout","time":8781.728887063,"data":"    step  10200   13.6 min  loss 0.2308\n"}
+,{"stream_name":"stdout","time":8797.410861797,"data":"    step  10400   13.8 min  loss 0.2382\n"}
+,{"stream_name":"stdout","time":8813.182871418,"data":"    step  10600   14.1 min  loss 0.2304\n"}
+,{"stream_name":"stdout","time":8828.928146257,"data":"    step  10800   14.4 min  loss 0.2055\n"}
+,{"stream_name":"stdout","time":8844.726530059,"data":"    step  11000   14.6 min  loss 0.2100\n"}
+,{"stream_name":"stdout","time":8860.593187306,"data":"    step  11200   14.9 min  loss 0.2396\n"}
+,{"stream_name":"stdout","time":8887.069119301,"data":"  hand PriorTilt tuned on 40960 frames at 3.0 dB: {'theta': 1.0, 'pi': 0.4, 'c1': 1.0, 'c2': 0.5} (FER 3.69e-03)\n"}
+,{"stream_name":"stdout","time":8891.132792714,"data":"    BP spa (20)                        FER 3.20e-03 / 3.76e-04 (77 err) it 4.90 | B=1 1.020 ms p95 1.422 | B=64 23,927  B=1024 75,334  B=4096 98,795\n"}
+,{"stream_name":"stdout","time":8895.575603417,"data":"    BP spa (40)                        FER 1.39e-03 / 1.37e-04 (28 err) it 4.90 | B=1 1.021 ms p95 1.419 | B=64 23,836  B=1024 62,582  B=4096 91,617\n"}
+,{"stream_name":"stdout","time":8900.191585783,"data":"    BP spa (50)                        FER 1.03e-03 / 1.12e-04 (23 err) it 4.90 | B=1 1.015 ms p95 1.434 | B=64 23,731  B=1024 58,057  B=4096 88,589\n"}
+,{"stream_name":"stdout","time":8905.14011026,"data":"    PriorTilt hand (20+4x5)            FER 3.15e-03 / 3.71e-04 (76 err) it 4.90 | B=1 1.202 ms p95 1.661 | B=64 19,722  B=1024 55,085  B=4096 83,991\n"}
+,{"stream_name":"stdout","time":8910.159864993,"data":"    PT-learned pooled (20+4x5)         FER 1.42e-03 / 1.22e-04 (25 err) it 4.90 | B=1 1.204 ms p95 1.656 | B=64 19,577  B=1024 52,704  B=4096 82,517\n"}
+,{"stream_name":"stdout","time":8915.131109244,"data":"    PT-learned local (20+4x5)          FER 1.39e-03 / 1.22e-04 (25 err) it 4.90 | B=1 1.210 ms p95 1.666 | B=64 19,747  B=1024 54,663  B=4096 84,533\n"}
+,{"stream_name":"stdout","time":8920.165145707,"data":"    PT-learned restart (20+4x5)        FER 1.51e-03 / 1.46e-04 (30 err) it 4.90 | B=1 1.214 ms p95 1.677 | B=64 19,839  B=1024 53,135  B=4096 83,833\n"}
+,{"stream_name":"stdout","time":8925.429943913,"data":"    PT-learned pooled (20+6x5)         FER 1.22e-03 / 9.28e-05 (19 err) it 4.90 | B=1 1.206 ms p95 1.658 | B=64 19,800  B=1024 49,795  B=4096 81,916\n"}
+,{"stream_name":"stdout","time":8926.11756856,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117595434,"data":"# Experiment 2: BP + learned prior offsets, messages kept (base spa, groups 1, schedule 20+4x5)\n"}
+,{"stream_name":"stdout","time":8926.117599104,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117601604,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117603949,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117606312,"data":"All rows early-stopping, lh.engine.Runner, one T4 session, same frames for every row.\n"}
+,{"stream_name":"stdout","time":8926.11760946,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117611736,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117614014,"data":"\n"}
+,{"stream_name":"stdout","time":8926.11761629,"data":"## 5G_BG1_k528_n704\n"}
+,{"stream_name":"stdout","time":8926.117618751,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117621802,"data":"Eval Eb/N0 3.5 and 3.75 dB; B=1 latency and throughput at 3.75 dB. Hand PriorTilt {'theta': 1.0, 'pi': 0.4, 'c1': 0.5, 'c2': 0.5}. Learned models: PT pooled: 8417 params, trained 15.0 min (5514 steps); PT local: 3665 params, trained 15.0 min (5808 steps); PT restart: 8417 params, trained 15.0 min (5550 steps)\n"}
+,{"stream_name":"stdout","time":8926.117625552,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117628209,"data":"![pareto](pareto_5G_BG1_k528_n704.png)\n"}
+,{"stream_name":"stdout","time":8926.117630843,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117633234,"data":"| decoder | FER @3.5 | FER @3.75 | frame errors @3.75 | mean iters @3.75 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |\n"}
+,{"stream_name":"stdout","time":8926.117635918,"data":"|---|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":8926.117638382,"data":"| BP spa (20) | 2.93e-03 | 5.32e-04 | 109 | 6.27 | 1.362 | 1.434 | 1.586 | 2.041 | 16,356 | 16,753 | 17,462 |\n"}
+,{"stream_name":"stdout","time":8926.117640938,"data":"| BP spa (40) | 1.15e-03 | 1.56e-04 | 32 | 6.27 | 1.373 | 1.437 | 1.559 | 2.050 | 16,345 | 16,740 | 17,174 |\n"}
+,{"stream_name":"stdout","time":8926.117643518,"data":"| BP spa (50) | 8.54e-04 | 1.07e-04 | 22 | 6.27 | 1.358 | 1.429 | 1.536 | 2.009 | 16,146 | 16,726 | 17,081 |\n"}
+,{"stream_name":"stdout","time":8926.117646066,"data":"| PriorTilt hand (20+4x5) | 2.73e-03 | 4.98e-04 | 102 | 6.28 | 1.581 | 1.662 | 1.803 | 2.348 | 14,481 | 16,068 | 16,423 |\n"}
+,{"stream_name":"stdout","time":8926.117648696,"data":"| PT-learned pooled (20+4x5) | 1.10e-03 | 1.12e-04 | 23 | 6.27 | 1.592 | 1.679 | 1.791 | 2.406 | 14,313 | 16,048 | 16,356 |\n"}
+,{"stream_name":"stdout","time":8926.117651351,"data":"| PT-learned local (20+4x5) | 1.15e-03 | 1.17e-04 | 24 | 6.27 | 1.591 | 1.683 | 1.769 | 2.367 | 14,348 | 16,059 | 16,359 |\n"}
+,{"stream_name":"stdout","time":8926.117653923,"data":"| PT-learned restart (20+4x5) | 1.44e-03 | 1.95e-04 | 40 | 6.27 | 1.606 | 1.692 | 1.808 | 2.424 | 14,355 | 16,041 | 16,340 |\n"}
+,{"stream_name":"stdout","time":8926.117656481,"data":"| PT-learned pooled (20+6x5) | 9.03e-04 | 7.81e-05 | 16 | 6.27 | 1.573 | 1.660 | 1.763 | 2.348 | 14,497 | 16,065 | 16,346 |\n"}
+,{"stream_name":"stdout","time":8926.117659034,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117661336,"data":"## 5G_BG1_k1056_n1408\n"}
+,{"stream_name":"stdout","time":8926.117663731,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117666929,"data":"Eval Eb/N0 3.0 and 3.25 dB; B=1 latency and throughput at 3.25 dB. Hand PriorTilt {'theta': 1.0, 'pi': 0.4, 'c1': 1.0, 'c2': 0.5}. Learned models: PT pooled: 8417 params, trained 15.1 min (4101 steps); PT local: 3665 params, trained 15.0 min (4301 steps); PT restart: 8417 params, trained 15.1 min (4101 steps)\n"}
+,{"stream_name":"stdout","time":8926.117677779,"data":"\n"}
+,{"stream_name":"stdout","time":8926.11768032,"data":"![pareto](pareto_5G_BG1_k1056_n1408.png)\n"}
+,{"stream_name":"stdout","time":8926.11768277,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117685147,"data":"| decoder | FER @3.0 | FER @3.25 | frame errors @3.25 | mean iters @3.25 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |\n"}
+,{"stream_name":"stdout","time":8926.117687812,"data":"|---|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":8926.11769024,"data":"| BP spa (20) | 6.10e-03 | 4.83e-04 | 99 | 8.33 | 1.584 | 1.493 | 2.100 | 2.364 | 8,411 | 8,079 | 8,137 |\n"}
+,{"stream_name":"stdout","time":8926.117692782,"data":"| BP spa (40) | 1.10e-03 | 4.88e-05 | 10 | 8.33 | 1.589 | 1.499 | 2.124 | 2.204 | 8,315 | 8,006 | 8,082 |\n"}
+,{"stream_name":"stdout","time":8926.117695338,"data":"| BP spa (50) | 7.81e-04 | 4.39e-05 | 9 | 8.34 | 1.585 | 1.493 | 2.117 | 2.205 | 8,222 | 8,008 | 8,079 |\n"}
+,{"stream_name":"stdout","time":8926.117697872,"data":"| PriorTilt hand (20+4x5) | 5.88e-03 | 4.54e-04 | 93 | 8.34 | 1.831 | 1.730 | 2.428 | 2.554 | 7,576 | 7,489 | 7,754 |\n"}
+,{"stream_name":"stdout","time":8926.11770042,"data":"| PT-learned pooled (20+4x5) | 1.15e-03 | 5.37e-05 | 11 | 8.33 | 1.822 | 1.724 | 2.405 | 2.526 | 7,675 | 7,634 | 7,733 |\n"}
+,{"stream_name":"stdout","time":8926.117702968,"data":"| PT-learned local (20+4x5) | 1.15e-03 | 5.37e-05 | 11 | 8.33 | 1.839 | 1.737 | 2.421 | 2.553 | 7,658 | 7,649 | 7,747 |\n"}
+,{"stream_name":"stdout","time":8926.117705516,"data":"| PT-learned restart (20+4x5) | 1.66e-03 | 1.12e-04 | 23 | 8.34 | 1.835 | 1.735 | 2.418 | 2.547 | 7,690 | 7,552 | 7,769 |\n"}
+,{"stream_name":"stdout","time":8926.11770808,"data":"| PT-learned pooled (20+6x5) | 9.77e-04 | 4.39e-05 | 9 | 8.34 | 1.840 | 1.737 | 2.432 | 2.561 | 7,684 | 7,628 | 7,701 |\n"}
+,{"stream_name":"stdout","time":8926.117710631,"data":"\n"}
+,{"stream_name":"stdout","time":8926.11771295,"data":"## 5G_BG2_k128_n256\n"}
+,{"stream_name":"stdout","time":8926.117715349,"data":"\n"}
+,{"stream_name":"stdout","time":8926.11771772,"data":"Eval Eb/N0 3.0 and 3.5 dB; B=1 latency and throughput at 3.5 dB. Hand PriorTilt {'theta': 1.0, 'pi': 0.4, 'c1': 1.0, 'c2': 0.5}. Learned models: PT pooled: 8305 params, trained 15.0 min (11233 steps); PT local: 3553 params, trained 15.0 min (12636 steps); PT restart: 8305 params, trained 15.0 min (11281 steps)\n"}
+,{"stream_name":"stdout","time":8926.117720635,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117722964,"data":"![pareto](pareto_5G_BG2_k128_n256.png)\n"}
+,{"stream_name":"stdout","time":8926.117725383,"data":"\n"}
+,{"stream_name":"stdout","time":8926.117727723,"data":"| decoder | FER @3.0 | FER @3.5 | frame errors @3.5 | mean iters @3.5 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |\n"}
+,{"stream_name":"stdout","time":8926.117730419,"data":"|---|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":8926.11773286,"data":"| BP spa (20) | 3.20e-03 | 3.76e-04 | 77 | 4.90 | 1.020 | 0.832 | 1.422 | 1.950 | 23,927 | 75,334 | 98,795 |\n"}
+,{"stream_name":"stdout","time":8926.117735391,"data":"| BP spa (40) | 1.39e-03 | 1.37e-04 | 28 | 4.90 | 1.021 | 0.839 | 1.419 | 1.940 | 23,836 | 62,582 | 91,617 |\n"}
+,{"stream_name":"stdout","time":8926.117738285,"data":"| BP spa (50) | 1.03e-03 | 1.12e-04 | 23 | 4.90 | 1.015 | 0.837 | 1.434 | 1.927 | 23,731 | 58,057 | 88,589 |\n"}
+,{"stream_name":"stdout","time":8926.117740866,"data":"| PriorTilt hand (20+4x5) | 3.15e-03 | 3.71e-04 | 76 | 4.90 | 1.202 | 0.995 | 1.661 | 2.240 | 19,722 | 55,085 | 83,991 |\n"}
+,{"stream_name":"stdout","time":8926.117743435,"data":"| PT-learned pooled (20+4x5) | 1.42e-03 | 1.22e-04 | 25 | 4.90 | 1.204 | 0.997 | 1.656 | 2.260 | 19,577 | 52,704 | 82,517 |\n"}
+,{"stream_name":"stdout","time":8926.117748328,"data":"| PT-learned local (20+4x5) | 1.39e-03 | 1.22e-04 | 25 | 4.90 | 1.210 | 1.011 | 1.666 | 2.269 | 19,747 | 54,663 | 84,533 |\n"}
+,{"stream_name":"stdout","time":8926.117750978,"data":"| PT-learned restart (20+4x5) | 1.51e-03 | 1.46e-04 | 30 | 4.90 | 1.214 | 1.004 | 1.677 | 2.286 | 19,839 | 53,135 | 83,833 |\n"}
+,{"stream_name":"stdout","time":8926.117753604,"data":"| PT-learned pooled (20+6x5) | 1.22e-03 | 9.28e-05 | 19 | 4.90 | 1.206 | 0.997 | 1.658 | 2.261 | 19,800 | 49,795 | 81,916 |\n"}
+,{"stream_name":"stdout","time":8926.117756185,"data":"done\n"}
+,{"stream_name":"stdout","time":8929.291660264,"data":"exit code 0\n"}
+,{"stream_name":"stderr","time":8931.58544914,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":8931.585483077,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":8931.863874343,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":8931.863899039,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":8932.754324241,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":8933.785961193,"data":"[NbConvertApp] Writing 341182 bytes to __results__.html\n"}
+]
