@@ -1,5 +1,5 @@
 {
-  "id": "arnavoruganty/sgt-single-stage-d",
+  "id": "gouravanirudh1105/sgt-single-stage-d",
   "title": "SGT Single Stage D",
   "code_file": "sgt-single-stage-d.py",
   "language": "python",
@@ -8,7 +8,9 @@
   "enable_gpu": true,
   "enable_tpu": false,
   "enable_internet": true,
-  "dataset_sources": [],
+  "dataset_sources": [
+    "gouravanirudh1105/sgt-final-ckpt"
+  ],
   "kernel_sources": [],
   "competition_sources": [],
   "model_sources": [],

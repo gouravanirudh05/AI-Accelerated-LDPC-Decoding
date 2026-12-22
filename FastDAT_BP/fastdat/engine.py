@@ -158,6 +158,12 @@ class StagedEngine:
             return nb
         return min(B, 1 << max(0, math.ceil(math.log2(nb))))
 
+    def release(self):
+        """Free all captured CUDA graphs, static buffers and the shared pool."""
+        self._graphs.clear()
+        self._bufs.clear()
+        self._pool = None
+
     # ------------------------------------------------------------ graphs
     def _graph(self, st, size, n, rb):
         key = (size, n, rb)

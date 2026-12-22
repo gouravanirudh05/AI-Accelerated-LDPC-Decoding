@@ -28,7 +28,7 @@ TRAIN = dict(steps=10_000_000, batch=384, lr=1e-3, lr_min=1e-5, lam_syn=0.1, eva
              val_hard_max_frames=8_000_000)
 MODEL = dict(d=64, heads=4, hidden=128, gt_layers=2, k_frac=0.1, k_min=8, stages=4, bp_iters=10,
              attn="global", select="llr", fix="residual", base="prior", struct_bias=True,
-             warm=False)
+             warm=False, eec_gate="n", seed=None)
 
 
 def load_any_code(name, device):
@@ -50,8 +50,11 @@ def sgt_spec(code, overrides=None, quick=False, tag="sgt", name=None):
         (kw if k in MODEL else tr)[k] = v
     t = dict(kind="sgt", tag=tag, label=name or label(kw), kwargs=kw, train=tr)
     t = model_spec(t, code, BANDS[code.name], quick)
-    # T4 memory: the attention bias is B * k^2 * heads per stage; cap it for large k
-    k = min(code.graph.n, max(kw["k_min"], math.ceil(kw["k_frac"] * code.graph.n)))
+    # T4 memory: the attention bias is B * k^2 * heads per stage; cap it for large k.
+    # EEC has no such tensor, but it keeps the cap of k_frac <= 0.5 so that it trains with
+    # the same batch as the k x k attention it is compared with.
+    kf = min(kw["k_frac"], 0.5) if kw["attn"].startswith("eec") else kw["k_frac"]
+    k = min(code.graph.n, max(kw["k_min"], math.ceil(kf * code.graph.n)))
     cap = max(32, int(1.2e8 // (k * k * kw["heads"])) // 32 * 32)
     t["train"]["batch"] = min(t["train"]["batch"], cap)
     return t

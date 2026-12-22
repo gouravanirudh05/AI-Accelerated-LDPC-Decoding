@@ -31,6 +31,13 @@ about, and fixes those:
    one instead of restarting (only the channel prior of the k fixed bits
    changes), so an untrained model is exactly BP(S*T + T) and the SGT only
    adds corrections on top. warm=False restarts BP as the BP-GNN does.
+6. attn="eec" / "eec_cross" (ablation): the k x k attention is replaced by the EEC
+   attention of EfficientMPT (Park et al., ICLR 2026, see EECBlock). There is no
+   token-to-token score, so no pairwise bias: the Tanner graph enters through
+   sums over graph neighbours and the cost is linear in k. "eec" keeps the bit
+   tokens only (they exchange through their checks, two hops per layer);
+   "eec_cross" is EfficientMPT's layer: check tokens carrying the syndrome,
+   alternating bit <- check and check <- bit updates with shared weights.
 
 Everything is differentiable (gather / scatter on the selected indices; the
 indices themselves are not), so the model is trained end to end through all
@@ -44,6 +51,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from common.bp import _cn_spa, bp_iterations, bp_stage, staged_decode
+from common.gnn_decoder import soft_syndrome
 from common.graph import scatter_sum
 
 LLR_SCALE, LLR_CLIP = 8.0, 5.0
@@ -61,6 +69,18 @@ def _graph_cache(g):
     if getattr(g, "_sgt_Ht", None) is None or g._sgt_Ht.device != g.H.device:
         g._sgt_Ht = g.H.t().contiguous()
     return g._sgt_Ht
+
+
+def bits_to_checks(t, idx, g):
+    """[B, k, d] values of the selected bits -> [B, m, d] sums per check (other bits count 0)."""
+    buf = t.new_zeros(t.shape[0], g.n, t.shape[2]).scatter(1, idx[..., None].expand_as(t), t)
+    return scatter_sum(buf[:, g.e_v], g.e_c, g.m)
+
+
+def checks_to_bits(t, idx, g):
+    """[B, m, d] values of the checks -> [B, k, d] sums over the checks of each selected bit."""
+    s = scatter_sum(t[:, g.e_c], g.e_v, g.n)
+    return s.gather(1, idx[..., None].expand(-1, -1, t.shape[2]))
 
 
 def bp_resume(prior, g, iters, c2v):
@@ -152,32 +172,93 @@ class Block(nn.Module):
         return x + self.ff(self.ln2(x))
 
 
+class EECBlock(nn.Module):
+    """EEC attention of EfficientMPT (official Model.py) + feed-forward:
+
+        gate  = softmax(mean_i(W1 src_i) / temperature)     per head, over its channels
+        out_j = W3 (gate * sum_{i in N(j)} W2 src_i)
+
+    One global vector gates the sums over graph neighbours. The official code calls
+    W1, W2 key and value, the paper global query and key. ``agg`` maps the source
+    values to the sums at the receiving tokens. gate="n": temperature = number of
+    receiving tokens, as in the official code; "sqrt": sqrt(head dim); "none": no
+    global vector (uniform gate, plain neighbour sum).
+    """
+
+    def __init__(self, d, heads, hidden, gate="n"):
+        super().__init__()
+        self.heads, self.gate = heads, gate
+        self.ln1 = nn.LayerNorm(d)
+        self.wq = nn.Linear(d, d) if gate != "none" else None
+        self.wk = nn.Linear(d, d)
+        self.proj = nn.Linear(d, d)
+        self.ln2 = nn.LayerNorm(d)
+        self.ff = nn.Sequential(nn.Linear(d, hidden), nn.GELU(), nn.Linear(hidden, d))
+
+    def forward(self, x, src, agg):
+        b, _, d = src.shape
+        dh = d // self.heads
+        s = self.ln1(src)
+        vals = agg(self.wk(s))
+        if self.gate == "none":
+            gate = 1.0 / dh
+        else:
+            t = x.shape[1] if self.gate == "n" else math.sqrt(dh)
+            gate = torch.softmax(self.wq(s).mean(1).view(b, self.heads, dh) / t, -1).view(b, 1, d)
+        x = x + self.proj(gate * vals)
+        return x + self.ff(self.ln2(x))
+
+
 class SparseGTBPDecoder(nn.Module):
     def __init__(self, num_vn_types, num_cn_types=1, num_edge_types=1, d=64, heads=4, hidden=128,
                  gt_layers=2, k_frac=0.1, k_min=8, stages=4, bp_iters=10, attn="global",
-                 select="llr", fix="residual", base="prior", struct_bias=True, warm=False):
+                 select="llr", fix="residual", base="prior", struct_bias=True, warm=False,
+                 eec_gate="n", seed=None):
         super().__init__()
-        assert attn in ("global", "local") and select in ("llr", "unsat")
+        assert attn in ("global", "local", "eec", "eec_cross") and select in ("llr", "unsat")
+        assert eec_gate in ("n", "sqrt", "none")
+        if seed is not None:  # run_experiment seeds every model with 0; this gives independent runs
+            torch.manual_seed(seed)
         assert fix in ("residual", "replace") and base in ("prior", "llr")
         self.stages, self.bp_iters = stages, bp_iters
         self.iters = (stages + 1) * bp_iters
         self.k_frac, self.k_min = k_frac, k_min
         self.attn, self.select, self.fix, self.base = attn, select, fix, base
-        self.struct_bias, self.warm = struct_bias, warm
+        self.eec = attn in ("eec", "eec_cross")
+        self.struct_bias, self.warm = struct_bias and not self.eec, warm
         self.heads = heads
         self.vn_emb = nn.Embedding(num_vn_types, d)
         self.inp = nn.Linear(NUM_FEATURES, d)
-        self.blocks = nn.ModuleList(Block(d, heads, hidden) for _ in range(gt_layers))
+        self.blocks = nn.ModuleList((EECBlock(d, heads, hidden, eec_gate) if self.eec else Block(d, heads, hidden))
+                                    for _ in range(gt_layers))
+        if attn == "eec_cross":
+            self.cn_emb = nn.Embedding(num_cn_types, d)
+            self.cn_in = nn.Linear(3, d)
         self.ln = nn.LayerNorm(d)
         self.head = nn.Linear(d, 1)
         nn.init.zeros_(self.head.weight)
         nn.init.zeros_(self.head.bias)
-        if struct_bias:  # one bias per head for every (shared, shared-unsatisfied) count pair
+        if self.struct_bias:  # one bias per head for every (shared, shared-unsatisfied) count pair
             self.pair_bias = nn.Embedding((MAX_PAIR + 1) ** 2, heads)
             nn.init.zeros_(self.pair_bias.weight)
 
     def num_selected(self, n):
         return min(n, max(self.k_min, int(math.ceil(self.k_frac * n))))
+
+    def eec_layers(self, x, L, unsat, idx, g):
+        """EEC layers on the selected subgraph: bit tokens x -> final bit embeddings."""
+        to_checks = lambda t: bits_to_checks(t, idx, g)
+        to_bits = lambda t: checks_to_bits(t, idx, g)
+        if self.attn == "eec":
+            for blk in self.blocks:
+                x = blk(x, x, lambda t: to_bits(to_checks(t)))
+            return self.ln(x)
+        f = torch.stack([1.0 - 2.0 * unsat, soft_syndrome(L, g), unsat.mean(1, keepdim=True).expand_as(unsat)], -1)
+        c = self.cn_in(f) + self.cn_emb(g.cn_type)
+        for blk in self.blocks:
+            x = blk(x, c, to_bits)
+            c = blk(c, x, to_checks)
+        return self.ln(x) + to_bits(self.ln(c))
 
     def refine(self, llr, prior, L, v2c, c2v, g):
         """SGT between two BP runs: stuck BP state -> prior of the next run."""
@@ -205,7 +286,7 @@ class SparseGTBPDecoder(nn.Module):
         x = self.inp(f) + self.vn_emb(g.vn_type[idx])
 
         bias = None
-        if self.struct_bias or self.attn == "local":
+        if self.struct_bias or self.attn == "local":                 # never with EEC (no k x k map)
             Hk = _graph_cache(g)[idx]                                # [B, k, m]
             shared = torch.bmm(Hk, Hk.transpose(1, 2))               # checks shared by two selected bits
             bias = x.new_zeros(B, k, k, self.heads)
@@ -216,9 +297,13 @@ class SparseGTBPDecoder(nn.Module):
             if self.attn == "local":  # diagonal always allowed (deg >= 1), no empty rows
                 bias = bias.masked_fill((shared == 0)[..., None], float("-inf"))
             bias = bias.permute(0, 3, 1, 2)                          # [B, h, k, k]
-        for blk in self.blocks:
-            x = blk(x, bias)
-        delta = self.head(self.ln(x)).squeeze(-1) * s                # [B, k], sign-relative
+        if self.eec:
+            x = self.eec_layers(x, L, unsat, idx, g)
+        else:
+            for blk in self.blocks:
+                x = blk(x, bias)
+            x = self.ln(x)
+        delta = self.head(x).squeeze(-1) * s                         # [B, k], sign-relative
         base = prior if self.base == "prior" else llr
         new = delta if self.fix == "replace" else base.gather(1, idx) + delta
         return base.scatter(1, idx, new).clamp(-30, 30)
@@ -238,10 +323,11 @@ class SparseGTBPDecoder(nn.Module):
         return outs
 
     def refine_chunked(self, llr, prior, L, v2c, c2v, g, budget=1.5e8):
-        """refine() over batch chunks of at most ``budget`` attention-bias elements
-        (B * k^2 * heads), so large k on long codes fits in GPU memory at inference."""
+        """refine() over batch chunks of at most ``budget`` elements of its largest tensor
+        (attention bias B * k^2 * heads, EEC edge sums B * edges * d), so large k on long
+        codes fits in GPU memory at inference."""
         k = self.num_selected(L.shape[1])
-        step = max(1, int(budget // (k * k * self.heads)))
+        step = max(1, int(budget // (g.num_edges * self.inp.out_features if self.eec else k * k * self.heads)))
         if L.shape[0] <= step:
             return self.refine(llr, prior, L, v2c, c2v, g)
         return torch.cat([self.refine(*(a[i:i + step] for a in (llr, prior, L, v2c, c2v)), g)
@@ -258,6 +344,11 @@ class SparseGTBPDecoder(nn.Module):
         k = self.num_selected(g.n)
         d = self.inp.out_features
         h = self.blocks[0].ff[0].out_features if len(self.blocks) else 0
+        if self.eec:  # three d x d layers + FF per token, two sums over the edges per layer
+            tokens = k + (g.m if self.attn == "eec_cross" else 0)
+            per_layer = tokens * (3 * d * d + 2 * d * h) + 2 * g.num_edges * d
+            cross = (3 * g.m + g.num_edges) * d if self.attn == "eec_cross" else 0
+            return int(len(self.blocks) * per_layer + cross + 4 * g.num_edges + k * NUM_FEATURES * d + k * d)
         per_layer = k * (3 * d * d + d * d + 2 * d * h) + 2 * k * k * d
         struct = (2 if self.struct_bias else 1) * k * k * g.m if (self.struct_bias or self.attn == "local") else 0
         feats = 4 * g.num_edges + k * NUM_FEATURES * d + k * d

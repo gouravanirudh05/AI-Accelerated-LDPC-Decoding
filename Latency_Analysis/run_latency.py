@@ -24,6 +24,7 @@ Outputs: <out>/<code>.json, <out>/REPORT.md (tables), <out>/traces/*.json (chrom
 """
 
 import argparse
+import gc
 import json
 import math
 import os
@@ -320,20 +321,24 @@ def main():
                             layers=len(model.blocks), stages=model.stages, bp_iters=model.bp_iters,
                             trained_from=model.trained_from))
         t0 = time.time()
-        if "bp_iters" in secs:
-            res["bp_iters"] = sec_bp_iters(code, ebno, bss, q, log)
-        if "bp_regions" in secs:
-            res["bp_regions"] = sec_bp_regions(code, ebno, (1, 1024) if not q else (1, 64), q, out_dir, log)
-        if "bp_variants" in secs:
-            res["bp_variants"] = sec_bp_variants(code, ebno, bss, q, log)
-        if "agg_micro" in secs:
-            res["agg_micro"] = sec_agg_micro(code, bss, q, log)
-        if "sgt_refine" in secs:
-            res["sgt_refine"] = sec_sgt_refine(code, model, ebno, sgt_bss, q, out_dir, log)
-        if "sgt_k" in secs:
-            res["sgt_k"] = sec_sgt_k(code, ebno, 16 if q else 64, q, log)
-        if "sgt_decode" in secs:
-            res["sgt_decode"] = sec_sgt_decode(code, model, ebno, (1, 16) if q else (1, sgt_bss[-1]), q, log)
+        sections = dict(
+            bp_iters=lambda: sec_bp_iters(code, ebno, bss, q, log),
+            bp_regions=lambda: sec_bp_regions(code, ebno, (1, 1024) if not q else (1, 64), q, out_dir, log),
+            bp_variants=lambda: sec_bp_variants(code, ebno, bss, q, log),
+            agg_micro=lambda: sec_agg_micro(code, bss, q, log),
+            sgt_refine=lambda: sec_sgt_refine(code, model, ebno, sgt_bss, q, out_dir, log),
+            sgt_k=lambda: sec_sgt_k(code, ebno, 16 if q else 64, q, log),
+            sgt_decode=lambda: sec_sgt_decode(code, model, ebno, (1, 16) if q else (1, sgt_bss[-1]), q, log))
+        for sname, run_section in sections.items():
+            if sname not in secs:
+                continue
+            try:  # one failed section (e.g. out of memory) must not lose the rest of the run
+                res[sname] = run_section()
+            except Exception as e:  # noqa: BLE001
+                log(f"  SECTION FAILED {cname} {sname}: {type(e).__name__}: {str(e)[:300]}")
+            gc.collect()  # drop captured CUDA graphs and their private pools
+            if dev.type == "cuda":
+                torch.cuda.empty_cache()
         res["seconds"] = time.time() - t0
         with open(os.path.join(out_dir, f"{cname}.json"), "w") as f:
             json.dump(res, f, indent=1, default=str)

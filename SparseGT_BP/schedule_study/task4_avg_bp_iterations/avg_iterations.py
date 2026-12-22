@@ -74,6 +74,7 @@ def main():
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
     out = args.out or (args.traces if os.path.isdir(args.traces) else os.path.dirname(args.traces))
+    os.makedirs(out, exist_ok=True)
     traces = plots.load_traces(args.traces)
     labs = list(dict.fromkeys(lab for t in traces.values() for lab in t["decoders"]))
     head = ["# Task 4: average total number of BP iterations", "",

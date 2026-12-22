@@ -1,0 +1,42 @@
+device: cuda | torch 2.11.0+cu130 | Tesla T4
+config: {'_note': 'EEC ablation, added beyond the fixed rule: ab_vn (k_frac 0.5), overall 1.24 over two seeds, the best EEC arm that keeps the top-k selection.', 'name': 'SGT-EEC50', 'overrides': {'attn': 'eec', 'k_frac': 0.5}}
+
+=== final_sgt_sgt_eec50_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408: training SGT-EEC50 (5x10 BP it) (63809 parameters) on ['5G_BG1_k1056_n1408'] ===
+  hard pools (per band): [[1024, 1024, 1024, 1024]]
+  hard validation set: 3.50-3.67 dB: 1000, 3.67-3.83 dB: 1000, 3.83-4.00 dB: 1000
+  step    500 |   10.5 min | lr 1.0e-03 | loss 0.0977 (bce 0.0797, syn 0.1805) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.004 0.003
+  step   1000 |   19.2 min | lr 1.0e-03 | loss 0.1094 (bce 0.0897, syn 0.1969) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.002 0.002
+  step   1500 |   28.0 min | lr 1.0e-03 | loss 0.0984 (bce 0.0784, syn 0.2006) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.002 0.001
+  step   2000 |   36.8 min | lr 1.0e-03 | loss 0.0663 (bce 0.0542, syn 0.1213) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.001 0.002
+  step   2500 |   45.5 min | lr 1.0e-03 | loss 0.0875 (bce 0.0710, syn 0.1647) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.002 0.002
+  step   3000 |   54.3 min | lr 1.0e-03 | loss 0.0714 (bce 0.0580, syn 0.1333) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.001 0.004 0.004
+  step   3500 |   63.0 min | lr 1.0e-03 | loss 0.0710 (bce 0.0559, syn 0.1516) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.001 0.003
+  step   4000 |   71.8 min | lr 1.0e-03 | loss 0.1171 (bce 0.0970, syn 0.2007) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.002 0.003
+  step   4470 |   80.0 min | lr 1.0e-03 | loss 0.0842 (bce 0.0678, syn 0.1644) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.003 0.003
+  plateau: lr -> 5.0e-04 (restored best, score 0.001)
+GPU: Tesla T4 | NVML: True | energy counter: True
+  memory SGT-EEC50 (5x10 BP it)             train step B=32:   1670.5 MB | inference B=1024:   1190.6 MB | max train batch 256
+  memory SGT-EEC50 (5x40 BP it)             train step B=32:   2528.3 MB | inference B=1024:   1190.6 MB | max train batch 128
+
+--- final_sgt_sgt_eec50_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408: evaluating on 5G_BG1_k1056_n1408 {'name': '5G_BG1_k1056_n1408', 'n': 1408, 'k': 1056, 'rate': 0.75, 'H_shape': [480, 1536], 'edges': 5856, 'rank': 480, 'bg': 'bg1', 'Z': 48, 'i_ls': 1, 'k_ldpc': 1056, 'fillers': 0, 'punctured': 128, 'base_rows_kept': 10, 'base_cols_kept': 32} ---
+  SGT-EEC50 (5x10 BP it)             2.00dB:7.5e-01 2.25dB:4.4e-01 2.50dB:1.4e-01 2.75dB:2.5e-02 3.00dB:2.5e-03 3.25dB:3.0e-04 3.50dB:3.8e-05 3.75dB:1.2e-05 4.00dB:0.0e+00
+  SGT-EEC50 (5x10 BP it) + OSD-2     2.00dB:6.3e-01 2.25dB:3.5e-01 2.50dB:9.0e-02 2.75dB:1.8e-02 3.00dB:1.9e-03 3.25dB:2.6e-04 3.50dB:2.8e-05 3.75dB:8.0e-06 4.00dB:0.0e+00
+  SGT-EEC50 (5x40 BP it)             2.00dB:5.7e-01 2.25dB:2.5e-01 2.50dB:5.5e-02 2.75dB:6.3e-03 3.00dB:4.1e-04 3.25dB:4.2e-05 3.50dB:6.0e-06 3.75dB:0.0e+00
+  SGT-EEC50 (5x40 BP it) + OSD-2     2.00dB:5.6e-01 2.25dB:2.4e-01 2.50dB:5.3e-02 2.75dB:5.9e-03 3.00dB:4.0e-04 3.25dB:3.6e-05 3.50dB:6.0e-06 3.75dB:0.0e+00
+  BP (50 it)                         2.00dB:6.1e-01 2.25dB:2.9e-01 2.50dB:6.8e-02 2.75dB:9.5e-03 3.00dB:8.4e-04 3.25dB:7.8e-05 3.50dB:1.2e-05 3.75dB:2.0e-06 4.00dB:0.0e+00
+  profiling at Eb/N0 = 3.25 dB (idle GPU 66.6 W)
+    SGT-EEC50 (5x10 BP it) [fixed] | B=1  37.262 ms | B=512        638 cw/s |   64.7 W | 102114.96 uJ/cw
+    SGT-EEC50 (5x10 BP it) [fixed, CUDA graph] | B=1   7.173 ms | B=512        628 cw/s |   65.1 W | 103441.89 uJ/cw
+    SGT-EEC50 (5x10 BP it) [early-stop] | B=1   5.349 ms | B=512       6432 cw/s |   65.7 W |  8315.73 uJ/cw
+    SGT-EEC50 (5x10 BP it) + OSD-2 [early-stop] | B=1   7.132 ms | B=512       7917 cw/s |   66.0 W |  8647.92 uJ/cw
+    SGT-EEC50 (5x40 BP it) [fixed] | B=1 118.600 ms | B=512        399 cw/s |   66.1 W | 165396.48 uJ/cw
+    SGT-EEC50 (5x40 BP it) [fixed, CUDA graph] | B=1  20.818 ms | B=512        398 cw/s |   57.8 W | 145509.77 uJ/cw
+    SGT-EEC50 (5x40 BP it) [early-stop] | B=1   6.181 ms | B=512      13096 cw/s |   65.2 W |  5093.94 uJ/cw
+    SGT-EEC50 (5x40 BP it) + OSD-2 [early-stop] | B=1   6.168 ms | B=512      12760 cw/s |   64.7 W |  5125.49 uJ/cw
+    BP (50 it) [fixed]           | B=1  22.918 ms | B=512       3464 cw/s |   65.6 W | 18933.71 uJ/cw
+    BP (50 it) [fixed, CUDA graph] | B=1   3.512 ms | B=512       3476 cw/s |   65.4 W | 18785.16 uJ/cw
+    BP (50 it) [early-stop]      | B=1   5.147 ms | B=512      14677 cw/s |   64.9 W |  4585.74 uJ/cw
+    [cpu] SGT-EEC50 (5x10 BP it) [fixed] | B=1 73.56 ms | B=64 3646.77 ms
+    [cpu] SGT-EEC50 (5x40 BP it) [fixed] | B=1 169.52 ms | B=64 5582.71 ms
+    [cpu] BP (50 it) [fixed]     | B=1 29.79 ms | B=64 603.89 ms
+done

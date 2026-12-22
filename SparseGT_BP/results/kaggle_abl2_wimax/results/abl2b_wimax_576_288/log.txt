@@ -1,0 +1,20 @@
+device: cuda | torch 2.11.0+cu130 | Tesla T4
+wimax_576_288: {'name': 'wimax_576_288', 'n': 576, 'k': 288, 'rate': 0.5, 'H_shape': [288, 576], 'edges': 1824, 'rank': 288}
+config ab_x_k100_s1: {'attn': 'eec_cross', 'k_frac': 1.0, 'seed': 1} -> kwargs {'d': 64, 'heads': 4, 'hidden': 128, 'gt_layers': 2, 'k_frac': 1.0, 'k_min': 8, 'stages': 4, 'bp_iters': 10, 'attn': 'eec_cross', 'select': 'llr', 'fix': 'residual', 'base': 'prior', 'struct_bias': True, 'warm': False, 'eec_gate': 'n', 'seed': 1, 'num_vn_types': 7, 'num_cn_types': 8, 'num_edge_types': 1}
+
+=== abl2b_wimax_576_288: training SGT ab_x_k100_s1 (60673 parameters) on ['wimax_576_288'] ===
+  hard pools (per band): [[1024, 1024, 1024, 1024]]
+  hard validation set: 3.00-3.33 dB: 1000, 3.33-3.67 dB: 1000, 3.67-4.00 dB: 354
+  step    500 |    9.0 min | lr 1.0e-03 | loss 0.0861 (bce 0.0761, syn 0.1002) | val BER 1.60e-05 BLER 2.45e-04 | hard-set FER 0.032 0.046 0.071
+  step   1000 |   16.5 min | lr 1.0e-03 | loss 0.0798 (bce 0.0700, syn 0.0979) | val BER 1.55e-05 BLER 2.45e-04 | hard-set FER 0.034 0.053 0.099
+  step   1500 |   23.9 min | lr 1.0e-03 | loss 0.0846 (bce 0.0733, syn 0.1125) | val BER 1.66e-05 BLER 2.45e-04 | hard-set FER 0.031 0.038 0.068
+  step   1907 |   30.0 min | lr 1.0e-03 | loss 0.0745 (bce 0.0648, syn 0.0975) | val BER 1.17e-05 BLER 2.45e-04 | hard-set FER 0.023 0.033 0.059
+GPU: Tesla T4 | NVML: True | energy counter: True
+
+--- abl2b_wimax_576_288: evaluating on wimax_576_288 {'name': 'wimax_576_288', 'n': 576, 'k': 288, 'rate': 0.5, 'H_shape': [288, 576], 'edges': 1824, 'rank': 288} ---
+  SGT ab_x_k100_s1                   2.50dB:2.2e-03 2.75dB:5.9e-04 3.00dB:1.2e-04
+  BP (50 it)                         2.50dB:1.3e-03 2.75dB:3.3e-04 3.00dB:6.7e-05
+
+ranking (mean BLER / BLER of BP(50); lower is better):
+   1.756  ab_x_k100_s1 hard-set FER 0.0384406779661017  {'attn': 'eec_cross', 'k_frac': 1.0, 'seed': 1}
+done

@@ -61,6 +61,8 @@ for i, (user, queues) in enumerate(FINAL_SPLIT.items()):
     KERNELS[f"final_{'abcd'[i]}"] = dict(
         title=f"DAT LDPC Final {'ABCD'[i]}", user=user, gpu=True,
         queues=[[final(g, c) for g, c in q] for q in queues])
+# 5G 704 alone on an own account (no lent account), for the FastDAT_BP benchmark checkpoint
+KERNELS["final_704"] = dict(title="DAT LDPC Final 704", user=C, gpu=True, queues=[[final(G, ["5G_BG1_k528_n704"])]])
 # optional ablations (two kernels per config, two queues each)
 for cfg, short in [("dat_nb_config.json", "nb"), ("dat_noself_config.json", "noself")]:
     for half, (user, qs) in enumerate([(C, [[(N, ["mackay_204_102"])], [(N, ["wimax_576_288"])]]),

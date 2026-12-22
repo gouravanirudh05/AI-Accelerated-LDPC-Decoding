@@ -1,0 +1,208 @@
+"""Persistent BP: ONE kernel launch per decode, one Triton program per codeword (plan items 2 + 3).
+
+lh.fused.FusedBP needs 2 launches per iteration and a host round trip every few iterations. Here the
+whole decode of a codeword runs inside one program: it loops over iterations, runs every check of the
+code (tile = one base-graph row = Z checks x dc, so every bit appears at most once per tile), checks the
+syndrome after each iteration on the device and exits when it is satisfied (early stop without any
+host sync). The B codewords of a batch are B independent programs.
+
+Schedules (checks in lh.mp.PaddedGraph order; tile t = base row t):
+  layered=True   row-layered SPA: for each tile, v = L - c_old, c_new = SPA(v), L = v + c_new
+                 (= lh.mp.MPDecoder(groups="all") exactly);
+  layered=False  flooding SPA in two passes per iteration: pass 1 computes every tile's new messages from
+                 the old L (stored in C2), pass 2 applies L += c_new - c_old tile by tile (= common.bp).
+Semantics as common.bp.bp_decode: the channel decision is never checked; a frame stops at the first
+iteration whose hard decision satisfies all checks (used = that iteration), else runs ``iters``.
+
+Every tile ends with tl.debug_barrier() (__syncthreads), so the next tile of the same program reads the
+updated L. Requires max tile (Z x dc) <= 8192 elements (true for the 5G codes used here).
+"""
+
+import math
+
+import torch
+
+try:
+    import triton
+    import triton.language as tl
+    HAVE_TRITON = True
+except Exception:  # noqa: BLE001
+    HAVE_TRITON = False
+
+
+if HAVE_TRITON:
+    @triton.jit
+    def _spa(v, valid):
+        negv = ((v < 0) & valid).to(tl.int32)
+        nneg = tl.sum(negv, 1)[:, None]
+        sign = 1.0 - 2.0 * ((nneg - negv) % 2).to(tl.float32)
+        x = tl.minimum(tl.maximum(v, -30.0), 30.0)
+        t = 2.0 * tl.sigmoid(x) - 1.0                                  # tanh(v / 2)
+        t = tl.where(valid, t, 1.0)
+        logm = tl.log(tl.maximum(tl.abs(t), 1e-12))
+        s = tl.sum(logm, 1)[:, None] - logm
+        p = sign * tl.exp(s)
+        p = tl.minimum(tl.maximum(p, -1.0 + 1e-7), 1.0 - 1e-7)
+        return tl.where(valid, tl.log((1.0 + p) / (1.0 - p)), 0.0)      # 2 atanh(p)
+
+    @triton.jit
+    def _k_persistent(L, C, C2, used, conv_out, bits, tstart, tcount, n, m, NT, maxit,
+                      DC: tl.constexpr, BC: tl.constexpr, BD: tl.constexpr, LAYERED: tl.constexpr):
+        b = tl.program_id(0)
+        offc = tl.arange(0, BC)[:, None]
+        offd = tl.arange(0, BD)[None, :]
+        zero = tl.sum(tl.zeros([BC], dtype=tl.int32), 0)                # int32 scalar (loop-carried types)
+        it = zero
+        conv = zero
+        while (it < maxit) & (conv == 0):
+            if LAYERED:
+                for t in range(NT):
+                    s0 = tl.load(tstart + t)
+                    cnt = tl.load(tcount + t)
+                    rows = s0 + offc
+                    msk = (offc < cnt) & (offd < DC)
+                    bit = tl.load(bits + rows * DC + offd, mask=msk, other=n)
+                    valid = msk & (bit < n)
+                    Lv = tl.load(L + b * n + bit, mask=valid, other=0.0)
+                    cp = C + (b * m + rows) * DC + offd
+                    cv = tl.load(cp, mask=valid, other=0.0)
+                    v = Lv - cv
+                    new = _spa(v, valid)
+                    tl.store(cp, new, mask=valid)
+                    tl.store(L + b * n + bit, v + new, mask=valid)
+                    tl.debug_barrier()
+            else:
+                for t in range(NT):                                    # pass 1: new messages from old L
+                    s0 = tl.load(tstart + t)
+                    cnt = tl.load(tcount + t)
+                    rows = s0 + offc
+                    msk = (offc < cnt) & (offd < DC)
+                    bit = tl.load(bits + rows * DC + offd, mask=msk, other=n)
+                    valid = msk & (bit < n)
+                    Lv = tl.load(L + b * n + bit, mask=valid, other=0.0)
+                    cv = tl.load(C + (b * m + rows) * DC + offd, mask=valid, other=0.0)
+                    new = _spa(Lv - cv, valid)
+                    tl.store(C2 + (b * m + rows) * DC + offd, new, mask=valid)
+                tl.debug_barrier()
+                for t in range(NT):                                    # pass 2: L += c_new - c_old
+                    s0 = tl.load(tstart + t)
+                    cnt = tl.load(tcount + t)
+                    rows = s0 + offc
+                    msk = (offc < cnt) & (offd < DC)
+                    bit = tl.load(bits + rows * DC + offd, mask=msk, other=n)
+                    valid = msk & (bit < n)
+                    cp = C + (b * m + rows) * DC + offd
+                    cv = tl.load(cp, mask=valid, other=0.0)
+                    new = tl.load(C2 + (b * m + rows) * DC + offd, mask=valid, other=0.0)
+                    Lv = tl.load(L + b * n + bit, mask=valid, other=0.0)
+                    tl.store(L + b * n + bit, Lv + new - cv, mask=valid)
+                    tl.store(cp, new, mask=valid)
+                    tl.debug_barrier()
+            it += 1
+            unsat = zero
+            for t in range(NT):                                        # syndrome of the new decision
+                s0 = tl.load(tstart + t)
+                cnt = tl.load(tcount + t)
+                rows = s0 + offc
+                msk = (offc < cnt) & (offd < DC)
+                bit = tl.load(bits + rows * DC + offd, mask=msk, other=n)
+                valid = msk & (bit < n)
+                Lv = tl.load(L + b * n + bit, mask=valid, other=0.0)
+                par = tl.sum(((Lv < 0) & valid).to(tl.int32), 1) % 2
+                unsat += tl.sum(par, 0)
+            conv = (unsat == 0).to(tl.int32)
+        tl.store(used + b, it)
+        tl.store(conv_out + b, conv)
+
+
+class PersistentBP:
+    """SPA BP(iters), early stopping on the device, one launch per decode. g: TannerGraph (5G code)."""
+
+    def __init__(self, g, iters, layered=True, num_warps=4, emulate=False):
+        from .mp import MPDecoder
+        self.dec = MPDecoder(g, "spa", groups="all")          # tiles = base rows (also the emulation)
+        pg = self.dec.pg
+        self.pg, self.iters, self.layered = pg, iters, layered
+        self.n, self.m, self.dc = pg.n, pg.m, pg.dc
+        self.bits32 = pg.bits.to(torch.int32).contiguous()
+        dev = pg.bits.device
+        self.tstart = torch.tensor([a for a, _ in pg.slices], dtype=torch.int32, device=dev)
+        self.tcount = torch.tensor([b - a for a, b in pg.slices], dtype=torch.int32, device=dev)
+        self.BC = 1 << max(1, math.ceil(math.log2(int(self.tcount.max()))))
+        self.BD = 1 << max(1, math.ceil(math.log2(self.dc)))
+        assert self.BC * self.BD <= 8192, "tile too large for one program"
+        self.num_warps = num_warps
+        self.emulate = emulate or not HAVE_TRITON or dev.type != "cuda"
+        self.stats = dict(calls=0)
+
+    def release(self):
+        pass
+
+    @torch.no_grad()
+    def __call__(self, llr, return_state=False):
+        """-> (L [B, n], used [B]); with return_state also (converged [B] bool, C [B, m, dc])."""
+        self.stats["calls"] += 1
+        if self.emulate:
+            from .engine import Runner
+            dec = self.dec if self.layered else _flood(self)
+            r = Runner(dec, self.iters, check_every=1, graph=False, compact=False)
+            L, used = r(llr)
+            if not return_state:
+                return L, used
+            conv = (self.pg.g.syndrome((L < 0).float()) == 0).all(1)
+            return L, used, conv, None
+        B = llr.shape[0]
+        L = llr.float().contiguous().clone()
+        C = torch.zeros(B, self.m, self.dc, device=llr.device)
+        C2 = torch.empty_like(C) if not self.layered else C
+        used = torch.zeros(B, dtype=torch.int32, device=llr.device)
+        conv = torch.zeros(B, dtype=torch.int32, device=llr.device)
+        _k_persistent[(B,)](L, C, C2, used, conv, self.bits32, self.tstart, self.tcount, self.n, self.m,
+                            len(self.pg.slices), self.iters, DC=self.dc, BC=self.BC, BD=self.BD,
+                            LAYERED=self.layered, num_warps=self.num_warps)
+        if return_state:
+            return L, used.long(), conv.bool(), C
+        return L, used.long()
+
+
+def _flood(p):
+    from .mp import MPDecoder
+    if not hasattr(p, "_flood_dec"):
+        p._flood_dec = MPDecoder(p.pg.g, "spa", groups=1)
+    return p._flood_dec
+
+
+class PersistentHybrid:
+    """PersistentBP (one launch) for the first ``front_iters`` iterations, then the unsolved frames continue in
+    lh.parallel.KRunner (flooding SPA: Tr plain iterations, R rounds of Tr with K copies and learned offsets,
+    messages kept). With a flooding front and front_iters = T0 - Tr this is the schedule the module was trained
+    on (KRunner(T0, R, Tr, K)); a layered front (about half the iterations for the same convergence) is an
+    untrained-distribution variant. Check-message layouts of the two schedules are identical for 5G codes
+    (checks are already ordered by base row), so the state is handed over without conversion."""
+
+    def __init__(self, g, dec, front_iters, R, Tr, K, offset_fn, layered_front=False, select="ml",
+                 pert_rounds=None, emulate=False):
+        from .parallel import KRunner
+        assert dec.pg.G == 1
+        self.front = PersistentBP(g, front_iters, layered=layered_front, emulate=emulate)
+        assert torch.equal(self.front.pg.bits, dec.pg.bits), "check orders differ"
+        self.tail = KRunner(dec, Tr, R, Tr, K, offset_fn, check_every=Tr, select=select, pert_rounds=pert_rounds)
+        self.stats = dict(calls=0, tail_frames=0)
+
+    def release(self):
+        self.tail.release()
+
+    @torch.no_grad()
+    def __call__(self, llr):
+        self.stats["calls"] += 1
+        L, used, conv, C = self.front(llr, return_state=True)
+        rows = torch.nonzero(~conv).squeeze(1)              # the only host sync of a decode that converges
+        if rows.numel() == 0:
+            return L, used
+        if C is None:                                       # emulated front (CPU tests): recompute the state
+            raise RuntimeError("PersistentHybrid needs the Triton front for the state hand-off")
+        self.stats["tail_frames"] += rows.numel()
+        L2, used2 = self.tail(llr[rows], state=dict(L=L[rows], c2v=[C[rows]], used=used[rows]))
+        L[rows] = L2
+        used[rows] = used2
+        return L, used

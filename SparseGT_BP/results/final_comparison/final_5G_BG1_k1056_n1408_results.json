@@ -1057,6 +1057,1070 @@
    "overrides": {
     "bp_iters": 40
    }
+  },
+  "SGT-EEC50 (5x10 BP it)": {
+   "kind": "sgt",
+   "params": 63809,
+   "kwargs": {
+    "d": 64,
+    "heads": 4,
+    "hidden": 128,
+    "gt_layers": 2,
+    "k_frac": 0.5,
+    "k_min": 8,
+    "stages": 4,
+    "bp_iters": 10,
+    "attn": "eec",
+    "select": "llr",
+    "fix": "residual",
+    "base": "prior",
+    "struct_bias": true,
+    "warm": false,
+    "eec_gate": "n",
+    "seed": null,
+    "num_vn_types": 68,
+    "num_cn_types": 46,
+    "num_edge_types": 316
+   },
+   "train_cfg": {
+    "steps": 10000000,
+    "batch": 32,
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lam_syn": 0.1,
+    "eval_every": 500,
+    "val_frames": 16384,
+    "grad_clip": 1.0,
+    "max_minutes": 80,
+    "schedule": "plateau",
+    "patience": 6,
+    "hard_frac": 0.75,
+    "mining_bp_iters": 10,
+    "pool_bins": 4,
+    "pool_new": 64,
+    "pool_init": 1024,
+    "pool_size": 20000,
+    "pool_refresh_every": 10,
+    "mining_chunk": 32768,
+    "mining_max_frames": 262144,
+    "val_mode": "hard",
+    "val_hard_bins": 3,
+    "val_hard_frames": 1000,
+    "val_hard_max_frames": 8000000,
+    "train_ebno": [
+     1.5,
+     3.0
+    ],
+    "val_ebno": 3.5,
+    "val_hard_ebno": [
+     3.5,
+     4.0
+    ]
+   },
+   "train_minutes": 80.31,
+   "history": [
+    {
+     "step": 500,
+     "minutes": 10.49,
+     "loss": 0.09774987399578094,
+     "bce": 0.0796969011425972,
+     "syn": 0.18052969872951508,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.004,
+      0.003
+     ],
+     "hard_score": 0.0023333333333333335,
+     "pool_sizes": [
+      4224,
+      4224,
+      4224,
+      4224
+     ]
+    },
+    {
+     "step": 1000,
+     "minutes": 19.24,
+     "loss": 0.10937661677598953,
+     "bce": 0.08968836069107056,
+     "syn": 0.19688254594802856,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.002,
+      0.002
+     ],
+     "hard_score": 0.0013333333333333333,
+     "pool_sizes": [
+      7424,
+      7424,
+      7424,
+      7424
+     ]
+    },
+    {
+     "step": 1500,
+     "minutes": 27.99,
+     "loss": 0.09844817221164703,
+     "bce": 0.07838543504476547,
+     "syn": 0.20062734186649323,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.002,
+      0.001
+     ],
+     "hard_score": 0.001,
+     "pool_sizes": [
+      10624,
+      10624,
+      10624,
+      10624
+     ]
+    },
+    {
+     "step": 2000,
+     "minutes": 36.75,
+     "loss": 0.06632649898529053,
+     "bce": 0.05420080944895744,
+     "syn": 0.12125691771507263,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.001,
+      0.002
+     ],
+     "hard_score": 0.001,
+     "pool_sizes": [
+      13824,
+      13824,
+      13824,
+      13824
+     ]
+    },
+    {
+     "step": 2500,
+     "minutes": 45.52,
+     "loss": 0.08747006207704544,
+     "bce": 0.07099765539169312,
+     "syn": 0.16472405195236206,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.002,
+      0.002
+     ],
+     "hard_score": 0.0013333333333333333,
+     "pool_sizes": [
+      17024,
+      17024,
+      17024,
+      17024
+     ]
+    },
+    {
+     "step": 3000,
+     "minutes": 54.28,
+     "loss": 0.07137537747621536,
+     "bce": 0.05804259330034256,
+     "syn": 0.13332784175872803,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.001,
+      0.004,
+      0.004
+     ],
+     "hard_score": 0.0030000000000000005,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    },
+    {
+     "step": 3500,
+     "minutes": 63.03,
+     "loss": 0.07101020216941833,
+     "bce": 0.055853139609098434,
+     "syn": 0.1515706181526184,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.001,
+      0.003
+     ],
+     "hard_score": 0.0013333333333333333,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    },
+    {
+     "step": 4000,
+     "minutes": 71.8,
+     "loss": 0.11710252612829208,
+     "bce": 0.09703691303730011,
+     "syn": 0.20065610110759735,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.002,
+      0.003
+     ],
+     "hard_score": 0.0016666666666666668,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    },
+    {
+     "step": 4470,
+     "minutes": 80.04,
+     "loss": 0.08419894427061081,
+     "bce": 0.06775476038455963,
+     "syn": 0.16444183886051178,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.003,
+      0.003
+     ],
+     "hard_score": 0.002,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    }
+   ],
+   "train_codes": [
+    "5G_BG1_k1056_n1408"
+   ]
+  },
+  "SGT-EEC50 (5x40 BP it)": {
+   "kind": "sgt",
+   "params": 63809,
+   "kwargs": {
+    "d": 64,
+    "heads": 4,
+    "hidden": 128,
+    "gt_layers": 2,
+    "k_frac": 0.5,
+    "k_min": 8,
+    "stages": 4,
+    "bp_iters": 10,
+    "attn": "eec",
+    "select": "llr",
+    "fix": "residual",
+    "base": "prior",
+    "struct_bias": true,
+    "warm": false,
+    "eec_gate": "n",
+    "seed": null,
+    "num_vn_types": 68,
+    "num_cn_types": 46,
+    "num_edge_types": 316
+   },
+   "train_cfg": {
+    "steps": 10000000,
+    "batch": 32,
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lam_syn": 0.1,
+    "eval_every": 500,
+    "val_frames": 16384,
+    "grad_clip": 1.0,
+    "max_minutes": 80,
+    "schedule": "plateau",
+    "patience": 6,
+    "hard_frac": 0.75,
+    "mining_bp_iters": 10,
+    "pool_bins": 4,
+    "pool_new": 64,
+    "pool_init": 1024,
+    "pool_size": 20000,
+    "pool_refresh_every": 10,
+    "mining_chunk": 32768,
+    "mining_max_frames": 262144,
+    "val_mode": "hard",
+    "val_hard_bins": 3,
+    "val_hard_frames": 1000,
+    "val_hard_max_frames": 8000000,
+    "train_ebno": [
+     1.5,
+     3.0
+    ],
+    "val_ebno": 3.5,
+    "val_hard_ebno": [
+     3.5,
+     4.0
+    ]
+   },
+   "train_minutes": 80.31,
+   "history": [
+    {
+     "step": 500,
+     "minutes": 10.49,
+     "loss": 0.09774987399578094,
+     "bce": 0.0796969011425972,
+     "syn": 0.18052969872951508,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.004,
+      0.003
+     ],
+     "hard_score": 0.0023333333333333335,
+     "pool_sizes": [
+      4224,
+      4224,
+      4224,
+      4224
+     ]
+    },
+    {
+     "step": 1000,
+     "minutes": 19.24,
+     "loss": 0.10937661677598953,
+     "bce": 0.08968836069107056,
+     "syn": 0.19688254594802856,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.002,
+      0.002
+     ],
+     "hard_score": 0.0013333333333333333,
+     "pool_sizes": [
+      7424,
+      7424,
+      7424,
+      7424
+     ]
+    },
+    {
+     "step": 1500,
+     "minutes": 27.99,
+     "loss": 0.09844817221164703,
+     "bce": 0.07838543504476547,
+     "syn": 0.20062734186649323,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.002,
+      0.001
+     ],
+     "hard_score": 0.001,
+     "pool_sizes": [
+      10624,
+      10624,
+      10624,
+      10624
+     ]
+    },
+    {
+     "step": 2000,
+     "minutes": 36.75,
+     "loss": 0.06632649898529053,
+     "bce": 0.05420080944895744,
+     "syn": 0.12125691771507263,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.001,
+      0.002
+     ],
+     "hard_score": 0.001,
+     "pool_sizes": [
+      13824,
+      13824,
+      13824,
+      13824
+     ]
+    },
+    {
+     "step": 2500,
+     "minutes": 45.52,
+     "loss": 0.08747006207704544,
+     "bce": 0.07099765539169312,
+     "syn": 0.16472405195236206,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.002,
+      0.002
+     ],
+     "hard_score": 0.0013333333333333333,
+     "pool_sizes": [
+      17024,
+      17024,
+      17024,
+      17024
+     ]
+    },
+    {
+     "step": 3000,
+     "minutes": 54.28,
+     "loss": 0.07137537747621536,
+     "bce": 0.05804259330034256,
+     "syn": 0.13332784175872803,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.001,
+      0.004,
+      0.004
+     ],
+     "hard_score": 0.0030000000000000005,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    },
+    {
+     "step": 3500,
+     "minutes": 63.03,
+     "loss": 0.07101020216941833,
+     "bce": 0.055853139609098434,
+     "syn": 0.1515706181526184,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.001,
+      0.003
+     ],
+     "hard_score": 0.0013333333333333333,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    },
+    {
+     "step": 4000,
+     "minutes": 71.8,
+     "loss": 0.11710252612829208,
+     "bce": 0.09703691303730011,
+     "syn": 0.20065610110759735,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.002,
+      0.003
+     ],
+     "hard_score": 0.0016666666666666668,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    },
+    {
+     "step": 4470,
+     "minutes": 80.04,
+     "loss": 0.08419894427061081,
+     "bce": 0.06775476038455963,
+     "syn": 0.16444183886051178,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.003,
+      0.003
+     ],
+     "hard_score": 0.002,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    }
+   ],
+   "train_codes": [
+    "5G_BG1_k1056_n1408"
+   ],
+   "variant_of": "SGT-EEC50 (5x10 BP it)",
+   "overrides": {
+    "bp_iters": 40
+   }
+  },
+  "SGT-EEC (5x10 BP it)": {
+   "kind": "sgt",
+   "params": 63809,
+   "kwargs": {
+    "d": 64,
+    "heads": 4,
+    "hidden": 128,
+    "gt_layers": 2,
+    "k_frac": 1.0,
+    "k_min": 8,
+    "stages": 4,
+    "bp_iters": 10,
+    "attn": "eec",
+    "select": "llr",
+    "fix": "residual",
+    "base": "prior",
+    "struct_bias": true,
+    "warm": false,
+    "eec_gate": "n",
+    "seed": null,
+    "num_vn_types": 68,
+    "num_cn_types": 46,
+    "num_edge_types": 316
+   },
+   "train_cfg": {
+    "steps": 10000000,
+    "batch": 32,
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lam_syn": 0.1,
+    "eval_every": 500,
+    "val_frames": 16384,
+    "grad_clip": 1.0,
+    "max_minutes": 80,
+    "schedule": "plateau",
+    "patience": 6,
+    "hard_frac": 0.75,
+    "mining_bp_iters": 10,
+    "pool_bins": 4,
+    "pool_new": 64,
+    "pool_init": 1024,
+    "pool_size": 20000,
+    "pool_refresh_every": 10,
+    "mining_chunk": 32768,
+    "mining_max_frames": 262144,
+    "val_mode": "hard",
+    "val_hard_bins": 3,
+    "val_hard_frames": 1000,
+    "val_hard_max_frames": 8000000,
+    "train_ebno": [
+     1.5,
+     3.0
+    ],
+    "val_ebno": 3.5,
+    "val_hard_ebno": [
+     3.5,
+     4.0
+    ]
+   },
+   "train_minutes": 80.26,
+   "history": [
+    {
+     "step": 500,
+     "minutes": 11.1,
+     "loss": 0.09571906179189682,
+     "bce": 0.07757186889648438,
+     "syn": 0.18147189915180206,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.002,
+      0.002
+     ],
+     "hard_score": 0.0013333333333333333,
+     "pool_sizes": [
+      4224,
+      4224,
+      4224,
+      4224
+     ]
+    },
+    {
+     "step": 1000,
+     "minutes": 20.43,
+     "loss": 0.11056677252054214,
+     "bce": 0.08930383622646332,
+     "syn": 0.21262936294078827,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.004,
+      0.004
+     ],
+     "hard_score": 0.0026666666666666666,
+     "pool_sizes": [
+      7424,
+      7424,
+      7424,
+      7424
+     ]
+    },
+    {
+     "step": 1500,
+     "minutes": 29.75,
+     "loss": 0.09590049088001251,
+     "bce": 0.07588241994380951,
+     "syn": 0.20018069446086884,
+     "val_ber": 2.3119377367424243e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.002,
+      0.004,
+      0.006
+     ],
+     "hard_score": 0.004,
+     "pool_sizes": [
+      10624,
+      10624,
+      10624,
+      10624
+     ]
+    },
+    {
+     "step": 2000,
+     "minutes": 39.08,
+     "loss": 0.061888404190540314,
+     "bce": 0.04996085539460182,
+     "syn": 0.11927549540996552,
+     "val_ber": 1.2715657552083333e-06,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.004,
+      0.004
+     ],
+     "hard_score": 0.0026666666666666666,
+     "pool_sizes": [
+      13824,
+      13824,
+      13824,
+      13824
+     ]
+    },
+    {
+     "step": 2500,
+     "minutes": 48.4,
+     "loss": 0.08615170419216156,
+     "bce": 0.07007676362991333,
+     "syn": 0.1607493758201599,
+     "val_ber": 4.0458910392992425e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.004,
+      0.002
+     ],
+     "hard_score": 0.002,
+     "pool_sizes": [
+      17024,
+      17024,
+      17024,
+      17024
+     ]
+    },
+    {
+     "step": 3000,
+     "minutes": 57.72,
+     "loss": 0.0719141736626625,
+     "bce": 0.0594346821308136,
+     "syn": 0.12479491531848907,
+     "val_ber": 1.2715657552083333e-06,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.004,
+      0.004
+     ],
+     "hard_score": 0.0026666666666666666,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    },
+    {
+     "step": 3500,
+     "minutes": 67.03,
+     "loss": 0.06375689059495926,
+     "bce": 0.051157962530851364,
+     "syn": 0.12598930299282074,
+     "val_ber": 0.0,
+     "val_bler": 0.0,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.004,
+      0.003
+     ],
+     "hard_score": 0.0023333333333333335,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    },
+    {
+     "step": 4000,
+     "minutes": 76.34,
+     "loss": 0.11343097686767578,
+     "bce": 0.0945623368024826,
+     "syn": 0.18868640065193176,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.0005,
+     "hard_fer": [
+      0.002,
+      0.003,
+      0.006
+     ],
+     "hard_score": 0.0036666666666666666,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    },
+    {
+     "step": 4198,
+     "minutes": 80.0,
+     "loss": 0.090696781873703,
+     "bce": 0.07378657907247543,
+     "syn": 0.1691020131111145,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.0005,
+     "hard_fer": [
+      0.002,
+      0.003,
+      0.004
+     ],
+     "hard_score": 0.0030000000000000005,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    }
+   ],
+   "train_codes": [
+    "5G_BG1_k1056_n1408"
+   ]
+  },
+  "SGT-EEC (5x40 BP it)": {
+   "kind": "sgt",
+   "params": 63809,
+   "kwargs": {
+    "d": 64,
+    "heads": 4,
+    "hidden": 128,
+    "gt_layers": 2,
+    "k_frac": 1.0,
+    "k_min": 8,
+    "stages": 4,
+    "bp_iters": 10,
+    "attn": "eec",
+    "select": "llr",
+    "fix": "residual",
+    "base": "prior",
+    "struct_bias": true,
+    "warm": false,
+    "eec_gate": "n",
+    "seed": null,
+    "num_vn_types": 68,
+    "num_cn_types": 46,
+    "num_edge_types": 316
+   },
+   "train_cfg": {
+    "steps": 10000000,
+    "batch": 32,
+    "lr": 0.001,
+    "lr_min": 1e-05,
+    "lam_syn": 0.1,
+    "eval_every": 500,
+    "val_frames": 16384,
+    "grad_clip": 1.0,
+    "max_minutes": 80,
+    "schedule": "plateau",
+    "patience": 6,
+    "hard_frac": 0.75,
+    "mining_bp_iters": 10,
+    "pool_bins": 4,
+    "pool_new": 64,
+    "pool_init": 1024,
+    "pool_size": 20000,
+    "pool_refresh_every": 10,
+    "mining_chunk": 32768,
+    "mining_max_frames": 262144,
+    "val_mode": "hard",
+    "val_hard_bins": 3,
+    "val_hard_frames": 1000,
+    "val_hard_max_frames": 8000000,
+    "train_ebno": [
+     1.5,
+     3.0
+    ],
+    "val_ebno": 3.5,
+    "val_hard_ebno": [
+     3.5,
+     4.0
+    ]
+   },
+   "train_minutes": 80.26,
+   "history": [
+    {
+     "step": 500,
+     "minutes": 11.1,
+     "loss": 0.09571906179189682,
+     "bce": 0.07757186889648438,
+     "syn": 0.18147189915180206,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.002,
+      0.002
+     ],
+     "hard_score": 0.0013333333333333333,
+     "pool_sizes": [
+      4224,
+      4224,
+      4224,
+      4224
+     ]
+    },
+    {
+     "step": 1000,
+     "minutes": 20.43,
+     "loss": 0.11056677252054214,
+     "bce": 0.08930383622646332,
+     "syn": 0.21262936294078827,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.004,
+      0.004
+     ],
+     "hard_score": 0.0026666666666666666,
+     "pool_sizes": [
+      7424,
+      7424,
+      7424,
+      7424
+     ]
+    },
+    {
+     "step": 1500,
+     "minutes": 29.75,
+     "loss": 0.09590049088001251,
+     "bce": 0.07588241994380951,
+     "syn": 0.20018069446086884,
+     "val_ber": 2.3119377367424243e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.002,
+      0.004,
+      0.006
+     ],
+     "hard_score": 0.004,
+     "pool_sizes": [
+      10624,
+      10624,
+      10624,
+      10624
+     ]
+    },
+    {
+     "step": 2000,
+     "minutes": 39.08,
+     "loss": 0.061888404190540314,
+     "bce": 0.04996085539460182,
+     "syn": 0.11927549540996552,
+     "val_ber": 1.2715657552083333e-06,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.004,
+      0.004
+     ],
+     "hard_score": 0.0026666666666666666,
+     "pool_sizes": [
+      13824,
+      13824,
+      13824,
+      13824
+     ]
+    },
+    {
+     "step": 2500,
+     "minutes": 48.4,
+     "loss": 0.08615170419216156,
+     "bce": 0.07007676362991333,
+     "syn": 0.1607493758201599,
+     "val_ber": 4.0458910392992425e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.004,
+      0.002
+     ],
+     "hard_score": 0.002,
+     "pool_sizes": [
+      17024,
+      17024,
+      17024,
+      17024
+     ]
+    },
+    {
+     "step": 3000,
+     "minutes": 57.72,
+     "loss": 0.0719141736626625,
+     "bce": 0.0594346821308136,
+     "syn": 0.12479491531848907,
+     "val_ber": 1.2715657552083333e-06,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.004,
+      0.004
+     ],
+     "hard_score": 0.0026666666666666666,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    },
+    {
+     "step": 3500,
+     "minutes": 67.03,
+     "loss": 0.06375689059495926,
+     "bce": 0.051157962530851364,
+     "syn": 0.12598930299282074,
+     "val_ber": 0.0,
+     "val_bler": 0.0,
+     "lr": 0.001,
+     "hard_fer": [
+      0.0,
+      0.004,
+      0.003
+     ],
+     "hard_score": 0.0023333333333333335,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    },
+    {
+     "step": 4000,
+     "minutes": 76.34,
+     "loss": 0.11343097686767578,
+     "bce": 0.0945623368024826,
+     "syn": 0.18868640065193176,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.0005,
+     "hard_fer": [
+      0.002,
+      0.003,
+      0.006
+     ],
+     "hard_score": 0.0036666666666666666,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    },
+    {
+     "step": 4198,
+     "minutes": 80.0,
+     "loss": 0.090696781873703,
+     "bce": 0.07378657907247543,
+     "syn": 0.1691020131111145,
+     "val_ber": 2.8899221709280304e-07,
+     "val_bler": 6.103515625e-05,
+     "lr": 0.0005,
+     "hard_fer": [
+      0.002,
+      0.003,
+      0.004
+     ],
+     "hard_score": 0.0030000000000000005,
+     "pool_sizes": [
+      20000,
+      20000,
+      20000,
+      20000
+     ]
+    }
+   ],
+   "train_codes": [
+    "5G_BG1_k1056_n1408"
+   ],
+   "variant_of": "SGT-EEC (5x10 BP it)",
+   "overrides": {
+    "bp_iters": 40
+   }
   }
  },
  "memory": {
@@ -1111,6 +2175,42 @@
    "infer_batch": 1024,
    "infer_peak_mb": 2508.65771484375,
    "max_train_batch": 64,
+   "max_train_batch_capped": false,
+   "gpu_total_mb": 14911.6875
+  },
+  "SGT-EEC50 (5x10 BP it)": {
+   "train_batch": 32,
+   "train_peak_mb": 1670.51904296875,
+   "infer_batch": 1024,
+   "infer_peak_mb": 1190.5751953125,
+   "max_train_batch": 256,
+   "max_train_batch_capped": false,
+   "gpu_total_mb": 14911.6875
+  },
+  "SGT-EEC50 (5x40 BP it)": {
+   "train_batch": 32,
+   "train_peak_mb": 2528.33154296875,
+   "infer_batch": 1024,
+   "infer_peak_mb": 1190.5751953125,
+   "max_train_batch": 128,
+   "max_train_batch_capped": false,
+   "gpu_total_mb": 14911.6875
+  },
+  "SGT-EEC (5x10 BP it)": {
+   "train_batch": 32,
+   "train_peak_mb": 2208.95654296875,
+   "infer_batch": 1024,
+   "infer_peak_mb": 1638.1728515625,
+   "max_train_batch": 128,
+   "max_train_batch_capped": false,
+   "gpu_total_mb": 14911.6875
+  },
+  "SGT-EEC (5x40 BP it)": {
+   "train_batch": 32,
+   "train_peak_mb": 3066.76904296875,
+   "infer_batch": 1024,
+   "infer_peak_mb": 1638.1728515625,
+   "max_train_batch": 128,
    "max_train_batch_capped": false,
    "gpu_total_mb": 14911.6875
   }
@@ -2836,69 +3936,69 @@
      },
      {
       "ebno": 2.5,
-      "ber": 0.002861254142992424,
+      "ber": 0.002861870659722222,
       "bler": 0.06770833333333333,
       "frames": 1536,
       "frame_errors": 104,
-      "bit_errors": 4641,
+      "bit_errors": 4642,
       "avg_iters": 17.779947916666668,
       "osd_frac": 0.0,
-      "seconds": 0.25
+      "seconds": 0.24
      },
      {
       "ebno": 2.75,
-      "ber": 0.0003678843400523088,
+      "ber": 0.0003681485615079365,
       "bler": 0.009486607142857142,
       "frames": 10752,
       "frame_errors": 102,
-      "bit_errors": 4177,
+      "bit_errors": 4180,
       "avg_iters": 12.31928943452381,
       "osd_frac": 0.0,
-      "seconds": 1.5
+      "seconds": 1.44
      },
      {
       "ebno": 3.0,
-      "ber": 2.774325284090909e-05,
+      "ber": 2.772730844272466e-05,
       "bler": 0.000841864224137931,
       "frames": 118784,
       "frame_errors": 100,
-      "bit_errors": 3480,
-      "avg_iters": 9.792615167025861,
+      "bit_errors": 3478,
+      "avg_iters": 9.792598329741379,
       "osd_frac": 0.0,
-      "seconds": 12.53
+      "seconds": 12.3
      },
      {
       "ebno": 3.25,
-      "ber": 2.0312869531419622e-06,
-      "bler": 7.596596724667348e-05,
+      "ber": 2.012356040251543e-06,
+      "bler": 7.396686284544524e-05,
       "frames": 500224,
-      "frame_errors": 38,
-      "bit_errors": 1073,
-      "avg_iters": 8.337138961745138,
+      "frame_errors": 37,
+      "bit_errors": 1063,
+      "avg_iters": 8.337148957267145,
       "osd_frac": 0.0,
-      "seconds": 37.82
+      "seconds": 37.53
      },
      {
       "ebno": 3.5,
-      "ber": 3.085738801138302e-07,
+      "ber": 3.2182551913712353e-07,
       "bler": 1.1994626407369498e-05,
       "frames": 500224,
       "frame_errors": 6,
-      "bit_errors": 163,
+      "bit_errors": 170,
       "avg_iters": 7.344519655194473,
       "osd_frac": 0.0,
-      "seconds": 30.82
+      "seconds": 30.68
      },
      {
       "ebno": 3.75,
-      "ber": 1.5144730312335224e-08,
+      "ber": 1.3251639023293323e-08,
       "bler": 1.9991044012282498e-06,
       "frames": 500224,
       "frame_errors": 1,
-      "bit_errors": 8,
+      "bit_errors": 7,
       "avg_iters": 6.600604928991812,
       "osd_frac": 0.0,
-      "seconds": 26.74
+      "seconds": 26.64
      },
      {
       "ebno": 4.0,
@@ -2909,7 +4009,771 @@
       "bit_errors": 0,
       "avg_iters": 6.026172274820881,
       "osd_frac": 0.0,
-      "seconds": 24.09
+      "seconds": 24.13
+     }
+    ],
+    "SGT-EEC50 (5x10 BP it)": [
+     {
+      "ebno": 2.0,
+      "ber": 0.03436094341856061,
+      "bler": 0.751953125,
+      "frames": 512,
+      "frame_errors": 385,
+      "bit_errors": 18578,
+      "avg_iters": 45.61328125,
+      "osd_frac": 0.0,
+      "seconds": 0.77
+     },
+     {
+      "ebno": 2.25,
+      "ber": 0.01655902284564394,
+      "bler": 0.435546875,
+      "frames": 512,
+      "frame_errors": 223,
+      "bit_errors": 8953,
+      "avg_iters": 37.5703125,
+      "osd_frac": 0.0,
+      "seconds": 0.62
+     },
+     {
+      "ebno": 2.5,
+      "ber": 0.004266912286931818,
+      "bler": 0.1357421875,
+      "frames": 1024,
+      "frame_errors": 139,
+      "bit_errors": 4614,
+      "avg_iters": 25.4326171875,
+      "osd_frac": 0.0,
+      "seconds": 0.76
+     },
+     {
+      "ebno": 2.75,
+      "ber": 0.0006836399887547349,
+      "bler": 0.024658203125,
+      "frames": 4096,
+      "frame_errors": 101,
+      "bit_errors": 2957,
+      "avg_iters": 16.59423828125,
+      "osd_frac": 0.0,
+      "seconds": 1.72
+     },
+     {
+      "ebno": 3.0,
+      "ber": 6.632297281711344e-05,
+      "bler": 0.0025040064102564105,
+      "frames": 39936,
+      "frame_errors": 100,
+      "bit_errors": 2797,
+      "avg_iters": 11.412610176282051,
+      "osd_frac": 0.0,
+      "seconds": 9.28
+     },
+     {
+      "ebno": 3.25,
+      "ber": 7.356165525998622e-06,
+      "bler": 0.0002959280303030303,
+      "frames": 337920,
+      "frame_errors": 100,
+      "bit_errors": 2625,
+      "avg_iters": 8.800887784090909,
+      "osd_frac": 0.0,
+      "seconds": 43.08
+     },
+     {
+      "ebno": 3.5,
+      "ber": 7.307332375701746e-07,
+      "bler": 3.798298362333674e-05,
+      "frames": 500224,
+      "frame_errors": 19,
+      "bit_errors": 386,
+      "avg_iters": 7.430397182062436,
+      "osd_frac": 0.0,
+      "seconds": 41.42
+     },
+     {
+      "ebno": 3.75,
+      "ber": 3.8808371425359017e-07,
+      "bler": 1.1994626407369498e-05,
+      "frames": 500224,
+      "frame_errors": 6,
+      "bit_errors": 205,
+      "avg_iters": 6.614716606960082,
+      "osd_frac": 0.0,
+      "seconds": 33.57
+     },
+     {
+      "ebno": 4.0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "frames": 500224,
+      "frame_errors": 0,
+      "bit_errors": 0,
+      "avg_iters": 6.0298366331883315,
+      "osd_frac": 0.0,
+      "seconds": 26.7
+     }
+    ],
+    "SGT-EEC50 (5x10 BP it) + OSD-2": [
+     {
+      "ebno": 2.0,
+      "ber": 0.04900938091856061,
+      "bler": 0.630859375,
+      "frames": 512,
+      "frame_errors": 323,
+      "bit_errors": 26498,
+      "avg_iters": 45.61328125,
+      "osd_frac": 0.751953125,
+      "seconds": 12.54
+     },
+     {
+      "ebno": 2.25,
+      "ber": 0.023459694602272728,
+      "bler": 0.345703125,
+      "frames": 512,
+      "frame_errors": 177,
+      "bit_errors": 12684,
+      "avg_iters": 37.5703125,
+      "osd_frac": 0.435546875,
+      "seconds": 7.44
+     },
+     {
+      "ebno": 2.5,
+      "ber": 0.005374792850378788,
+      "bler": 0.09049479166666667,
+      "frames": 1536,
+      "frame_errors": 139,
+      "bit_errors": 8718,
+      "avg_iters": 25.298177083333332,
+      "osd_frac": 0.12955729166666666,
+      "seconds": 7.27
+     },
+     {
+      "ebno": 2.75,
+      "ber": 0.0009644563533057852,
+      "bler": 0.01775568181818182,
+      "frames": 5632,
+      "frame_errors": 100,
+      "bit_errors": 5736,
+      "avg_iters": 16.471413352272727,
+      "osd_frac": 0.025390625,
+      "seconds": 10.77
+     },
+     {
+      "ebno": 3.0,
+      "ber": 8.953584393037518e-05,
+      "bler": 0.0018601190476190475,
+      "frames": 53760,
+      "frame_errors": 100,
+      "bit_errors": 5083,
+      "avg_iters": 11.417168898809523,
+      "osd_frac": 0.0026413690476190478,
+      "seconds": 70.54
+     },
+     {
+      "ebno": 3.25,
+      "ber": 9.976734776610984e-06,
+      "bler": 0.0002600699067909454,
+      "frames": 384512,
+      "frame_errors": 100,
+      "bit_errors": 4051,
+      "avg_iters": 8.801337799600532,
+      "osd_frac": 0.0003042817909454061,
+      "seconds": 123.73
+     },
+     {
+      "ebno": 3.5,
+      "ber": 8.556772626469403e-07,
+      "bler": 2.7987461617195496e-05,
+      "frames": 500224,
+      "frame_errors": 14,
+      "bit_errors": 452,
+      "avg_iters": 7.431042892784033,
+      "osd_frac": 2.9986566018423745e-05,
+      "seconds": 50.89
+     },
+     {
+      "ebno": 3.75,
+      "ber": 3.9186989683167393e-07,
+      "bler": 7.996417604912999e-06,
+      "frames": 500224,
+      "frame_errors": 4,
+      "bit_errors": 207,
+      "avg_iters": 6.613829004605937,
+      "osd_frac": 9.99552200614125e-06,
+      "seconds": 36.94
+     },
+     {
+      "ebno": 4.0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "frames": 500224,
+      "frame_errors": 0,
+      "bit_errors": 0,
+      "avg_iters": 6.029550761258956,
+      "osd_frac": 0.0,
+      "seconds": 27.2
+     }
+    ],
+    "SGT-EEC50 (5x40 BP it)": [
+     {
+      "ebno": 2.0,
+      "ber": 0.030356667258522728,
+      "bler": 0.572265625,
+      "frames": 512,
+      "frame_errors": 293,
+      "bit_errors": 16413,
+      "avg_iters": 127.041015625,
+      "osd_frac": 0.0,
+      "seconds": 0.88
+     },
+     {
+      "ebno": 2.25,
+      "ber": 0.011474609375,
+      "bler": 0.24609375,
+      "frames": 512,
+      "frame_errors": 126,
+      "bit_errors": 6204,
+      "avg_iters": 67.16796875,
+      "osd_frac": 0.0,
+      "seconds": 0.43
+     },
+     {
+      "ebno": 2.5,
+      "ber": 0.0023567893288352275,
+      "bler": 0.0546875,
+      "frames": 2048,
+      "frame_errors": 112,
+      "bit_errors": 5097,
+      "avg_iters": 26.65576171875,
+      "osd_frac": 0.0,
+      "seconds": 1.0
+     },
+     {
+      "ebno": 2.75,
+      "ber": 0.0002646646658113392,
+      "bler": 0.006300403225806451,
+      "frames": 15872,
+      "frame_errors": 100,
+      "bit_errors": 4436,
+      "avg_iters": 13.390561995967742,
+      "osd_frac": 0.0,
+      "seconds": 5.83
+     },
+     {
+      "ebno": 3.0,
+      "ber": 1.5918644441908514e-05,
+      "bler": 0.00041292283298097253,
+      "frames": 242176,
+      "frame_errors": 100,
+      "bit_errors": 4071,
+      "avg_iters": 9.873596062367865,
+      "osd_frac": 0.0,
+      "seconds": 41.22
+     },
+     {
+      "ebno": 3.25,
+      "ber": 1.5390832179910673e-06,
+      "bler": 4.1981192425793246e-05,
+      "frames": 500224,
+      "frame_errors": 21,
+      "bit_errors": 813,
+      "avg_iters": 8.344723563843399,
+      "osd_frac": 0.0,
+      "seconds": 43.95
+     },
+     {
+      "ebno": 3.5,
+      "ber": 2.915360585124531e-07,
+      "bler": 5.997313203684749e-06,
+      "frames": 500224,
+      "frame_errors": 3,
+      "bit_errors": 154,
+      "avg_iters": 7.346094949462641,
+      "osd_frac": 0.0,
+      "seconds": 33.67
+     },
+     {
+      "ebno": 3.75,
+      "ber": 0.0,
+      "bler": 0.0,
+      "frames": 500224,
+      "frame_errors": 0,
+      "bit_errors": 0,
+      "avg_iters": 6.600946775844422,
+      "osd_frac": 0.0,
+      "seconds": 29.21
+     }
+    ],
+    "SGT-EEC50 (5x40 BP it) + OSD-2": [
+     {
+      "ebno": 2.0,
+      "ber": 0.045112378669507576,
+      "bler": 0.560546875,
+      "frames": 512,
+      "frame_errors": 287,
+      "bit_errors": 24391,
+      "avg_iters": 127.041015625,
+      "osd_frac": 0.572265625,
+      "seconds": 9.9
+     },
+     {
+      "ebno": 2.25,
+      "ber": 0.017265551017992424,
+      "bler": 0.2421875,
+      "frames": 512,
+      "frame_errors": 124,
+      "bit_errors": 9335,
+      "avg_iters": 67.166015625,
+      "osd_frac": 0.24609375,
+      "seconds": 4.37
+     },
+     {
+      "ebno": 2.5,
+      "ber": 0.0034993489583333335,
+      "bler": 0.052734375,
+      "frames": 2048,
+      "frame_errors": 108,
+      "bit_errors": 7568,
+      "avg_iters": 26.65576171875,
+      "osd_frac": 0.0546875,
+      "seconds": 4.88
+     },
+     {
+      "ebno": 2.75,
+      "ber": 0.000374617983815427,
+      "bler": 0.005918560606060606,
+      "frames": 16896,
+      "frame_errors": 100,
+      "bit_errors": 6684,
+      "avg_iters": 13.362393465909092,
+      "osd_frac": 0.006214488636363636,
+      "seconds": 30.29
+     },
+     {
+      "ebno": 3.0,
+      "ber": 2.278950913776945e-05,
+      "bler": 0.0004027061855670103,
+      "frames": 248320,
+      "frame_errors": 100,
+      "bit_errors": 5976,
+      "avg_iters": 9.877013530927835,
+      "osd_frac": 0.00042284149484536084,
+      "seconds": 111.58
+     },
+     {
+      "ebno": 3.25,
+      "ber": 1.7113545252938806e-06,
+      "bler": 3.5983879222108494e-05,
+      "frames": 500224,
+      "frame_errors": 18,
+      "bit_errors": 904,
+      "avg_iters": 8.344469677584442,
+      "osd_frac": 3.9982088024565e-05,
+      "seconds": 56.94
+     },
+     {
+      "ebno": 3.5,
+      "ber": 3.653666187850873e-07,
+      "bler": 5.997313203684749e-06,
+      "frames": 500224,
+      "frame_errors": 3,
+      "bit_errors": 193,
+      "avg_iters": 7.346366827661208,
+      "osd_frac": 5.997313203684749e-06,
+      "seconds": 36.01
+     },
+     {
+      "ebno": 3.75,
+      "ber": 0.0,
+      "bler": 0.0,
+      "frames": 500224,
+      "frame_errors": 0,
+      "bit_errors": 0,
+      "avg_iters": 6.600806838536336,
+      "osd_frac": 0.0,
+      "seconds": 29.16
+     }
+    ],
+    "SGT-EEC (5x10 BP it)": [
+     {
+      "ebno": 2.0,
+      "ber": 0.03460508404356061,
+      "bler": 0.720703125,
+      "frames": 512,
+      "frame_errors": 369,
+      "bit_errors": 18710,
+      "avg_iters": 45.076171875,
+      "osd_frac": 0.0,
+      "seconds": 1.08
+     },
+     {
+      "ebno": 2.25,
+      "ber": 0.016856800426136364,
+      "bler": 0.41015625,
+      "frames": 512,
+      "frame_errors": 210,
+      "bit_errors": 9114,
+      "avg_iters": 37.017578125,
+      "osd_frac": 0.0,
+      "seconds": 0.86
+     },
+     {
+      "ebno": 2.5,
+      "ber": 0.004128196022727273,
+      "bler": 0.1201171875,
+      "frames": 1024,
+      "frame_errors": 123,
+      "bit_errors": 4464,
+      "avg_iters": 24.888671875,
+      "osd_frac": 0.0,
+      "seconds": 1.02
+     },
+     {
+      "ebno": 2.75,
+      "ber": 0.000715313535748106,
+      "bler": 0.025634765625,
+      "frames": 4096,
+      "frame_errors": 105,
+      "bit_errors": 3094,
+      "avg_iters": 16.463134765625,
+      "osd_frac": 0.0,
+      "seconds": 2.29
+     },
+     {
+      "ebno": 3.0,
+      "ber": 7.776037439123377e-05,
+      "bler": 0.0027901785714285715,
+      "frames": 35840,
+      "frame_errors": 100,
+      "bit_errors": 2943,
+      "avg_iters": 11.3560546875,
+      "osd_frac": 0.0,
+      "seconds": 10.08
+     },
+     {
+      "ebno": 3.25,
+      "ber": 6.7167875299043065e-06,
+      "bler": 0.000293703007518797,
+      "frames": 340480,
+      "frame_errors": 100,
+      "bit_errors": 2415,
+      "avg_iters": 8.787649788533834,
+      "osd_frac": 0.0,
+      "seconds": 48.03
+     },
+     {
+      "ebno": 3.5,
+      "ber": 1.1396409560032257e-06,
+      "bler": 3.9982088024565e-05,
+      "frames": 500224,
+      "frame_errors": 20,
+      "bit_errors": 602,
+      "avg_iters": 7.428729928991812,
+      "osd_frac": 0.0,
+      "seconds": 42.88
+     },
+     {
+      "ebno": 3.75,
+      "ber": 4.070146271440092e-07,
+      "bler": 1.1994626407369498e-05,
+      "frames": 500224,
+      "frame_errors": 6,
+      "bit_errors": 215,
+      "avg_iters": 6.614700614124872,
+      "osd_frac": 0.0,
+      "seconds": 33.62
+     },
+     {
+      "ebno": 4.0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "frames": 500224,
+      "frame_errors": 0,
+      "bit_errors": 0,
+      "avg_iters": 6.029762666325486,
+      "osd_frac": 0.0,
+      "seconds": 27.01
+     }
+    ],
+    "SGT-EEC (5x10 BP it) + OSD-2": [
+     {
+      "ebno": 2.0,
+      "ber": 0.04795883641098485,
+      "bler": 0.615234375,
+      "frames": 512,
+      "frame_errors": 315,
+      "bit_errors": 25930,
+      "avg_iters": 45.076171875,
+      "osd_frac": 0.720703125,
+      "seconds": 12.76
+     },
+     {
+      "ebno": 2.25,
+      "ber": 0.02308978456439394,
+      "bler": 0.328125,
+      "frames": 512,
+      "frame_errors": 168,
+      "bit_errors": 12484,
+      "avg_iters": 37.017578125,
+      "osd_frac": 0.41015625,
+      "seconds": 7.54
+     },
+     {
+      "ebno": 2.5,
+      "ber": 0.005149147727272727,
+      "bler": 0.08463541666666667,
+      "frames": 1536,
+      "frame_errors": 130,
+      "bit_errors": 8352,
+      "avg_iters": 24.765625,
+      "osd_frac": 0.11848958333333333,
+      "seconds": 7.36
+     },
+     {
+      "ebno": 2.75,
+      "ber": 0.0009576046105587121,
+      "bler": 0.016438802083333332,
+      "frames": 6144,
+      "frame_errors": 101,
+      "bit_errors": 6213,
+      "avg_iters": 16.391927083333332,
+      "osd_frac": 0.025390625,
+      "seconds": 12.69
+     },
+     {
+      "ebno": 3.0,
+      "ber": 8.515099670395819e-05,
+      "bler": 0.0015140503875968993,
+      "frames": 66048,
+      "frame_errors": 100,
+      "bit_errors": 5939,
+      "avg_iters": 11.3707152374031,
+      "osd_frac": 0.0025738856589147285,
+      "seconds": 91.51
+     },
+     {
+      "ebno": 3.25,
+      "ber": 9.401091341382092e-06,
+      "bler": 0.00019791133572159673,
+      "frames": 500224,
+      "frame_errors": 99,
+      "bit_errors": 4966,
+      "avg_iters": 8.787687116171956,
+      "osd_frac": 0.00030786207778915045,
+      "seconds": 166.52
+     },
+     {
+      "ebno": 3.5,
+      "ber": 1.387635914867715e-06,
+      "bler": 1.99910440122825e-05,
+      "frames": 500224,
+      "frame_errors": 10,
+      "bit_errors": 733,
+      "avg_iters": 7.429115756141249,
+      "osd_frac": 2.3989252814738996e-05,
+      "seconds": 53.47
+     },
+     {
+      "ebno": 3.75,
+      "ber": 3.407564320275426e-08,
+      "bler": 1.9991044012282498e-06,
+      "frames": 500224,
+      "frame_errors": 1,
+      "bit_errors": 18,
+      "avg_iters": 6.613531138050154,
+      "osd_frac": 5.997313203684749e-06,
+      "seconds": 35.11
+     },
+     {
+      "ebno": 4.0,
+      "ber": 0.0,
+      "bler": 0.0,
+      "frames": 500224,
+      "frame_errors": 0,
+      "bit_errors": 0,
+      "avg_iters": 6.028119402507676,
+      "osd_frac": 0.0,
+      "seconds": 27.37
+     }
+    ],
+    "SGT-EEC (5x40 BP it)": [
+     {
+      "ebno": 2.0,
+      "ber": 0.030029296875,
+      "bler": 0.55078125,
+      "frames": 512,
+      "frame_errors": 282,
+      "bit_errors": 16236,
+      "avg_iters": 125.01953125,
+      "osd_frac": 0.0,
+      "seconds": 1.09
+     },
+     {
+      "ebno": 2.25,
+      "ber": 0.011833422111742424,
+      "bler": 0.236328125,
+      "frames": 512,
+      "frame_errors": 121,
+      "bit_errors": 6398,
+      "avg_iters": 66.8671875,
+      "osd_frac": 0.0,
+      "seconds": 0.54
+     },
+     {
+      "ebno": 2.5,
+      "ber": 0.0022388805042613635,
+      "bler": 0.04931640625,
+      "frames": 2048,
+      "frame_errors": 101,
+      "bit_errors": 4842,
+      "avg_iters": 26.44384765625,
+      "osd_frac": 0.0,
+      "seconds": 1.02
+     },
+     {
+      "ebno": 2.75,
+      "ber": 0.00028205640388257575,
+      "bler": 0.005916819852941176,
+      "frames": 17408,
+      "frame_errors": 103,
+      "bit_errors": 5185,
+      "avg_iters": 13.412224264705882,
+      "osd_frac": 0.0,
+      "seconds": 6.51
+     },
+     {
+      "ebno": 3.0,
+      "ber": 1.763318437644418e-05,
+      "bler": 0.0004255174291938998,
+      "frames": 235008,
+      "frame_errors": 100,
+      "bit_errors": 4376,
+      "avg_iters": 9.885540066721132,
+      "osd_frac": 0.0,
+      "seconds": 40.36
+     },
+     {
+      "ebno": 3.25,
+      "ber": 9.295078229195745e-07,
+      "bler": 2.7987461617195496e-05,
+      "frames": 500224,
+      "frame_errors": 14,
+      "bit_errors": 491,
+      "avg_iters": 8.343104289278402,
+      "osd_frac": 0.0,
+      "seconds": 43.16
+     },
+     {
+      "ebno": 3.5,
+      "ber": 2.972153323795788e-07,
+      "bler": 5.997313203684749e-06,
+      "frames": 500224,
+      "frame_errors": 3,
+      "bit_errors": 157,
+      "avg_iters": 7.346410807958034,
+      "osd_frac": 0.0,
+      "seconds": 33.69
+     },
+     {
+      "ebno": 3.75,
+      "ber": 0.0,
+      "bler": 0.0,
+      "frames": 500224,
+      "frame_errors": 0,
+      "bit_errors": 0,
+      "avg_iters": 6.600786847492324,
+      "osd_frac": 0.0,
+      "seconds": 28.98
+     }
+    ],
+    "SGT-EEC (5x40 BP it) + OSD-2": [
+     {
+      "ebno": 2.0,
+      "ber": 0.042963201349431816,
+      "bler": 0.53125,
+      "frames": 512,
+      "frame_errors": 272,
+      "bit_errors": 23229,
+      "avg_iters": 125.01953125,
+      "osd_frac": 0.55078125,
+      "seconds": 9.97
+     },
+     {
+      "ebno": 2.25,
+      "ber": 0.016880844578598484,
+      "bler": 0.2265625,
+      "frames": 512,
+      "frame_errors": 116,
+      "bit_errors": 9127,
+      "avg_iters": 66.8671875,
+      "osd_frac": 0.236328125,
+      "seconds": 4.38
+     },
+     {
+      "ebno": 2.5,
+      "ber": 0.0030669241240530304,
+      "bler": 0.046875,
+      "frames": 2560,
+      "frame_errors": 120,
+      "bit_errors": 8291,
+      "avg_iters": 26.850390625,
+      "osd_frac": 0.05,
+      "seconds": 5.84
+     },
+     {
+      "ebno": 2.75,
+      "ber": 0.00037962017637310606,
+      "bler": 0.005533854166666667,
+      "frames": 18432,
+      "frame_errors": 102,
+      "bit_errors": 7389,
+      "avg_iters": 13.412706163194445,
+      "osd_frac": 0.005913628472222222,
+      "seconds": 30.25
+     },
+     {
+      "ebno": 3.0,
+      "ber": 2.2077865377144224e-05,
+      "bler": 0.00038523175542406313,
+      "frames": 259584,
+      "frame_errors": 100,
+      "bit_errors": 6052,
+      "avg_iters": 9.886048446745562,
+      "osd_frac": 0.00041990261341222877,
+      "seconds": 109.64
+     },
+     {
+      "ebno": 3.25,
+      "ber": 1.2475471594786143e-06,
+      "bler": 2.5988357215967248e-05,
+      "frames": 500224,
+      "frame_errors": 13,
+      "bit_errors": 659,
+      "avg_iters": 8.343546091351074,
+      "osd_frac": 3.1985670419651997e-05,
+      "seconds": 52.7
+     },
+     {
+      "ebno": 3.5,
+      "ber": 3.748320752302968e-07,
+      "bler": 3.9982088024564996e-06,
+      "frames": 500224,
+      "frame_errors": 2,
+      "bit_errors": 198,
+      "avg_iters": 7.3461069440890485,
+      "osd_frac": 3.9982088024564996e-06,
+      "seconds": 35.31
+     },
+     {
+      "ebno": 3.75,
+      "ber": 0.0,
+      "bler": 0.0,
+      "frames": 500224,
+      "frame_errors": 0,
+      "bit_errors": 0,
+      "avg_iters": 6.601710433725691,
+      "osd_frac": 0.0,
+      "seconds": 29.39
      }
     ]
    },
@@ -2919,7 +4783,11 @@
     "NBP per-edge (50 it)": 5856,
     "GNN only (10 it)": 22657536,
     "SGT (5x10 BP it)": 768072576,
-    "SGT (5x40 BP it)": 768072576
+    "SGT (5x40 BP it)": 768072576,
+    "SGT-EEC50 (5x10 BP it)": 46054272,
+    "SGT-EEC50 (5x40 BP it)": 46054272,
+    "SGT-EEC (5x10 BP it)": 90585984,
+    "SGT-EEC (5x40 BP it)": 90585984
    },
    "prof_ebno": 3.25,
    "idle_gpu_w": 31.46375236196844,
@@ -4675,6 +6543,738 @@
       "dynamic_energy_per_cw_uj": 2772.0239460015364
      }
     },
+    "SGT-EEC50 (5x10 BP it) [fixed]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 36.01442853334523,
+       "median_ms": 35.86277149997841,
+       "p95_ms": 37.631258000033085,
+       "reps": 30,
+       "throughput_cw_s": 27.884069138398914,
+       "info_mbps": 0.029445577010149254
+      },
+      "64": {
+       "mean_ms": 93.45645026666034,
+       "median_ms": 93.73099600003343,
+       "p95_ms": 94.67331499990905,
+       "reps": 30,
+       "throughput_cw_s": 682.8050776285058,
+       "info_mbps": 0.7210421619757021
+      },
+      "512": {
+       "mean_ms": 799.2730868571373,
+       "median_ms": 799.2846889999328,
+       "p95_ms": 802.368437000041,
+       "reps": 7,
+       "throughput_cw_s": 640.5727609277939,
+       "info_mbps": 0.6764448355397503
+      }
+     },
+     "cpu": {
+      "1": {
+       "mean_ms": 55.71974255001351,
+       "median_ms": 55.79235650003511,
+       "p95_ms": 58.52117500000986,
+       "reps": 20,
+       "throughput_cw_s": 17.923602133553377
+      },
+      "64": {
+       "mean_ms": 2409.028797199994,
+       "median_ms": 2392.366810999988,
+       "p95_ms": 2462.6235910000105,
+       "reps": 5,
+       "throughput_cw_s": 26.75175048647685
+      }
+     },
+     "gpu_energy": {
+      "calls": 7,
+      "seconds": 5.656962288999921,
+      "energy_j": 369.85199999999895,
+      "avg_w": 65.37996562557677,
+      "peak_w": 73.212,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 103195.31249999971,
+      "energy_per_info_bit_nj": 97722.8338068179,
+      "idle_w": 30.114293911069602,
+      "dynamic_energy_per_cw_uj": 55663.10685971492
+     }
+    },
+    "SGT-EEC50 (5x10 BP it) [fixed, CUDA graph]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 7.2024235333249935,
+       "median_ms": 7.198124999945321,
+       "p95_ms": 7.2291800000812145,
+       "reps": 30,
+       "throughput_cw_s": 138.9250672928848,
+       "info_mbps": 0.14670487106128632
+      },
+      "64": {
+       "mean_ms": 95.53690873332243,
+       "median_ms": 95.67007949993922,
+       "p95_ms": 96.46152400000574,
+       "reps": 30,
+       "throughput_cw_s": 668.96568221249,
+       "info_mbps": 0.7064277604163894
+      },
+      "512": {
+       "mean_ms": 802.8343987142697,
+       "median_ms": 804.302688000007,
+       "p95_ms": 805.3244870000071,
+       "reps": 7,
+       "throughput_cw_s": 636.5762636864338,
+       "info_mbps": 0.6722245344528741
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 8,
+      "seconds": 6.363231019000068,
+      "energy_j": 426.1860000000015,
+      "avg_w": 66.97635190792953,
+      "peak_w": 77.884,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 104049.31640625036,
+      "energy_per_info_bit_nj": 98531.54962713104,
+      "idle_w": 30.114293911069602,
+      "dynamic_energy_per_cw_uj": 57266.06222407192
+     }
+    },
+    "SGT-EEC50 (5x10 BP it) [early-stop]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 5.340716300001229,
+       "median_ms": 5.315593499972238,
+       "p95_ms": 5.563956000059989,
+       "reps": 30,
+       "throughput_cw_s": 188.12574738930334,
+       "info_mbps": 0.19866078924310435
+      },
+      "64": {
+       "mean_ms": 18.680045333337603,
+       "median_ms": 18.57343949995993,
+       "p95_ms": 19.89325700003519,
+       "reps": 30,
+       "throughput_cw_s": 3445.7807343727623,
+       "info_mbps": 3.638744455497637
+      },
+      "512": {
+       "mean_ms": 80.43298219999618,
+       "median_ms": 79.92563649997919,
+       "p95_ms": 84.45880199997191,
+       "reps": 30,
+       "throughput_cw_s": 6405.954615076895,
+       "info_mbps": 6.7646880735212
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 80,
+      "seconds": 5.018656069000031,
+      "energy_j": 333.619999999999,
+      "avg_w": 66.47596396588159,
+      "peak_w": 79.731,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 8145.0195312499745,
+      "energy_per_info_bit_nj": 7713.086677320053,
+      "idle_w": 30.114293911069602,
+      "dynamic_energy_per_cw_uj": 4455.242092274386
+     }
+    },
+    "SGT-EEC50 (5x10 BP it) + OSD-2 [early-stop]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 6.9818461000068055,
+       "median_ms": 6.728194499999063,
+       "p95_ms": 7.854547000079037,
+       "reps": 30,
+       "throughput_cw_s": 148.62828356108602,
+       "info_mbps": 0.15695146744050686
+      },
+      "64": {
+       "mean_ms": 20.078797066654868,
+       "median_ms": 19.030009000005066,
+       "p95_ms": 25.93385699992723,
+       "reps": 30,
+       "throughput_cw_s": 3363.1092870204616,
+       "info_mbps": 3.551443407093607
+      },
+      "512": {
+       "mean_ms": 63.908926533342004,
+       "median_ms": 63.74101750009231,
+       "p95_ms": 65.83296500002689,
+       "reps": 30,
+       "throughput_cw_s": 8032.504344620142,
+       "info_mbps": 8.48232458791887
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 79,
+      "seconds": 5.0400901870000325,
+      "energy_j": 339.90799999999945,
+      "avg_w": 67.44085668878077,
+      "peak_w": 78.566,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 8403.579905063278,
+      "energy_per_info_bit_nj": 7957.935516158406,
+      "idle_w": 30.114293911069602,
+      "dynamic_energy_per_cw_uj": 4651.1383200747305
+     }
+    },
+    "SGT-EEC50 (5x40 BP it) [fixed]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 108.75280089998871,
+       "median_ms": 107.37610650005536,
+       "p95_ms": 112.30655200006368,
+       "reps": 30,
+       "throughput_cw_s": 9.313058860068505,
+       "info_mbps": 0.009834590156232342
+      },
+      "64": {
+       "mean_ms": 141.82921100000385,
+       "median_ms": 141.88562549998096,
+       "p95_ms": 142.80238799995004,
+       "reps": 30,
+       "throughput_cw_s": 451.0675396078695,
+       "info_mbps": 0.4763273218259102
+      },
+      "512": {
+       "mean_ms": 1254.394715400008,
+       "median_ms": 1255.708162000019,
+       "p95_ms": 1257.9873469999256,
+       "reps": 5,
+       "throughput_cw_s": 407.73805211595993,
+       "info_mbps": 0.4305713830344537
+      }
+     },
+     "cpu": {
+      "1": {
+       "mean_ms": 139.46775339997544,
+       "median_ms": 139.4823169999313,
+       "p95_ms": 142.7560509999921,
+       "reps": 20,
+       "throughput_cw_s": 7.169367569370765
+      },
+      "64": {
+       "mean_ms": 3618.770723399984,
+       "median_ms": 3597.735187000012,
+       "p95_ms": 3706.070027999999,
+       "reps": 5,
+       "throughput_cw_s": 17.788969080119177
+      }
+     },
+     "gpu_energy": {
+      "calls": 4,
+      "seconds": 5.047880846999988,
+      "energy_j": 338.8610000000008,
+      "avg_w": 67.1293578970648,
+      "peak_w": 78.176,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 165459.47265625038,
+      "energy_per_info_bit_nj": 156685.10668205528,
+      "idle_w": 30.114293911069602,
+      "dynamic_energy_per_cw_uj": 91234.19557880088
+     }
+    },
+    "SGT-EEC50 (5x40 BP it) [fixed, CUDA graph]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 20.7815827999904,
+       "median_ms": 20.783576999974684,
+       "p95_ms": 20.803810999950656,
+       "reps": 30,
+       "throughput_cw_s": 48.11491303932995,
+       "info_mbps": 0.05080934816953242
+      },
+      "64": {
+       "mean_ms": 139.67988516666688,
+       "median_ms": 139.80140350003012,
+       "p95_ms": 140.24118999998336,
+       "reps": 30,
+       "throughput_cw_s": 457.7922567135473,
+       "info_mbps": 0.48342862308950596
+      },
+      "512": {
+       "mean_ms": 1262.702360199978,
+       "median_ms": 1263.409061999937,
+       "p95_ms": 1263.8963489999924,
+       "reps": 5,
+       "throughput_cw_s": 405.25275257209256,
+       "info_mbps": 0.4279469067161297
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 4,
+      "seconds": 5.048548879000009,
+      "energy_j": 332.4150000000009,
+      "avg_w": 65.84367270023222,
+      "peak_w": 78.03,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 162312.01171875044,
+      "energy_per_info_bit_nj": 153704.556551847,
+      "idle_w": 30.114293911069602,
+      "dynamic_energy_per_cw_uj": 88076.91173505549
+     }
+    },
+    "SGT-EEC50 (5x40 BP it) [early-stop]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 6.245012600000639,
+       "median_ms": 6.219133000001875,
+       "p95_ms": 6.636107999952401,
+       "reps": 30,
+       "throughput_cw_s": 160.79411712206485,
+       "info_mbps": 0.16979858768090048
+      },
+      "64": {
+       "mean_ms": 13.408142366661954,
+       "median_ms": 13.234060000002046,
+       "p95_ms": 14.422740999975758,
+       "reps": 30,
+       "throughput_cw_s": 4836.006486292952,
+       "info_mbps": 5.106822849525358
+      },
+      "512": {
+       "mean_ms": 38.73035690000582,
+       "median_ms": 38.45713800001249,
+       "p95_ms": 42.30633800000305,
+       "reps": 30,
+       "throughput_cw_s": 13313.523226815103,
+       "info_mbps": 14.059080527516748
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 130,
+      "seconds": 5.003532163999921,
+      "energy_j": 334.1389999999992,
+      "avg_w": 66.7806239768192,
+      "peak_w": 75.014,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 5020.117187499988,
+      "energy_per_info_bit_nj": 4753.898851799231,
+      "idle_w": 30.114293911069602,
+      "dynamic_energy_per_cw_uj": 2756.3275513794392
+     }
+    },
+    "SGT-EEC50 (5x40 BP it) + OSD-2 [early-stop]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 6.427140166670142,
+       "median_ms": 6.328721999977915,
+       "p95_ms": 6.950700000061261,
+       "reps": 30,
+       "throughput_cw_s": 158.00978459845282,
+       "info_mbps": 0.1668583325359662
+      },
+      "64": {
+       "mean_ms": 10.296545266677034,
+       "median_ms": 10.223772500069117,
+       "p95_ms": 10.72666200002459,
+       "reps": 30,
+       "throughput_cw_s": 6259.9202006468095,
+       "info_mbps": 6.610475731883031
+      },
+      "512": {
+       "mean_ms": 39.60809363333434,
+       "median_ms": 39.551898500008065,
+       "p95_ms": 40.049075000069934,
+       "reps": 30,
+       "throughput_cw_s": 12945.01703881283,
+       "info_mbps": 13.669937992986348
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 129,
+      "seconds": 5.01408900399997,
+      "energy_j": 333.81600000000253,
+      "avg_w": 66.57560321200961,
+      "peak_w": 72.874,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 5054.142441860503,
+      "energy_per_info_bit_nj": 4786.119736610325,
+      "idle_w": 30.114293911069602,
+      "dynamic_energy_per_cw_uj": 2767.9907042951368
+     }
+    },
+    "SGT-EEC (5x10 BP it) [fixed]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 35.05984776664567,
+       "median_ms": 34.72004699995068,
+       "p95_ms": 37.553680999963035,
+       "reps": 30,
+       "throughput_cw_s": 28.80180432939565,
+       "info_mbps": 0.030414705371841808
+      },
+      "64": {
+       "mean_ms": 131.55753476666328,
+       "median_ms": 131.54232500005492,
+       "p95_ms": 132.7788529999907,
+       "reps": 30,
+       "throughput_cw_s": 486.53541740252257,
+       "info_mbps": 0.5137814007770638
+      },
+      "512": {
+       "mean_ms": 1110.0681974000054,
+       "median_ms": 1111.8549319999147,
+       "p95_ms": 1112.4856700000691,
+       "reps": 5,
+       "throughput_cw_s": 460.491728969584,
+       "info_mbps": 0.48627926579188074
+      }
+     },
+     "cpu": {
+      "1": {
+       "mean_ms": 61.93638759996247,
+       "median_ms": 61.60829600003126,
+       "p95_ms": 65.27077099985945,
+       "reps": 20,
+       "throughput_cw_s": 16.231580240419124
+      },
+      "64": {
+       "mean_ms": 3031.395777599937,
+       "median_ms": 3023.2231719999163,
+       "p95_ms": 3062.983454999994,
+       "reps": 5,
+       "throughput_cw_s": 21.169459334906744
+      }
+     },
+     "gpu_energy": {
+      "calls": 5,
+      "seconds": 5.598786107999786,
+      "energy_j": 372.7340000000004,
+      "avg_w": 66.5740738813762,
+      "peak_w": 75.303,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 145599.21875000015,
+      "energy_per_info_bit_nj": 137878.04805871224,
+      "idle_w": 31.60131572835618,
+      "dynamic_energy_per_cw_uj": 76486.3251974862
+     }
+    },
+    "SGT-EEC (5x10 BP it) [fixed, CUDA graph]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 7.672447600013281,
+       "median_ms": 7.665468500022143,
+       "p95_ms": 7.735590000038428,
+       "reps": 30,
+       "throughput_cw_s": 130.45517048267973,
+       "info_mbps": 0.1377606600297098
+      },
+      "64": {
+       "mean_ms": 133.5606618999691,
+       "median_ms": 133.47953250001865,
+       "p95_ms": 134.7254529998736,
+       "reps": 30,
+       "throughput_cw_s": 479.474259471137,
+       "info_mbps": 0.5063248180015206
+      },
+      "512": {
+       "mean_ms": 1148.010733000001,
+       "median_ms": 1146.9029699999282,
+       "p95_ms": 1153.4277900000234,
+       "reps": 5,
+       "throughput_cw_s": 446.4196304243872,
+       "info_mbps": 0.47141912972815286
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 8,
+      "seconds": 9.342941729999893,
+      "energy_j": 607.3760000000038,
+      "avg_w": 65.00907503786934,
+      "peak_w": 75.595,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 148285.15625000093,
+      "energy_per_info_bit_nj": 140421.54947916756,
+      "idle_w": 31.60131572835618,
+      "dynamic_energy_per_cw_uj": 76202.81947232493
+     }
+    },
+    "SGT-EEC (5x10 BP it) [early-stop]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 6.232416899994557,
+       "median_ms": 5.547418999981346,
+       "p95_ms": 8.467154000072696,
+       "reps": 30,
+       "throughput_cw_s": 180.2640110659322,
+       "info_mbps": 0.19035879568562442
+      },
+      "64": {
+       "mean_ms": 19.794440599988167,
+       "median_ms": 19.8031100001117,
+       "p95_ms": 20.18620299986651,
+       "reps": 30,
+       "throughput_cw_s": 3231.815608742213,
+       "info_mbps": 3.412797282831777
+      },
+      "512": {
+       "mean_ms": 84.49982000002667,
+       "median_ms": 84.45819899986873,
+       "p95_ms": 85.44028899996192,
+       "reps": 30,
+       "throughput_cw_s": 6062.170470871582,
+       "info_mbps": 6.401652017240391
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 77,
+      "seconds": 5.020567647000007,
+      "energy_j": 324.2899999999936,
+      "avg_w": 64.59229768446005,
+      "peak_w": 75.739,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 8225.700081168668,
+      "energy_per_info_bit_nj": 7789.4887132279055,
+      "idle_w": 31.60131572835618,
+      "dynamic_energy_per_cw_uj": 4201.33564964428
+     }
+    },
+    "SGT-EEC (5x10 BP it) + OSD-2 [early-stop]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 6.912342233332917,
+       "median_ms": 6.790106499920512,
+       "p95_ms": 7.396681999807697,
+       "reps": 30,
+       "throughput_cw_s": 147.27309505553507,
+       "info_mbps": 0.15552038837864504
+      },
+      "64": {
+       "mean_ms": 19.347060833342766,
+       "median_ms": 19.032749500070167,
+       "p95_ms": 20.795469999939087,
+       "reps": 30,
+       "throughput_cw_s": 3362.625037426361,
+       "info_mbps": 3.550932039522237
+      },
+      "512": {
+       "mean_ms": 80.06158149996736,
+       "median_ms": 80.00794700001279,
+       "p95_ms": 81.39653899979749,
+       "reps": 30,
+       "throughput_cw_s": 6399.364303147513,
+       "info_mbps": 6.757728704123774
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 69,
+      "seconds": 5.067516388000058,
+      "energy_j": 327.474000000002,
+      "avg_w": 64.62218864757192,
+      "peak_w": 75.497,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 9269.531250000056,
+      "energy_per_info_bit_nj": 8777.965198863689,
+      "idle_w": 31.60131572835618,
+      "dynamic_energy_per_cw_uj": 4736.577634289884
+     }
+    },
+    "SGT-EEC (5x40 BP it) [fixed]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 106.39692890001697,
+       "median_ms": 104.33483799999976,
+       "p95_ms": 116.89251400002831,
+       "reps": 30,
+       "throughput_cw_s": 9.584526311336221,
+       "info_mbps": 0.010121259784771049
+      },
+      "64": {
+       "mean_ms": 189.3214384444693,
+       "median_ms": 189.17170999998234,
+       "p95_ms": 191.82688899991263,
+       "reps": 27,
+       "throughput_cw_s": 338.31697139073265,
+       "info_mbps": 0.3572627217886136
+      },
+      "512": {
+       "mean_ms": 1659.346595399984,
+       "median_ms": 1658.8431550001133,
+       "p95_ms": 1663.7876239999514,
+       "reps": 5,
+       "throughput_cw_s": 308.6488306364112,
+       "info_mbps": 0.3259331651520503
+      }
+     },
+     "cpu": {
+      "1": {
+       "mean_ms": 138.84536975004949,
+       "median_ms": 138.06459150009687,
+       "p95_ms": 153.57645200015213,
+       "reps": 20,
+       "throughput_cw_s": 7.242986700172857
+      },
+      "64": {
+       "mean_ms": 4195.046121200085,
+       "median_ms": 4202.777724000043,
+       "p95_ms": 4217.5698370001555,
+       "reps": 5,
+       "throughput_cw_s": 15.228023988641313
+      }
+     },
+     "gpu_energy": {
+      "calls": 4,
+      "seconds": 6.62840584200012,
+      "energy_j": 436.86699999999837,
+      "avg_w": 65.90830592053395,
+      "peak_w": 76.472,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 213313.9648437492,
+      "energy_per_info_bit_nj": 202001.86064748975,
+      "idle_w": 31.60131572835618,
+      "dynamic_energy_per_cw_uj": 111035.47568909764
+     }
+    },
+    "SGT-EEC (5x40 BP it) [fixed, CUDA graph]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 21.245323000024047,
+       "median_ms": 21.246937999990223,
+       "p95_ms": 21.26477399997384,
+       "reps": 30,
+       "throughput_cw_s": 47.06560540631597,
+       "info_mbps": 0.04970127930906967
+      },
+      "64": {
+       "mean_ms": 186.2539154074225,
+       "median_ms": 186.28719999992427,
+       "p95_ms": 187.71299900004124,
+       "reps": 27,
+       "throughput_cw_s": 343.5555421952019,
+       "info_mbps": 0.3627946525581332
+      },
+      "512": {
+       "mean_ms": 1652.0296606000102,
+       "median_ms": 1651.9232860000557,
+       "p95_ms": 1652.8172050000194,
+       "reps": 5,
+       "throughput_cw_s": 309.9417535542766,
+       "info_mbps": 0.3272984917533161
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 4,
+      "seconds": 6.619214696999961,
+      "energy_j": 436.7900000000009,
+      "avg_w": 65.98819044168003,
+      "peak_w": 78.711,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 213276.36718750044,
+      "energy_per_info_bit_nj": 201966.2568063451,
+      "idle_w": 31.60131572835618,
+      "dynamic_energy_per_cw_uj": 111139.70043277813
+     }
+    },
+    "SGT-EEC (5x40 BP it) [early-stop]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 6.350388966696603,
+       "median_ms": 6.4091220001500915,
+       "p95_ms": 6.563843000094494,
+       "reps": 30,
+       "throughput_cw_s": 156.02761189076782,
+       "info_mbps": 0.1647651581566508
+      },
+      "64": {
+       "mean_ms": 13.6562401999754,
+       "median_ms": 13.659798500157194,
+       "p95_ms": 14.375879999988683,
+       "reps": 30,
+       "throughput_cw_s": 4685.281411674082,
+       "info_mbps": 4.9476571707278305
+      },
+      "512": {
+       "mean_ms": 39.09552513333286,
+       "median_ms": 39.16271849993791,
+       "p95_ms": 39.64894700015975,
+       "reps": 30,
+       "throughput_cw_s": 13073.658305942468,
+       "info_mbps": 13.805783171075248
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 127,
+      "seconds": 5.0147795679999945,
+      "energy_j": 324.04299999999785,
+      "avg_w": 64.61759596927476,
+      "peak_w": 70.422,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 4983.4368848424865,
+      "energy_per_info_bit_nj": 4719.1637167069,
+      "idle_w": 31.60131572835618,
+      "dynamic_energy_per_cw_uj": 2546.28087419292
+     }
+    },
+    "SGT-EEC (5x40 BP it) + OSD-2 [early-stop]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 6.4254092333385415,
+       "median_ms": 6.444583499956025,
+       "p95_ms": 6.8418730002122174,
+       "reps": 30,
+       "throughput_cw_s": 155.16906562027222,
+       "info_mbps": 0.16385853329500746
+      },
+      "64": {
+       "mean_ms": 10.044048499995975,
+       "median_ms": 9.92444350004007,
+       "p95_ms": 10.679789000050732,
+       "reps": 30,
+       "throughput_cw_s": 6448.724303759863,
+       "info_mbps": 6.8098528647704155
+      },
+      "512": {
+       "mean_ms": 40.088721966678044,
+       "median_ms": 40.08958949998487,
+       "p95_ms": 40.673088999938045,
+       "reps": 30,
+       "throughput_cw_s": 12771.395426740233,
+       "info_mbps": 13.486593570637686
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 129,
+      "seconds": 5.027359861999912,
+      "energy_j": 330.9689999999973,
+      "avg_w": 65.83356057354844,
+      "peak_w": 71.007,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 5011.037427325541,
+      "energy_per_info_bit_nj": 4745.300594058277,
+      "idle_w": 31.60131572835618,
+      "dynamic_energy_per_cw_uj": 2605.6476156866665
+     }
+    },
     "BP (50 it) [SGT session] [fixed]": {
      "gpu": {
       "1": {
@@ -4815,16 +7415,312 @@
       "idle_w": 31.318939827207913,
       "dynamic_energy_per_cw_uj": 2402.901545042563
      }
+    },
+    "BP (50 it) [SGT-EEC50 session] [fixed]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 22.659613600001194,
+       "median_ms": 22.465148499975385,
+       "p95_ms": 24.34375099994668,
+       "reps": 30,
+       "throughput_cw_s": 44.5133937129815,
+       "info_mbps": 0.04700614376090846
+      },
+      "64": {
+       "mean_ms": 22.717058466681312,
+       "median_ms": 22.48589449999372,
+       "p95_ms": 24.788585000010244,
+       "reps": 30,
+       "throughput_cw_s": 2846.2287768902356,
+       "info_mbps": 3.0056175883960887
+      },
+      "512": {
+       "mean_ms": 145.45314269998926,
+       "median_ms": 145.47026449997702,
+       "p95_ms": 145.89077200002976,
+       "reps": 30,
+       "throughput_cw_s": 3519.6196402054447,
+       "info_mbps": 3.71671834005695
+      }
+     },
+     "cpu": {
+      "1": {
+       "mean_ms": 24.683009049994098,
+       "median_ms": 24.514907999957813,
+       "p95_ms": 26.987428999973417,
+       "reps": 20,
+       "throughput_cw_s": 40.791505315937584
+      },
+      "64": {
+       "mean_ms": 363.33577824998997,
+       "median_ms": 362.1959524999738,
+       "p95_ms": 375.5169889999479,
+       "reps": 12,
+       "throughput_cw_s": 176.699931510153
+      }
+     },
+     "gpu_energy": {
+      "calls": 36,
+      "seconds": 5.233253116000014,
+      "energy_j": 357.58799999999974,
+      "avg_w": 68.32996456959425,
+      "peak_w": 70.476,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 19400.390624999985,
+      "energy_per_info_bit_nj": 18371.582031249985,
+      "idle_w": 30.114293911069602,
+      "dynamic_energy_per_cw_uj": 10850.275474921575
+     }
+    },
+    "BP (50 it) [SGT-EEC50 session] [fixed, CUDA graph]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 3.5209744999974646,
+       "median_ms": 3.514349999989008,
+       "p95_ms": 3.5727249999126798,
+       "reps": 30,
+       "throughput_cw_s": 284.54764038958206,
+       "info_mbps": 0.30048230825139866
+      },
+      "64": {
+       "mean_ms": 13.579917033333308,
+       "median_ms": 13.586827000040103,
+       "p95_ms": 13.709952999988673,
+       "reps": 30,
+       "throughput_cw_s": 4710.444903715275,
+       "info_mbps": 4.974229818323331
+      },
+      "512": {
+       "mean_ms": 145.1654394000002,
+       "median_ms": 145.11596750003264,
+       "p95_ms": 145.5295839999735,
+       "reps": 30,
+       "throughput_cw_s": 3528.212703401401,
+       "info_mbps": 3.7257926147918794
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 36,
+      "seconds": 5.225098848000016,
+      "energy_j": 350.21199999999953,
+      "avg_w": 67.02495209904944,
+      "peak_w": 70.237,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 19000.21701388886,
+      "energy_per_info_bit_nj": 17992.629748000818,
+      "idle_w": 30.114293911069602,
+      "dynamic_energy_per_cw_uj": 10463.424347707023
+     }
+    },
+    "BP (50 it) [SGT-EEC50 session] [early-stop]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 5.010416999997839,
+       "median_ms": 5.014048500015633,
+       "p95_ms": 5.277008999996724,
+       "reps": 30,
+       "throughput_cw_s": 199.43963445843855,
+       "info_mbps": 0.2106082539881111
+      },
+      "64": {
+       "mean_ms": 9.337891833331469,
+       "median_ms": 9.27732750000132,
+       "p95_ms": 9.713576999956786,
+       "reps": 30,
+       "throughput_cw_s": 6898.538399123119,
+       "info_mbps": 7.284856549474014
+      },
+      "512": {
+       "mean_ms": 34.56057873333975,
+       "median_ms": 34.56061350004802,
+       "p95_ms": 34.96641799995359,
+       "reps": 30,
+       "throughput_cw_s": 14814.551830779526,
+       "info_mbps": 15.64416673330318
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 143,
+      "seconds": 5.009380712999928,
+      "energy_j": 335.15000000000146,
+      "avg_w": 66.90447765933384,
+      "peak_w": 76.182,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 4577.551354895125,
+      "energy_per_info_bit_nj": 4334.802419408262,
+      "idle_w": 30.114293911069602,
+      "dynamic_energy_per_cw_uj": 2517.155224217087
+     }
+    },
+    "BP (50 it) [SGT-EEC session] [fixed]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 23.751742233321238,
+       "median_ms": 22.662309999986974,
+       "p95_ms": 34.670915000106106,
+       "reps": 30,
+       "throughput_cw_s": 44.12612836028519,
+       "info_mbps": 0.04659719154846117
+      },
+      "64": {
+       "mean_ms": 22.027480200032794,
+       "median_ms": 21.864866999976584,
+       "p95_ms": 23.416425000050367,
+       "reps": 30,
+       "throughput_cw_s": 2927.0701715253304,
+       "info_mbps": 3.0909861011307487
+      },
+      "512": {
+       "mean_ms": 149.53797216666467,
+       "median_ms": 149.52202350002608,
+       "p95_ms": 149.77174299997387,
+       "reps": 30,
+       "throughput_cw_s": 3424.2447233862554,
+       "info_mbps": 3.6160024278958858
+      }
+     },
+     "cpu": {
+      "1": {
+       "mean_ms": 24.7437549000324,
+       "median_ms": 24.425274999998692,
+       "p95_ms": 27.879163000079643,
+       "reps": 20,
+       "throughput_cw_s": 40.94119718201959
+      },
+      "64": {
+       "mean_ms": 362.33507225000494,
+       "median_ms": 359.13912149999305,
+       "p95_ms": 396.8882169999688,
+       "reps": 12,
+       "throughput_cw_s": 178.20392201410795
+      }
+     },
+     "gpu_energy": {
+      "calls": 35,
+      "seconds": 5.230232212999908,
+      "energy_j": 339.4409999999989,
+      "avg_w": 64.89979530092516,
+      "peak_w": 68.179,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 18942.020089285652,
+      "energy_per_info_bit_nj": 17937.519023944747,
+      "idle_w": 31.60131572835618,
+      "dynamic_energy_per_cw_uj": 9718.68194778849
+     }
+    },
+    "BP (50 it) [SGT-EEC session] [fixed, CUDA graph]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 3.5219023000233087,
+       "median_ms": 3.516158000024916,
+       "p95_ms": 3.56274000000667,
+       "reps": 30,
+       "throughput_cw_s": 284.4013266732934,
+       "info_mbps": 0.3003278009669978
+      },
+      "64": {
+       "mean_ms": 14.07670120001209,
+       "median_ms": 14.078663999953278,
+       "p95_ms": 14.558069000031537,
+       "reps": 30,
+       "throughput_cw_s": 4545.885888051053,
+       "info_mbps": 4.800455497781913
+      },
+      "512": {
+       "mean_ms": 149.11807563333545,
+       "median_ms": 149.15500900008283,
+       "p95_ms": 149.4495370000095,
+       "reps": 30,
+       "throughput_cw_s": 3432.6705045468216,
+       "info_mbps": 3.624900052801444
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 36,
+      "seconds": 5.369967600999871,
+      "energy_j": 352.1339999999982,
+      "avg_w": 65.57469730998599,
+      "peak_w": 68.276,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 19104.4921874999,
+      "energy_per_info_bit_nj": 18091.375177556725,
+      "idle_w": 31.60131572835618,
+      "dynamic_energy_per_cw_uj": 9897.784200833217
+     }
+    },
+    "BP (50 it) [SGT-EEC session] [early-stop]": {
+     "gpu": {
+      "1": {
+       "mean_ms": 4.840559833367782,
+       "median_ms": 4.786384999988513,
+       "p95_ms": 5.217772000150944,
+       "reps": 30,
+       "throughput_cw_s": 208.92594306609266,
+       "info_mbps": 0.22062579587779382
+      },
+      "64": {
+       "mean_ms": 8.993955099973997,
+       "median_ms": 8.932783499972174,
+       "p95_ms": 9.431232999986605,
+       "reps": 30,
+       "throughput_cw_s": 7164.620076172154,
+       "info_mbps": 7.565838800437794
+      },
+      "512": {
+       "mean_ms": 34.76892536665067,
+       "median_ms": 34.74092150008801,
+       "p95_ms": 35.317734999807726,
+       "reps": 30,
+       "throughput_cw_s": 14737.663190618101,
+       "info_mbps": 15.562972329292714
+      }
+     },
+     "cpu": {},
+     "gpu_energy": {
+      "calls": 143,
+      "seconds": 5.023289324999951,
+      "energy_j": 324.27900000000227,
+      "avg_w": 64.55511100786643,
+      "peak_w": 70.812,
+      "method": "nvml_energy_counter",
+      "batch": 512,
+      "energy_per_cw_uj": 4429.072880244786,
+      "energy_per_info_bit_nj": 4194.197803262108,
+      "idle_w": 31.60131572835618,
+      "dynamic_energy_per_cw_uj": 2260.9326929332065
+     }
     }
    },
    "learned_runs": [
     "final_learned_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408",
-    "final_sgt_sgt_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408"
+    "final_sgt_sgt_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408",
+    "final_sgt_sgt_eec50_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408",
+    "final_sgt_sgt_eec_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408"
    ],
    "sgt_profile": {
-    "source": "kaggle_profile_a/results/profile_sgt/profile_5G_BG1_k1056_n1408.json",
-    "idle_gpu_w": 31.318939827207913,
-    "gpu": "Tesla T4"
+    "SGT": {
+     "source": "kaggle_profile_a/results/profile_sgt/profile_5G_BG1_k1056_n1408.json",
+     "idle_gpu_w": 31.318939827207913,
+     "gpu": "Tesla T4"
+    },
+    "SGT-EEC50": {
+     "source": "kaggle_profile_eec50_a/results/profile_sgt/profile_5G_BG1_k1056_n1408.json",
+     "idle_gpu_w": 30.114293911069602,
+     "gpu": "Tesla T4"
+    },
+    "SGT-EEC": {
+     "source": "kaggle_profile_eec_a/results/profile_sgt/profile_5G_BG1_k1056_n1408.json",
+     "idle_gpu_w": 31.60131572835618,
+     "gpu": "Tesla T4"
+    }
    }
   }
  }

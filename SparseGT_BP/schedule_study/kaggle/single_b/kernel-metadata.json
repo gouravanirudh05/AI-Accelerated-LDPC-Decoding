@@ -1,5 +1,5 @@
 {
-  "id": "gouravanirudh1105/sgt-single-stage-b",
+  "id": "gourasri/sgt-single-stage-b",
   "title": "SGT Single Stage B",
   "code_file": "sgt-single-stage-b.py",
   "language": "python",
@@ -8,7 +8,9 @@
   "enable_gpu": true,
   "enable_tpu": false,
   "enable_internet": true,
-  "dataset_sources": [],
+  "dataset_sources": [
+    "gourasri/sgt-final-ckpt"
+  ],
   "kernel_sources": [],
   "competition_sources": [],
   "model_sources": [],

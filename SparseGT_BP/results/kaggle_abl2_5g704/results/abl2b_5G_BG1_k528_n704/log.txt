@@ -1,0 +1,20 @@
+device: cuda | torch 2.11.0+cu130 | Tesla T4
+5G_BG1_k528_n704: {'name': '5G_BG1_k528_n704', 'n': 704, 'k': 528, 'rate': 0.75, 'H_shape': [240, 768], 'edges': 2928, 'rank': 240, 'bg': 'bg1', 'Z': 24, 'i_ls': 1, 'k_ldpc': 528, 'fillers': 0, 'punctured': 64, 'base_rows_kept': 10, 'base_cols_kept': 32}
+config ab_x_k100_s1: {'attn': 'eec_cross', 'k_frac': 1.0, 'seed': 1} -> kwargs {'d': 64, 'heads': 4, 'hidden': 128, 'gt_layers': 2, 'k_frac': 1.0, 'k_min': 8, 'stages': 4, 'bp_iters': 10, 'attn': 'eec_cross', 'select': 'llr', 'fix': 'residual', 'base': 'prior', 'struct_bias': True, 'warm': False, 'eec_gate': 'n', 'seed': 1, 'num_vn_types': 68, 'num_cn_types': 46, 'num_edge_types': 316}
+
+=== abl2b_5G_BG1_k528_n704: training SGT ab_x_k100_s1 (67009 parameters) on ['5G_BG1_k528_n704'] ===
+  hard pools (per band): [[1024, 1024, 1024, 1024]]
+  hard validation set: 3.88-4.17 dB: 1000, 4.17-4.46 dB: 1000, 4.46-4.75 dB: 497
+  step    500 |   11.0 min | lr 1.0e-03 | loss 0.0787 (bce 0.0631, syn 0.1560) | val BER 5.80e-06 BLER 2.45e-04 | hard-set FER 0.060 0.056 0.074
+  step   1000 |   18.9 min | lr 1.0e-03 | loss 0.0765 (bce 0.0607, syn 0.1579) | val BER 5.22e-06 BLER 1.84e-04 | hard-set FER 0.061 0.043 0.070
+  step   1500 |   26.9 min | lr 1.0e-03 | loss 0.0843 (bce 0.0682, syn 0.1613) | val BER 4.64e-06 BLER 1.84e-04 | hard-set FER 0.046 0.031 0.052
+  step   1697 |   30.0 min | lr 1.0e-03 | loss 0.0735 (bce 0.0601, syn 0.1340) | val BER 4.76e-06 BLER 1.84e-04 | hard-set FER 0.043 0.025 0.044
+GPU: Tesla T4 | NVML: True | energy counter: True
+
+--- abl2b_5G_BG1_k528_n704: evaluating on 5G_BG1_k528_n704 {'name': '5G_BG1_k528_n704', 'n': 704, 'k': 528, 'rate': 0.75, 'H_shape': [240, 768], 'edges': 2928, 'rank': 240, 'bg': 'bg1', 'Z': 24, 'i_ls': 1, 'k_ldpc': 528, 'fillers': 0, 'punctured': 64, 'base_rows_kept': 10, 'base_cols_kept': 32} ---
+  SGT ab_x_k100_s1                   3.25dB:7.8e-03 3.50dB:1.9e-03 3.75dB:3.6e-04
+  BP (50 it)                         3.25dB:3.9e-03 3.50dB:1.2e-03 3.75dB:1.6e-04
+
+ranking (mean BLER / BLER of BP(50); lower is better):
+   1.933  ab_x_k100_s1 hard-set FER 0.037421864520456066  {'attn': 'eec_cross', 'k_frac': 1.0, 'seed': 1}
+done

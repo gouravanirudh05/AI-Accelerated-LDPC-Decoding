@@ -4,11 +4,11 @@ tarball). ONE process on GPU 0, so every number in the report is from one sessio
 
   python kaggle/build_kernel.py                     # writes kaggle/latency_t4/{script,metadata}
   kaggle kernels push -p kaggle/latency_t4
-  kaggle kernels output gouravanirudh/ldpc-latency-t4 -p results/kaggle_latency_t4
+  kaggle kernels output gourasri/ldpc-latency-t4 -p results/kaggle_latency_t4
 
-The kernel reads the trained BP-SGT checkpoints of the final runs from the account's
-own "SGT LDPC Final A" output (ccsds_128_64, 5G_BG1_k1056_n1408); the other codes
-run with an untrained model (fixed-stage timing does not depend on the weights).
+latency_t4 reads the trained BP-SGT checkpoints from the private dataset
+<user>/sgt-final-ckpt (all 10 final models; see
+SparseGT_BP/schedule_study/kaggle/build_kernel.py).
 """
 
 import base64
@@ -26,9 +26,9 @@ SOURCES = [(os.path.join(ROOT, p), f"Latency_Analysis/{p}") for p in ("lat", "ru
           [(os.path.join(REPO, NV, d), f"{NV}/{d}") for d in ("common", "normal_ldpc", "5g_ldpc", "final")]
 CODES = "ccsds_128_64,mackay_204_102,wimax_576_288,5G_BG1_k1056_n1408"
 KERNELS = {
-    "latency_t4": dict(title="LDPC Latency T4", user="gouravanirudh", sources=["gouravanirudh/sgt-ldpc-final-a"],
+    "latency_t4": dict(title="LDPC Latency T4", user="gourasri", datasets=["gourasri/sgt-final-ckpt"],
                        args=["--codes", CODES]),
-    "latency_smoke": dict(title="LDPC Latency Smoke", user="gouravanirudh", sources=[],
+    "latency_smoke": dict(title="LDPC Latency Smoke", user="gouravanirudh",
                           args=["--codes", "5G_BG2_k64_n128", "--quick"]),
 }
 
@@ -77,7 +77,7 @@ def main():
             f.write(TEMPLATE.format(title=k["title"], bundle=b, args=k["args"]))
         meta = dict(id=f"{k['user']}/{slug}", title=k["title"], code_file=fname, language="python",
                     kernel_type="script", is_private=True, enable_gpu=True, enable_tpu=False,
-                    enable_internet=True, dataset_sources=[], kernel_sources=k["sources"],
+                    enable_internet=True, dataset_sources=k.get("datasets", []), kernel_sources=[],
                     competition_sources=[], model_sources=[], machine_shape="NvidiaTeslaT4")
         with open(os.path.join(d, "kernel-metadata.json"), "w") as f:
             json.dump(meta, f, indent=2)

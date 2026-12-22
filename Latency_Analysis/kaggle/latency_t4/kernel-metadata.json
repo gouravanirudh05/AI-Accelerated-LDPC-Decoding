@@ -1,5 +1,5 @@
 {
-  "id": "gouravanirudh/ldpc-latency-t4",
+  "id": "gourasri/ldpc-latency-t4",
   "title": "LDPC Latency T4",
   "code_file": "ldpc-latency-t4.py",
   "language": "python",
@@ -8,10 +8,10 @@
   "enable_gpu": true,
   "enable_tpu": false,
   "enable_internet": true,
-  "dataset_sources": [],
-  "kernel_sources": [
-    "gouravanirudh/sgt-ldpc-final-a"
+  "dataset_sources": [
+    "gourasri/sgt-final-ckpt"
   ],
+  "kernel_sources": [],
   "competition_sources": [],
   "model_sources": [],
   "machine_shape": "NvidiaTeslaT4"

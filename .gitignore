@@ -244,3 +244,6 @@ results/
 !Nvidia_GNN+BP(lLatest)/results/
 !Nvidia_GNN+BP(lLatest)/results/**
 !Nvidia_GNN+BP(lLatest)/final/*.json
+
+notes/
+Transformer Approaches/

@@ -69,9 +69,11 @@ def merge():
         if r["code"] not in out:
             continue
         mrec = out[r["code"]]["codes"][r["code"]]
+        name = r.get("name", "SGT")
         for n, v in r["profile"].items():
-            mrec["profile"][n if n.startswith("SGT") else n.replace("BP (50 it)", "BP (50 it) [SGT session]")] = v
-        mrec["sgt_profile"] = dict(source=os.path.relpath(p, RES), idle_gpu_w=r["idle_gpu_w"], gpu=r["gpu"])
+            mrec["profile"][n if n.startswith("SGT") else n.replace("BP (50 it)", f"BP (50 it) [{name} session]")] = v
+        mrec.setdefault("sgt_profile", {})[name] = dict(source=os.path.relpath(p, RES), idle_gpu_w=r["idle_gpu_w"],
+                                                        gpu=r["gpu"])
     return out
 
 
@@ -122,14 +124,15 @@ def headline(merged):
                  + " | ".join(str(m["models"].get(f"{v} (5x10 BP it)", {}).get("params", "-")) for v in models))
     L += ["", "## Energy and latency (early-stop decoding, profiling Eb/N0 of each code, Tesla T4)", "",
           "Baselines and BP-GNN: profiled in the BP-GNN project's sessions. SGT: profiled alone on one GPU "
-          "(final/profile_sgt.py); 'BP (50 it) [SGT session]' is BP(50) re-profiled in that same session, "
+          "(final/profile_sgt.py); 'BP (50 it) [<SGT variant> session]' is BP(50) re-profiled in that same session, "
           "to show the session-to-session spread.", "",
           "code | decoder | GPU lat. B=1 [ms] | throughput large B [cw/s] | energy/cw [uJ] | dyn. energy/cw [uJ]",
           "---|---|---|---|---|---"]
     nan = float("nan")
     for cname in sorted(merged):
         prof = merged[cname]["codes"][cname]["profile"]
-        for _, n in HEADLINE[:1] + [("", "BP (50 it) [SGT session]")] + HEADLINE[1:]:
+        sessions = [("", f"BP (50 it) [{v} session]") for v in sgt_variants(merged)]
+        for _, n in HEADLINE[:1] + sessions + HEADLINE[1:]:
             p = prof.get(f"{n} [early-stop]")
             if not p or not p.get("gpu"):
                 continue
@@ -141,8 +144,9 @@ def headline(merged):
           "Large-batch throughput and energy per codeword divided by those of BP(50) profiled on the same "
           "Kaggle machine (BP-GNN: BP-GNN project sessions; SGT: final/profile_sgt.py sessions). "
           "Throughput < 1 = slower than BP(50); energy > 1 = more energy than BP(50).", "",
-          "code | BP-GNN 5x10 thr. | SGT 5x10 thr. | BP-GNN 5x40 thr. | SGT 5x40 thr. | "
-          "BP-GNN 5x10 energy | SGT 5x10 energy | BP-GNN 5x40 energy | SGT 5x40 energy", "---|" + "---|" * 8]
+          "code | " + " | ".join(f"{v} {b} {t}" for t in ("thr.", "energy") for b in ("5x10", "5x40")
+                                 for v in ["BP-GNN"] + sgt_variants(merged)),
+          "---|" + "---|" * (4 * (1 + len(sgt_variants(merged))))]
     for cname in sorted(merged):
         prof = merged[cname]["codes"][cname]["profile"]
 
@@ -156,8 +160,8 @@ def headline(merged):
         cells = []
         for f in (thr, en):
             for b in ("5x10", "5x40"):
-                cells += [metric(f"BP-GNN ({b} BP it)", "BP (50 it)", f),
-                          metric(f"SGT ({b} BP it)", "BP (50 it) [SGT session]", f)]
+                cells.append(metric(f"BP-GNN ({b} BP it)", "BP (50 it)", f))
+                cells += [metric(f"{v} ({b} BP it)", f"BP (50 it) [{v} session]", f) for v in sgt_variants(merged)]
         L.append(f"{cname} | " + " | ".join(cells))
     return "\n".join(L)
 

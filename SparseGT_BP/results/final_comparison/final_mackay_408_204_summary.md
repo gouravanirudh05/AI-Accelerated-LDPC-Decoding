@@ -8,6 +8,10 @@ GPU: Tesla T4
 * GNN only (10 it): 11513 parameters, trained 45.08 min on mackay_408_204
 * SGT (5x10 BP it): 68097 parameters, trained 80.13 min on mackay_408_204
 * SGT (5x40 BP it): 68097 parameters, trained 80.13 min on mackay_408_204
+* SGT-EEC50 (5x10 BP it): 59713 parameters, trained 80.12 min on mackay_408_204
+* SGT-EEC50 (5x40 BP it): 59713 parameters, trained 80.12 min on mackay_408_204
+* SGT-EEC (5x10 BP it): 59713 parameters, trained 80.12 min on mackay_408_204
+* SGT-EEC (5x40 BP it): 59713 parameters, trained 80.12 min on mackay_408_204
 
 ### GPU memory (measured on the training code)
 
@@ -19,6 +23,10 @@ NBP per-edge (50 it) | 723.5 (256) | 4096 | 206.4 (4096)
 GNN only (10 it) | 4087.3 (256) | 512 | 3358.3 (4096)
 SGT (5x10 BP it) | 3816.4 (256) | 512 | 2761.1 (4096)
 SGT (5x40 BP it) | 4932.1 (256) | 512 | 2761.1 (4096)
+SGT-EEC50 (5x10 BP it) | 3119.9 (256) | 1024 | 1369.2 (4096)
+SGT-EEC50 (5x40 BP it) | 4619.9 (256) | 512 | 1369.2 (4096)
+SGT-EEC (5x10 BP it) | 4294.7 (256) | 512 | 2057.6 (4096)
+SGT-EEC (5x40 BP it) | 5794.7 (256) | 512 | 2057.6 (4096)
 
 ### mackay_408_204  (n=408, k=204, R=0.5, edges=1224)
 
@@ -41,7 +49,15 @@ SGT (5x10 BP it) | 7.24e-01 | 3.84e-01 | 1.17e-01 | 1.74e-02 | 1.54e-03 | 8.57e-
 SGT (5x10 BP it) + OSD-2 | 4.60e-01 | 1.73e-01 | 3.88e-02 | 4.15e-03 | 2.74e-04 | 1.20e-05 | 5.00e-07 | 0.00e+00
 SGT (5x40 BP it) | 6.19e-01 | 2.71e-01 | 8.15e-02 | 1.01e-02 | 7.47e-04 | 3.35e-05 | 3.00e-06 | 0.00e+00
 SGT (5x40 BP it) + OSD-2 | 4.75e-01 | 1.81e-01 | 4.10e-02 | 3.94e-03 | 2.49e-04 | 1.25e-05 | 1.00e-06 | 0.00e+00
-BP (50 it) [SGT session] | 6.67e-01 | 3.20e-01 | 1.01e-01 | 1.64e-02 | 1.81e-03 | 1.56e-04 | 1.25e-05 | 5.00e-07
+BP (50 it) [SGT session] | 6.67e-01 | 3.20e-01 | 1.01e-01 | 1.64e-02 | 1.81e-03 | 1.54e-04 | 1.30e-05 | 5.00e-07
+SGT-EEC50 (5x10 BP it) | 7.40e-01 | 3.96e-01 | 1.27e-01 | 1.87e-02 | 1.42e-03 | 8.22e-05 | 5.00e-06 | 0.00e+00
+SGT-EEC50 (5x10 BP it) + OSD-2 | 4.46e-01 | 1.65e-01 | 3.52e-02 | 3.26e-03 | 1.84e-04 | 5.00e-06 | 0.00e+00 | -
+SGT-EEC50 (5x40 BP it) | 6.20e-01 | 2.75e-01 | 8.25e-02 | 9.77e-03 | 6.69e-04 | 3.35e-05 | 2.00e-06 | 5.00e-07
+SGT-EEC50 (5x40 BP it) + OSD-2 | 4.74e-01 | 1.85e-01 | 4.08e-02 | 3.59e-03 | 2.10e-04 | 9.00e-06 | 1.00e-06 | 5.00e-07
+SGT-EEC (5x10 BP it) | 7.24e-01 | 3.75e-01 | 1.13e-01 | 1.79e-02 | 1.36e-03 | 6.98e-05 | 5.50e-06 | 0.00e+00
+SGT-EEC (5x10 BP it) + OSD-2 | 4.56e-01 | 1.70e-01 | 3.76e-02 | 3.56e-03 | 2.19e-04 | 6.00e-06 | 1.00e-06 | 5.00e-07
+SGT-EEC (5x40 BP it) | 6.16e-01 | 2.74e-01 | 7.67e-02 | 9.86e-03 | 7.25e-04 | 3.45e-05 | 2.00e-06 | 0.00e+00
+SGT-EEC (5x40 BP it) + OSD-2 | 4.90e-01 | 1.92e-01 | 3.98e-02 | 4.07e-03 | 2.10e-04 | 6.50e-06 | 5.00e-07 | 0.00e+00
 
 BER | 1.0 dB | 1.5 dB | 2.0 dB | 2.5 dB | 3.0 dB | 3.5 dB | 4.0 dB | 4.5 dB
 ---|---|---|---|---|---|---|---|---|
@@ -62,9 +78,17 @@ SGT (5x10 BP it) | 6.64e-02 | 2.93e-02 | 7.81e-03 | 9.03e-04 | 6.84e-05 | 2.88e-
 SGT (5x10 BP it) + OSD-2 | 7.10e-02 | 2.48e-02 | 5.24e-03 | 5.29e-04 | 3.25e-05 | 1.39e-06 | 4.90e-08 | 0.00e+00
 SGT (5x40 BP it) | 6.35e-02 | 2.50e-02 | 6.67e-03 | 6.98e-04 | 4.59e-05 | 1.84e-06 | 1.62e-07 | 0.00e+00
 SGT (5x40 BP it) + OSD-2 | 7.38e-02 | 2.68e-02 | 5.63e-03 | 5.21e-04 | 2.97e-05 | 1.38e-06 | 1.05e-07 | 0.00e+00
-BP (50 it) [SGT session] | 6.15e-02 | 2.60e-02 | 7.42e-03 | 1.10e-03 | 9.51e-05 | 6.62e-06 | 5.29e-07 | 2.45e-08
+BP (50 it) [SGT session] | 6.15e-02 | 2.60e-02 | 7.41e-03 | 1.10e-03 | 9.51e-05 | 6.64e-06 | 5.41e-07 | 4.90e-08
+SGT-EEC50 (5x10 BP it) | 6.61e-02 | 2.92e-02 | 7.80e-03 | 9.04e-04 | 6.06e-05 | 2.37e-06 | 1.74e-07 | 0.00e+00
+SGT-EEC50 (5x10 BP it) + OSD-2 | 6.96e-02 | 2.40e-02 | 4.78e-03 | 4.10e-04 | 2.33e-05 | 5.90e-07 | 0.00e+00 | -
+SGT-EEC50 (5x40 BP it) | 6.26e-02 | 2.51e-02 | 6.73e-03 | 6.96e-04 | 3.90e-05 | 1.61e-06 | 6.12e-08 | 1.22e-08
+SGT-EEC50 (5x40 BP it) + OSD-2 | 7.39e-02 | 2.73e-02 | 5.59e-03 | 4.63e-04 | 2.57e-05 | 1.27e-06 | 1.67e-07 | 5.39e-08
+SGT-EEC (5x10 BP it) | 6.64e-02 | 2.84e-02 | 7.51e-03 | 9.12e-04 | 6.21e-05 | 2.22e-06 | 1.59e-07 | 0.00e+00
+SGT-EEC (5x10 BP it) + OSD-2 | 7.06e-02 | 2.49e-02 | 5.11e-03 | 4.54e-04 | 2.64e-05 | 6.64e-07 | 8.57e-08 | 4.90e-08
+SGT-EEC (5x40 BP it) | 6.46e-02 | 2.59e-02 | 6.48e-03 | 7.09e-04 | 4.50e-05 | 1.33e-06 | 5.39e-08 | 0.00e+00
+SGT-EEC (5x40 BP it) + OSD-2 | 7.63e-02 | 2.82e-02 | 5.47e-03 | 5.30e-04 | 2.56e-05 | 8.40e-07 | 3.43e-08 | 0.00e+00
 
-Inference profile at Eb/N0 = 2.75 dB (MACs / codeword: BP-GNN (5x10 BP it) 11,012,736 per GNN call, BP-GNN (5x40 BP it) 11,012,736 per GNN call, NBP per-edge (50 it) 1,224 per GNN call, GNN only (10 it) 5,552,064 per GNN call, SGT (5x10 BP it) 41,137,824 per GNN call, SGT (5x40 BP it) 41,137,824 per GNN call; idle GPU power 32.2 W)
+Inference profile at Eb/N0 = 2.75 dB (MACs / codeword: BP-GNN (5x10 BP it) 11,012,736 per GNN call, BP-GNN (5x40 BP it) 11,012,736 per GNN call, NBP per-edge (50 it) 1,224 per GNN call, GNN only (10 it) 5,552,064 per GNN call, SGT (5x10 BP it) 41,137,824 per GNN call, SGT (5x40 BP it) 41,137,824 per GNN call, SGT-EEC50 (5x10 BP it) 12,146,976 per GNN call, SGT-EEC50 (5x40 BP it) 12,146,976 per GNN call, SGT-EEC (5x10 BP it) 23,975,712 per GNN call, SGT-EEC (5x40 BP it) 23,975,712 per GNN call; idle GPU power 32.2 W)
 
 decoder [mode] | GPU lat. B=1 [ms] | GPU lat. large B [ms] | GPU throughput [cw/s] | avg GPU power [W] | energy/cw [uJ] | dyn. energy/cw [uJ] | CPU lat. B=1 [ms]
 ---|---|---|---|---|---|---|---
@@ -104,7 +128,29 @@ SGT (5x40 BP it) [fixed] | 103.432 | 2444.45 (B=2048) | 838 | 64.1 | 73878.32 | 
 SGT (5x40 BP it) [fixed, CUDA graph] | 19.741 | 2281.88 (B=2048) | 898 | 64.2 | 72378.58 | 39153.13 | -
 SGT (5x40 BP it) [early-stop] | 3.223 | 167.77 (B=2048) | 12207 | 37.8 | 5902.74 | 1295.49 | -
 SGT (5x40 BP it) + OSD-2 [early-stop] | 4.774 | 346.75 (B=2048) | 5906 | 35.4 | 11552.93 | 1920.84 | -
+SGT-EEC50 (5x10 BP it) [fixed] | 34.332 | 696.91 (B=2048) | 2939 | 68.3 | 23497.53 | 14290.21 | 27.71
+SGT-EEC50 (5x10 BP it) [fixed, CUDA graph] | 5.656 | 716.52 (B=2048) | 2858 | 67.5 | 23888.67 | 14416.68 | -
+SGT-EEC50 (5x10 BP it) [early-stop] | 14.932 | 64.28 (B=2048) | 31863 | 45.9 | 2479.60 | 1034.05 | -
+SGT-EEC50 (5x10 BP it) + OSD-2 [early-stop] | 2.701 | 248.78 (B=2048) | 8232 | 33.7 | 7977.77 | 1642.55 | -
+SGT-EEC50 (5x40 BP it) [fixed] | 102.585 | 1128.90 (B=2048) | 1814 | 66.2 | 36918.84 | 21998.52 | 74.33
+SGT-EEC50 (5x40 BP it) [fixed, CUDA graph] | 19.100 | 1161.33 (B=2048) | 1763 | 66.1 | 37122.36 | 22089.90 | -
+SGT-EEC50 (5x40 BP it) [early-stop] | 3.145 | 160.71 (B=2048) | 12743 | 33.9 | 5247.77 | 1108.29 | -
+SGT-EEC50 (5x40 BP it) + OSD-2 [early-stop] | 4.618 | 346.51 (B=2048) | 5910 | 32.5 | 10491.21 | 1838.52 | -
+SGT-EEC (5x10 BP it) [fixed] | 35.616 | 978.35 (B=2048) | 2093 | 67.2 | 32381.48 | 19418.40 | 32.55
+SGT-EEC (5x10 BP it) [fixed, CUDA graph] | 6.001 | 1016.76 (B=2048) | 2014 | 67.4 | 33801.68 | 20304.77 | -
+SGT-EEC (5x10 BP it) [early-stop] | 15.644 | 67.51 (B=2048) | 30335 | 48.9 | 2699.36 | 1214.96 | -
+SGT-EEC (5x10 BP it) + OSD-2 [early-stop] | 2.772 | 261.48 (B=2048) | 7832 | 34.1 | 8298.18 | 1741.54 | -
+SGT-EEC (5x40 BP it) [fixed] | 106.648 | 1484.27 (B=2048) | 1380 | 65.6 | 47622.49 | 28089.73 | 82.25
+SGT-EEC (5x40 BP it) [fixed, CUDA graph] | 19.481 | 1502.31 (B=2048) | 1363 | 65.3 | 47312.62 | 27815.34 | -
+SGT-EEC (5x40 BP it) [early-stop] | 3.266 | 167.47 (B=2048) | 12229 | 35.1 | 5667.87 | 1317.40 | -
+SGT-EEC (5x40 BP it) + OSD-2 [early-stop] | 4.995 | 358.41 (B=2048) | 5714 | 33.5 | 11099.35 | 2194.30 | -
 BP (50 it) [SGT session] [fixed] | 22.299 | 122.42 (B=2048) | 16729 | 64.2 | 3917.60 | 2119.60 | 13.83
 BP (50 it) [SGT session] [fixed, CUDA graph] | 3.295 | 123.93 (B=2048) | 16525 | 65.5 | 4018.01 | 2208.81 | -
 BP (50 it) [SGT session] [early-stop] | 2.763 | 47.53 (B=2048) | 43086 | 48.7 | 1948.72 | 768.45 | -
+BP (50 it) [SGT-EEC50 session] [fixed] | 21.495 | 118.84 (B=2048) | 17234 | 68.0 | 4011.23 | 2431.16 | 13.23
+BP (50 it) [SGT-EEC50 session] [fixed, CUDA graph] | 3.255 | 119.30 (B=2048) | 17167 | 67.5 | 3983.99 | 2403.35 | -
+BP (50 it) [SGT-EEC50 session] [early-stop] | 2.701 | 48.00 (B=2048) | 42669 | 46.8 | 1879.75 | 804.25 | -
+BP (50 it) [SGT-EEC session] [fixed] | 22.431 | 119.20 (B=2048) | 17182 | 67.1 | 3964.06 | 2373.36 | 14.50
+BP (50 it) [SGT-EEC session] [fixed, CUDA graph] | 3.299 | 119.65 (B=2048) | 17117 | 67.2 | 3995.56 | 2395.51 | -
+BP (50 it) [SGT-EEC session] [early-stop] | 2.894 | 49.15 (B=2048) | 41670 | 45.6 | 1885.67 | 772.27 | -
 

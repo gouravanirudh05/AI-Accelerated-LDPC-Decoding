@@ -27,7 +27,8 @@ _style = report._style
 
 def _sgt_style(name):
     if name.startswith("SGT"):
-        return dict(color="tab:purple", linestyle="-." if "OSD" in name else "-", marker="*", markersize=6)
+        color = {"SGT-EEC": "tab:gray", "SGT-EEC50": "tab:cyan"}.get(name.split(" (")[0], "tab:purple")
+        return dict(color=color, linestyle="-." if "OSD" in name else "-", marker="*", markersize=6)
     return _style(name)
 
 

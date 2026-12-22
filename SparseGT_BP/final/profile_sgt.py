@@ -58,7 +58,7 @@ def main():
         assert ckpt, f"no checkpoint for {cname} under {args.ckpt_root}"
         state = torch.load(ckpt[0], map_location=device)
         kw = sgt_spec(code, cfg["overrides"], q)["kwargs"]
-        assert kw == state["kwargs"], (kw, state["kwargs"])
+        assert all(kw[a] == b for a, b in state["kwargs"].items()), (kw, state["kwargs"])
         model = SparseGTBPDecoder(**kw).to(device)
         model.load_state_dict(state["state_dict"])
         model.eval()
@@ -86,7 +86,7 @@ def main():
                                 meter if (meter is not None and meter.available) else None, idle_w,
                                 1.0 if q else 5.0, (1, 64), cpu, log)
         with open(os.path.join(out, f"profile_{cname}.json"), "w") as f:
-            json.dump(dict(code=cname, prof_ebno=prof_ebno, idle_gpu_w=idle_w, gpu=meter and meter.name,
+            json.dump(dict(name=name, code=cname, prof_ebno=prof_ebno, idle_gpu_w=idle_w, gpu=meter and meter.name,
                            checkpoint=os.path.basename(ckpt[0]), profile=prof), f, indent=1, default=str)
     log("done")
 

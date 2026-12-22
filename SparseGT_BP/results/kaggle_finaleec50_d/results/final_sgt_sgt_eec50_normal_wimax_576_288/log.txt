@@ -1,0 +1,49 @@
+device: cuda | torch 2.11.0+cu130 | Tesla T4
+config: {'_note': 'EEC ablation, added beyond the fixed rule: ab_vn (k_frac 0.5), overall 1.24 over two seeds, the best EEC arm that keeps the top-k selection.', 'name': 'SGT-EEC50', 'overrides': {'attn': 'eec', 'k_frac': 0.5}}
+
+=== final_sgt_sgt_eec50_normal_wimax_576_288_wimax_576_288: training SGT-EEC50 (5x10 BP it) (59905 parameters) on ['wimax_576_288'] ===
+  hard pools (per band): [[1024, 1024, 1024, 1024]]
+  hard validation set: 3.00-3.33 dB: 1000, 3.33-3.67 dB: 1000, 3.67-4.00 dB: 354
+  step    500 |    6.3 min | lr 1.0e-03 | loss 0.0875 (bce 0.0759, syn 0.1158) | val BER 8.08e-06 BLER 2.45e-04 | hard-set FER 0.047 0.053 0.076
+  step   1000 |   11.0 min | lr 1.0e-03 | loss 0.0819 (bce 0.0704, syn 0.1154) | val BER 9.36e-06 BLER 1.84e-04 | hard-set FER 0.027 0.033 0.054
+  step   1500 |   15.7 min | lr 1.0e-03 | loss 0.0791 (bce 0.0695, syn 0.0963) | val BER 7.45e-06 BLER 1.23e-04 | hard-set FER 0.019 0.033 0.042
+  step   2000 |   20.4 min | lr 1.0e-03 | loss 0.0760 (bce 0.0654, syn 0.1054) | val BER 7.87e-06 BLER 1.23e-04 | hard-set FER 0.020 0.029 0.059
+  step   2500 |   25.2 min | lr 1.0e-03 | loss 0.0820 (bce 0.0734, syn 0.0866) | val BER 6.60e-06 BLER 1.84e-04 | hard-set FER 0.030 0.034 0.054
+  step   3000 |   29.9 min | lr 1.0e-03 | loss 0.0861 (bce 0.0768, syn 0.0931) | val BER 7.02e-06 BLER 1.23e-04 | hard-set FER 0.019 0.028 0.045
+  step   3500 |   34.6 min | lr 1.0e-03 | loss 0.0775 (bce 0.0685, syn 0.0895) | val BER 6.60e-06 BLER 1.23e-04 | hard-set FER 0.029 0.025 0.042
+  step   4000 |   39.4 min | lr 1.0e-03 | loss 0.0777 (bce 0.0676, syn 0.1012) | val BER 1.06e-05 BLER 1.84e-04 | hard-set FER 0.018 0.023 0.042
+  step   4500 |   44.1 min | lr 1.0e-03 | loss 0.0881 (bce 0.0777, syn 0.1041) | val BER 9.79e-06 BLER 2.45e-04 | hard-set FER 0.046 0.057 0.056
+  step   5000 |   48.8 min | lr 1.0e-03 | loss 0.0771 (bce 0.0686, syn 0.0850) | val BER 6.60e-06 BLER 1.23e-04 | hard-set FER 0.020 0.024 0.040
+  step   5500 |   53.6 min | lr 1.0e-03 | loss 0.0919 (bce 0.0792, syn 0.1268) | val BER 1.06e-05 BLER 1.84e-04 | hard-set FER 0.020 0.023 0.034
+  step   6000 |   58.3 min | lr 1.0e-03 | loss 0.0877 (bce 0.0777, syn 0.1004) | val BER 8.30e-06 BLER 1.23e-04 | hard-set FER 0.019 0.021 0.040
+  step   6500 |   63.0 min | lr 1.0e-03 | loss 0.0796 (bce 0.0699, syn 0.0966) | val BER 7.23e-06 BLER 1.23e-04 | hard-set FER 0.018 0.020 0.037
+  step   7000 |   67.7 min | lr 1.0e-03 | loss 0.0830 (bce 0.0753, syn 0.0764) | val BER 1.11e-05 BLER 1.84e-04 | hard-set FER 0.021 0.025 0.042
+  step   7500 |   72.5 min | lr 1.0e-03 | loss 0.0616 (bce 0.0556, syn 0.0593) | val BER 1.04e-05 BLER 1.84e-04 | hard-set FER 0.019 0.021 0.037
+  step   8000 |   77.2 min | lr 1.0e-03 | loss 0.0808 (bce 0.0721, syn 0.0870) | val BER 6.81e-06 BLER 1.23e-04 | hard-set FER 0.021 0.027 0.054
+  step   8300 |   80.0 min | lr 1.0e-03 | loss 0.0799 (bce 0.0711, syn 0.0883) | val BER 1.32e-05 BLER 2.45e-04 | hard-set FER 0.016 0.019 0.034
+GPU: Tesla T4 | NVML: True | energy counter: True
+  memory SGT-EEC50 (5x10 BP it)             train step B=256:   4495.7 MB | inference B=4096:   1362.2 MB | max train batch 512
+  memory SGT-EEC50 (5x40 BP it)             train step B=256:   6677.3 MB | inference B=4096:   1362.2 MB | max train batch 512
+
+--- final_sgt_sgt_eec50_normal_wimax_576_288_wimax_576_288: evaluating on wimax_576_288 {'name': 'wimax_576_288', 'n': 576, 'k': 288, 'rate': 0.5, 'H_shape': [288, 576], 'edges': 1824, 'rank': 288} ---
+  SGT-EEC50 (5x10 BP it)             1.00dB:5.3e-01 1.25dB:3.1e-01 1.50dB:1.7e-01 1.75dB:6.1e-02 2.00dB:2.6e-02 2.25dB:6.5e-03 2.50dB:1.7e-03 2.75dB:3.9e-04 3.00dB:8.8e-05 3.25dB:2.0e-05 3.50dB:8.0e-06 3.75dB:1.0e-06 4.00dB:0.0e+00
+  SGT-EEC50 (5x10 BP it) + OSD-2     1.00dB:4.3e-01 1.25dB:2.5e-01 1.50dB:1.4e-01 1.75dB:4.9e-02 2.00dB:1.8e-02 2.25dB:4.0e-03 2.50dB:1.1e-03 2.75dB:2.1e-04 3.00dB:5.3e-05 3.25dB:1.3e-05 3.50dB:4.0e-06 3.75dB:0.0e+00
+  SGT-EEC50 (5x40 BP it)             1.00dB:4.0e-01 1.25dB:2.3e-01 1.50dB:1.1e-01 1.75dB:3.4e-02 2.00dB:1.1e-02 2.25dB:2.6e-03 2.50dB:6.1e-04 2.75dB:9.5e-05 3.00dB:3.1e-05 3.25dB:8.0e-06 3.50dB:1.0e-06 3.75dB:1.0e-06 4.00dB:1.0e-06
+  SGT-EEC50 (5x40 BP it) + OSD-2     1.00dB:3.7e-01 1.25dB:2.1e-01 1.50dB:1.0e-01 1.75dB:3.2e-02 2.00dB:9.8e-03 2.25dB:2.4e-03 2.50dB:4.5e-04 2.75dB:6.9e-05 3.00dB:2.1e-05 3.25dB:7.0e-06 3.50dB:1.0e-06 3.75dB:1.0e-06 4.00dB:1.0e-06
+  BP (50 it)                         1.00dB:4.8e-01 1.25dB:2.8e-01 1.50dB:1.5e-01 1.75dB:5.3e-02 2.00dB:2.0e-02 2.25dB:4.6e-03 2.50dB:1.4e-03 2.75dB:3.6e-04 3.00dB:6.2e-05 3.25dB:1.9e-05 3.50dB:8.0e-06 3.75dB:0.0e+00
+  profiling at Eb/N0 = 2.5 dB (idle GPU 31.9 W)
+    SGT-EEC50 (5x10 BP it) [fixed] | B=1  36.455 ms | B=1024       1891 cw/s |   66.9 W | 35441.31 uJ/cw
+    SGT-EEC50 (5x10 BP it) [fixed, CUDA graph] | B=1   6.108 ms | B=1024       1883 cw/s |   65.6 W | 34928.30 uJ/cw
+    SGT-EEC50 (5x10 BP it) [early-stop] | B=1   4.459 ms | B=1024      16642 cw/s |   56.5 W |  3571.53 uJ/cw
+    SGT-EEC50 (5x10 BP it) + OSD-2 [early-stop] | B=1   3.607 ms | B=1024       3107 cw/s |   34.3 W | 11869.14 uJ/cw
+    SGT-EEC50 (5x40 BP it) [fixed] | B=1 106.397 ms | B=1024       1252 cw/s |   65.9 W | 52917.27 uJ/cw
+    SGT-EEC50 (5x40 BP it) [fixed, CUDA graph] | B=1  19.792 ms | B=1024       1219 cw/s |   64.9 W | 53965.68 uJ/cw
+    SGT-EEC50 (5x40 BP it) [early-stop] | B=1   4.594 ms | B=1024       6368 cw/s |   36.0 W |  6174.43 uJ/cw
+    SGT-EEC50 (5x40 BP it) + OSD-2 [early-stop] | B=1   6.089 ms | B=1024       2513 cw/s |   43.9 W |  2444.27 uJ/cw
+    BP (50 it) [fixed]           | B=1  22.656 ms | B=1024      11721 cw/s |   67.7 W |  5770.96 uJ/cw
+    BP (50 it) [fixed, CUDA graph] | B=1   3.438 ms | B=1024      11755 cw/s |   66.9 W |  5696.01 uJ/cw
+    BP (50 it) [early-stop]      | B=1   6.716 ms | B=1024      23138 cw/s |   48.6 W |  2329.56 uJ/cw
+    [cpu] SGT-EEC50 (5x10 BP it) [fixed] | B=1 40.23 ms | B=64 789.24 ms
+    [cpu] SGT-EEC50 (5x40 BP it) [fixed] | B=1 86.54 ms | B=64 1300.39 ms
+    [cpu] BP (50 it) [fixed]     | B=1 16.39 ms | B=64 195.21 ms
+done

@@ -1,0 +1,332 @@
+"""CPU checks of lh.mp / lh.engine against common.bp (run before every Kaggle push).
+
+1. flooding SPA (G = 1) inside Runner == common.bp.bp_decode(mode="spa"): same
+   iteration counts and hard decisions, LLRs equal up to float summation order;
+2. flooding NMS == bp_decode(mode="nms") (message clip disabled, as in common.bp);
+3. learned "noms" with scale = alpha, offset = 0 == NMS;
+4. layered (G = all rows) decodes with fewer mean iterations than flooding;
+5. compaction on/off and check_every give identical results;
+6. unroll() is differentiable and its last output equals a fixed-iteration Runner.
+"""
+
+import os
+import sys
+
+import torch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import lh  # noqa: E402,F401
+from lh.codes import load  # noqa: E402
+from lh.engine import Runner  # noqa: E402
+from lh.mp import MPDecoder  # noqa: E402
+from common.bp import bp_decode  # noqa: E402
+
+
+def check(name, cond, msg=""):
+    print(("PASS " if cond else "FAIL ") + name + (f"  ({msg})" if msg else ""), flush=True)
+    return bool(cond)
+
+
+def main():
+    torch.manual_seed(0)
+    ok = True
+    for cname, ebno in (("5G_BG2_k128_n256", 2.5), ("5G_BG1_k528_n704", 3.25)):
+        code = load(cname)
+        g = code.graph
+        _, llr = code.sample(64, ebno)
+        print(f"== {cname}: n={g.n} m={g.m} E={g.num_edges}")
+        ref, ref_used = bp_decode(llr, g, 30, mode="spa")
+        spa = MPDecoder(g, "spa", groups=1)
+        out, used = Runner(spa, 30, check_every=5, graph=False)(llr)
+        ok &= check("spa flooding == bp_decode", torch.equal(used, ref_used) and
+                    torch.equal(out < 0, ref < 0), f"max |dL| {float((out - ref).abs().max()):.2e}")
+        refn, refn_used = bp_decode(llr, g, 30, mode="nms", alpha=0.75)
+        nms = MPDecoder(g, "nms", groups=1, alpha=0.75, clip=1e9)
+        outn, usedn = Runner(nms, 30, check_every=5, graph=False)(llr)
+        conv = refn_used < 30   # frames that converged: must match exactly; oscillating ones may differ
+        nd = int(((outn < 0) != (refn < 0)).any(1).sum())
+        ok &= check("nms flooding == bp_decode(nms) on converged frames",
+                    torch.equal(usedn[conv], refn_used[conv]) and torch.equal(outn[conv] < 0, refn[conv] < 0)
+                    and nd <= 2, f"{nd} non-converged frames with other bits")
+        lrn = MPDecoder(g, "noms", groups=1, init_scale=0.75, clip=1e9)
+        outl, usedl = Runner(lrn, 30, check_every=5, graph=False)(llr)
+        ok &= check("noms(scale=.75, offset=0) == nms", torch.equal(usedl, usedn) and
+                    float((outl - outn).abs().max()) < 1e-4)
+        lay = MPDecoder(g, "spa", groups="all")
+        outy, usedy = Runner(lay, 30, check_every=5, graph=False)(llr)
+        print(f"   layer groups: {lay.pg.G}, dc {lay.pg.dc}")
+        ok &= check("layered SPA needs fewer iterations", usedy.float().mean() < used.float().mean(),
+                    f"{float(usedy.float().mean()):.2f} vs {float(used.float().mean()):.2f}")
+        a = Runner(spa, 30, check_every=1, graph=False, compact=True)(llr)
+        b = Runner(spa, 30, check_every=7, graph=False, compact=False)(llr)
+        ok &= check("compaction / check_every invariant", torch.equal(a[1], b[1]) and
+                    float((a[0] - b[0]).abs().max()) < 1e-4)
+        lrn2 = MPDecoder(g, "noms", groups=2)
+        llr2 = llr.clone().requires_grad_(False)
+        outs = lrn2.unroll(llr2[:8], 6)
+        loss = torch.nn.functional.binary_cross_entropy_with_logits(-outs[-1], torch.zeros_like(outs[-1]))
+        loss.backward()
+        ok &= check("unroll differentiable", lrn2.scale.grad is not None and torch.isfinite(lrn2.scale.grad).all())
+        fixed = Runner(lrn2, 6, check_every=6, graph=False, compact=False)
+        o6, u6 = fixed(llr[:8])
+        never = u6 == 6
+        ok &= check("unroll == Runner on frames that never stop early",
+                    float((o6[never] - outs[-1].detach()[never]).abs().max()) < 1e-3 if never.any() else True)
+        fp16 = Runner(MPDecoder(g, "nms", groups=1, alpha=0.75), 30, check_every=5, graph=False,
+                      dtype=torch.float16)
+        try:
+            o16, u16 = fp16(llr)
+            diff = int(((o16 < 0) != (outn < 0)).any(1).sum())
+            check("fp16 nms runs (CPU)", True, f"{diff} frames with other decisions than fp32")
+        except RuntimeError as ex:  # some CPU builds lack fp16 kernels
+            print(f"SKIP fp16 on CPU: {ex}")
+    ok &= test_hybrid()
+    ok &= test_parallel()
+    ok &= test_fused()
+    ok &= test_fused_hybrid()
+    ok &= test_ml_select()
+    ok &= test_persistent()
+    ok &= test_sgt_port()
+    ok &= test_v2()
+    print("ALL PASS" if ok else "SOME FAILED")
+    sys.exit(0 if ok else 1)
+
+
+def test_hybrid():
+    from lh.hybrid import FailurePool, Hybrid, PriorTiltHand
+    from lh.train import bce_multi
+    torch.manual_seed(1)
+    ok = True
+    code = load("5G_BG2_k128_n256")
+    g = code.graph
+    _, llr = code.sample(48, 2.0)
+    dec = MPDecoder(g, "spa", groups=1)
+    ref, ref_used = Runner(dec, 20, check_every=5, graph=False)(llr)
+    for keep in (True,):
+        h = Hybrid(dec, T0=8, R=3, Tr=4, d=8, pool=True, keep_msgs=keep)
+        out, used = h.runner(check_every=5)(llr)
+        ok &= check("untrained PT hybrid (messages kept) == BP(T0 + R Tr)",
+                    torch.equal(used, ref_used) and float((out - ref).abs().max()) < 1e-4)
+    with torch.no_grad():
+        h.net.head.weight.normal_(0, 0.5)
+        h.net.head.bias.fill_(0.3)
+    out2, used2 = h.runner(check_every=5)(llr)
+    ok &= check("trained-like PT hybrid changes decoding", not torch.equal(out2, out),
+                f"mean iters {float(used2.float().mean()):.2f} vs {float(used.float().mean()):.2f}")
+    hr = Hybrid(dec, T0=8, R=3, Tr=4, d=8, pool=False, keep_msgs=False)
+    o3, u3 = hr.runner(check_every=5)(llr)
+    ok &= check("restart / local variant runs", torch.isfinite(o3).all())
+    pt = PriorTiltHand(dec, T0=8, R=3, Tr=4)
+    o4, u4 = pt.runner(check_every=5)(llr)
+    ok &= check("hand PriorTilt runs", torch.isfinite(o4).all())
+    pool = FailurePool(dec, code, (1.0, 2.0), 8, 4, size=64, batch=64)
+    pool.fill(1.0, max_batches=3)
+    c, x, L, stats, c2v = pool.sample(16)
+    outs = h.rounds(x, L, c2v, stats)
+    loss = bce_multi(outs, c)
+    loss.backward()
+    grads = [p.grad for p in h.net.parameters() if p.grad is not None]
+    ok &= check("hybrid rounds differentiable", len(grads) > 0 and all(torch.isfinite(q).all() for q in grads),
+                f"pool {pool.data[0].shape[0]} frames, loss {loss.item():.3f}")
+    # Runner hook path == differentiable rounds path on frames that never stop
+    with torch.no_grad():
+        Lr, cr, done, st0 = __import__("lh.hybrid", fromlist=["x"]).bp_state_after(dec, x, 8, 4)
+        last = h.rounds(x, Lr, cr, st0)[-1]
+        o5, u5 = h.runner(check_every=5)(x)
+        never = (u5 == 20) & ~done
+        if never.any():
+            ok &= check("hook path == rounds path", float((o5[never] - last[never]).abs().max()) < 1e-3)
+    return ok
+
+
+def test_parallel():
+    from lh.hybrid import FailurePool, Hybrid, PriorTiltHand
+    from lh.parallel import KRunner, hand_offsets, learned_offsets
+    from lh.train import train_kway
+    torch.manual_seed(2)
+    ok = True
+    code = load("5G_BG2_k128_n256")
+    g = code.graph
+    c, llr = code.sample(48, 1.75)
+    dec = MPDecoder(g, "spa", groups=1)
+    ref, ref_used = Runner(dec, 20, check_every=5, graph=False)(llr)
+    zero = lambda runner, st: torch.zeros_like(st["prior"])
+    out, used = KRunner(dec, 8, 3, 4, 4, zero, check_every=5)(llr)
+    ok &= check("KRunner K=4 with zero offsets == BP(T0 + R Tr)",
+                torch.equal(used, ref_used) and float((out - ref).abs().max()) < 1e-4)
+    pt = PriorTiltHand(dec, 8, 3, 4, theta=3.0, pi=0.3, c1=1.0, c2=1.5)
+    o2, u2 = KRunner(dec, 8, 3, 4, 8, hand_offsets(pt), check_every=5)(llr)
+    sat = lambda L: (g.syndrome((L < 0).float()) == 0).all(1)
+    ok &= check("KRunner K=8 keeps every frame BP solves", bool((sat(o2) | ~sat(ref)).all()),
+                f"solved: BP {int(sat(ref).sum())}, K=8 hand {int(sat(o2).sum())}, frame errors BP "
+                f"{int(((ref < 0).float() != c).any(1).sum())}, K=8 {int(((o2 < 0).float() != c).any(1).sum())}")
+    hyb = Hybrid(dec, 8, 3, 4, d=8, pool=True, n_copies=4)
+    pool = FailurePool(dec, code, (1.0, 2.0), 8, 4, size=64, batch=64)
+    info = train_kway(hyb, pool, 4, minutes=0.02, batch=8, quick=True, log=lambda *a: None)
+    o3, u3 = KRunner(dec, 8, 3, 4, 4, learned_offsets(hyb), check_every=5)(llr)
+    ok &= check("best-of-K training + learned KRunner run", info["steps"] > 0 and torch.isfinite(o3).all(),
+                f"{info['steps']} steps")
+    return ok
+
+
+def test_fused():
+    from lh.fused import FusedBP
+    ok = True
+    for cname, ebno in (("5G_BG2_k128_n256", 2.0), ("5G_BG1_k528_n704", 3.25)):
+        code = load(cname)
+        g = code.graph
+        torch.manual_seed(5)
+        _, llr = code.sample(64, ebno)
+        ref, ref_used = bp_decode(llr, g, 30, mode="spa")
+        out, used = FusedBP(g, 30, check_every=5, emulate=True)(llr)
+        conv = ref_used < 30
+        nd = int(((out < 0) != (ref < 0)).any(1).sum())
+        ok &= check(f"fused SPA algorithm (emulated) == bp_decode [{cname}]",
+                    torch.equal(used[conv], ref_used[conv]) and torch.equal(out[conv] < 0, ref[conv] < 0) and nd <= 2,
+                    f"{int(conv.sum())}/64 converged, {nd} frames with other bits")
+        refn, refn_used = bp_decode(llr, g, 30, mode="nms", alpha=0.75)
+        outn, usedn = FusedBP(g, 30, check_every=7, rule="nms", emulate=True)(llr)
+        conv = refn_used < 30
+        nd = int(((outn < 0) != (refn < 0)).any(1).sum())
+        ok &= check(f"fused NMS algorithm (emulated) == bp_decode(nms) [{cname}]",
+                    torch.equal(usedn[conv], refn_used[conv]) and torch.equal(outn[conv] < 0, refn[conv] < 0) and nd <= 2,
+                    f"{nd} frames with other bits")
+    return ok
+
+
+def test_fused_hybrid():
+    from lh.fused import FusedHybrid, FusedSGT
+    from lh.hybrid import Hybrid
+    from lh.parallel import learned_offsets
+    torch.manual_seed(6)
+    ok = True
+    code = load("5G_BG2_k128_n256")
+    g = code.graph
+    _, llr = code.sample(64, 1.75)
+    dec = MPDecoder(g, "spa", groups=1)
+    ref, ref_used = bp_decode(llr, g, 20, mode="spa")
+    zero = lambda runner, st: torch.zeros_like(st["prior"])
+    out, used = FusedHybrid(g, dec, 8, 3, 4, 2, zero, check_every=10, emulate=True)(llr)
+    conv = ref_used < 20
+    nd = int(((out < 0) != (ref < 0)).any(1).sum())
+    ok &= check("FusedHybrid (zero offsets) == BP(T0 + R Tr)",
+                torch.equal(used[conv], ref_used[conv]) and torch.equal(out[conv] < 0, ref[conv] < 0) and nd <= 2,
+                f"{int(conv.sum())}/64 converged, {nd} frames with other bits")
+    hyb = Hybrid(dec, 8, 3, 4, d=8, pool=True, n_copies=2, version=2)
+    with torch.no_grad():
+        hyb.net.head.weight.normal_(0, 0.5)
+    o2, u2 = FusedHybrid(g, dec, 8, 3, 4, 2, learned_offsets(hyb), check_every=10, emulate=True)(llr)
+    from lh.parallel import KRunner
+    o3, u3 = KRunner(dec, 8, 3, 4, 2, learned_offsets(hyb), check_every=4)(llr)
+    nd = int(((o2 < 0) != (o3 < 0)).any(1).sum())
+    ok &= check("FusedHybrid == KRunner (same learned offsets)", nd <= 2 and torch.equal(u2, u3),
+                f"{nd} frames with other bits")
+    from lh.sgt_port import load_sgt
+    code7 = load("5G_BG1_k528_n704")
+    m = load_sgt(code7.name, "cpu")
+    if m is None:
+        print("SKIP FusedSGT: no checkpoint mounted")
+        return ok
+    torch.manual_seed(8)
+    _, l7 = code7.sample(32, 3.0)
+    r7, ru7 = m.decode(l7, code7.graph)
+    f7, fu7 = FusedSGT(code7.graph, m, m.stages, m.bp_iters, emulate=True)(l7)
+    conv = ru7 < (m.stages + 1) * m.bp_iters
+    nd = int(((f7 < 0) != (r7 < 0)).any(1).sum())
+    ok &= check("FusedSGT == SparseGTBPDecoder.decode", torch.equal(fu7[conv], ru7[conv]) and nd <= 2,
+                f"{int(conv.sum())}/32 converged, {nd} frames with other bits")
+    return ok
+
+
+def test_ml_select():
+    from lh.hybrid import Hybrid, PriorTiltHand
+    from lh.parallel import KRunner, hand_offsets, learned_offsets
+    torch.manual_seed(9)
+    ok = True
+    code = load("5G_BG2_k128_n256")
+    g = code.graph
+    c, llr = code.sample(64, 1.75)
+    dec = MPDecoder(g, "spa", groups=1)
+    ref, ref_used = Runner(dec, 40, check_every=5, graph=False)(llr)
+    zero = lambda runner, st: torch.zeros_like(st["prior"])
+    out, used = KRunner(dec, 8, 8, 4, 4, zero, check_every=4, select="ml", pert_rounds=3)(llr)
+    ok &= check("ml selection, zero offsets == BP(T0 + R Tr)",
+                torch.equal(used, ref_used) and float((out - ref).abs().max()) < 1e-4)
+    pt = PriorTiltHand(dec, 8, 8, 4, theta=3.0, pi=0.3, c1=1.0, c2=1.5)
+    o2, u2 = KRunner(dec, 8, 8, 4, 4, hand_offsets(pt), check_every=4, select="ml", pert_rounds=3)(llr)
+    sat = lambda L: (g.syndrome((L < 0).float()) == 0).all(1)
+    ok &= check("ml selection keeps every frame BP solves", bool((sat(o2) | ~sat(ref)).all()),
+                f"errors BP {int(((ref < 0).float() != c).any(1).sum())}, ml {int(((o2 < 0).float() != c).any(1).sum())}")
+    hyb = Hybrid(dec, 8, 8, 4, d=8, pool=True, n_copies=4, version=2)
+    with torch.no_grad():
+        hyb.net.head.weight.normal_(0, 0.5)
+    a, ua = KRunner(dec, 8, 8, 4, 4, learned_offsets(hyb), check_every=4, select="ml", pert_rounds=3)(llr)
+    b, ub = KRunner(dec, 8, 8, 4, 4, learned_offsets(hyb, chunk=8), check_every=4, select="ml", pert_rounds=3)(llr)
+    ok &= check("chunked v2 module == unchunked", torch.equal(ua, ub) and float((a - b).abs().max()) < 1e-3)
+    return ok
+
+
+def test_persistent():
+    from lh.persistent import PersistentBP
+    torch.manual_seed(10)
+    code = load("5G_BG1_k528_n704")
+    g = code.graph
+    _, llr = code.sample(48, 3.25)
+    ref, ref_used = bp_decode(llr, g, 30, mode="spa")
+    out, used = PersistentBP(g, 30, layered=False, emulate=True)(llr)
+    conv = ref_used < 30
+    nd = int(((out < 0) != (ref < 0)).any(1).sum())
+    ok = check("persistent flooding (emulated path) == bp_decode",
+               torch.equal(used[conv], ref_used[conv]) and torch.equal(out[conv] < 0, ref[conv] < 0) and nd <= 2)
+    o2, u2 = PersistentBP(g, 15, layered=True, emulate=True)(llr)
+    ok &= check("persistent layered (emulated path) runs, fewer iterations",
+                float(u2.float().mean()) < float(used.float().mean()),
+                f"{float(u2.float().mean()):.2f} vs {float(used.float().mean()):.2f}")
+    return ok
+
+
+def test_sgt_port():
+    from lh.sgt_port import load_sgt, sgt_runner
+    code = load("5G_BG1_k528_n704")
+    g = code.graph
+    m = load_sgt(code.name, "cpu")
+    if m is None:
+        print("SKIP sgt port: no checkpoint mounted")
+        return True
+    torch.manual_seed(3)
+    _, llr = code.sample(32, 3.0)
+    with torch.no_grad():
+        ref, ref_used = m.decode(llr, g)
+    dec = MPDecoder(g, "spa", groups=1)
+    out, used = sgt_runner(m, dec, m.stages, m.bp_iters, check_every=5)(llr)
+    conv = ref_used < (m.stages + 1) * m.bp_iters
+    nd = int(((out < 0) != (ref < 0)).any(1).sum())
+    return check("SGT inside lh engine == SparseGTBPDecoder.decode",
+                 torch.equal(used[conv], ref_used[conv]) and torch.equal(out[conv] < 0, ref[conv] < 0) and nd <= 2,
+                 f"{int(conv.sum())}/32 converged, {nd} frames with other bits, mean iters {float(used.float().mean()):.1f}"
+                 f" vs {float(ref_used.float().mean()):.1f}")
+
+
+def test_v2():
+    from lh.hybrid import FailurePool, Hybrid
+    from lh.parallel import KRunner, learned_offsets
+    from lh.train import train_kway
+    torch.manual_seed(4)
+    code = load("5G_BG2_k128_n256")
+    g = code.graph
+    _, llr = code.sample(32, 1.75)
+    dec = MPDecoder(g, "spa", groups=1)
+    ref, ref_used = Runner(dec, 20, check_every=5, graph=False)(llr)
+    hyb = Hybrid(dec, 8, 3, 4, d=16, pool=True, n_copies=2, version=2)
+    o0, u0 = KRunner(dec, 8, 3, 4, 2, learned_offsets(hyb), check_every=5)(llr)
+    ok = check("untrained v2 K=2 == BP", torch.equal(u0, ref_used) and float((o0 - ref).abs().max()) < 1e-4)
+    pool = FailurePool(dec, code, (1.0, 2.0), 8, 4, size=64, batch=64)
+    info = train_kway(hyb, pool, 2, minutes=0.02, batch=8, quick=True, log=lambda *a: None)
+    o1, u1 = KRunner(dec, 8, 3, 4, 2, learned_offsets(hyb), check_every=5)(llr)
+    ok &= check("v2 trains and runs", info["steps"] > 0 and torch.isfinite(o1).all(), f"{info['steps']} steps")
+    return ok
+
+
+if __name__ == "__main__":
+    main()

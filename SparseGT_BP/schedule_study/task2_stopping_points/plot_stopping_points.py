@@ -168,6 +168,7 @@ def main():
     ap.add_argument("--ebno", type=float, default=None, help="Eb/N0 of the iteration histograms")
     args = ap.parse_args()
     out = args.out or (args.traces if os.path.isdir(args.traces) else os.path.dirname(args.traces))
+    os.makedirs(out, exist_ok=True)
     parts = ["# Task 2: stopping points across the stages of the BP+SGT pipeline", ""]
     for name, t in plots.load_traces(args.traces).items():
         a = run_figure(name, t, out)

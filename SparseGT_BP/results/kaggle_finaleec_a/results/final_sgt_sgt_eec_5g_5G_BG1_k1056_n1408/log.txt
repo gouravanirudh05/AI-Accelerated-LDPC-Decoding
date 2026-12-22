@@ -1,0 +1,42 @@
+device: cuda | torch 2.11.0+cu130 | Tesla T4
+config: {'_note': 'EEC ablation, winner of the fixed rule (results/ablation_eec/SCREENING.md): ab_vn_k100, overall 0.99 vs 1.17 for the original (one seed, arm added after the first results). k_frac 1.0 means every bit is a token: no top-k selection remains.', 'name': 'SGT-EEC', 'overrides': {'attn': 'eec', 'k_frac': 1.0}}
+
+=== final_sgt_sgt_eec_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408: training SGT-EEC (5x10 BP it) (63809 parameters) on ['5G_BG1_k1056_n1408'] ===
+  hard pools (per band): [[1024, 1024, 1024, 1024]]
+  hard validation set: 3.50-3.67 dB: 1000, 3.67-3.83 dB: 1000, 3.83-4.00 dB: 1000
+  step    500 |   11.1 min | lr 1.0e-03 | loss 0.0957 (bce 0.0776, syn 0.1815) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.002 0.002
+  step   1000 |   20.4 min | lr 1.0e-03 | loss 0.1106 (bce 0.0893, syn 0.2126) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.004 0.004
+  step   1500 |   29.8 min | lr 1.0e-03 | loss 0.0959 (bce 0.0759, syn 0.2002) | val BER 2.31e-07 BLER 6.10e-05 | hard-set FER 0.002 0.004 0.006
+  step   2000 |   39.1 min | lr 1.0e-03 | loss 0.0619 (bce 0.0500, syn 0.1193) | val BER 1.27e-06 BLER 6.10e-05 | hard-set FER 0.000 0.004 0.004
+  step   2500 |   48.4 min | lr 1.0e-03 | loss 0.0862 (bce 0.0701, syn 0.1607) | val BER 4.05e-07 BLER 6.10e-05 | hard-set FER 0.000 0.004 0.002
+  step   3000 |   57.7 min | lr 1.0e-03 | loss 0.0719 (bce 0.0594, syn 0.1248) | val BER 1.27e-06 BLER 6.10e-05 | hard-set FER 0.000 0.004 0.004
+  step   3500 |   67.0 min | lr 1.0e-03 | loss 0.0638 (bce 0.0512, syn 0.1260) | val BER 0.00e+00 BLER 0.00e+00 | hard-set FER 0.000 0.004 0.003
+  plateau: lr -> 5.0e-04 (restored best, score 0.001333)
+  step   4000 |   76.3 min | lr 5.0e-04 | loss 0.1134 (bce 0.0946, syn 0.1887) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.002 0.003 0.006
+  step   4198 |   80.0 min | lr 5.0e-04 | loss 0.0907 (bce 0.0738, syn 0.1691) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.002 0.003 0.004
+GPU: Tesla T4 | NVML: True | energy counter: True
+  memory SGT-EEC (5x10 BP it)               train step B=32:   2209.0 MB | inference B=1024:   1638.2 MB | max train batch 128
+  memory SGT-EEC (5x40 BP it)               train step B=32:   3066.8 MB | inference B=1024:   1638.2 MB | max train batch 128
+
+--- final_sgt_sgt_eec_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408: evaluating on 5G_BG1_k1056_n1408 {'name': '5G_BG1_k1056_n1408', 'n': 1408, 'k': 1056, 'rate': 0.75, 'H_shape': [480, 1536], 'edges': 5856, 'rank': 480, 'bg': 'bg1', 'Z': 48, 'i_ls': 1, 'k_ldpc': 1056, 'fillers': 0, 'punctured': 128, 'base_rows_kept': 10, 'base_cols_kept': 32} ---
+  SGT-EEC (5x10 BP it)               2.00dB:7.2e-01 2.25dB:4.1e-01 2.50dB:1.2e-01 2.75dB:2.6e-02 3.00dB:2.8e-03 3.25dB:2.9e-04 3.50dB:4.0e-05 3.75dB:1.2e-05 4.00dB:0.0e+00
+  SGT-EEC (5x10 BP it) + OSD-2       2.00dB:6.2e-01 2.25dB:3.3e-01 2.50dB:8.5e-02 2.75dB:1.6e-02 3.00dB:1.5e-03 3.25dB:2.0e-04 3.50dB:2.0e-05 3.75dB:2.0e-06 4.00dB:0.0e+00
+  SGT-EEC (5x40 BP it)               2.00dB:5.5e-01 2.25dB:2.4e-01 2.50dB:4.9e-02 2.75dB:5.9e-03 3.00dB:4.3e-04 3.25dB:2.8e-05 3.50dB:6.0e-06 3.75dB:0.0e+00
+  SGT-EEC (5x40 BP it) + OSD-2       2.00dB:5.3e-01 2.25dB:2.3e-01 2.50dB:4.7e-02 2.75dB:5.5e-03 3.00dB:3.9e-04 3.25dB:2.6e-05 3.50dB:4.0e-06 3.75dB:0.0e+00
+  BP (50 it)                         2.00dB:6.1e-01 2.25dB:2.9e-01 2.50dB:6.8e-02 2.75dB:9.5e-03 3.00dB:8.4e-04 3.25dB:7.4e-05 3.50dB:1.2e-05 3.75dB:2.0e-06 4.00dB:0.0e+00
+  profiling at Eb/N0 = 3.25 dB (idle GPU 65.7 W)
+    SGT-EEC (5x10 BP it) [fixed] | B=1  35.362 ms | B=512        444 cw/s |   67.1 W | 151608.98 uJ/cw
+    SGT-EEC (5x10 BP it) [fixed, CUDA graph] | B=1   7.714 ms | B=512        436 cw/s |   63.9 W | 146595.21 uJ/cw
+    SGT-EEC (5x10 BP it) [early-stop] | B=1   5.777 ms | B=512       6059 cw/s |   65.0 W |  8290.31 uJ/cw
+    SGT-EEC (5x10 BP it) + OSD-2 [early-stop] | B=1   7.108 ms | B=512       6338 cw/s |   66.6 W |  9882.84 uJ/cw
+    SGT-EEC (5x40 BP it) [fixed] | B=1 112.025 ms | B=512        309 cw/s |   66.2 W | 215279.30 uJ/cw
+    SGT-EEC (5x40 BP it) [fixed, CUDA graph] | B=1  21.395 ms | B=512        308 cw/s |   66.3 W | 215671.39 uJ/cw
+    SGT-EEC (5x40 BP it) [early-stop] | B=1   5.958 ms | B=512      13041 cw/s |   66.5 W |  5229.37 uJ/cw
+    SGT-EEC (5x40 BP it) + OSD-2 [early-stop] | B=1   6.314 ms | B=512      12623 cw/s |   65.1 W |  5155.65 uJ/cw
+    BP (50 it) [fixed]           | B=1  22.493 ms | B=512       3413 cw/s |   66.4 W | 19437.33 uJ/cw
+    BP (50 it) [fixed, CUDA graph] | B=1   3.515 ms | B=512       3426 cw/s |   66.0 W | 19266.38 uJ/cw
+    BP (50 it) [early-stop]      | B=1   4.840 ms | B=512      14567 cw/s |   66.8 W |  4778.68 uJ/cw
+    [cpu] SGT-EEC (5x10 BP it) [fixed] | B=1 84.40 ms | B=64 4144.24 ms
+    [cpu] SGT-EEC (5x40 BP it) [fixed] | B=1 170.97 ms | B=64 5614.00 ms
+    [cpu] BP (50 it) [fixed]     | B=1 28.44 ms | B=64 524.46 ms
+done

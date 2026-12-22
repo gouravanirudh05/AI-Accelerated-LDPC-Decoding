@@ -1,5 +1,5 @@
 {
-  "id": "gouravanirudh1105/sgt-schedule-study-b",
+  "id": "arnavoruganty/sgt-schedule-study-b",
   "title": "SGT Schedule Study B",
   "code_file": "sgt-schedule-study-b.py",
   "language": "python",
@@ -8,7 +8,9 @@
   "enable_gpu": true,
   "enable_tpu": false,
   "enable_internet": true,
-  "dataset_sources": [],
+  "dataset_sources": [
+    "arnavoruganty/sgt-final-ckpt"
+  ],
   "kernel_sources": [],
   "competition_sources": [],
   "model_sources": [],

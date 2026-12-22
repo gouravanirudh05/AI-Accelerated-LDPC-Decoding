@@ -1,0 +1,53 @@
+device: cuda | GPU Tesla T4 | NVML True | visible devices 0
+
+--- mackay_204_102: /kaggle/input/notebooks/gouravanirudh1105/sgt-ldpc-finaleec50-b/results/final_sgt_sgt_eec50_normal_mackay_204_102/final_sgt_sgt_eec50_normal_mackay_204_102_mackay_204_102_sgt-eec50.pt | profiling at Eb/N0 = 3.0 dB
+  idle GPU 26.9 W
+    SGT-EEC50 (5x10 BP it) [fixed] | B=1  34.924 ms | B=4096       5900 cw/s |   68.1 W | 11053.55 uJ/cw
+    SGT-EEC50 (5x10 BP it) [fixed, CUDA graph] | B=1   5.152 ms | B=4096       5712 cw/s |   66.8 W | 11204.35 uJ/cw
+    SGT-EEC50 (5x10 BP it) [early-stop] | B=1   2.623 ms | B=4096      61184 cw/s |   39.1 W |  2283.31 uJ/cw
+    SGT-EEC50 (5x10 BP it) + OSD-2 [early-stop] | B=1  24.861 ms | B=4096      24542 cw/s |   33.7 W |  4800.11 uJ/cw
+    SGT-EEC50 (5x40 BP it) [fixed] | B=1 104.298 ms | B=4096       3634 cw/s |   65.6 W | 16320.70 uJ/cw
+    SGT-EEC50 (5x40 BP it) [fixed, CUDA graph] | B=1  18.993 ms | B=4096       3500 cw/s |   64.9 W | 16730.62 uJ/cw
+    SGT-EEC50 (5x40 BP it) [early-stop] | B=1   3.207 ms | B=4096      23886 cw/s |   33.5 W |  4970.58 uJ/cw
+    SGT-EEC50 (5x40 BP it) + OSD-2 [early-stop] | B=1   3.529 ms | B=4096      15476 cw/s |   32.6 W |  7813.94 uJ/cw
+    BP (50 it) [fixed]           | B=1  21.827 ms | B=4096      34668 cw/s |   67.2 W |  1486.08 uJ/cw
+    BP (50 it) [fixed, CUDA graph] | B=1   3.277 ms | B=4096      34450 cw/s |   66.5 W |  1482.04 uJ/cw
+    BP (50 it) [early-stop]      | B=1   3.454 ms | B=4096      83556 cw/s |   36.4 W |  1467.73 uJ/cw
+    [cpu] SGT-EEC50 (5x10 BP it) [fixed] | B=1 25.56 ms | B=64 171.10 ms
+    [cpu] SGT-EEC50 (5x40 BP it) [fixed] | B=1 69.38 ms | B=64 369.90 ms
+    [cpu] BP (50 it) [fixed]     | B=1 13.18 ms | B=64 57.95 ms
+
+--- 5G_BG2_k64_n128: /kaggle/input/notebooks/gouravanirudh1105/sgt-ldpc-finaleec50-b/results/final_sgt_sgt_eec50_5g_5G_BG2_k64_n128/final_sgt_sgt_eec50_5g_5G_BG2_k64_n128_5G_BG2_k64_n128_sgt-eec50.pt | profiling at Eb/N0 = 3.0 dB
+  idle GPU 31.5 W
+    SGT-EEC50 (5x10 BP it) [fixed] | B=1  34.273 ms | B=4096       6938 cw/s |   64.8 W |  8795.79 uJ/cw
+    SGT-EEC50 (5x10 BP it) [fixed, CUDA graph] | B=1   5.160 ms | B=4096       6755 cw/s |   65.0 W |  8944.72 uJ/cw
+    SGT-EEC50 (5x10 BP it) [early-stop] | B=1   4.602 ms | B=4096      61610 cw/s |   42.7 W |  2278.10 uJ/cw
+    SGT-EEC50 (5x10 BP it) + OSD-2 [early-stop] | B=1   3.713 ms | B=4096      29911 cw/s |   35.5 W |  4404.32 uJ/cw
+    SGT-EEC50 (5x40 BP it) [fixed] | B=1 104.823 ms | B=4096       4659 cw/s |   64.9 W | 12408.88 uJ/cw
+    SGT-EEC50 (5x40 BP it) [fixed, CUDA graph] | B=1  19.029 ms | B=4096       4567 cw/s |   65.8 W | 12658.82 uJ/cw
+    SGT-EEC50 (5x40 BP it) [early-stop] | B=1   5.005 ms | B=4096      23247 cw/s |   32.6 W |  4866.33 uJ/cw
+    SGT-EEC50 (5x40 BP it) + OSD-2 [early-stop] | B=1   4.772 ms | B=4096      16839 cw/s |   32.2 W |  7484.60 uJ/cw
+    BP (50 it) [fixed]           | B=1  21.890 ms | B=4096      45751 cw/s |   67.9 W |  1468.99 uJ/cw
+    BP (50 it) [fixed, CUDA graph] | B=1   3.271 ms | B=4096      45498 cw/s |   66.2 W |  1075.36 uJ/cw
+    BP (50 it) [early-stop]      | B=1   3.964 ms | B=4096      80692 cw/s |   36.7 W |  1434.57 uJ/cw
+    [cpu] SGT-EEC50 (5x10 BP it) [fixed] | B=1 24.15 ms | B=64 148.81 ms
+    [cpu] SGT-EEC50 (5x40 BP it) [fixed] | B=1 66.66 ms | B=64 332.24 ms
+    [cpu] BP (50 it) [fixed]     | B=1 12.38 ms | B=64 60.44 ms
+
+--- 5G_BG2_k128_n256: /kaggle/input/notebooks/gouravanirudh1105/sgt-ldpc-finaleec50-b/results/final_sgt_sgt_eec50_5g_5G_BG2_k128_n256/final_sgt_sgt_eec50_5g_5G_BG2_k128_n256_5G_BG2_k128_n256_sgt-eec50.pt | profiling at Eb/N0 = 2.5 dB
+  idle GPU 32.1 W
+    SGT-EEC50 (5x10 BP it) [fixed] | B=1  34.477 ms | B=2048       3416 cw/s |   65.4 W | 18916.23 uJ/cw
+    SGT-EEC50 (5x10 BP it) [fixed, CUDA graph] | B=1   6.180 ms | B=2048       3474 cw/s |   65.0 W | 18194.04 uJ/cw
+    SGT-EEC50 (5x10 BP it) [early-stop] | B=1   3.703 ms | B=2048      29492 cw/s |   59.0 W |  3395.34 uJ/cw
+    SGT-EEC50 (5x10 BP it) + OSD-2 [early-stop] | B=1   5.914 ms | B=2048       9841 cw/s |   38.3 W |  7399.53 uJ/cw
+    SGT-EEC50 (5x40 BP it) [fixed] | B=1 101.818 ms | B=2048       2321 cw/s |   65.1 W | 27487.79 uJ/cw
+    SGT-EEC50 (5x40 BP it) [fixed, CUDA graph] | B=1  19.667 ms | B=2048       2292 cw/s |   65.8 W | 27608.64 uJ/cw
+    SGT-EEC50 (5x40 BP it) [early-stop] | B=1   5.193 ms | B=2048      12543 cw/s |   34.9 W |  5247.87 uJ/cw
+    SGT-EEC50 (5x40 BP it) + OSD-2 [early-stop] | B=1   3.968 ms | B=2048       6762 cw/s |   33.4 W |  9607.15 uJ/cw
+    BP (50 it) [fixed]           | B=1  21.858 ms | B=2048      22812 cw/s |   66.3 W |  2793.58 uJ/cw
+    BP (50 it) [fixed, CUDA graph] | B=1   3.406 ms | B=2048      22721 cw/s |   66.6 W |  2823.18 uJ/cw
+    BP (50 it) [early-stop]      | B=1  11.252 ms | B=2048      42655 cw/s |   46.7 W |  1903.26 uJ/cw
+    [cpu] SGT-EEC50 (5x10 BP it) [fixed] | B=1 29.55 ms | B=64 247.04 ms
+    [cpu] SGT-EEC50 (5x40 BP it) [fixed] | B=1 70.06 ms | B=64 494.05 ms
+    [cpu] BP (50 it) [fixed]     | B=1 12.98 ms | B=64 73.22 ms
+done

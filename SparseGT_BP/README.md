@@ -76,9 +76,10 @@ codes by geometric mean (results/tune1_RANKING.md). The round-1 "plateau"
 config turned out identical to the base config, so the pair measures run-to-run
 noise (2.51 vs 2.64 overall, up to 20 % on one code). Round 1 findings: k is
 the dominant factor (k_frac 0.05 / 0.1 / 0.15 / 0.2 / 0.3: 3.23 / 2.51 / 2.09 /
-1.95 / 1.38, same trend on the larger codes); global attention with the
-Tanner-graph bias beats local-only attention and no bias; other factors are
-within noise. Round 2 (tuning/round2.json) extends k to 0.5, combines the
+1.95 / 1.38, same trend on the larger codes); neighbour-only attention,
+3 layers and removing the syndrome loss are worse beyond noise (12 % on the mean,
+from five repeat pairs); channel-LLR restart looked 13 % better alone but gave no
+gain in combination; the rest is within noise. Round 2 (tuning/round2.json) extends k to 0.5, combines the
 small winners and tests warm start, on the three codes + 5G BG1 (704,528).
 Round 2 (results/tune2_RANKING.md): warm start reproduces BP(50) (score
 ~1.00 for every k) but learns almost no corrections; with BP restarts k_frac
@@ -112,7 +113,7 @@ errors (20 points over 10 codes); < 1 = SGT has fewer frame errors:
   (1408,1056) at 5x40; worse on WiMAX and 5G (512,256) at 5x10.
 * Cost relative to BP(50) of the same profiling session: same as the BP-GNN on
   the codes up to n = 408 and 5G n <= 704 (sometimes cheaper, e.g. CCSDS 5x40
-  1.2x vs 2.9x BP(50) energy), clearly more on the three longest codes at 5x10
+  1.2x vs 2.9x BP(50) energy), clearly more on three long codes at 5x10
   (5G n=1408 5.2x vs 1.7x, 5G n=512 3.7x vs 2.3x, WiMAX 1.9x vs 1.1x) because
   k_frac = 0.5 makes the k x k x m shared-check product dominate (768 M MACs per
   stage on 5G n=1408 vs 45 M for the GNN). A smaller k (0.2-0.3) is the cheaper
@@ -120,6 +121,8 @@ errors (20 points over 10 codes); < 1 = SGT has fewer frame errors:
 * Energy / latency of SGT come from a clean re-profile (final/profile_sgt.py):
   the final runs used one process per T4 and NVML ignores CUDA_VISIBLE_DEVICES,
   so their power readings came from the wrong GPU (BLER and memory unaffected).
+
+EEC attention ablation (EfficientMPT, ICLR 2026): see ABLATION_EEC.md. Slides: presentation/.
 
 ## Layout
 

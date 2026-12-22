@@ -1,0 +1,84 @@
+device: cuda | torch 2.11.0+cu130 | Tesla T4
+config: {'_note': 'EEC ablation, winner of the fixed rule (results/ablation_eec/SCREENING.md): ab_vn_k100, overall 0.99 vs 1.17 for the original (one seed, arm added after the first results). k_frac 1.0 means every bit is a token: no top-k selection remains.', 'name': 'SGT-EEC', 'overrides': {'attn': 'eec', 'k_frac': 1.0}}
+
+=== final_sgt_sgt_eec_normal_ccsds_128_64_ccsds_128_64: training SGT-EEC (5x10 BP it) (59841 parameters) on ['ccsds_128_64'] ===
+  hard pools (per band): [[1024, 1024, 1024, 872]]
+  hard validation set: 4.25-4.83 dB: 1000, 4.83-5.42 dB: 1000, 5.42-6.00 dB: 219
+  step    500 |    1.7 min | lr 1.0e-03 | loss 0.1919 (bce 0.1681, syn 0.2373) | val BER 2.69e-04 BLER 2.98e-03 | hard-set FER 0.390 0.280 0.242
+  step   1000 |    3.3 min | lr 1.0e-03 | loss 0.1916 (bce 0.1670, syn 0.2463) | val BER 2.51e-04 BLER 2.67e-03 | hard-set FER 0.354 0.208 0.178
+  step   1500 |    5.0 min | lr 1.0e-03 | loss 0.1720 (bce 0.1425, syn 0.2945) | val BER 2.36e-04 BLER 2.42e-03 | hard-set FER 0.338 0.196 0.160
+  step   2000 |    6.6 min | lr 1.0e-03 | loss 0.1842 (bce 0.1579, syn 0.2638) | val BER 1.99e-04 BLER 2.23e-03 | hard-set FER 0.280 0.153 0.119
+  step   2500 |    8.2 min | lr 1.0e-03 | loss 0.1882 (bce 0.1642, syn 0.2408) | val BER 1.58e-04 BLER 1.80e-03 | hard-set FER 0.253 0.154 0.142
+  step   3000 |    9.8 min | lr 1.0e-03 | loss 0.1702 (bce 0.1467, syn 0.2349) | val BER 1.98e-04 BLER 2.05e-03 | hard-set FER 0.273 0.172 0.110
+  step   3500 |   11.4 min | lr 1.0e-03 | loss 0.1782 (bce 0.1577, syn 0.2050) | val BER 2.01e-04 BLER 2.17e-03 | hard-set FER 0.273 0.184 0.164
+  step   4000 |   13.1 min | lr 1.0e-03 | loss 0.1685 (bce 0.1481, syn 0.2044) | val BER 1.75e-04 BLER 1.98e-03 | hard-set FER 0.239 0.141 0.119
+  step   4500 |   14.7 min | lr 1.0e-03 | loss 0.1684 (bce 0.1447, syn 0.2370) | val BER 1.71e-04 BLER 1.98e-03 | hard-set FER 0.250 0.156 0.160
+  step   5000 |   16.3 min | lr 1.0e-03 | loss 0.1622 (bce 0.1374, syn 0.2474) | val BER 1.58e-04 BLER 1.74e-03 | hard-set FER 0.238 0.125 0.068
+  step   5500 |   18.0 min | lr 1.0e-03 | loss 0.1566 (bce 0.1317, syn 0.2485) | val BER 1.58e-04 BLER 1.74e-03 | hard-set FER 0.232 0.123 0.046
+  step   6000 |   19.6 min | lr 1.0e-03 | loss 0.1505 (bce 0.1272, syn 0.2321) | val BER 1.45e-04 BLER 1.55e-03 | hard-set FER 0.231 0.129 0.087
+  step   6500 |   21.2 min | lr 1.0e-03 | loss 0.1599 (bce 0.1385, syn 0.2142) | val BER 1.48e-04 BLER 1.36e-03 | hard-set FER 0.210 0.111 0.064
+  step   7000 |   22.8 min | lr 1.0e-03 | loss 0.1555 (bce 0.1334, syn 0.2202) | val BER 1.51e-04 BLER 1.55e-03 | hard-set FER 0.233 0.114 0.059
+  step   7500 |   24.5 min | lr 1.0e-03 | loss 0.1632 (bce 0.1411, syn 0.2212) | val BER 1.64e-04 BLER 1.67e-03 | hard-set FER 0.224 0.129 0.100
+  step   8000 |   26.1 min | lr 1.0e-03 | loss 0.1676 (bce 0.1417, syn 0.2587) | val BER 1.67e-04 BLER 1.74e-03 | hard-set FER 0.270 0.171 0.174
+  step   8500 |   27.7 min | lr 1.0e-03 | loss 0.1589 (bce 0.1362, syn 0.2265) | val BER 1.48e-04 BLER 1.86e-03 | hard-set FER 0.242 0.135 0.100
+  step   9000 |   29.3 min | lr 1.0e-03 | loss 0.1561 (bce 0.1341, syn 0.2209) | val BER 1.45e-04 BLER 1.55e-03 | hard-set FER 0.205 0.101 0.068
+  step   9500 |   31.0 min | lr 1.0e-03 | loss 0.1625 (bce 0.1395, syn 0.2299) | val BER 1.60e-04 BLER 1.80e-03 | hard-set FER 0.257 0.144 0.068
+  step  10000 |   32.6 min | lr 1.0e-03 | loss 0.1618 (bce 0.1394, syn 0.2237) | val BER 1.37e-04 BLER 1.43e-03 | hard-set FER 0.230 0.136 0.073
+  step  10500 |   34.2 min | lr 1.0e-03 | loss 0.1460 (bce 0.1254, syn 0.2062) | val BER 1.41e-04 BLER 1.43e-03 | hard-set FER 0.189 0.096 0.037
+  step  11000 |   35.8 min | lr 1.0e-03 | loss 0.1503 (bce 0.1268, syn 0.2350) | val BER 1.27e-04 BLER 1.30e-03 | hard-set FER 0.197 0.091 0.037
+  step  11500 |   37.5 min | lr 1.0e-03 | loss 0.1511 (bce 0.1294, syn 0.2176) | val BER 1.43e-04 BLER 1.36e-03 | hard-set FER 0.184 0.086 0.037
+  step  12000 |   39.1 min | lr 1.0e-03 | loss 0.1550 (bce 0.1312, syn 0.2375) | val BER 1.25e-04 BLER 1.43e-03 | hard-set FER 0.183 0.088 0.023
+  step  12500 |   40.7 min | lr 1.0e-03 | loss 0.1600 (bce 0.1375, syn 0.2257) | val BER 1.32e-04 BLER 1.30e-03 | hard-set FER 0.183 0.090 0.046
+  step  13000 |   42.3 min | lr 1.0e-03 | loss 0.1424 (bce 0.1219, syn 0.2050) | val BER 1.32e-04 BLER 1.30e-03 | hard-set FER 0.161 0.076 0.023
+  step  13500 |   44.0 min | lr 1.0e-03 | loss 0.1448 (bce 0.1236, syn 0.2126) | val BER 1.39e-04 BLER 1.49e-03 | hard-set FER 0.185 0.085 0.023
+  step  14000 |   45.6 min | lr 1.0e-03 | loss 0.1501 (bce 0.1294, syn 0.2062) | val BER 1.42e-04 BLER 1.43e-03 | hard-set FER 0.165 0.088 0.046
+  step  14500 |   47.2 min | lr 1.0e-03 | loss 0.1501 (bce 0.1290, syn 0.2109) | val BER 1.21e-04 BLER 1.36e-03 | hard-set FER 0.173 0.077 0.032
+  step  15000 |   48.8 min | lr 1.0e-03 | loss 0.1575 (bce 0.1372, syn 0.2027) | val BER 1.31e-04 BLER 1.24e-03 | hard-set FER 0.159 0.072 0.023
+  step  15500 |   50.5 min | lr 1.0e-03 | loss 0.1544 (bce 0.1331, syn 0.2135) | val BER 1.32e-04 BLER 1.43e-03 | hard-set FER 0.159 0.074 0.037
+  step  16000 |   52.1 min | lr 1.0e-03 | loss 0.1501 (bce 0.1268, syn 0.2333) | val BER 1.09e-04 BLER 1.12e-03 | hard-set FER 0.171 0.090 0.023
+  step  16500 |   53.7 min | lr 1.0e-03 | loss 0.1785 (bce 0.1543, syn 0.2418) | val BER 1.41e-04 BLER 1.43e-03 | hard-set FER 0.188 0.094 0.041
+  step  17000 |   55.3 min | lr 1.0e-03 | loss 0.1638 (bce 0.1383, syn 0.2552) | val BER 1.16e-04 BLER 1.12e-03 | hard-set FER 0.155 0.068 0.018
+  step  17500 |   57.0 min | lr 1.0e-03 | loss 0.1542 (bce 0.1310, syn 0.2321) | val BER 1.30e-04 BLER 1.43e-03 | hard-set FER 0.167 0.090 0.046
+  step  18000 |   58.6 min | lr 1.0e-03 | loss 0.1637 (bce 0.1381, syn 0.2569) | val BER 1.26e-04 BLER 1.36e-03 | hard-set FER 0.164 0.079 0.032
+  step  18500 |   60.2 min | lr 1.0e-03 | loss 0.1466 (bce 0.1260, syn 0.2059) | val BER 1.03e-04 BLER 9.92e-04 | hard-set FER 0.132 0.071 0.023
+  step  19000 |   61.8 min | lr 1.0e-03 | loss 0.1633 (bce 0.1395, syn 0.2371) | val BER 1.09e-04 BLER 1.18e-03 | hard-set FER 0.146 0.074 0.014
+  step  19500 |   63.5 min | lr 1.0e-03 | loss 0.1417 (bce 0.1199, syn 0.2182) | val BER 1.10e-04 BLER 1.05e-03 | hard-set FER 0.157 0.068 0.018
+  step  20000 |   65.1 min | lr 1.0e-03 | loss 0.1639 (bce 0.1414, syn 0.2259) | val BER 1.21e-04 BLER 1.30e-03 | hard-set FER 0.158 0.065 0.018
+  step  20500 |   66.7 min | lr 1.0e-03 | loss 0.1515 (bce 0.1312, syn 0.2034) | val BER 1.33e-04 BLER 1.24e-03 | hard-set FER 0.150 0.069 0.014
+  step  21000 |   68.3 min | lr 1.0e-03 | loss 0.1598 (bce 0.1378, syn 0.2202) | val BER 1.14e-04 BLER 1.24e-03 | hard-set FER 0.158 0.066 0.014
+  step  21500 |   70.0 min | lr 1.0e-03 | loss 0.1674 (bce 0.1441, syn 0.2328) | val BER 1.05e-04 BLER 9.30e-04 | hard-set FER 0.157 0.056 0.014
+  plateau: lr -> 5.0e-04 (restored best, score 0.07528)
+  step  22000 |   71.6 min | lr 5.0e-04 | loss 0.1651 (bce 0.1425, syn 0.2258) | val BER 1.29e-04 BLER 1.24e-03 | hard-set FER 0.134 0.059 0.014
+  step  22500 |   73.2 min | lr 5.0e-04 | loss 0.1539 (bce 0.1328, syn 0.2111) | val BER 1.23e-04 BLER 1.18e-03 | hard-set FER 0.160 0.056 0.014
+  step  23000 |   74.8 min | lr 5.0e-04 | loss 0.1503 (bce 0.1284, syn 0.2187) | val BER 9.79e-05 BLER 1.05e-03 | hard-set FER 0.153 0.056 0.014
+  step  23500 |   76.4 min | lr 5.0e-04 | loss 0.1650 (bce 0.1415, syn 0.2357) | val BER 1.04e-04 BLER 9.92e-04 | hard-set FER 0.142 0.073 0.027
+  step  24000 |   78.1 min | lr 5.0e-04 | loss 0.1585 (bce 0.1357, syn 0.2276) | val BER 1.09e-04 BLER 1.05e-03 | hard-set FER 0.161 0.064 0.005
+  step  24500 |   79.7 min | lr 5.0e-04 | loss 0.1520 (bce 0.1319, syn 0.2011) | val BER 1.13e-04 BLER 1.12e-03 | hard-set FER 0.146 0.057 0.023
+  step  24589 |   80.0 min | lr 5.0e-04 | loss 0.1472 (bce 0.1257, syn 0.2143) | val BER 1.08e-04 BLER 1.12e-03 | hard-set FER 0.142 0.060 0.023
+  plateau: lr -> 2.5e-04 (restored best, score 0.0689)
+GPU: Tesla T4 | NVML: True | energy counter: True
+  memory SGT-EEC (5x10 BP it)               train step B=256:   1505.2 MB | inference B=4096:   1358.1 MB | max train batch 2048
+  memory SGT-EEC (5x40 BP it)               train step B=256:   2105.2 MB | inference B=4096:   1358.1 MB | max train batch 1024
+
+--- final_sgt_sgt_eec_normal_ccsds_128_64_ccsds_128_64: evaluating on ccsds_128_64 {'name': 'ccsds_128_64', 'n': 128, 'k': 64, 'rate': 0.5, 'H_shape': [64, 128], 'edges': 512, 'rank': 64} ---
+  SGT-EEC (5x10 BP it)               1.00dB:7.7e-01 1.50dB:5.7e-01 2.00dB:3.5e-01 2.50dB:1.5e-01 3.00dB:5.7e-02 3.50dB:1.6e-02 4.00dB:3.0e-03 4.50dB:2.9e-04 5.00dB:2.7e-05 5.50dB:1.3e-06 6.00dB:0.0e+00
+  SGT-EEC (5x10 BP it) + OSD-2       1.00dB:3.3e-01 1.50dB:1.9e-01 2.00dB:8.9e-02 2.50dB:3.3e-02 3.00dB:1.0e-02 3.50dB:2.5e-03 4.00dB:2.9e-04 4.50dB:5.9e-05 5.00dB:3.3e-06 5.50dB:0.0e+00
+  SGT-EEC (5x40 BP it)               1.00dB:7.2e-01 1.50dB:5.2e-01 2.00dB:3.1e-01 2.50dB:1.3e-01 3.00dB:4.8e-02 3.50dB:1.1e-02 4.00dB:1.8e-03 4.50dB:1.8e-04 5.00dB:1.1e-05 5.50dB:0.0e+00
+  SGT-EEC (5x40 BP it) + OSD-2       1.00dB:3.3e-01 1.50dB:1.9e-01 2.00dB:8.8e-02 2.50dB:3.0e-02 3.00dB:9.7e-03 3.50dB:2.0e-03 4.00dB:2.4e-04 4.50dB:3.1e-05 5.00dB:1.0e-06 5.50dB:0.0e+00
+  BP (50 it)                         1.00dB:7.7e-01 1.50dB:5.7e-01 2.00dB:3.5e-01 2.50dB:1.6e-01 3.00dB:6.4e-02 3.50dB:1.6e-02 4.00dB:3.6e-03 4.50dB:5.2e-04 5.00dB:5.6e-05 5.50dB:5.3e-06 6.00dB:0.0e+00
+  profiling at Eb/N0 = 4.0 dB (idle GPU 32.3 W)
+    SGT-EEC (5x10 BP it) [fixed] | B=1  35.694 ms | B=4096       5073 cw/s |   65.2 W | 12208.01 uJ/cw
+    SGT-EEC (5x10 BP it) [fixed, CUDA graph] | B=1   5.154 ms | B=4096       5011 cw/s |   65.4 W | 12047.82 uJ/cw
+    SGT-EEC (5x10 BP it) [early-stop] | B=1   2.620 ms | B=4096      69148 cw/s |   34.3 W |  1819.12 uJ/cw
+    SGT-EEC (5x10 BP it) + OSD-2 [early-stop] | B=1   2.153 ms | B=4096      33337 cw/s |   33.2 W |  3583.94 uJ/cw
+    SGT-EEC (5x40 BP it) [fixed] | B=1 106.811 ms | B=4096       3643 cw/s |   64.3 W | 16085.74 uJ/cw
+    SGT-EEC (5x40 BP it) [fixed, CUDA graph] | B=1  18.660 ms | B=4096       3624 cw/s |   65.7 W | 16027.95 uJ/cw
+    SGT-EEC (5x40 BP it) [early-stop] | B=1   3.282 ms | B=4096      25236 cw/s |   32.0 W |  3190.89 uJ/cw
+    SGT-EEC (5x40 BP it) + OSD-2 [early-stop] | B=1   2.838 ms | B=4096      18410 cw/s |   32.3 W |  6624.76 uJ/cw
+    BP (50 it) [fixed]           | B=1  22.539 ms | B=4096      42067 cw/s |   67.7 W |  1511.01 uJ/cw
+    BP (50 it) [fixed, CUDA graph] | B=1   3.197 ms | B=4096      41873 cw/s |   66.3 W |  1190.89 uJ/cw
+    BP (50 it) [early-stop]      | B=1   2.861 ms | B=4096      88903 cw/s |   35.5 W |  1279.48 uJ/cw
+    [cpu] SGT-EEC (5x10 BP it) [fixed] | B=1 24.29 ms | B=64 165.12 ms
+    [cpu] SGT-EEC (5x40 BP it) [fixed] | B=1 63.54 ms | B=64 372.08 ms
+    [cpu] BP (50 it) [fixed]     | B=1 13.50 ms | B=64 63.28 ms
+done

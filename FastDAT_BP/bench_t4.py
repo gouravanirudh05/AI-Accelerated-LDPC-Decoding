@@ -301,9 +301,16 @@ def main():
             json.dump(all_res, f, indent=1, default=str)
         with open(os.path.join(out, "REPORT.md"), "w") as f:
             f.write("\n\n".join(parts) + "\n")
-        del decs
+        for d in decs.values():  # drop CUDA graphs + their private pool before the next code
+            if isinstance(d, StagedEngine):
+                d.release()
+        del decs, fn, xb, b1, res
+        import gc
+        gc.collect()
         if dev.type == "cuda":
+            torch.cuda.synchronize()
             torch.cuda.empty_cache()
+            log(f"  GPU memory after cleanup: {torch.cuda.memory_reserved() / 2**20:.0f} MiB reserved")
     log("\n" + "\n\n".join(parts))
     log("done")
 

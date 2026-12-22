@@ -1,0 +1,45 @@
+device: cuda | torch 2.11.0+cu130 | Tesla T4
+5G_BG1_k528_n704: {'name': '5G_BG1_k528_n704', 'n': 704, 'k': 528, 'rate': 0.75, 'H_shape': [240, 768], 'edges': 2928, 'rank': 240, 'bg': 'bg1', 'Z': 24, 'i_ls': 1, 'k_ldpc': 528, 'fillers': 0, 'punctured': 64, 'base_rows_kept': 10, 'base_cols_kept': 32}
+config ab_x: {'attn': 'eec_cross', 'k_frac': 0.5} -> kwargs {'d': 64, 'heads': 4, 'hidden': 128, 'gt_layers': 2, 'k_frac': 0.5, 'k_min': 8, 'stages': 4, 'bp_iters': 10, 'attn': 'eec_cross', 'select': 'llr', 'fix': 'residual', 'base': 'prior', 'struct_bias': True, 'warm': False, 'eec_gate': 'n', 'seed': None, 'num_vn_types': 68, 'num_cn_types': 46, 'num_edge_types': 316}
+config ab_x_s1: {'attn': 'eec_cross', 'k_frac': 0.5, 'seed': 1} -> kwargs {'d': 64, 'heads': 4, 'hidden': 128, 'gt_layers': 2, 'k_frac': 0.5, 'k_min': 8, 'stages': 4, 'bp_iters': 10, 'attn': 'eec_cross', 'select': 'llr', 'fix': 'residual', 'base': 'prior', 'struct_bias': True, 'warm': False, 'eec_gate': 'n', 'seed': 1, 'num_vn_types': 68, 'num_cn_types': 46, 'num_edge_types': 316}
+config ab_x_lr: {'attn': 'eec_cross', 'k_frac': 0.5, 'lr': 0.0005} -> kwargs {'d': 64, 'heads': 4, 'hidden': 128, 'gt_layers': 2, 'k_frac': 0.5, 'k_min': 8, 'stages': 4, 'bp_iters': 10, 'attn': 'eec_cross', 'select': 'llr', 'fix': 'residual', 'base': 'prior', 'struct_bias': True, 'warm': False, 'eec_gate': 'n', 'seed': None, 'num_vn_types': 68, 'num_cn_types': 46, 'num_edge_types': 316}
+
+=== abl1b_5G_BG1_k528_n704: training SGT ab_x (67009 parameters) on ['5G_BG1_k528_n704'] ===
+  hard pools (per band): [[1024, 1024, 1024, 1024]]
+  hard validation set: 3.88-4.17 dB: 1000, 4.17-4.46 dB: 1000, 4.46-4.75 dB: 497
+  step    500 |    9.6 min | lr 1.0e-03 | loss 0.0836 (bce 0.0697, syn 0.1384) | val BER 1.04e-05 BLER 3.68e-04 | hard-set FER 0.053 0.046 0.064
+  step   1000 |   16.2 min | lr 1.0e-03 | loss 0.0889 (bce 0.0741, syn 0.1488) | val BER 8.70e-06 BLER 2.45e-04 | hard-set FER 0.039 0.029 0.030
+  step   1500 |   22.9 min | lr 1.0e-03 | loss 0.0842 (bce 0.0681, syn 0.1606) | val BER 5.57e-06 BLER 2.45e-04 | hard-set FER 0.049 0.040 0.054
+  step   2000 |   29.5 min | lr 1.0e-03 | loss 0.0788 (bce 0.0652, syn 0.1367) | val BER 4.18e-06 BLER 1.23e-04 | hard-set FER 0.044 0.032 0.036
+  step   2035 |   30.0 min | lr 1.0e-03 | loss 0.0719 (bce 0.0574, syn 0.1453) | val BER 3.60e-06 BLER 1.23e-04 | hard-set FER 0.044 0.040 0.044
+
+=== abl1b_5G_BG1_k528_n704: training SGT ab_x_s1 (67009 parameters) on ['5G_BG1_k528_n704'] ===
+  hard pools (per band): [[1024, 1024, 1024, 1024]]
+  hard validation set: 3.88-4.17 dB: 1000, 4.17-4.46 dB: 1000, 4.46-4.75 dB: 497
+  step    500 |    9.6 min | lr 1.0e-03 | loss 0.0871 (bce 0.0730, syn 0.1401) | val BER 1.02e-05 BLER 3.68e-04 | hard-set FER 0.055 0.044 0.060
+  step   1000 |   16.2 min | lr 1.0e-03 | loss 0.0779 (bce 0.0638, syn 0.1409) | val BER 1.02e-05 BLER 2.45e-04 | hard-set FER 0.050 0.034 0.038
+  step   1500 |   22.9 min | lr 1.0e-03 | loss 0.0876 (bce 0.0723, syn 0.1529) | val BER 9.28e-06 BLER 2.45e-04 | hard-set FER 0.052 0.039 0.048
+  step   2000 |   29.5 min | lr 1.0e-03 | loss 0.0881 (bce 0.0737, syn 0.1440) | val BER 7.66e-06 BLER 3.06e-04 | hard-set FER 0.054 0.041 0.046
+  step   2035 |   30.0 min | lr 1.0e-03 | loss 0.0836 (bce 0.0688, syn 0.1483) | val BER 7.54e-06 BLER 2.45e-04 | hard-set FER 0.045 0.034 0.036
+
+=== abl1b_5G_BG1_k528_n704: training SGT ab_x_lr (67009 parameters) on ['5G_BG1_k528_n704'] ===
+  hard pools (per band): [[1024, 1024, 1024, 1024]]
+  hard validation set: 3.88-4.17 dB: 1000, 4.17-4.46 dB: 1000, 4.46-4.75 dB: 497
+  step    500 |    9.6 min | lr 5.0e-04 | loss 0.0842 (bce 0.0707, syn 0.1351) | val BER 1.13e-05 BLER 3.06e-04 | hard-set FER 0.058 0.048 0.072
+  step   1000 |   16.2 min | lr 5.0e-04 | loss 0.0901 (bce 0.0759, syn 0.1416) | val BER 9.40e-06 BLER 2.45e-04 | hard-set FER 0.047 0.036 0.056
+  step   1500 |   22.9 min | lr 5.0e-04 | loss 0.0835 (bce 0.0686, syn 0.1488) | val BER 1.23e-05 BLER 3.06e-04 | hard-set FER 0.057 0.047 0.070
+  step   2000 |   29.5 min | lr 5.0e-04 | loss 0.0800 (bce 0.0661, syn 0.1385) | val BER 9.52e-06 BLER 3.06e-04 | hard-set FER 0.049 0.035 0.046
+  step   2034 |   30.0 min | lr 5.0e-04 | loss 0.0709 (bce 0.0577, syn 0.1324) | val BER 8.01e-06 BLER 2.45e-04 | hard-set FER 0.049 0.038 0.042
+GPU: Tesla T4 | NVML: True | energy counter: True
+
+--- abl1b_5G_BG1_k528_n704: evaluating on 5G_BG1_k528_n704 {'name': '5G_BG1_k528_n704', 'n': 704, 'k': 528, 'rate': 0.75, 'H_shape': [240, 768], 'edges': 2928, 'rank': 240, 'bg': 'bg1', 'Z': 24, 'i_ls': 1, 'k_ldpc': 528, 'fillers': 0, 'punctured': 64, 'base_rows_kept': 10, 'base_cols_kept': 32} ---
+  SGT ab_x                           3.25dB:9.2e-03 3.50dB:1.9e-03 3.75dB:3.9e-04
+  SGT ab_x_s1                        3.25dB:9.0e-03 3.50dB:1.9e-03 3.75dB:3.9e-04
+  SGT ab_x_lr                        3.25dB:9.8e-03 3.50dB:2.1e-03 3.75dB:4.8e-04
+  BP (50 it)                         3.25dB:3.9e-03 3.50dB:1.2e-03 3.75dB:1.6e-04
+
+ranking (mean BLER / BLER of BP(50); lower is better):
+   2.083  ab_x_s1    hard-set FER 0.03840576794097921  {'attn': 'eec_cross', 'k_frac': 0.5, 'seed': 1}
+   2.113  ab_x       hard-set FER 0.0327270288397049  {'attn': 'eec_cross', 'k_frac': 0.5}
+   2.405  ab_x_lr    hard-set FER 0.04308450704225352  {'attn': 'eec_cross', 'k_frac': 0.5, 'lr': 0.0005}
+done
