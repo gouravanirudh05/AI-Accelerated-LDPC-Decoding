@@ -1,0 +1,195 @@
+"""Experiment 18: FER curves and latency-vs-Eb/N0 for the final decoder against the strongest baselines (no training).
+
+Per code, one T4 session, five Eb/N0 points, the same frames for every decoder at a point:
+  Fused BP(200)                 flooding SPA, cap 200 (fused Triton kernel)
+  Layered BP(25) / (200)        row-layered SPA on the register-resident kernel + CUDA graph (exp16), cap 25 / 200
+  BP-SGT 5x40 + fused BP        the trained BP-SGT checkpoints (best-FER SGT schedule), fused BP under it
+  LH v1, front 12, cap ~100     exp17 default: layered RegBP front (12 iterations, one CUDA-graph launch), then
+                                3 plain + 28 rounds of 3 with K = 4 copies (exp12 model), ml selection
+  LH v1, front 12, cap ~200     the same model with more rounds
+FER: frames until >= --min-errors frame errors or --max-frames (per decoder and point); B = 1 mean / p99 latency at
+every point (--b1-frames frames). Usage: python exp18_curves.py --load-dir /kaggle/input [--quick]
+"""
+
+import argparse
+import gc
+import glob
+import json
+import os
+import sys
+
+import torch
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import lh  # noqa: E402,F401
+from lh.codes import load  # noqa: E402
+from lh.fused import FusedBP, FusedSGT  # noqa: E402
+from lh.hybrid import Hybrid  # noqa: E402
+from lh.mp import MPDecoder  # noqa: E402
+from lh.parallel import learned_offsets  # noqa: E402
+from lh.persistent import HAVE_TRITON, PersistentHybrid  # noqa: E402
+from lh.regkernel import GraphedBP, GraphedFront, RegBP  # noqa: E402
+from lh.sgt_port import load_sgt  # noqa: E402
+from exp1_pareto import time_b1  # noqa: E402
+
+GRID = {"5G_BG1_k528_n704": [3.0, 3.25, 3.5, 3.75, 4.0],
+        "5G_BG1_k1056_n1408": [2.5, 2.75, 3.0, 3.25, 3.5],
+        "5G_BG2_k128_n256": [2.5, 3.0, 3.5, 4.0, 4.5]}
+WARPS = {"5G_BG1_k528_n704": 8, "5G_BG1_k1056_n1408": 32, "5G_BG2_k128_n256": 16}
+
+
+def fer_until(fn, code, ebno, min_err, max_frames, batch, seed):
+    errs, frames, iters, i = 0, 0, 0.0, 0
+    while errs < min_err and frames < max_frames:
+        b = min(batch, max_frames - frames)
+        torch.manual_seed(seed + i)
+        c, llr = code.sample(b, ebno)
+        L, used = fn(llr)
+        errs += int(((L < 0).float() != c).any(1).sum())
+        iters += float(used.float().sum())
+        frames += b
+        i += 1
+    return dict(fer=errs / frames, frame_errors=errs, frames=frames, mean_iters=iters / frames)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--codes", default="5G_BG1_k528_n704,5G_BG1_k1056_n1408,5G_BG2_k128_n256")
+    ap.add_argument("--load-dir", default=None)
+    ap.add_argument("--min-errors", type=int, default=100)
+    ap.add_argument("--max-frames", type=int, default=4194304)
+    ap.add_argument("--max-frames-slow", type=int, default=1048576, help="cap for the SGT rows")
+    ap.add_argument("--b1-frames", type=int, default=1000)
+    ap.add_argument("--no-sgt", action="store_true")
+    ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--out", default=None)
+    args = ap.parse_args()
+    dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    em = dev.type != "cuda" or not HAVE_TRITON
+    if args.quick:
+        args.min_errors, args.max_frames, args.max_frames_slow, args.b1_frames = 2, 64, 64, 3
+    out = args.out or ("/kaggle/working/results/exp18" if os.path.isdir("/kaggle/working")
+                       else os.path.join(HERE, "results", "exp18_local"))
+    os.makedirs(out, exist_ok=True)
+    logf = open(os.path.join(out, "log.txt"), "a")
+
+    def log(*a):
+        s = " ".join(str(x) for x in a)
+        print(s, flush=True)
+        logf.write(s + "\n")
+        logf.flush()
+
+    log(f"device {dev} | torch {torch.__version__} | triton {HAVE_TRITON}"
+        + (f" | {torch.cuda.get_device_name(0)}" if dev.type == "cuda" else ""))
+    allres, parts = {}, ["# Experiment 18: FER curves and B = 1 latency vs Eb/N0 (T4, one session per code)", "",
+                         f"FER: frames until >= {args.min_errors} frame errors or {args.max_frames} frames "
+                         f"({args.max_frames_slow} for the SGT rows); latency: B = 1 mean / p99 over "
+                         f"{args.b1_frames} frames at every point.", ""]
+    for name in args.codes.split(","):
+        code = load(name, dev)
+        g = code.graph
+        grid = GRID[name]
+        w = WARPS[name]
+        log(f"\n=== {name}: n={g.n} m={g.m} | Eb/N0 {grid} | RegBP warps {w} ===")
+        res = dict(grid=grid, rows={})
+        torch.manual_seed(5)
+        ex = code.sample(1, grid[0])[1]
+        dec = MPDecoder(g, "spa", groups="all").to(dev)
+        hyb = None
+        hit = sorted(glob.glob(os.path.join(args.load_dir, "**", f"{name}_lh_v1.pt"), recursive=True)) \
+            if args.load_dir else []
+        if hit:
+            hyb = Hybrid(dec, 10, 4, 3, d=24, pool=True, keep_msgs=True, n_copies=4, version=1).to(dev)
+            hyb.net.load_state_dict(torch.load(hit[0], map_location=dev)["state_dict"])
+            hyb.net.eval()
+            for p in hyb.net.parameters():
+                p.requires_grad_(False)
+            log(f"  LH v1: loaded {hit[0]}")
+        sgt = None if args.no_sgt else load_sgt(name, dev)
+        log(f"  SGT checkpoint: {getattr(sgt, 'trained_from', None) if sgt is not None else None}")
+
+        def lh(cap, f=12, Tr=3):
+            R = max(1, round((cap - f - Tr) / Tr))
+            front = RegBP(g, f, num_warps=w, emulate=em)
+            if not em:
+                front = GraphedFront(front, ex)
+            return PersistentHybrid(g, dec, f, R, Tr, 4, learned_offsets(hyb, 512), layered_front=True, select="ml",
+                                    pert_rounds=4, emulate=em, fused_tail=True, lean=True, front=front)
+
+        rows = [("Fused BP(200) flooding", 4096, False, lambda: FusedBP(g, 200, 10, emulate=em)),
+                ("Layered BP(25)", 4096, False, lambda: GraphedBP(RegBP(g, 25, num_warps=w, emulate=em), ex)),
+                ("Layered BP(200)", 4096, False, lambda: GraphedBP(RegBP(g, 200, num_warps=w, emulate=em), ex))]
+        if sgt is not None:
+            rows.append(("BP-SGT 5x40 + fused BP", 1024 if g.n > 800 else 2048, True,
+                         lambda: FusedSGT(g, sgt, 4, 40, check_every=10, emulate=em)))
+        if hyb is not None:
+            rows += [("LatencyHybrid front 12, cap 100", 4096, False, lambda: lh(100)),
+                     ("LatencyHybrid front 12, cap 200", 4096, False, lambda: lh(200))]
+        for label, fb, slow, make in rows:
+            r = res["rows"].setdefault(label, dict(points={}))
+            fn = None
+            try:
+                fn = make()
+                for e in grid:
+                    pt = fer_until(fn, code, e, args.min_errors, args.max_frames_slow if slow else args.max_frames,
+                                   fb if dev.type == "cuda" else 16, seed=int(e * 1000) + 17)
+                    torch.manual_seed(int(e * 100) + 3)
+                    xs = [code.sample(1, e)[1] for _ in range(args.b1_frames)]
+                    pt["b1"] = time_b1(fn, xs, dev)
+                    r["points"][f"{e:.2f}"] = pt
+                    log(f"    {label:34s} {e:.2f} dB: FER {pt['fer']:.2e} ({pt['frame_errors']} / {pt['frames']}) "
+                        f"it {pt['mean_iters']:.2f} | B=1 {pt['b1']['mean_ms']:.3f} ms p99 {pt['b1']['p99_ms']:.3f}")
+                    allres[name] = res
+                    with open(os.path.join(out, "exp18_results.json"), "w") as f:
+                        json.dump(allres, f, indent=1)
+                fn.release()
+            except Exception as ex_:  # noqa: BLE001
+                log(f"    {label}: {type(ex_).__name__}: {str(ex_)[:300]}")
+                r["error"] = f"{type(ex_).__name__}: {str(ex_)[:300]}"
+            del fn
+            gc.collect()
+            if dev.type == "cuda":
+                torch.cuda.empty_cache()
+        hdr = "| decoder | " + " | ".join(f"{e} dB" for e in grid) + " |"
+        tab = [f"## {name}", "", "FER (frame errors / frames):", "", hdr, "|" + "---|" * (len(grid) + 1)]
+        lat = ["", "B = 1 mean / p99 ms:", "", hdr, "|" + "---|" * (len(grid) + 1)]
+        for label, r in res["rows"].items():
+            pts = r["points"]
+            tab.append(f"| {label} | " + " | ".join(
+                (f"{pts[k]['fer']:.2e} ({pts[k]['frame_errors']}/{pts[k]['frames']})" if k in pts else "-")
+                for k in (f"{e:.2f}" for e in grid)) + " |")
+            lat.append(f"| {label} | " + " | ".join(
+                (f"{pts[k]['b1']['mean_ms']:.3f} / {pts[k]['b1']['p99_ms']:.3f}" if k in pts else "-")
+                for k in (f"{e:.2f}" for e in grid)) + " |")
+        parts.append("\n".join(tab + lat))
+        with open(os.path.join(out, "REPORT.md"), "w") as f:
+            f.write("\n\n".join(parts) + "\n")
+        try:
+            import matplotlib
+            matplotlib.use("Agg")
+            import matplotlib.pyplot as plt
+            fig, ax = plt.subplots(1, 2, figsize=(11, 4))
+            for label, r in res["rows"].items():
+                es = [e for e in grid if f"{e:.2f}" in r["points"]]
+                if not es:
+                    continue
+                ax[0].semilogy(es, [max(r["points"][f"{e:.2f}"]["fer"], 1e-8) for e in es], "o-", label=label)
+                ax[1].plot(es, [r["points"][f"{e:.2f}"]["b1"]["mean_ms"] for e in es], "o-", label=label)
+            ax[0].set_xlabel("Eb/N0 (dB)"), ax[0].set_ylabel("FER"), ax[0].grid(True, which="both", alpha=.3)
+            ax[1].set_xlabel("Eb/N0 (dB)"), ax[1].set_ylabel("B = 1 mean latency (ms)"), ax[1].grid(True, alpha=.3)
+            ax[0].legend(fontsize=7)
+            fig.suptitle(f"{name}: FER and B = 1 latency (T4)")
+            fig.tight_layout()
+            fig.savefig(os.path.join(out, f"curves_{name}.png"), dpi=130)
+            plt.close(fig)
+        except Exception as ex_:  # noqa: BLE001
+            log(f"  plot failed: {ex_}")
+        del dec, hyb, sgt
+        gc.collect()
+    log("\n" + "\n\n".join(parts))
+    log("done")
+
+
+if __name__ == "__main__":
+    main()
