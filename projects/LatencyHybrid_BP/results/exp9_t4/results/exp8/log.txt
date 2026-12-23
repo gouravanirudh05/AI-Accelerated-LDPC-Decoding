@@ -1,0 +1,230 @@
+device cuda | torch 2.11.0+cu130 | Tesla T4
+args {'codes': '5G_BG1_k528_n704,5G_BG1_k1056_n1408,5G_BG2_k128_n256', 'minutes_v1': 20.0, 'minutes_v2': 25.0, 'T0': 20, 'R': 4, 'Tr': 5, 'K': 4, 'emulate': False, 'select': 'ml', 'pert_rounds': 4, 'chunk': 512, 'check_every': 5, 'fer_frames': 1048576, 'fer_frames_lo': 262144, 'b1_frames': 1000, 'batches': '64,1024,4096', 'skip_orig': False, 'quick': False, 'out': None}
+
+=== 5G_BG1_k528_n704: n=768 m=240 E=2928 | eval 3.5, 3.75 dB (COMPARISON.md points) ===
+  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG1_k528_n704_5G_BG1_k528_n704_sgt.pt
+  training LH v1: 8513 params, 20.0 min
+    failure pool: 8192 frames; BP(20) failure rate in band 3.39e-02; K = 4
+    step      1    0.5 min  loss 0.1157  best-copy histogram [60, 34, 15, 19]
+    step    200    1.8 min  loss 0.0909  best-copy histogram [27, 54, 30, 17]
+    step    400    3.2 min  loss 0.0814  best-copy histogram [22, 61, 31, 14]
+    step    600    4.7 min  loss 0.0777  best-copy histogram [28, 57, 24, 19]
+    step    800    6.1 min  loss 0.0931  best-copy histogram [32, 49, 31, 16]
+    step   1000    7.6 min  loss 0.0805  best-copy histogram [17, 45, 34, 32]
+    step   1200    9.1 min  loss 0.0927  best-copy histogram [23, 49, 33, 23]
+    step   1400   10.5 min  loss 0.0750  best-copy histogram [20, 55, 26, 27]
+    step   1600   12.0 min  loss 0.0811  best-copy histogram [22, 60, 24, 22]
+    step   1800   13.4 min  loss 0.0882  best-copy histogram [20, 56, 21, 31]
+    step   2000   14.9 min  loss 0.0845  best-copy histogram [27, 55, 22, 24]
+    step   2200   16.3 min  loss 0.0788  best-copy histogram [24, 67, 11, 26]
+    step   2400   17.8 min  loss 0.0933  best-copy histogram [22, 49, 19, 38]
+    step   2600   19.2 min  loss 0.0787  best-copy histogram [28, 52, 19, 29]
+  training LH v2: 32819 params, 25.0 min
+    failure pool: 8192 frames; BP(20) failure rate in band 3.37e-02; K = 4
+    step      1    0.5 min  loss 0.1194  best-copy histogram [31, 14, 9, 10]
+    step    200    3.3 min  loss 0.1182  best-copy histogram [17, 8, 19, 20]
+    step    400    6.3 min  loss 0.0747  best-copy histogram [7, 12, 30, 15]
+    step    600    9.2 min  loss 0.0957  best-copy histogram [14, 7, 25, 18]
+    step    800   12.2 min  loss 0.0936  best-copy histogram [6, 23, 19, 16]
+    step   1000   15.2 min  loss 0.0952  best-copy histogram [9, 23, 20, 12]
+    step   1200   18.2 min  loss 0.0724  best-copy histogram [18, 22, 15, 9]
+    step   1400   21.1 min  loss 0.1016  best-copy histogram [11, 20, 18, 15]
+    step   1600   24.1 min  loss 0.0896  best-copy histogram [9, 26, 15, 14]
+    Fused BP(50)                   FER 8.58e-04 / 1.59e-04 (167 err) it 6.28 | B=1 0.330 ms p95 0.374 p99 0.519 | B=64 42,969  B=1024 46,940  B=4096 47,122
+    Fused BP(200)                  FER 4.92e-04 / 7.53e-05 (79 err) it 6.29 | B=1 0.339 ms p95 0.375 p99 0.465 | B=64 44,263  B=1024 48,107  B=4096 47,998
+    SGT 5x10 + fused BP            FER 1.66e-03 / 3.33e-04 (349 err) it 6.33 | B=1 0.575 ms p95 0.615 p99 3.783 | B=64 13,720  B=1024 33,607  B=4096 33,033
+    SGT 5x40 + fused BP            FER 4.84e-04 / 1.04e-04 (109 err) it 6.29 | B=1 0.615 ms p95 0.708 p99 0.800 | B=64 37,151  B=1024 46,545  B=4096 47,195
+    LH v1 K=4 + fused BP (20+6x5)  FER 3.85e-04 / 6.77e-05 (71 err) it 6.27 | B=1 0.598 ms p95 0.534 p99 0.611 | B=64 42,106  B=1024 47,301  B=4096 44,520
+    LH v1 K=4 + fused BP (20+36x5) FER 2.14e-04 / 3.91e-05 (41 err) it 6.28 | B=1 0.490 ms p95 0.537 p99 0.583 | B=64 41,289  B=1024 47,114  B=4096 44,067
+    LH v2 K=4 + fused BP (20+6x5)  FER 4.27e-04 / 6.68e-05 (70 err) it 6.27 | B=1 0.484 ms p95 0.533 p99 0.789 | B=64 41,707  B=1024 47,196  B=4096 40,354
+    LH v2 K=4 + fused BP (20+36x5) FER 2.14e-04 / 3.91e-05 (41 err) it 6.28 | B=1 0.486 ms p95 0.533 p99 0.576 | B=64 42,138  B=1024 46,738  B=4096 40,445
+
+=== 5G_BG1_k1056_n1408: n=1536 m=480 E=5856 | eval 2.75, 3.0 dB (COMPARISON.md points) ===
+  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408_sgt.pt
+  training LH v1: 8513 params, 20.0 min
+    failure pool: 4096 frames; BP(20) failure rate in band 2.13e-02; K = 4
+    step      1    0.8 min  loss 0.0515  best-copy histogram [34, 14, 7, 9]
+    step    200    2.2 min  loss 0.0328  best-copy histogram [10, 9, 6, 39]
+    step    400    3.8 min  loss 0.0353  best-copy histogram [7, 7, 5, 45]
+    step    600    5.4 min  loss 0.0325  best-copy histogram [10, 7, 7, 40]
+    step    800    7.0 min  loss 0.0454  best-copy histogram [12, 11, 11, 30]
+    step   1000    8.6 min  loss 0.0240  best-copy histogram [9, 4, 10, 41]
+    step   1200   10.3 min  loss 0.0501  best-copy histogram [12, 5, 11, 36]
+    step   1400   11.9 min  loss 0.0377  best-copy histogram [10, 4, 13, 37]
+    step   1600   13.5 min  loss 0.0325  best-copy histogram [10, 9, 9, 36]
+    step   1800   15.1 min  loss 0.0389  best-copy histogram [9, 7, 7, 41]
+    step   2000   16.7 min  loss 0.0359  best-copy histogram [8, 4, 11, 41]
+    step   2200   18.4 min  loss 0.0351  best-copy histogram [15, 6, 11, 32]
+  training LH v2: 32819 params, 25.0 min
+    failure pool: 4096 frames; BP(20) failure rate in band 2.11e-02; K = 4
+    step      1    0.8 min  loss 0.0446  best-copy histogram [18, 4, 5, 5]
+    step    200    3.7 min  loss 0.0476  best-copy histogram [2, 8, 4, 18]
+    step    400    6.9 min  loss 0.0372  best-copy histogram [4, 7, 1, 20]
+    step    600   10.0 min  loss 0.0546  best-copy histogram [6, 2, 7, 17]
+    step    800   13.2 min  loss 0.0393  best-copy histogram [4, 9, 3, 16]
+    step   1000   16.3 min  loss 0.0299  best-copy histogram [6, 4, 4, 18]
+    step   1200   19.5 min  loss 0.0434  best-copy histogram [8, 6, 4, 14]
+    step   1400   22.6 min  loss 0.0321  best-copy histogram [2, 7, 5, 18]
+    Fused BP(50)                   FER 9.92e-03 / 8.93e-04 (936 err) it 9.80 | B=1 0.411 ms p95 0.529 p99 0.746 | B=64 17,398  B=1024 15,687  B=4096 15,974
+    Fused BP(200)                  FER 6.24e-03 / 4.10e-04 (430 err) it 9.88 | B=1 0.403 ms p95 0.505 p99 0.568 | B=64 17,644  B=1024 15,031  B=4096 15,653
+    SGT 5x10 + fused BP            FER 2.19e-02 / 2.54e-03 (2661 err) it 11.46 | B=1 1.811 ms p95 4.746 p99 8.726 | B=64 1,035  B=1024 989  B=4096 1,052
+    SGT 5x40 + fused BP            FER 6.24e-03 / 4.52e-04 (474 err) it 9.88 | B=1 0.697 ms p95 0.932 p99 1.253 | B=64 16,004  B=1024 10,841  B=4096 12,535
+    LH v1 K=4 + fused BP (20+6x5)  FER 6.29e-03 / 4.54e-04 (476 err) it 9.79 | B=1 0.641 ms p95 0.600 p99 1.801 | B=64 6,714  B=1024 6,227  B=4096 9,021
+    LH v1 K=4 + fused BP (20+36x5) FER 4.30e-03 / 2.41e-04 (253 err) it 9.84 | B=1 0.654 ms p95 0.631 p99 1.782 | B=64 6,533  B=1024 3,990  B=4096 4,369
+    LH v2 K=4 + fused BP (20+6x5)  FER 6.31e-03 / 4.64e-04 (487 err) it 9.79 | B=1 0.739 ms p95 0.926 p99 2.493 | B=64 3,469  B=1024 2,255  B=4096 3,961
+    LH v2 K=4 + fused BP (20+36x5) FER 4.36e-03 / 2.45e-04 (257 err) it 9.84 | B=1 0.720 ms p95 0.633 p99 1.888 | B=64 3,503  B=1024 2,139  B=4096 2,699
+
+=== 5G_BG2_k128_n256: n=304 m=176 E=926 | eval 3.0, 3.5 dB (COMPARISON.md points) ===
+  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG2_k128_n256_5G_BG2_k128_n256_sgt.pt
+  training LH v1: 8401 params, 20.0 min
+    failure pool: 8192 frames; BP(20) failure rate in band 3.09e-02; K = 4
+    step      1    0.1 min  loss 0.2869  best-copy histogram [46, 29, 36, 17]
+    step    200    0.5 min  loss 0.2146  best-copy histogram [17, 52, 29, 30]
+    step    400    1.0 min  loss 0.1987  best-copy histogram [16, 55, 24, 33]
+    step    600    1.4 min  loss 0.1914  best-copy histogram [24, 50, 29, 25]
+    step    800    1.9 min  loss 0.2033  best-copy histogram [15, 46, 27, 40]
+    step   1000    2.3 min  loss 0.2063  best-copy histogram [15, 43, 30, 40]
+    step   1200    2.7 min  loss 0.1911  best-copy histogram [20, 48, 25, 35]
+    step   1400    3.2 min  loss 0.1897  best-copy histogram [17, 52, 21, 38]
+    step   1600    3.6 min  loss 0.1806  best-copy histogram [26, 31, 28, 43]
+    step   1800    4.0 min  loss 0.1910  best-copy histogram [16, 58, 17, 37]
+    step   2000    4.5 min  loss 0.1970  best-copy histogram [22, 36, 33, 37]
+    step   2200    4.9 min  loss 0.1997  best-copy histogram [19, 28, 36, 45]
+    step   2400    5.4 min  loss 0.2038  best-copy histogram [23, 27, 42, 36]
+    step   2600    5.8 min  loss 0.1944  best-copy histogram [20, 32, 43, 33]
+    step   2800    6.2 min  loss 0.2180  best-copy histogram [15, 25, 39, 49]
+    step   3000    6.7 min  loss 0.2015  best-copy histogram [17, 36, 39, 36]
+    step   3200    7.1 min  loss 0.1903  best-copy histogram [18, 36, 33, 41]
+    step   3400    7.5 min  loss 0.1862  best-copy histogram [27, 23, 44, 34]
+    step   3600    8.0 min  loss 0.1911  best-copy histogram [22, 40, 23, 43]
+    step   3800    8.4 min  loss 0.1789  best-copy histogram [28, 39, 23, 38]
+    step   4000    8.9 min  loss 0.1857  best-copy histogram [17, 40, 30, 41]
+    step   4200    9.3 min  loss 0.1972  best-copy histogram [16, 37, 30, 45]
+    step   4400    9.7 min  loss 0.1993  best-copy histogram [20, 34, 35, 39]
+    step   4600   10.2 min  loss 0.1856  best-copy histogram [11, 37, 32, 48]
+    step   4800   10.6 min  loss 0.1748  best-copy histogram [16, 44, 35, 33]
+    step   5000   11.1 min  loss 0.2113  best-copy histogram [10, 43, 41, 34]
+    step   5200   11.5 min  loss 0.1925  best-copy histogram [21, 41, 25, 41]
+    step   5400   11.9 min  loss 0.1884  best-copy histogram [14, 37, 36, 41]
+    step   5600   12.4 min  loss 0.1639  best-copy histogram [19, 45, 33, 31]
+    step   5800   12.8 min  loss 0.1911  best-copy histogram [26, 33, 30, 39]
+    step   6000   13.3 min  loss 0.1981  best-copy histogram [18, 41, 31, 38]
+    step   6200   13.7 min  loss 0.1935  best-copy histogram [15, 46, 29, 38]
+    step   6400   14.1 min  loss 0.2065  best-copy histogram [20, 35, 35, 38]
+    step   6600   14.6 min  loss 0.1766  best-copy histogram [20, 51, 29, 28]
+    step   6800   15.0 min  loss 0.1857  best-copy histogram [21, 41, 29, 37]
+    step   7000   15.4 min  loss 0.1912  best-copy histogram [18, 36, 38, 36]
+    step   7200   15.9 min  loss 0.1778  best-copy histogram [16, 44, 38, 30]
+    step   7400   16.3 min  loss 0.1524  best-copy histogram [13, 52, 36, 27]
+    step   7600   16.8 min  loss 0.1589  best-copy histogram [24, 44, 32, 28]
+    step   7800   17.2 min  loss 0.1719  best-copy histogram [12, 59, 30, 27]
+    step   8000   17.6 min  loss 0.1463  best-copy histogram [14, 55, 32, 27]
+    step   8200   18.1 min  loss 0.1869  best-copy histogram [12, 37, 42, 37]
+    step   8400   18.5 min  loss 0.1734  best-copy histogram [18, 41, 33, 36]
+    step   8600   19.0 min  loss 0.1716  best-copy histogram [13, 52, 29, 34]
+    step   8800   19.4 min  loss 0.1849  best-copy histogram [19, 41, 31, 37]
+    step   9000   19.8 min  loss 0.1699  best-copy histogram [19, 50, 31, 28]
+  training LH v2: 32707 params, 25.0 min
+    failure pool: 8192 frames; BP(20) failure rate in band 3.07e-02; K = 4
+    step      1    0.1 min  loss 0.2940  best-copy histogram [29, 11, 17, 7]
+    step    200    1.0 min  loss 0.2380  best-copy histogram [9, 7, 25, 23]
+    step    400    1.9 min  loss 0.2537  best-copy histogram [10, 12, 19, 23]
+    step    600    2.8 min  loss 0.1791  best-copy histogram [11, 9, 18, 26]
+    step    800    3.7 min  loss 0.2034  best-copy histogram [15, 12, 9, 28]
+    step   1000    4.6 min  loss 0.1996  best-copy histogram [12, 18, 11, 23]
+    step   1200    5.5 min  loss 0.2198  best-copy histogram [10, 22, 12, 20]
+    step   1400    6.4 min  loss 0.1932  best-copy histogram [8, 17, 18, 21]
+    step   1600    7.3 min  loss 0.2341  best-copy histogram [8, 19, 12, 25]
+    step   1800    8.2 min  loss 0.1910  best-copy histogram [8, 16, 13, 27]
+    step   2000    9.1 min  loss 0.1775  best-copy histogram [4, 18, 12, 30]
+    step   2200   10.0 min  loss 0.1925  best-copy histogram [6, 19, 10, 29]
+    step   2400   10.9 min  loss 0.1615  best-copy histogram [5, 14, 21, 24]
+    step   2600   11.8 min  loss 0.1909  best-copy histogram [12, 15, 21, 16]
+    step   2800   12.8 min  loss 0.1658  best-copy histogram [7, 14, 13, 30]
+    step   3000   13.7 min  loss 0.2216  best-copy histogram [7, 26, 14, 17]
+    step   3200   14.6 min  loss 0.1536  best-copy histogram [11, 12, 10, 31]
+    step   3400   15.5 min  loss 0.1761  best-copy histogram [8, 13, 12, 31]
+    step   3600   16.4 min  loss 0.1776  best-copy histogram [8, 17, 12, 27]
+    step   3800   17.3 min  loss 0.1854  best-copy histogram [9, 23, 7, 25]
+    step   4000   18.2 min  loss 0.1661  best-copy histogram [11, 8, 23, 22]
+    step   4200   19.1 min  loss 0.2094  best-copy histogram [7, 21, 18, 18]
+    step   4400   20.0 min  loss 0.1923  best-copy histogram [7, 24, 9, 24]
+    step   4600   20.9 min  loss 0.1939  best-copy histogram [8, 21, 11, 24]
+    step   4800   21.8 min  loss 0.1807  best-copy histogram [10, 10, 16, 28]
+    step   5000   22.7 min  loss 0.2121  best-copy histogram [4, 23, 13, 24]
+    step   5200   23.6 min  loss 0.1899  best-copy histogram [11, 15, 16, 22]
+    step   5400   24.5 min  loss 0.1764  best-copy histogram [7, 15, 13, 29]
+    Fused BP(50)                   FER 1.27e-03 / 1.07e-04 (112 err) it 4.90 | B=1 0.323 ms p95 0.353 p99 0.430 | B=64 82,237  B=1024 87,785  B=4096 86,684
+    Fused BP(200)                  FER 6.26e-04 / 4.20e-05 (44 err) it 4.91 | B=1 0.345 ms p95 0.401 p99 0.482 | B=64 77,738  B=1024 88,565  B=4096 84,367
+    SGT 5x10 + fused BP            FER 1.53e-03 / 1.55e-04 (163 err) it 4.91 | B=1 0.530 ms p95 0.580 p99 0.834 | B=64 75,434  B=1024 74,066  B=4096 71,388
+    SGT 5x40 + fused BP            FER 4.77e-04 / 3.34e-05 (35 err) it 4.91 | B=1 0.605 ms p95 0.679 p99 0.738 | B=64 60,218  B=1024 86,532  B=4096 78,614
+    LH v1 K=4 + fused BP (20+6x5)  FER 5.15e-04 / 4.39e-05 (46 err) it 4.90 | B=1 0.539 ms p95 0.533 p99 0.649 | B=64 68,495  B=1024 88,022  B=4096 74,210
+    LH v1 K=4 + fused BP (20+36x5) FER 3.20e-04 / 2.19e-05 (23 err) it 4.90 | B=1 0.532 ms p95 0.877 p99 1.006 | B=64 65,817  B=1024 87,899  B=4096 73,549
+    LH v2 K=4 + fused BP (20+6x5)  FER 4.43e-04 / 3.34e-05 (35 err) it 4.90 | B=1 0.474 ms p95 0.526 p99 0.587 | B=64 68,044  B=1024 86,853  B=4096 68,338
+    LH v2 K=4 + fused BP (20+36x5) FER 2.86e-04 / 2.00e-05 (21 err) it 4.90 | B=1 0.527 ms p95 0.642 p99 0.974 | B=64 68,314  B=1024 87,678  B=4096 68,477
+
+# Experiment 8: ours vs trained BP-SGT, all on the fused Triton BP, one T4 session, same frames
+
+
+
+SGT rows use the final BP-SGT checkpoints (k = 0.5 n, restart every 10 or 40 iterations). Ours: fused SPA for 15 iterations, unsolved frames continue: 5 plain iterations + rounds of 5 with messages kept, K = 4 copies (copy 0 plain BP). All BP is the fused Triton kernel. Equal total BP iterations: cap 50 vs SGT 5x10 / BP(50), cap 200 vs SGT 5x40 / BP(200).
+
+
+
+## 5G_BG1_k528_n704
+
+Eval Eb/N0 3.5 and 3.75 dB; B=1 latency and throughput at 3.75 dB. Learned models: LH v1: 8513 params, trained 20.1 min (2701 steps); LH v2: 32819 params, trained 25.0 min (1656 steps)
+
+![pareto](pareto_5G_BG1_k528_n704.png)
+
+| decoder | FER @3.5 | FER @3.75 | frame errors @3.75 | mean iters @3.75 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fused BP(50) | 8.58e-04 | 1.59e-04 | 167 | 6.28 | 0.330 | 0.316 | 0.374 | 0.519 | 42,969 | 46,940 | 47,122 |
+| Fused BP(200) | 4.92e-04 | 7.53e-05 | 79 | 6.29 | 0.339 | 0.331 | 0.375 | 0.465 | 44,263 | 48,107 | 47,998 |
+| SGT 5x10 + fused BP | 1.66e-03 | 3.33e-04 | 349 | 6.33 | 0.575 | 0.515 | 0.615 | 3.783 | 13,720 | 33,607 | 33,033 |
+| SGT 5x40 + fused BP | 4.84e-04 | 1.04e-04 | 109 | 6.29 | 0.615 | 0.599 | 0.708 | 0.800 | 37,151 | 46,545 | 47,195 |
+| LH v1 K=4 + fused BP (20+6x5) | 3.85e-04 | 6.77e-05 | 71 | 6.27 | 0.598 | 0.468 | 0.534 | 0.611 | 42,106 | 47,301 | 44,520 |
+| LH v1 K=4 + fused BP (20+36x5) | 2.14e-04 | 3.91e-05 | 41 | 6.28 | 0.490 | 0.477 | 0.537 | 0.583 | 41,289 | 47,114 | 44,067 |
+| LH v2 K=4 + fused BP (20+6x5) | 4.27e-04 | 6.68e-05 | 70 | 6.27 | 0.484 | 0.467 | 0.533 | 0.789 | 41,707 | 47,196 | 40,354 |
+| LH v2 K=4 + fused BP (20+36x5) | 2.14e-04 | 3.91e-05 | 41 | 6.28 | 0.486 | 0.467 | 0.533 | 0.576 | 42,138 | 46,738 | 40,445 |
+
+Published (COMPARISON.md) FER at 3.5 / 3.75 dB: BP(50): 8.46e-04 / 1.68e-04; SGT 5x10: 1.80e-03 / 3.14e-04; SGT 5x40: 6.55e-04 / 8.10e-05
+
+## 5G_BG1_k1056_n1408
+
+Eval Eb/N0 2.75 and 3.0 dB; B=1 latency and throughput at 3.0 dB. Learned models: LH v1: 8513 params, trained 20.0 min (2399 steps); LH v2: 32819 params, trained 25.0 min (1543 steps)
+
+![pareto](pareto_5G_BG1_k1056_n1408.png)
+
+| decoder | FER @2.75 | FER @3.0 | frame errors @3.0 | mean iters @3.0 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fused BP(50) | 9.92e-03 | 8.93e-04 | 936 | 9.80 | 0.411 | 0.376 | 0.529 | 0.746 | 17,398 | 15,687 | 15,974 |
+| Fused BP(200) | 6.24e-03 | 4.10e-04 | 430 | 9.88 | 0.403 | 0.372 | 0.505 | 0.568 | 17,644 | 15,031 | 15,653 |
+| SGT 5x10 + fused BP | 2.19e-02 | 2.54e-03 | 2661 | 11.46 | 1.811 | 0.538 | 4.746 | 8.726 | 1,035 | 989 | 1,052 |
+| SGT 5x40 + fused BP | 6.24e-03 | 4.52e-04 | 474 | 9.88 | 0.697 | 0.644 | 0.932 | 1.253 | 16,004 | 10,841 | 12,535 |
+| LH v1 K=4 + fused BP (20+6x5) | 6.29e-03 | 4.54e-04 | 476 | 9.79 | 0.641 | 0.499 | 0.600 | 1.801 | 6,714 | 6,227 | 9,021 |
+| LH v1 K=4 + fused BP (20+36x5) | 4.30e-03 | 2.41e-04 | 253 | 9.84 | 0.654 | 0.512 | 0.631 | 1.782 | 6,533 | 3,990 | 4,369 |
+| LH v2 K=4 + fused BP (20+6x5) | 6.31e-03 | 4.64e-04 | 487 | 9.79 | 0.739 | 0.506 | 0.926 | 2.493 | 3,469 | 2,255 | 3,961 |
+| LH v2 K=4 + fused BP (20+36x5) | 4.36e-03 | 2.45e-04 | 257 | 9.84 | 0.720 | 0.511 | 0.633 | 1.888 | 3,503 | 2,139 | 2,699 |
+
+Published (COMPARISON.md) FER at 2.75 / 3.0 dB: BP(50): 1.02e-02 / 1.04e-03; SGT 5x10: 2.24e-02 / 2.26e-03; SGT 5x40: 6.10e-03 / 4.24e-04
+
+## 5G_BG2_k128_n256
+
+Eval Eb/N0 3.0 and 3.5 dB; B=1 latency and throughput at 3.5 dB. Learned models: LH v1: 8401 params, trained 20.0 min (9072 steps); LH v2: 32707 params, trained 25.0 min (5501 steps)
+
+![pareto](pareto_5G_BG2_k128_n256.png)
+
+| decoder | FER @3.0 | FER @3.5 | frame errors @3.5 | mean iters @3.5 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fused BP(50) | 1.27e-03 | 1.07e-04 | 112 | 4.90 | 0.323 | 0.315 | 0.353 | 0.430 | 82,237 | 87,785 | 86,684 |
+| Fused BP(200) | 6.26e-04 | 4.20e-05 | 44 | 4.91 | 0.345 | 0.335 | 0.401 | 0.482 | 77,738 | 88,565 | 84,367 |
+| SGT 5x10 + fused BP | 1.53e-03 | 1.55e-04 | 163 | 4.91 | 0.530 | 0.509 | 0.580 | 0.834 | 75,434 | 74,066 | 71,388 |
+| SGT 5x40 + fused BP | 4.77e-04 | 3.34e-05 | 35 | 4.91 | 0.605 | 0.592 | 0.679 | 0.738 | 60,218 | 86,532 | 78,614 |
+| LH v1 K=4 + fused BP (20+6x5) | 5.15e-04 | 4.39e-05 | 46 | 4.90 | 0.539 | 0.466 | 0.533 | 0.649 | 68,495 | 88,022 | 74,210 |
+| LH v1 K=4 + fused BP (20+36x5) | 3.20e-04 | 2.19e-05 | 23 | 4.90 | 0.532 | 0.479 | 0.877 | 1.006 | 65,817 | 87,899 | 73,549 |
+| LH v2 K=4 + fused BP (20+6x5) | 4.43e-04 | 3.34e-05 | 35 | 4.90 | 0.474 | 0.464 | 0.526 | 0.587 | 68,044 | 86,853 | 68,338 |
+| LH v2 K=4 + fused BP (20+36x5) | 2.86e-04 | 2.00e-05 | 21 | 4.90 | 0.527 | 0.505 | 0.642 | 0.974 | 68,314 | 87,678 | 68,477 |
+
+Published (COMPARISON.md) FER at 3.0 / 3.5 dB: BP(50): 1.20e-03 / 1.08e-04; SGT 5x10: 1.51e-03 / 1.30e-04; SGT 5x40: 4.17e-04 / 3.55e-05
+done

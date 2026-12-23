@@ -119,6 +119,7 @@ class PersistentBP:
     """SPA BP(iters), early stopping on the device, one launch per decode. g: TannerGraph (5G code)."""
 
     def __init__(self, g, iters, layered=True, num_warps=4, emulate=False):
+        # num_warps: threads per codeword program (4 = 128 threads); more warps parallelise each tile
         from .mp import MPDecoder
         self.dec = MPDecoder(g, "spa", groups="all")          # tiles = base rows (also the emulation)
         pg = self.dec.pg
@@ -142,15 +143,21 @@ class PersistentBP:
     def __call__(self, llr, return_state=False):
         """-> (L [B, n], used [B]); with return_state also (converged [B] bool, C [B, m, dc])."""
         self.stats["calls"] += 1
-        if self.emulate:
-            from .engine import Runner
+        if self.emulate:   # same algorithm with PyTorch ops (CPU tests), including the returned state
             dec = self.dec if self.layered else _flood(self)
-            r = Runner(dec, self.iters, check_every=1, graph=False, compact=False)
-            L, used = r(llr)
+            L, c2v = dec.pg.init_state(llr.float())
+            done = torch.zeros(llr.shape[0], dtype=torch.bool, device=llr.device)
+            used = torch.zeros(llr.shape[0], dtype=torch.long, device=llr.device)
+            for t in range(self.iters):
+                keep = ~done
+                L, c2v = dec.iterate(L, c2v, t, keep.to(L.dtype))
+                used += keep.long()
+                done |= (dec.pg.syndrome(L) == 0).all(1)
+                if bool(done.all()):
+                    break
             if not return_state:
-                return L, used
-            conv = (self.pg.g.syndrome((L < 0).float()) == 0).all(1)
-            return L, used, conv, None
+                return L[:, :self.n], used
+            return L[:, :self.n], used, done, torch.cat(c2v, 1)
         B = llr.shape[0]
         L = llr.float().contiguous().clone()
         C = torch.zeros(B, self.m, self.dc, device=llr.device)
@@ -183,8 +190,8 @@ class PersistentHybrid:
     def __init__(self, g, dec, front_iters, R, Tr, K, offset_fn, layered_front=False, select="ml",
                  pert_rounds=None, emulate=False):
         from .parallel import KRunner
-        assert dec.pg.G == 1
         self.front = PersistentBP(g, front_iters, layered=layered_front, emulate=emulate)
+        self.slices = dec.pg.slices                         # flooding tail: one slice; layered tail: base rows
         assert torch.equal(self.front.pg.bits, dec.pg.bits), "check orders differ"
         self.tail = KRunner(dec, Tr, R, Tr, K, offset_fn, check_every=Tr, select=select, pert_rounds=pert_rounds)
         self.stats = dict(calls=0, tail_frames=0)
@@ -199,10 +206,10 @@ class PersistentHybrid:
         rows = torch.nonzero(~conv).squeeze(1)              # the only host sync of a decode that converges
         if rows.numel() == 0:
             return L, used
-        if C is None:                                       # emulated front (CPU tests): recompute the state
-            raise RuntimeError("PersistentHybrid needs the Triton front for the state hand-off")
         self.stats["tail_frames"] += rows.numel()
-        L2, used2 = self.tail(llr[rows], state=dict(L=L[rows], c2v=[C[rows]], used=used[rows]))
+        Cr = C[rows]
+        L2, used2 = self.tail(llr[rows], state=dict(L=L[rows], c2v=[Cr[:, a:b] for a, b in self.slices],
+                                                    used=used[rows]))
         L[rows] = L2
         used[rows] = used2
         return L, used

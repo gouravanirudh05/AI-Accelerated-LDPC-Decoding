@@ -36,21 +36,23 @@ Folders that exist only locally and are git-ignored (raw Kaggle outputs, old res
 ## Headline results (Tesla T4, inference latency per codeword at B = 1, early stopping included)
 
 Decoding latency of one codeword with trained models (training time is not part of any number).
-Details, all rows and caveats: `projects/LatencyHybrid_BP/results/EXP*_SUMMARY.md`.
+All rows, caveats and per-experiment notes: `projects/LatencyHybrid_BP/results/EXP*_SUMMARY.md`.
 
-| 5G NR code | BP(50), original `common/bp.py` | BP(50), fused Triton kernel (exp7) | BP-SGT 5x10 original decoder (exp6) | LatencyHybrid, cap 50, fused BP (exp8) |
+Same session (exp10): every decoder on the fused Triton BP; FER at the COMPARISON.md operating points
+(704 @3.75 dB, 1408 @3.0 dB, 256 @3.5 dB), 1 M frames, frame errors in brackets; latency mean / p99.
+
+| 5G NR code | BP-SGT 5x10 | BP-SGT 5x40 | Fused BP(200) | LatencyHybrid, cap 200 |
 |---|---|---|---|---|
-| (704, 528) | 4.50 ms mean / 7.99 ms p99 | 0.34 / 0.44 ms | 4.78 / 14.5 ms, FER 2.96e-4 | 0.48 / 0.61 ms, FER 9.3e-5 |
-| (1408, 1056) | 5.99 / 10.1 ms | 0.37 / 0.57 ms | 9.66 / 28.5 ms, FER 2.69e-3 | 0.62 / 1.83 ms, FER 8.8e-4 |
-| (256, 128) | 3.54 / 6.22 ms | 0.34 / 0.52 ms | 3.94 / 6.55 ms, FER 1.35e-4 | 0.53 / 0.60 ms, FER 7.2e-5 |
+| (704, 528) | 3.33e-4 (349), 0.54 / 3.91 ms | 1.04e-4 (109), 0.50 / 0.79 ms | 7.7e-5 (81), 0.35 / 0.47 ms | **3.9e-5 (41), 0.36 / 0.52 ms** |
+| (1408, 1056) | 2.54e-3 (2662), 1.85 / 9.91 ms | 4.54e-4 (476), 0.53 / 0.74 ms | 4.13e-4 (433), 0.41 / 0.65 ms | **2.39e-4 (251), 0.55 / 1.81 ms** |
+| (256, 128) | 1.54e-4 (162), 0.50 / 0.60 ms | 3.6e-5 (38), 0.49 / 0.68 ms | 4.5e-5 (47), 0.35 / 0.46 ms | **1.9e-5 (20), 0.35 / 0.46 ms** |
 
-* Fused BP gives the same FER as the original BP(50) at 11-16x lower mean latency; per-iteration cost
-  ~650 us (original) -> ~15 us (fused).
-* The LatencyHybrid decoder beats BP-SGT 5x10 on all three codes in FER (1.9-3.2x lower) at 7-16x lower
-  mean and 11-24x lower p99 latency. At a 200-iteration cap it beats SGT 5x40 on (704, 528) but not on
-  (1408, 1056) and (256, 128) (fix under test: likelihood-based copy selection, exp9).
-* FER columns: operating Eb/N0 of `projects/SparseGT_BP/results/final_comparison/COMPARISON.md`
-  (3.75 / 3.0 / 3.5 dB); SGT and LatencyHybrid rows come from separate single-process T4 sessions.
+* The original BP-SGT decoder (`SparseGTBPDecoder.decode`, exp6) takes 4.78 / 9.66 / 3.94 ms mean on these codes:
+  the LatencyHybrid decoder is 13-18x faster at 2-5x lower FER.
+* Plain BP on the GPU: original `common/bp.py` BP(50) 4.3-5.7 ms -> fused Triton BP 0.33-0.37 ms (exp7) ->
+  persistent row-layered BP with 16 warps per codeword 0.21 / 0.40 / 0.14 ms at lower FER (exp12).
+* LatencyHybrid = fused BP for 15 iterations; the few unsolved frames get K = 4 copies (copy 0 plain BP, three
+  with learned prior offsets from a protograph-pooled GNN), BP messages kept, most likely converged copy wins.
 
 ## Running
 

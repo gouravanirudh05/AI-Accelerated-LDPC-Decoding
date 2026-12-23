@@ -10,10 +10,10 @@
 | 6 | vs trained SGT (PyTorch engine), v1/v2, caps 50/200 | gourasri/lh-ldpc-exp6-t4 | done: beats SGT 5x10 on all codes; loses at cap 200 on 1408/256 (EXP6_SUMMARY.md) |
 | 7 | fused Triton BP (2 kernels / iteration) | gouravanirudh/lh-ldpc-exp7-t4 | done: B=1 0.34-0.37 ms vs original 3.5-6.0 ms, same FER (EXP7_SUMMARY.md) |
 | 8 | all on fused BP: BP vs SGT vs LH | gouravanirudh/lh-ldpc-exp8-t4 | done: LH beats SGT 5x10 everywhere; cap-200 issue; wrapper overhead (EXP8_SUMMARY.md) |
-| 9 | exp8 + ml selection + perturbation window + v2 chunking | gourasri/lh-ldpc-exp9-t4 | running |
-| 10 | final latency table, exp9 models loaded, lazy wrapper state | (to push after exp9, gourasri) | built + smoke-tested |
-| 11 | persistent Triton BP: one launch per decode, device-side early stop, flooding + layered | gouravanirudh/lh-ldpc-exp11-t4 | running |
-| 12 | LH on the persistent kernel (PersistentHybrid; exp8_final.py --front persistent / persistent-layered, exp9 models loaded, --no-sgt) | (after exp9 + exp11) | code written |
+| 9 | exp8 + ml selection + perturbation window + v2 chunking | gourasri/lh-ldpc-exp9-t4 | done: beats SGT 5x10 (4.6-5.6x) and SGT 5x40 / BP(200) at cap 200 on all codes; cap 50 ~ SGT 5x40 (EXP9_SUMMARY.md) |
+| 10 | final latency table, exp9 models loaded, lazy wrapper state | gourasri/lh-ldpc-exp10-t4 | done: LH median = fused BP; cap 200 1.9-2.7x below SGT 5x40; 13-18x faster than original SGT (EXP10_SUMMARY.md) |
+| 11 | persistent Triton BP: one launch per decode, device-side early stop, flooding + layered | gouravanirudh/lh-ldpc-exp11-t4 | done: persistent layered 0.31 / 0.66 / 0.15 ms at B=1, half the FER of BP(50) at cap 50, 5-35x throughput (EXP11_SUMMARY.md) |
+| 12 | LH retrained on row-layered SPA + persistent layered front (T0 10, Tr 3, caps 25/100) + num_warps 4/8/16 sweep | gouravanirudh/lh-ldpc-exp12-t4 | done: 16 warps -> persistent layered fastest BP (0.21/0.40/0.14 ms); LH-layered best FER, latency needs fast tail (EXP12_SUMMARY.md) |
 
 Next candidates (code to write once 9/10/11 report):
 * exp12: hybrid on the persistent kernel (persistent front-end for T0 - Tr iterations, state hand-off to KRunner)

@@ -87,6 +87,7 @@ def main():
     ok &= test_fused_hybrid()
     ok &= test_ml_select()
     ok &= test_persistent()
+    ok &= test_layered_hybrid()
     ok &= test_sgt_port()
     ok &= test_v2()
     print("ALL PASS" if ok else "SOME FAILED")
@@ -283,6 +284,44 @@ def test_persistent():
     ok &= check("persistent layered (emulated path) runs, fewer iterations",
                 float(u2.float().mean()) < float(used.float().mean()),
                 f"{float(u2.float().mean()):.2f} vs {float(used.float().mean()):.2f}")
+    return ok
+
+
+def test_layered_hybrid():
+    from lh.hybrid import FailurePool, Hybrid
+    from lh.parallel import KRunner, learned_offsets
+    from lh.train import train_kway
+    torch.manual_seed(11)
+    code = load("5G_BG2_k128_n256")
+    g = code.graph
+    _, llr = code.sample(48, 1.5)
+    lay = MPDecoder(g, "spa", groups="all")
+    ref, ref_used = Runner(lay, 25, check_every=5, graph=False)(llr)
+    zero = lambda runner, st: torch.zeros_like(st["prior"])
+    out, used = KRunner(lay, 10, 5, 3, 4, zero, check_every=3, select="ml", pert_rounds=4)(llr)
+    ok = check("layered KRunner (zero offsets) == layered BP(25)",
+               torch.equal(used, ref_used) and float((out - ref).abs().max()) < 1e-4)
+    hyb = Hybrid(lay, 10, 4, 3, d=16, pool=True, n_copies=4, version=2)
+    pool = FailurePool(lay, code, (1.0, 2.0), 10, 3, size=64, batch=64)
+    info = train_kway(hyb, pool, 4, minutes=0.02, batch=8, quick=True, log=lambda *a: None)
+    o2, u2 = KRunner(lay, 10, 5, 3, 4, learned_offsets(hyb, chunk=16), check_every=3, select="ml", pert_rounds=4)(llr)
+    ok &= check("layered LH (v2) trains and runs", info["steps"] > 0 and torch.isfinite(o2).all())
+    from lh.persistent import PersistentHybrid
+    o3, u3 = PersistentHybrid(g, lay, 7, 5, 3, 4, zero, layered_front=True, select="ml", pert_rounds=4,
+                              emulate=True)(llr)
+    ok &= check("PersistentHybrid layered (zero offsets, emulated front) == layered BP(25)",
+                torch.equal(u3, ref_used) and float((o3 - ref).abs().max()) < 1e-3)
+    o4, u4 = PersistentHybrid(g, lay, 7, 5, 3, 4, learned_offsets(hyb, chunk=16), layered_front=True,
+                              select="ml", pert_rounds=4, emulate=True)(llr)
+    nd = int(((o4 < 0) != (o2 < 0)).any(1).sum())
+    ok &= check("PersistentHybrid layered == KRunner layered (same learned offsets)",
+                torch.equal(u4, u2) and nd <= 2, f"{nd} frames with other bits")
+    flo = MPDecoder(g, "spa", groups=1)
+    rf, ruf = Runner(flo, 40, check_every=5, graph=False)(llr)
+    o5, u5 = PersistentHybrid(g, flo, 15, 4, 5, 4, zero, layered_front=False, select="ml", pert_rounds=4,
+                              emulate=True)(llr)
+    ok &= check("PersistentHybrid flooding (zero offsets) == BP(40)", torch.equal(u5, ruf) and
+                float((o5 - rf).abs().max()) < 1e-3)
     return ok
 
 

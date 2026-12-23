@@ -86,6 +86,10 @@ def main():
                     help="BP engine for the BP rows and the LH front (exp12: persistent kernels)")
     ap.add_argument("--layered-front-iters", type=int, default=8)
     ap.add_argument("--no-sgt", action="store_true")
+    ap.add_argument("--layered-lh", action="store_true",
+                    help="exp12: LH trained and run on row-layered SPA (persistent layered front + layered tail)")
+    ap.add_argument("--caps-rounds", default="6,36", help="rounds R evaluated per LH model (cap = front + Tr + R Tr)")
+    ap.add_argument("--warps", default="4", help="num_warps values for the persistent BP rows")
     ap.add_argument("--check-every", type=int, default=5)
     ap.add_argument("--fer-frames", type=int, default=1048576)
     ap.add_argument("--fer-frames-lo", type=int, default=262144)
@@ -128,7 +132,7 @@ def main():
         lo, op = SGT_POINTS[name]
         log(f"\n=== {name}: n={g.n} m={g.m} E={g.num_edges} | eval {lo}, {op} dB (COMPARISON.md points) ===")
         res = dict(ebnos=[lo, op], ebno_op=op, models={}, rows={}, published=PUBLISHED[name])
-        dec = MPDecoder(g, "spa", groups=1).to(dev)
+        dec = MPDecoder(g, "spa", groups="all" if args.layered_lh else 1).to(dev)
         sgt = load_sgt(name, dev)
         log(f"  SGT checkpoint: {getattr(sgt, 'trained_from', None)}")
         nets = {}
@@ -168,18 +172,20 @@ def main():
                     ("Fused BP(200)", "BP fused", 200, 4096, lambda: FusedBP(g, 200, ce2, emulate=em))]
         else:
             rows = [("Fused BP(50)", "BP fused", 50, 4096, lambda: FusedBP(g, 50, ce2, emulate=em)),
-                    ("Persistent flood BP(50)", "BP persistent", 50, 4096, lambda: PersistentBP(g, 50, False, emulate=em)),
-                    ("Persistent flood BP(200)", "BP persistent", 200, 4096, lambda: PersistentBP(g, 200, False, emulate=em)),
-                    ("Persistent layered BP(25)", "BP persistent layered", 25, 4096,
-                     lambda: PersistentBP(g, 25, True, emulate=em)),
-                    ("Persistent layered BP(100)", "BP persistent layered", 100, 4096,
-                     lambda: PersistentBP(g, 100, True, emulate=em))]
+                    ("Fused BP(200)", "BP fused", 200, 4096, lambda: FusedBP(g, 200, ce2, emulate=em))]
+            if not args.layered_lh:
+                rows.append(("Persistent flood BP(50)", "BP persistent", 50, 4096,
+                             lambda: PersistentBP(g, 50, False, emulate=em)))
+            for w in [int(x) for x in args.warps.split(",")]:
+                for T in (25, 100):
+                    rows.append((f"Persistent layered BP({T}) warps={w}", f"BP persistent layered w{w}", T, 4096,
+                                 (lambda T=T, w=w: PersistentBP(g, T, True, num_warps=w, emulate=em))))
         if sgt is not None and not args.no_sgt:
             for S, T in ((4, 10), (4, 40)):
                 rows.append((f"SGT {S + 1}x{T} + fused BP", "SGT fused", (S + 1) * T, 1024 if g.n > 800 else 2048,
                              (lambda m=sgt, S=S, T=T: FusedSGT(g, m, S, T, check_every=ce2, emulate=em))))
         for ver, hyb in nets.items():
-            for Rr in (6, 36):
+            for Rr in [int(x) for x in args.caps_rounds.split(",")]:
                 if args.front == "fused":
                     rows.append((f"LH v{ver} K={K} + fused BP ({T0}+{Rr}x{Tr})", f"LH v{ver} fused", T0 + Rr * Tr, 4096,
                                  (lambda h=hyb, Rr=Rr: FusedHybrid(g, dec, T0, Rr, Tr, K, learned_offsets(h, args.chunk),

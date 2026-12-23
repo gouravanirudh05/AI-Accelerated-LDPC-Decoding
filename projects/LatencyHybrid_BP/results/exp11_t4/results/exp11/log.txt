@@ -1,0 +1,99 @@
+device cuda | torch 2.11.0+cu130 | triton True | Tesla T4
+
+=== 5G_BG1_k528_n704: n=768 m=240 E=2928 | eval 3.5, 3.75 dB ===
+  validation persistent flood vs Runner flood: {'frames': 16384, 'frames_with_other_bits': 12, 'frame_errors': [16, 16], 'frames_with_other_iters': 1}
+  validation persistent layered vs Runner layered: {'frames': 16384, 'frames_with_other_bits': 14, 'frame_errors': [18, 16], 'frames_with_other_iters': 3}
+    BP(50) original              FER 8.74e-04 / 1.53e-04 (160 err) it 6.28 | B=1 4.298 ms p95 5.965 p99 7.642 | per-iter 621.3 us | B=64 6,872  B=1024 36,592  B=4096 41,502
+    Fused SPA(50) check/10       FER 8.58e-04 / 1.61e-04 (169 err) it 6.28 | B=1 0.332 ms p95 0.400 p99 0.605 | per-iter 14.0 us | B=64 44,779  B=1024 45,550  B=4096 46,300
+    Persistent flood SPA(50)     FER 8.58e-04 / 1.59e-04 (167 err) it 6.28 | B=1 0.526 ms p95 0.720 p99 0.880 | per-iter 65.1 us | B=64 67,915  B=1024 127,030  B=4096 129,267
+    Runner layered SPA(25)       FER 7.86e-04 / 1.59e-04 (167 err) it 3.35 | B=1 3.955 ms p95 3.955 p99 7.617 | per-iter 857.8 us | B=64 6,711  B=1024 33,677  B=4096 26,959
+    Persistent layered SPA(15)   FER 1.47e-03 / 3.11e-04 (326 err) it 3.35 | B=1 0.301 ms p95 0.395 p99 0.495 | per-iter 60.2 us | B=64 139,446  B=1024 437,997  B=4096 346,767
+    Persistent layered SPA(25)   FER 7.82e-04 / 1.57e-04 (165 err) it 3.35 | B=1 0.305 ms p95 0.393 p99 0.508 | per-iter 56.8 us | B=64 139,291  B=1024 482,519  B=4096 345,318
+    Persistent layered SPA(50)   FER 4.20e-04 / 8.49e-05 (89 err) it 3.36 | B=1 0.306 ms p95 0.402 p99 0.495 | per-iter 54.7 us | B=64 138,151  B=1024 484,489  B=4096 327,295
+
+=== 5G_BG1_k1056_n1408: n=1536 m=480 E=5856 | eval 3.0, 3.25 dB ===
+  validation persistent flood vs Runner flood: {'frames': 16384, 'frames_with_other_bits': 2, 'frame_errors': [9, 9], 'frames_with_other_iters': 1}
+  validation persistent layered vs Runner layered: {'frames': 16384, 'frames_with_other_bits': 3, 'frame_errors': [11, 11], 'frames_with_other_iters': 1}
+    BP(50) original              FER 7.86e-04 / 5.63e-05 (59 err) it 8.34 | B=1 5.665 ms p95 7.676 p99 9.667 | per-iter 627.3 us | B=64 5,208  B=1024 14,512  B=4096 16,634
+    Fused SPA(50) check/10       FER 7.93e-04 / 5.63e-05 (59 err) it 8.34 | B=1 0.366 ms p95 0.468 p99 0.515 | per-iter 15.9 us | B=64 23,815  B=1024 18,674  B=4096 18,809
+    Persistent flood SPA(50)     FER 7.93e-04 / 5.63e-05 (59 err) it 8.34 | B=1 1.423 ms p95 1.865 p99 2.415 | per-iter 156.1 us | B=64 22,457  B=1024 32,315  B=4096 33,607
+    Runner layered SPA(25)       FER 7.74e-04 / 6.10e-05 (64 err) it 4.47 | B=1 4.423 ms p95 7.972 p99 8.237 | per-iter 880.4 us | B=64 6,049  B=1024 13,387  B=4096 13,905
+    Persistent layered SPA(15)   FER 1.86e-03 / 1.69e-04 (177 err) it 4.46 | B=1 0.669 ms p95 0.856 p99 1.028 | per-iter 129.0 us | B=64 51,332  B=1024 97,665  B=4096 101,862
+    Persistent layered SPA(25)   FER 8.01e-04 / 5.91e-05 (62 err) it 4.47 | B=1 0.667 ms p95 0.860 p99 1.023 | per-iter 125.3 us | B=64 51,556  B=1024 96,634  B=4096 103,078
+    Persistent layered SPA(50)   FER 4.27e-04 / 2.57e-05 (27 err) it 4.47 | B=1 0.663 ms p95 0.852 p99 1.024 | per-iter 123.2 us | B=64 51,350  B=1024 97,619  B=4096 103,182
+
+=== 5G_BG2_k128_n256: n=304 m=176 E=926 | eval 3.0, 3.5 dB ===
+  validation persistent flood vs Runner flood: {'frames': 16384, 'frames_with_other_bits': 12, 'frame_errors': [24, 24], 'frames_with_other_iters': 2}
+  validation persistent layered vs Runner layered: {'frames': 16384, 'frames_with_other_bits': 9, 'frame_errors': [18, 18], 'frames_with_other_iters': 3}
+    BP(50) original              FER 1.28e-03 / 1.06e-04 (111 err) it 4.90 | B=1 3.418 ms p95 5.043 p99 6.167 | per-iter 627.6 us | B=64 10,593  B=1024 73,469  B=4096 78,867
+    Fused SPA(50) check/10       FER 1.27e-03 / 1.07e-04 (112 err) it 4.90 | B=1 0.329 ms p95 0.387 p99 0.464 | per-iter 13.9 us | B=64 81,990  B=1024 85,898  B=4096 84,751
+    Persistent flood SPA(50)     FER 1.28e-03 / 1.07e-04 (112 err) it 4.90 | B=1 0.184 ms p95 0.227 p99 0.314 | per-iter 14.8 us | B=64 291,035  B=1024 1,134,263  B=4096 996,616
+    Runner layered SPA(25)       FER 1.11e-03 / 9.92e-05 (104 err) it 2.86 | B=1 3.021 ms p95 3.073 p99 3.329 | per-iter 652.9 us | B=64 18,028  B=1024 95,088  B=4096 95,619
+    Persistent layered SPA(15)   FER 1.90e-03 / 1.95e-04 (204 err) it 2.86 | B=1 0.150 ms p95 0.191 p99 0.247 | per-iter 19.2 us | B=64 420,925  B=1024 2,286,444  B=4096 2,938,287
+    Persistent layered SPA(25)   FER 1.10e-03 / 9.73e-05 (102 err) it 2.86 | B=1 0.148 ms p95 0.185 p99 0.330 | per-iter 16.1 us | B=64 419,352  B=1024 2,258,559  B=4096 2,950,290
+    Persistent layered SPA(50)   FER 6.45e-04 / 5.05e-05 (53 err) it 2.86 | B=1 0.146 ms p95 0.179 p99 0.225 | per-iter 14.7 us | B=64 407,386  B=1024 2,143,282  B=4096 2,773,034
+
+# Experiment 11: persistent BP (one launch per decode) vs fused engine (one T4 session)
+
+
+
+## 5G_BG1_k528_n704
+
+Eval Eb/N0 3.5 and 3.75 dB; B=1 latency and throughput at 3.75 dB. Learned models: 
+
+![pareto](pareto_5G_BG1_k528_n704.png)
+
+| decoder | FER @3.5 | FER @3.75 | frame errors @3.75 | mean iters @3.75 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP(50) original | 8.74e-04 | 1.53e-04 | 160 | 6.28 | 4.298 | 4.088 | 5.965 | 7.642 | 6,872 | 36,592 | 41,502 |
+| Fused SPA(50) check/10 | 8.58e-04 | 1.61e-04 | 169 | 6.28 | 0.332 | 0.316 | 0.400 | 0.605 | 44,779 | 45,550 | 46,300 |
+| Persistent flood SPA(50) | 8.58e-04 | 1.59e-04 | 167 | 6.28 | 0.526 | 0.501 | 0.720 | 0.880 | 67,915 | 127,030 | 129,267 |
+| Runner layered SPA(25) | 7.86e-04 | 1.59e-04 | 167 | 3.35 | 3.955 | 3.828 | 3.955 | 7.617 | 6,711 | 33,677 | 26,959 |
+| Persistent layered SPA(15) | 1.47e-03 | 3.11e-04 | 326 | 3.35 | 0.301 | 0.285 | 0.395 | 0.495 | 139,446 | 437,997 | 346,767 |
+| Persistent layered SPA(25) | 7.82e-04 | 1.57e-04 | 165 | 3.35 | 0.305 | 0.293 | 0.393 | 0.508 | 139,291 | 482,519 | 345,318 |
+| Persistent layered SPA(50) | 4.20e-04 | 8.49e-05 | 89 | 3.36 | 0.306 | 0.293 | 0.402 | 0.495 | 138,151 | 484,489 | 327,295 |
+
+Per-iteration latency at B=1 (frames that never converge): BP(50) original: 621.3 us; Fused SPA(50) check/10: 14.0 us; Persistent flood SPA(50): 65.1 us; Runner layered SPA(25): 857.8 us; Persistent layered SPA(15): 60.2 us; Persistent layered SPA(25): 56.8 us; Persistent layered SPA(50): 54.7 us
+
+Validation: persistent flood vs Runner flood: {'frames': 16384, 'frames_with_other_bits': 12, 'frame_errors': [16, 16], 'frames_with_other_iters': 1}; persistent layered vs Runner layered: {'frames': 16384, 'frames_with_other_bits': 14, 'frame_errors': [18, 16], 'frames_with_other_iters': 3}
+
+## 5G_BG1_k1056_n1408
+
+Eval Eb/N0 3.0 and 3.25 dB; B=1 latency and throughput at 3.25 dB. Learned models: 
+
+![pareto](pareto_5G_BG1_k1056_n1408.png)
+
+| decoder | FER @3.0 | FER @3.25 | frame errors @3.25 | mean iters @3.25 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP(50) original | 7.86e-04 | 5.63e-05 | 59 | 8.34 | 5.665 | 5.402 | 7.676 | 9.667 | 5,208 | 14,512 | 16,634 |
+| Fused SPA(50) check/10 | 7.93e-04 | 5.63e-05 | 59 | 8.34 | 0.366 | 0.354 | 0.468 | 0.515 | 23,815 | 18,674 | 18,809 |
+| Persistent flood SPA(50) | 7.93e-04 | 5.63e-05 | 59 | 8.34 | 1.423 | 1.356 | 1.865 | 2.415 | 22,457 | 32,315 | 33,607 |
+| Runner layered SPA(25) | 7.74e-04 | 6.10e-05 | 64 | 4.47 | 4.423 | 3.969 | 7.972 | 8.237 | 6,049 | 13,387 | 13,905 |
+| Persistent layered SPA(15) | 1.86e-03 | 1.69e-04 | 177 | 4.46 | 0.669 | 0.632 | 0.856 | 1.028 | 51,332 | 97,665 | 101,862 |
+| Persistent layered SPA(25) | 8.01e-04 | 5.91e-05 | 62 | 4.47 | 0.667 | 0.623 | 0.860 | 1.023 | 51,556 | 96,634 | 103,078 |
+| Persistent layered SPA(50) | 4.27e-04 | 2.57e-05 | 27 | 4.47 | 0.663 | 0.617 | 0.852 | 1.024 | 51,350 | 97,619 | 103,182 |
+
+Per-iteration latency at B=1 (frames that never converge): BP(50) original: 627.3 us; Fused SPA(50) check/10: 15.9 us; Persistent flood SPA(50): 156.1 us; Runner layered SPA(25): 880.4 us; Persistent layered SPA(15): 129.0 us; Persistent layered SPA(25): 125.3 us; Persistent layered SPA(50): 123.2 us
+
+Validation: persistent flood vs Runner flood: {'frames': 16384, 'frames_with_other_bits': 2, 'frame_errors': [9, 9], 'frames_with_other_iters': 1}; persistent layered vs Runner layered: {'frames': 16384, 'frames_with_other_bits': 3, 'frame_errors': [11, 11], 'frames_with_other_iters': 1}
+
+## 5G_BG2_k128_n256
+
+Eval Eb/N0 3.0 and 3.5 dB; B=1 latency and throughput at 3.5 dB. Learned models: 
+
+![pareto](pareto_5G_BG2_k128_n256.png)
+
+| decoder | FER @3.0 | FER @3.5 | frame errors @3.5 | mean iters @3.5 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP(50) original | 1.28e-03 | 1.06e-04 | 111 | 4.90 | 3.418 | 3.338 | 5.043 | 6.167 | 10,593 | 73,469 | 78,867 |
+| Fused SPA(50) check/10 | 1.27e-03 | 1.07e-04 | 112 | 4.90 | 0.329 | 0.316 | 0.387 | 0.464 | 81,990 | 85,898 | 84,751 |
+| Persistent flood SPA(50) | 1.28e-03 | 1.07e-04 | 112 | 4.90 | 0.184 | 0.180 | 0.227 | 0.314 | 291,035 | 1,134,263 | 996,616 |
+| Runner layered SPA(25) | 1.11e-03 | 9.92e-05 | 104 | 2.86 | 3.021 | 2.949 | 3.073 | 3.329 | 18,028 | 95,088 | 95,619 |
+| Persistent layered SPA(15) | 1.90e-03 | 1.95e-04 | 204 | 2.86 | 0.150 | 0.143 | 0.191 | 0.247 | 420,925 | 2,286,444 | 2,938,287 |
+| Persistent layered SPA(25) | 1.10e-03 | 9.73e-05 | 102 | 2.86 | 0.148 | 0.138 | 0.185 | 0.330 | 419,352 | 2,258,559 | 2,950,290 |
+| Persistent layered SPA(50) | 6.45e-04 | 5.05e-05 | 53 | 2.86 | 0.146 | 0.139 | 0.179 | 0.225 | 407,386 | 2,143,282 | 2,773,034 |
+
+Per-iteration latency at B=1 (frames that never converge): BP(50) original: 627.6 us; Fused SPA(50) check/10: 13.9 us; Persistent flood SPA(50): 14.8 us; Runner layered SPA(25): 652.9 us; Persistent layered SPA(15): 19.2 us; Persistent layered SPA(25): 16.1 us; Persistent layered SPA(50): 14.7 us
+
+Validation: persistent flood vs Runner flood: {'frames': 16384, 'frames_with_other_bits': 12, 'frame_errors': [24, 24], 'frames_with_other_iters': 2}; persistent layered vs Runner layered: {'frames': 16384, 'frames_with_other_bits': 9, 'frame_errors': [18, 18], 'frames_with_other_iters': 3}
+done
