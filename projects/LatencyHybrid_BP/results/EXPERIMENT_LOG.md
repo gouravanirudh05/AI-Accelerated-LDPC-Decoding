@@ -30,3 +30,8 @@ Plain layered BP 0.083 / 0.226 / 0.049 ms (2x lower than exp14 at the same FER);
 RegBP front 0.128 / 0.355 / 0.084 ms mean at FER 4.0e-5 / 1.8e-4 / 1.4e-5 = 37x / 27x / 47x faster than the original
 BP-SGT 5x10. Inline syndrome: slower, dropped. Summary: EXP16_SUMMARY.md.
 
+## Exp 15 (2026-12-23, gourasri/lh-ldpc-exp15-t4) -- DONE, negative
+Neural layered SPA (learned weight per iteration x base edge type, in the persistent kernel) + LH retrained on it.
+Worse FER at cap 100 on every code (1.4-3.7x) and more iterations; dropped. Same-session original decoders:
+BP(50) 4.39 / 6.62 / 3.43 ms, BP-SGT 5x10 4.91 / 9.63 / 3.91 ms. Summary: EXP15_SUMMARY.md.
+

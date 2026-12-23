@@ -76,6 +76,9 @@ def main():
     ap.add_argument("--fer-frames-lo", type=int, default=262144)
     ap.add_argument("--b1-frames", type=int, default=2000)
     ap.add_argument("--batches", default="64,1024,4096")
+    ap.add_argument("--lh-fronts", default="7", help="exp17: front lengths of the graphed-RegBP LH (cap ~100)")
+    ap.add_argument("--only-lh", action="store_true", help="exp17: skip overhead / per-iteration / validation and "
+                    "the plain rows except one RegBP(100) + graph reference")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -84,7 +87,7 @@ def main():
     if args.quick:
         args.fer_frames, args.fer_frames_lo, args.b1_frames, args.batches = 128, 64, 4, "16"
     batches = [int(b) for b in args.batches.split(",")]
-    out = args.out or ("/kaggle/working/results/exp16" if os.path.isdir("/kaggle/working")
+    out = args.out or (("/kaggle/working/results/" + os.environ.get("LH_EXP", "exp16")) if os.path.isdir("/kaggle/working")
                        else os.path.join(HERE, "results", "exp16_local"))
     os.makedirs(out, exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a")
@@ -115,7 +118,7 @@ def main():
         ex = b1[0]
 
         # ---------------- fixed overhead ----------------
-        if dev.type == "cuda":
+        if dev.type == "cuda" and not args.only_lh:
             st = torch.empty_like(ex)
             res["overhead"]["sync only"] = t_fixed(lambda x: None, b1[:300], dev)
             res["overhead"]["copy 1 frame"] = t_fixed(lambda x: st.copy_(x), b1[:300], dev)
@@ -128,8 +131,8 @@ def main():
             log("  overhead (median ms): " + "; ".join(f"{k} {v:.4f}" for k, v in res["overhead"].items()))
 
         # ---------------- per-iteration cost and warp choice ----------------
-        best_w = 16
-        if dev.type == "cuda":
+        best_w = {"5G_BG1_k528_n704": 8, "5G_BG1_k1056_n1408": 32}.get(name, 16)   # exp16 choice
+        if dev.type == "cuda" and not args.only_lh:
             res["per_iter_us"]["PersistentBP w16"] = 1e3 * per_iter_ms(PersistentBP(g, 50, True, num_warps=16,
                                                                                     reuse=True), code, dev, 50)
             cand = {}
@@ -166,15 +169,15 @@ def main():
             return PersistentHybrid(g, dec, fi, Rr, Tr, K, learned_offsets(hyb, 512), layered_front=True, select="ml",
                                     pert_rounds=4, emulate=em, front_warps=16, fused_tail=True, lean=True)
 
-        def lh_reg(inline):
-            front = RegBP(g, fi, num_warps=best_w, inline=inline, emulate=em)
+        def lh_reg(inline, f=fi, R=Rr):
+            front = RegBP(g, f, num_warps=best_w, inline=inline, emulate=em)
             if not em:
                 front = GraphedFront(front, ex)
-            return PersistentHybrid(g, dec, fi, Rr, Tr, K, learned_offsets(hyb, 512), layered_front=True, select="ml",
+            return PersistentHybrid(g, dec, f, R, Tr, K, learned_offsets(hyb, 512), layered_front=True, select="ml",
                                     pert_rounds=4, emulate=em, fused_tail=True, lean=True, front=front)
 
         # ---------------- validation ----------------
-        if dev.type == "cuda":
+        if dev.type == "cuda" and not args.only_lh:
             ref = PersistentBP(g, 100, True, num_warps=16, reuse=True)
             for lab, fb in (("RegBP pass vs PersistentBP", RegBP(g, 100, num_warps=best_w)),
                             ("RegBP inline vs PersistentBP", RegBP(g, 100, num_warps=best_w, inline=True))):
@@ -221,7 +224,15 @@ def main():
                 (f"RegBP({T}) w{w} inline + graph", "RegBP inline graph", T,
                  lambda T=T: GraphedBP(RegBP(g, T, num_warps=w, inline=True, emulate=em), ex)),
             ]
-        if hyb is not None:
+        if args.only_lh:
+            rows = [(f"RegBP({T}) w{w} pass + graph", "RegBP graph", T,
+                     lambda T=T: GraphedBP(RegBP(g, T, num_warps=w, emulate=em), ex)) for T in (100, 25)]
+            if hyb is not None:
+                for f in [int(x) for x in args.lh_fronts.split(",")]:
+                    R = max(1, round((100 - f - Tr) / Tr))
+                    rows.append((f"LH v1 front {f} + graphed RegBP, cap {f + Tr + R * Tr} ({f}+{Tr}+{R}x{Tr})",
+                                 f"LH front {f}", f + Tr + R * Tr, lambda f=f, R=R: lh_reg(False, f, R)))
+        elif hyb is not None:
             cap = fi + Tr + Rr * Tr
             rows += [(f"LH v1 cap {cap} exp14 lean path", "LH exp14", cap, lh_exp14),
                      (f"LH v1 cap {cap} + graphed RegBP front (pass)", "LH RegBP graph", cap, lambda: lh_reg(False)),
