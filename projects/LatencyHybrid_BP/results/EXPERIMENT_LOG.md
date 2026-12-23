@@ -16,6 +16,8 @@
 | 12 | LH retrained on row-layered SPA + persistent layered front (T0 10, Tr 3, caps 25/100) + num_warps 4/8/16 sweep | gouravanirudh/lh-ldpc-exp12-t4 | done: 16 warps -> persistent layered fastest BP (0.21/0.40/0.14 ms); LH-layered best FER, latency needs fast tail (EXP12_SUMMARY.md) |
 
 | 13 | layered LH, 16-warp persistent front + one-launch layered tail (lh.persistent.LayeredFusedDecoder), exp12 models loaded, validation vs exp12 path | gouravanirudh/lh-ldpc-exp13-t4 | done: same decisions as exp12 path, 1.6-2.8x lower latency; best decoder on all codes (EXP13_SUMMARY.md) |
+| 14 | lean layered LH: reused persistent buffers, kernel-side message zero-init (no memset), 1-byte convergence check; same-session vs exp13 path | gouravanirudh/lh-ldpc-exp14-t4 | done: LH cap 100 0.23 / 0.50 / 0.16 ms mean, 19-24x faster than original SGT 5x10 (EXP14_SUMMARY.md) |
+| 15 | architecture for every frame: neural layered SPA (learned weight per iteration x base edge, in the persistent kernel) + layered LH retrained on it (lean path); same-session baselines: original BP(50), original SGT 5x10, SGT 5x10/5x40 on fused BP | gourasri/lh-ldpc-exp15-t4 | running |
 
 Next candidates (code to write once 9/10/11 report):
 * exp12: hybrid on the persistent kernel (persistent front-end for T0 - Tr iterations, state hand-off to KRunner)

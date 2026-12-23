@@ -1,0 +1,167 @@
+[{"stream_name":"stdout","time":1.667361712,"data":"Wed Dec 23 12:45:12 2026       \n"}
+,{"stream_name":"stdout","time":1.667392509,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.667398864,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.667406584,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.667410674,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.667415839,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.667419827,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.6674239100000001,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.737359606,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.73738517,"data":"| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.7374159200000001,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.737424877,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.737432238,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.737451396,"data":"| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.737459434,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.737466849,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.7384472020000001,"data":"\n"}
+,{"stream_name":"stdout","time":1.738527208,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.7385376909999999,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.738544686,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.7385507599999999,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.738590724,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.740880836,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.741135855,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":2.070696714,"data":"$ LatencyHybrid_BP/exp8_final.py --front persistent-layered --layered-lh --T0 10 --Tr 3 --layered-front-iters 7 --caps-rounds 5,30 --select ml --pert-rounds 4 --chunk 512 --warps 16 --front-warps 16 --fused-tail --lean --validate --no-sgt --load-dir /kaggle/input\n"}
+,{"stream_name":"stdout","time":10.075288435,"data":"device cuda | torch 2.11.0+cu130 | Tesla T4\n"}
+,{"stream_name":"stdout","time":10.075346261,"data":"args {'codes': '5G_BG1_k528_n704,5G_BG1_k1056_n1408,5G_BG2_k128_n256', 'minutes_v1': 20.0, 'minutes_v2': 25.0, 'T0': 10, 'R': 4, 'Tr': 3, 'K': 4, 'emulate': False, 'select': 'ml', 'pert_rounds': 4, 'chunk': 512, 'load_dir': '/kaggle/input', 'front': 'persistent-layered', 'layered_front_iters': 7, 'no_sgt': True, 'layered_lh': True, 'caps_rounds': '5,30', 'warps': '16', 'front_warps': 16, 'fused_tail': True, 'ref_tail_row': False, 'validate': True, 'lean': True, 'check_every': 5, 'fer_frames': 1048576, 'fer_frames_lo': 262144, 'b1_frames': 1000, 'batches': '64,1024,4096', 'skip_orig': False, 'quick': False, 'out': None}\n"}
+,{"stream_name":"stdout","time":10.382775695,"data":"\n"}
+,{"stream_name":"stdout","time":10.382803624,"data":"=== 5G_BG1_k528_n704: n=768 m=240 E=2928 | eval 3.5, 3.75 dB (COMPARISON.md points) ===\n"}
+,{"stream_name":"stdout","time":11.743144685,"data":"  SGT checkpoint: None\n"}
+,{"stream_name":"stdout","time":12.082383292,"data":"  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k528_n704_lh_v1.pt\n"}
+,{"stream_name":"stdout","time":12.328707289,"data":"  LH v2: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k528_n704_lh_v2.pt\n"}
+,{"stream_name":"stdout","time":19.773274036,"data":"  validation LH fast path vs exp12 path: {'frames': 16384, 'frames_with_other_bits': 3, 'frame_errors': [11, 11], 'frames_with_other_iters': 0}\n"}
+,{"stream_name":"stdout","time":49.665877903,"data":"    Fused BP(50)                   FER 8.66e-04 / 1.60e-04 (168 err) it 6.28 | B=1 0.372 ms p95 0.462 p99 0.604 | B=64 41,500  B=1024 52,167  B=4096 51,974\n"}
+,{"stream_name":"stdout","time":79.247542302,"data":"    Fused BP(200)                  FER 4.35e-04 / 8.11e-05 (85 err) it 6.29 | B=1 0.368 ms p95 0.416 p99 0.586 | B=64 43,453  B=1024 50,531  B=4096 49,919\n"}
+,{"stream_name":"stdout","time":84.349542405,"data":"    Persistent layered BP(25) warps=16 FER 7.82e-04 / 1.57e-04 (165 err) it 3.35 | B=1 0.198 ms p95 0.255 p99 0.325 | B=64 177,961  B=1024 413,350  B=4096 342,414\n"}
+,{"stream_name":"stdout","time":89.443364276,"data":"    Persistent layered BP(25) warps=16 reused buffers FER 7.82e-04 / 1.57e-04 (165 err) it 3.35 | B=1 0.171 ms p95 0.224 p99 0.273 | B=64 193,172  B=1024 422,700  B=4096 338,150\n"}
+,{"stream_name":"stdout","time":94.666250529,"data":"    Persistent layered BP(100) warps=16 FER 2.94e-04 / 5.63e-05 (59 err) it 3.36 | B=1 0.193 ms p95 0.239 p99 0.300 | B=64 175,672  B=1024 420,204  B=4096 336,016\n"}
+,{"stream_name":"stdout","time":99.860785443,"data":"    Persistent layered BP(100) warps=16 reused buffers FER 2.94e-04 / 5.63e-05 (59 err) it 3.36 | B=1 0.169 ms p95 0.216 p99 0.264 | B=64 193,681  B=1024 423,867  B=4096 335,436\n"}
+,{"stream_name":"stdout","time":107.635965716,"data":"    LH v1 K=4 + persistent layered front (7+3+5x3) FER 5.23e-04 / 9.92e-05 (104 err) it 3.35 | B=1 0.224 ms p95 0.267 p99 0.329 | B=64 169,322  B=1024 396,816  B=4096 240,180\n"}
+,{"stream_name":"stdout","time":115.431388939,"data":"    LH v1 exp13 path (7+3+5x3)     FER 5.23e-04 / 9.92e-05 (104 err) it 3.35 | B=1 0.304 ms p95 0.350 p99 0.403 | B=64 140,299  B=1024 381,234  B=4096 245,835\n"}
+,{"stream_name":"stdout","time":124.181919836,"data":"    LH v1 K=4 + persistent layered front (7+3+30x3) FER 1.53e-04 / 3.91e-05 (41 err) it 3.36 | B=1 0.228 ms p95 0.267 p99 0.324 | B=64 169,265  B=1024 401,234  B=4096 218,661\n"}
+,{"stream_name":"stdout","time":132.964833534,"data":"    LH v1 exp13 path (7+3+30x3)    FER 1.34e-04 / 3.91e-05 (41 err) it 3.36 | B=1 0.307 ms p95 0.345 p99 0.389 | B=64 139,688  B=1024 384,412  B=4096 220,232\n"}
+,{"stream_name":"stdout","time":148.306509269,"data":"    LH v2 K=4 + persistent layered front (7+3+5x3) FER 5.23e-04 / 1.04e-04 (109 err) it 3.35 | B=1 0.224 ms p95 0.267 p99 0.324 | B=64 170,887  B=1024 413,621  B=4096 160,999\n"}
+,{"stream_name":"stdout","time":164.767237349,"data":"    LH v2 K=4 + persistent layered front (7+3+30x3) FER 1.68e-04 / 3.62e-05 (38 err) it 3.36 | B=1 0.234 ms p95 0.272 p99 0.320 | B=64 129,565  B=1024 411,204  B=4096 149,054\n"}
+,{"stream_name":"stdout","time":165.665762142,"data":"\n"}
+,{"stream_name":"stdout","time":165.66579033,"data":"=== 5G_BG1_k1056_n1408: n=1536 m=480 E=5856 | eval 2.75, 3.0 dB (COMPARISON.md points) ===\n"}
+,{"stream_name":"stdout","time":165.670673732,"data":"  SGT checkpoint: None\n"}
+,{"stream_name":"stdout","time":165.885083096,"data":"  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k1056_n1408_lh_v1.pt\n"}
+,{"stream_name":"stdout","time":166.232133853,"data":"  LH v2: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k1056_n1408_lh_v2.pt\n"}
+,{"stream_name":"stdout","time":172.445240927,"data":"  validation LH fast path vs exp12 path: {'frames': 16384, 'frames_with_other_bits': 8, 'frame_errors': [98, 98], 'frames_with_other_iters': 0}\n"}
+,{"stream_name":"stdout","time":261.59011524,"data":"    Fused BP(50)                   FER 9.92e-03 / 8.92e-04 (935 err) it 9.80 | B=1 0.427 ms p95 0.539 p99 0.733 | B=64 17,812  B=1024 16,527  B=4096 16,843\n"}
+,{"stream_name":"stdout","time":352.816445458,"data":"    Fused BP(200)                  FER 6.39e-03 / 4.07e-04 (427 err) it 9.88 | B=1 0.420 ms p95 0.526 p99 0.621 | B=64 18,167  B=1024 15,822  B=4096 16,545\n"}
+,{"stream_name":"stdout","time":365.801563969,"data":"    Persistent layered BP(25) warps=16 FER 9.26e-03 / 8.41e-04 (882 err) it 5.24 | B=1 0.381 ms p95 0.523 p99 0.678 | B=64 50,803  B=1024 123,469  B=4096 130,795\n"}
+,{"stream_name":"stdout","time":378.763450719,"data":"    Persistent layered BP(25) warps=16 reused buffers FER 9.26e-03 / 8.41e-04 (882 err) it 5.24 | B=1 0.353 ms p95 0.482 p99 0.635 | B=64 51,836  B=1024 124,088  B=4096 130,587\n"}
+,{"stream_name":"stdout","time":392.442212544,"data":"    Persistent layered BP(100) warps=16 FER 5.01e-03 / 3.07e-04 (322 err) it 5.27 | B=1 0.396 ms p95 0.542 p99 0.670 | B=64 50,954  B=1024 92,702  B=4096 118,575\n"}
+,{"stream_name":"stdout","time":406.102381589,"data":"    Persistent layered BP(100) warps=16 reused buffers FER 5.01e-03 / 3.07e-04 (322 err) it 5.27 | B=1 0.354 ms p95 0.491 p99 0.632 | B=64 52,025  B=1024 93,795  B=4096 118,483\n"}
+,{"stream_name":"stdout","time":459.146699257,"data":"    LH v1 K=4 + persistent layered front (7+3+5x3) FER 6.23e-03 / 4.31e-04 (452 err) it 5.23 | B=1 0.498 ms p95 0.667 p99 1.782 | B=64 11,063  B=1024 44,416  B=4096 49,065\n"}
+,{"stream_name":"stdout","time":512.216767924,"data":"    LH v1 exp13 path (7+3+5x3)     FER 6.23e-03 / 4.31e-04 (452 err) it 5.23 | B=1 0.575 ms p95 0.719 p99 1.723 | B=64 11,079  B=1024 44,838  B=4096 49,390\n"}
+,{"stream_name":"stdout","time":568.961672014,"data":"    LH v1 K=4 + persistent layered front (7+3+30x3) FER 3.68e-03 / 1.79e-04 (188 err) it 5.25 | B=1 0.504 ms p95 0.642 p99 1.683 | B=64 11,074  B=1024 33,424  B=4096 43,733\n"}
+,{"stream_name":"stdout","time":625.648183589,"data":"    LH v1 exp13 path (7+3+30x3)    FER 3.64e-03 / 1.81e-04 (190 err) it 5.25 | B=1 0.576 ms p95 0.739 p99 1.614 | B=64 11,065  B=1024 33,691  B=4096 43,599\n"}
+,{"stream_name":"stdout","time":892.207808219,"data":"    LH v2 K=4 + persistent layered front (7+3+5x3) FER 6.58e-03 / 4.84e-04 (508 err) it 5.23 | B=1 0.525 ms p95 0.653 p99 1.683 | B=64 5,292  B=1024 11,332  B=4096 11,377\n"}
+,{"stream_name":"stdout","time":1161.540452381,"data":"    LH v2 K=4 + persistent layered front (7+3+30x3) FER 3.67e-03 / 1.85e-04 (194 err) it 5.25 | B=1 0.536 ms p95 0.648 p99 1.681 | B=64 5,275  B=1024 11,115  B=4096 11,207\n"}
+,{"stream_name":"stdout","time":1162.312175002,"data":"\n"}
+,{"stream_name":"stdout","time":1162.312230328,"data":"=== 5G_BG2_k128_n256: n=304 m=176 E=926 | eval 3.0, 3.5 dB (COMPARISON.md points) ===\n"}
+,{"stream_name":"stdout","time":1162.317184055,"data":"  SGT checkpoint: None\n"}
+,{"stream_name":"stdout","time":1162.566383036,"data":"  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG2_k128_n256_lh_v1.pt\n"}
+,{"stream_name":"stdout","time":1162.792554547,"data":"  LH v2: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG2_k128_n256_lh_v2.pt\n"}
+,{"stream_name":"stdout","time":1165.230195441,"data":"  validation LH fast path vs exp12 path: {'frames': 16384, 'frames_with_other_bits': 0, 'frame_errors': [12, 12], 'frames_with_other_iters': 0}\n"}
+,{"stream_name":"stdout","time":1182.294089171,"data":"    Fused BP(50)                   FER 1.27e-03 / 1.07e-04 (112 err) it 4.90 | B=1 0.349 ms p95 0.387 p99 0.504 | B=64 77,189  B=1024 90,003  B=4096 90,760\n"}
+,{"stream_name":"stdout","time":1199.143668765,"data":"    Fused BP(200)                  FER 6.37e-04 / 4.29e-05 (45 err) it 4.91 | B=1 0.358 ms p95 0.394 p99 0.541 | B=64 76,536  B=1024 91,600  B=4096 87,768\n"}
+,{"stream_name":"stdout","time":1200.883341665,"data":"    Persistent layered BP(25) warps=16 FER 1.10e-03 / 9.73e-05 (102 err) it 2.86 | B=1 0.132 ms p95 0.163 p99 0.213 | B=64 429,934  B=1024 1,418,481  B=4096 1,386,988\n"}
+,{"stream_name":"stdout","time":1202.60696141,"data":"    Persistent layered BP(25) warps=16 reused buffers FER 1.10e-03 / 9.73e-05 (102 err) it 2.86 | B=1 0.106 ms p95 0.129 p99 0.202 | B=64 496,195  B=1024 1,475,011  B=4096 1,512,932\n"}
+,{"stream_name":"stdout","time":1204.3676212,"data":"    Persistent layered BP(100) warps=16 FER 4.35e-04 / 2.77e-05 (29 err) it 2.86 | B=1 0.131 ms p95 0.159 p99 0.177 | B=64 429,555  B=1024 1,423,509  B=4096 1,589,240\n"}
+,{"stream_name":"stdout","time":1206.101705855,"data":"    Persistent layered BP(100) warps=16 reused buffers FER 4.35e-04 / 2.77e-05 (29 err) it 2.86 | B=1 0.106 ms p95 0.131 p99 0.168 | B=64 512,135  B=1024 1,476,863  B=4096 1,474,049\n"}
+,{"stream_name":"stdout","time":1209.504099295,"data":"    LH v1 K=4 + persistent layered front (7+3+5x3) FER 5.23e-04 / 4.20e-05 (44 err) it 2.86 | B=1 0.152 ms p95 0.178 p99 0.194 | B=64 393,953  B=1024 1,380,911  B=4096 580,980\n"}
+,{"stream_name":"stdout","time":1213.010580265,"data":"    LH v1 exp13 path (7+3+5x3)     FER 5.23e-04 / 4.20e-05 (44 err) it 2.86 | B=1 0.253 ms p95 0.286 p99 0.381 | B=64 254,487  B=1024 1,244,425  B=4096 596,322\n"}
+,{"stream_name":"stdout","time":1217.353800178,"data":"    LH v1 K=4 + persistent layered front (7+3+30x3) FER 2.48e-04 / 1.62e-05 (17 err) it 2.86 | B=1 0.162 ms p95 0.187 p99 0.206 | B=64 353,362  B=1024 1,373,554  B=4096 591,178\n"}
+,{"stream_name":"stdout","time":1221.869851711,"data":"    LH v1 exp13 path (7+3+30x3)    FER 2.67e-04 / 1.62e-05 (17 err) it 2.86 | B=1 0.302 ms p95 0.540 p99 0.586 | B=64 140,651  B=1024 1,125,396  B=4096 581,241\n"}
+,{"stream_name":"stdout","time":1227.345600453,"data":"    LH v2 K=4 + persistent layered front (7+3+5x3) FER 6.37e-04 / 5.25e-05 (55 err) it 2.86 | B=1 0.150 ms p95 0.176 p99 0.212 | B=64 375,743  B=1024 1,410,730  B=4096 452,242\n"}
+,{"stream_name":"stdout","time":1233.757436457,"data":"    LH v2 K=4 + persistent layered front (7+3+30x3) FER 2.59e-04 / 1.72e-05 (18 err) it 2.86 | B=1 0.164 ms p95 0.195 p99 0.277 | B=64 354,675  B=1024 1,370,573  B=4096 449,743\n"}
+,{"stream_name":"stdout","time":1234.498676695,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498724708,"data":"# Experiment 8: ours vs trained BP-SGT, all on the fused Triton BP, one T4 session, same frames\n"}
+,{"stream_name":"stdout","time":1234.498745099,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498749662,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498753502,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498757704,"data":"SGT rows use the final BP-SGT checkpoints (k = 0.5 n, restart every 10 or 40 iterations). Ours: fused SPA for 15 iterations, unsolved frames continue: 5 plain iterations + rounds of 5 with messages kept, K = 4 copies (copy 0 plain BP). All BP is the fused Triton kernel. Equal total BP iterations: cap 50 vs SGT 5x10 / BP(50), cap 200 vs SGT 5x40 / BP(200).\n"}
+,{"stream_name":"stdout","time":1234.498763773,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498769693,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498778288,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498781537,"data":"## 5G_BG1_k528_n704\n"}
+,{"stream_name":"stdout","time":1234.498784321,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498787005,"data":"Eval Eb/N0 3.5 and 3.75 dB; B=1 latency and throughput at 3.75 dB. Learned models: LH v1: 8513 params, trained 20.0 min (3876 steps); LH v2: 32819 params, trained 25.0 min (1898 steps)\n"}
+,{"stream_name":"stdout","time":1234.498790002,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498793264,"data":"![pareto](pareto_5G_BG1_k528_n704.png)\n"}
+,{"stream_name":"stdout","time":1234.49879599,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498798553,"data":"| decoder | FER @3.5 | FER @3.75 | frame errors @3.75 | mean iters @3.75 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |\n"}
+,{"stream_name":"stdout","time":1234.498801554,"data":"|---|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1234.498804706,"data":"| Fused BP(50) | 8.66e-04 | 1.60e-04 | 168 | 6.28 | 0.372 | 0.358 | 0.462 | 0.604 | 41,500 | 52,167 | 51,974 |\n"}
+,{"stream_name":"stdout","time":1234.498823155,"data":"| Fused BP(200) | 4.35e-04 | 8.11e-05 | 85 | 6.29 | 0.368 | 0.356 | 0.416 | 0.586 | 43,453 | 50,531 | 49,919 |\n"}
+,{"stream_name":"stdout","time":1234.498828119,"data":"| Persistent layered BP(25) warps=16 | 7.82e-04 | 1.57e-04 | 165 | 3.35 | 0.198 | 0.195 | 0.255 | 0.325 | 177,961 | 413,350 | 342,414 |\n"}
+,{"stream_name":"stdout","time":1234.498833114,"data":"| Persistent layered BP(25) warps=16 reused buffers | 7.82e-04 | 1.57e-04 | 165 | 3.35 | 0.171 | 0.165 | 0.224 | 0.273 | 193,172 | 422,700 | 338,150 |\n"}
+,{"stream_name":"stdout","time":1234.498837832,"data":"| Persistent layered BP(100) warps=16 | 2.94e-04 | 5.63e-05 | 59 | 3.36 | 0.193 | 0.187 | 0.239 | 0.300 | 175,672 | 420,204 | 336,016 |\n"}
+,{"stream_name":"stdout","time":1234.498843086,"data":"| Persistent layered BP(100) warps=16 reused buffers | 2.94e-04 | 5.63e-05 | 59 | 3.36 | 0.169 | 0.163 | 0.216 | 0.264 | 193,681 | 423,867 | 335,436 |\n"}
+,{"stream_name":"stdout","time":1234.498847569,"data":"| LH v1 K=4 + persistent layered front (7+3+5x3) | 5.23e-04 | 9.92e-05 | 104 | 3.35 | 0.224 | 0.209 | 0.267 | 0.329 | 169,322 | 396,816 | 240,180 |\n"}
+,{"stream_name":"stdout","time":1234.498851878,"data":"| LH v1 exp13 path (7+3+5x3) | 5.23e-04 | 9.92e-05 | 104 | 3.35 | 0.304 | 0.289 | 0.350 | 0.403 | 140,299 | 381,234 | 245,835 |\n"}
+,{"stream_name":"stdout","time":1234.49885729,"data":"| LH v1 K=4 + persistent layered front (7+3+30x3) | 1.53e-04 | 3.91e-05 | 41 | 3.36 | 0.228 | 0.214 | 0.267 | 0.324 | 169,265 | 401,234 | 218,661 |\n"}
+,{"stream_name":"stdout","time":1234.498861565,"data":"| LH v1 exp13 path (7+3+30x3) | 1.34e-04 | 3.91e-05 | 41 | 3.36 | 0.307 | 0.293 | 0.345 | 0.389 | 139,688 | 384,412 | 220,232 |\n"}
+,{"stream_name":"stdout","time":1234.498865918,"data":"| LH v2 K=4 + persistent layered front (7+3+5x3) | 5.23e-04 | 1.04e-04 | 109 | 3.35 | 0.224 | 0.208 | 0.267 | 0.324 | 170,887 | 413,621 | 160,999 |\n"}
+,{"stream_name":"stdout","time":1234.498875582,"data":"| LH v2 K=4 + persistent layered front (7+3+30x3) | 1.68e-04 | 3.62e-05 | 38 | 3.36 | 0.234 | 0.217 | 0.272 | 0.320 | 129,565 | 411,204 | 149,054 |\n"}
+,{"stream_name":"stdout","time":1234.498880126,"data":"\n"}
+,{"stream_name":"stdout","time":1234.49888386,"data":"Published (COMPARISON.md) FER at 3.5 / 3.75 dB: BP(50): 8.46e-04 / 1.68e-04; SGT 5x10: 1.80e-03 / 3.14e-04; SGT 5x40: 6.55e-04 / 8.10e-05\n"}
+,{"stream_name":"stdout","time":1234.498888111,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498897693,"data":"## 5G_BG1_k1056_n1408\n"}
+,{"stream_name":"stdout","time":1234.498900963,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498903614,"data":"Eval Eb/N0 2.75 and 3.0 dB; B=1 latency and throughput at 3.0 dB. Learned models: LH v1: 8513 params, trained 20.0 min (3584 steps); LH v2: 32819 params, trained 25.0 min (1821 steps)\n"}
+,{"stream_name":"stdout","time":1234.498906559,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498909546,"data":"![pareto](pareto_5G_BG1_k1056_n1408.png)\n"}
+,{"stream_name":"stdout","time":1234.498933438,"data":"\n"}
+,{"stream_name":"stdout","time":1234.498937975,"data":"| decoder | FER @2.75 | FER @3.0 | frame errors @3.0 | mean iters @3.0 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |\n"}
+,{"stream_name":"stdout","time":1234.498943152,"data":"|---|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1234.498947298,"data":"| Fused BP(50) | 9.92e-03 | 8.92e-04 | 935 | 9.80 | 0.427 | 0.391 | 0.539 | 0.733 | 17,812 | 16,527 | 16,843 |\n"}
+,{"stream_name":"stdout","time":1234.498971504,"data":"| Fused BP(200) | 6.39e-03 | 4.07e-04 | 427 | 9.88 | 0.420 | 0.387 | 0.526 | 0.621 | 18,167 | 15,822 | 16,545 |\n"}
+,{"stream_name":"stdout","time":1234.498975481,"data":"| Persistent layered BP(25) warps=16 | 9.26e-03 | 8.41e-04 | 882 | 5.24 | 0.381 | 0.360 | 0.523 | 0.678 | 50,803 | 123,469 | 130,795 |\n"}
+,{"stream_name":"stdout","time":1234.498979543,"data":"| Persistent layered BP(25) warps=16 reused buffers | 9.26e-03 | 8.41e-04 | 882 | 5.24 | 0.353 | 0.332 | 0.482 | 0.635 | 51,836 | 124,088 | 130,587 |\n"}
+,{"stream_name":"stdout","time":1234.498983672,"data":"| Persistent layered BP(100) warps=16 | 5.01e-03 | 3.07e-04 | 322 | 5.27 | 0.396 | 0.377 | 0.542 | 0.670 | 50,954 | 92,702 | 118,575 |\n"}
+,{"stream_name":"stdout","time":1234.498987714,"data":"| Persistent layered BP(100) warps=16 reused buffers | 5.01e-03 | 3.07e-04 | 322 | 5.27 | 0.354 | 0.332 | 0.491 | 0.632 | 52,025 | 93,795 | 118,483 |\n"}
+,{"stream_name":"stdout","time":1234.498992267,"data":"| LH v1 K=4 + persistent layered front (7+3+5x3) | 6.23e-03 | 4.31e-04 | 452 | 5.23 | 0.498 | 0.386 | 0.667 | 1.782 | 11,063 | 44,416 | 49,065 |\n"}
+,{"stream_name":"stdout","time":1234.498996456,"data":"| LH v1 exp13 path (7+3+5x3) | 6.23e-03 | 4.31e-04 | 452 | 5.23 | 0.575 | 0.472 | 0.719 | 1.723 | 11,079 | 44,838 | 49,390 |\n"}
+,{"stream_name":"stdout","time":1234.499000591,"data":"| LH v1 K=4 + persistent layered front (7+3+30x3) | 3.68e-03 | 1.79e-04 | 188 | 5.25 | 0.504 | 0.390 | 0.642 | 1.683 | 11,074 | 33,424 | 43,733 |\n"}
+,{"stream_name":"stdout","time":1234.499006653,"data":"| LH v1 exp13 path (7+3+30x3) | 3.64e-03 | 1.81e-04 | 190 | 5.25 | 0.576 | 0.476 | 0.739 | 1.614 | 11,065 | 33,691 | 43,599 |\n"}
+,{"stream_name":"stdout","time":1234.499051421,"data":"| LH v2 K=4 + persistent layered front (7+3+5x3) | 6.58e-03 | 4.84e-04 | 508 | 5.23 | 0.525 | 0.382 | 0.653 | 1.683 | 5,292 | 11,332 | 11,377 |\n"}
+,{"stream_name":"stdout","time":1234.499056471,"data":"| LH v2 K=4 + persistent layered front (7+3+30x3) | 3.67e-03 | 1.85e-04 | 194 | 5.25 | 0.536 | 0.392 | 0.648 | 1.681 | 5,275 | 11,115 | 11,207 |\n"}
+,{"stream_name":"stdout","time":1234.499065231,"data":"\n"}
+,{"stream_name":"stdout","time":1234.49907025,"data":"Published (COMPARISON.md) FER at 2.75 / 3.0 dB: BP(50): 1.02e-02 / 1.04e-03; SGT 5x10: 2.24e-02 / 2.26e-03; SGT 5x40: 6.10e-03 / 4.24e-04\n"}
+,{"stream_name":"stdout","time":1234.499074404,"data":"\n"}
+,{"stream_name":"stdout","time":1234.499078048,"data":"## 5G_BG2_k128_n256\n"}
+,{"stream_name":"stdout","time":1234.499081773,"data":"\n"}
+,{"stream_name":"stdout","time":1234.499085481,"data":"Eval Eb/N0 3.0 and 3.5 dB; B=1 latency and throughput at 3.5 dB. Learned models: LH v1: 8401 params, trained 20.0 min (7188 steps); LH v2: 32707 params, trained 25.0 min (5776 steps)\n"}
+,{"stream_name":"stdout","time":1234.49908971,"data":"\n"}
+,{"stream_name":"stdout","time":1234.499093283,"data":"![pareto](pareto_5G_BG2_k128_n256.png)\n"}
+,{"stream_name":"stdout","time":1234.49909697,"data":"\n"}
+,{"stream_name":"stdout","time":1234.499100488,"data":"| decoder | FER @3.0 | FER @3.5 | frame errors @3.5 | mean iters @3.5 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |\n"}
+,{"stream_name":"stdout","time":1234.499104683,"data":"|---|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":1234.499110453,"data":"| Fused BP(50) | 1.27e-03 | 1.07e-04 | 112 | 4.90 | 0.349 | 0.338 | 0.387 | 0.504 | 77,189 | 90,003 | 90,760 |\n"}
+,{"stream_name":"stdout","time":1234.499118623,"data":"| Fused BP(200) | 6.37e-04 | 4.29e-05 | 45 | 4.91 | 0.358 | 0.348 | 0.394 | 0.541 | 76,536 | 91,600 | 87,768 |\n"}
+,{"stream_name":"stdout","time":1234.499135451,"data":"| Persistent layered BP(25) warps=16 | 1.10e-03 | 9.73e-05 | 102 | 2.86 | 0.132 | 0.127 | 0.163 | 0.213 | 429,934 | 1,418,481 | 1,386,988 |\n"}
+,{"stream_name":"stdout","time":1234.499140619,"data":"| Persistent layered BP(25) warps=16 reused buffers | 1.10e-03 | 9.73e-05 | 102 | 2.86 | 0.106 | 0.101 | 0.129 | 0.202 | 496,195 | 1,475,011 | 1,512,932 |\n"}
+,{"stream_name":"stdout","time":1234.499145455,"data":"| Persistent layered BP(100) warps=16 | 4.35e-04 | 2.77e-05 | 29 | 2.86 | 0.131 | 0.127 | 0.159 | 0.177 | 429,555 | 1,423,509 | 1,589,240 |\n"}
+,{"stream_name":"stdout","time":1234.499151135,"data":"| Persistent layered BP(100) warps=16 reused buffers | 4.35e-04 | 2.77e-05 | 29 | 2.86 | 0.106 | 0.103 | 0.131 | 0.168 | 512,135 | 1,476,863 | 1,474,049 |\n"}
+,{"stream_name":"stdout","time":1234.499155791,"data":"| LH v1 K=4 + persistent layered front (7+3+5x3) | 5.23e-04 | 4.20e-05 | 44 | 2.86 | 0.152 | 0.149 | 0.178 | 0.194 | 393,953 | 1,380,911 | 580,980 |\n"}
+,{"stream_name":"stdout","time":1234.499159933,"data":"| LH v1 exp13 path (7+3+5x3) | 5.23e-04 | 4.20e-05 | 44 | 2.86 | 0.253 | 0.247 | 0.286 | 0.381 | 254,487 | 1,244,425 | 596,322 |\n"}
+,{"stream_name":"stdout","time":1234.499163989,"data":"| LH v1 K=4 + persistent layered front (7+3+30x3) | 2.48e-04 | 1.62e-05 | 17 | 2.86 | 0.162 | 0.158 | 0.187 | 0.206 | 353,362 | 1,373,554 | 591,178 |\n"}
+,{"stream_name":"stdout","time":1234.499168111,"data":"| LH v1 exp13 path (7+3+30x3) | 2.67e-04 | 1.62e-05 | 17 | 2.86 | 0.302 | 0.272 | 0.540 | 0.586 | 140,651 | 1,125,396 | 581,241 |\n"}
+,{"stream_name":"stdout","time":1234.499172201,"data":"| LH v2 K=4 + persistent layered front (7+3+5x3) | 6.37e-04 | 5.25e-05 | 55 | 2.86 | 0.150 | 0.146 | 0.176 | 0.212 | 375,743 | 1,410,730 | 452,242 |\n"}
+,{"stream_name":"stdout","time":1234.499176391,"data":"| LH v2 K=4 + persistent layered front (7+3+30x3) | 2.59e-04 | 1.72e-05 | 18 | 2.86 | 0.164 | 0.158 | 0.195 | 0.277 | 354,675 | 1,370,573 | 449,743 |\n"}
+,{"stream_name":"stdout","time":1234.499180558,"data":"\n"}
+,{"stream_name":"stdout","time":1234.499184213,"data":"Published (COMPARISON.md) FER at 3.0 / 3.5 dB: BP(50): 1.20e-03 / 1.08e-04; SGT 5x10: 1.51e-03 / 1.30e-04; SGT 5x40: 4.17e-04 / 3.55e-05\n"}
+,{"stream_name":"stdout","time":1234.49920799,"data":"done\n"}
+,{"stream_name":"stdout","time":1237.062769413,"data":"exit code 0\n"}
+,{"stream_name":"stderr","time":1239.387443153,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1239.387475197,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1239.670757037,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1239.67078183,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1240.541730207,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1241.562070549,"data":"[NbConvertApp] Writing 394331 bytes to __results__.html\n"}
+]

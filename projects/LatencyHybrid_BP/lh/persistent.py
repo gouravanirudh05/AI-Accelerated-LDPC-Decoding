@@ -46,8 +46,9 @@ if HAVE_TRITON:
         return tl.where(valid, tl.log((1.0 + p) / (1.0 - p)), 0.0)      # 2 atanh(p)
 
     @triton.jit
-    def _k_persistent(L, C, C2, used, conv_out, bits, tstart, tcount, n, m, NT, maxit,
-                      DC: tl.constexpr, BC: tl.constexpr, BD: tl.constexpr, LAYERED: tl.constexpr):
+    def _k_persistent(L, C, C2, used, conv_out, bits, tstart, tcount, n, m, NT, maxit, ET, W, TL, NTY,
+                      DC: tl.constexpr, BC: tl.constexpr, BD: tl.constexpr, LAYERED: tl.constexpr,
+                      WEIGHTED: tl.constexpr):
         b = tl.program_id(0)
         offc = tl.arange(0, BC)[:, None]
         offd = tl.arange(0, BD)[None, :]
@@ -65,9 +66,12 @@ if HAVE_TRITON:
                     valid = msk & (bit < n)
                     Lv = tl.load(L + b * n + bit, mask=valid, other=0.0)
                     cp = C + (b * m + rows) * DC + offd
-                    cv = tl.load(cp, mask=valid, other=0.0)
+                    cv = tl.where(it > 0, tl.load(cp, mask=valid, other=0.0), 0.0)   # C starts at 0: no memset
                     v = Lv - cv
                     new = _spa(v, valid)
+                    if WEIGHTED:   # neural SPA: weight per (iteration, base-graph edge type)
+                        et = tl.load(ET + rows * DC + offd, mask=valid, other=0)
+                        new = new * tl.load(W + tl.minimum(it, TL - 1) * NTY + et, mask=valid, other=1.0)
                     tl.store(cp, new, mask=valid)
                     tl.store(L + b * n + bit, v + new, mask=valid)
                     tl.debug_barrier()
@@ -80,8 +84,11 @@ if HAVE_TRITON:
                     bit = tl.load(bits + rows * DC + offd, mask=msk, other=n)
                     valid = msk & (bit < n)
                     Lv = tl.load(L + b * n + bit, mask=valid, other=0.0)
-                    cv = tl.load(C + (b * m + rows) * DC + offd, mask=valid, other=0.0)
+                    cv = tl.where(it > 0, tl.load(C + (b * m + rows) * DC + offd, mask=valid, other=0.0), 0.0)
                     new = _spa(Lv - cv, valid)
+                    if WEIGHTED:
+                        et = tl.load(ET + rows * DC + offd, mask=valid, other=0)
+                        new = new * tl.load(W + tl.minimum(it, TL - 1) * NTY + et, mask=valid, other=1.0)
                     tl.store(C2 + (b * m + rows) * DC + offd, new, mask=valid)
                 tl.debug_barrier()
                 for t in range(NT):                                    # pass 2: L += c_new - c_old
@@ -92,7 +99,7 @@ if HAVE_TRITON:
                     bit = tl.load(bits + rows * DC + offd, mask=msk, other=n)
                     valid = msk & (bit < n)
                     cp = C + (b * m + rows) * DC + offd
-                    cv = tl.load(cp, mask=valid, other=0.0)
+                    cv = tl.where(it > 0, tl.load(cp, mask=valid, other=0.0), 0.0)
                     new = tl.load(C2 + (b * m + rows) * DC + offd, mask=valid, other=0.0)
                     Lv = tl.load(L + b * n + bit, mask=valid, other=0.0)
                     tl.store(L + b * n + bit, Lv + new - cv, mask=valid)
@@ -118,7 +125,7 @@ if HAVE_TRITON:
 class PersistentBP:
     """SPA BP(iters), early stopping on the device, one launch per decode. g: TannerGraph (5G code)."""
 
-    def __init__(self, g, iters, layered=True, num_warps=4, emulate=False):
+    def __init__(self, g, iters, layered=True, num_warps=4, emulate=False, reuse=False, weights_dec=None):
         # num_warps: threads per codeword program (4 = 128 threads); more warps parallelise each tile
         from .mp import MPDecoder
         self.dec = MPDecoder(g, "spa", groups="all")          # tiles = base rows (also the emulation)
@@ -135,6 +142,20 @@ class PersistentBP:
         self.num_warps = num_warps
         self.emulate = emulate or not HAVE_TRITON or dev.type != "cuda"
         self.stats = dict(calls=0)
+        # reuse=True: buffers are kept per batch size (no allocation / memset per decode); the returned tensors are
+        # then views of those buffers and are overwritten by the next call with the same batch size.
+        self.reuse, self._bufs = reuse, {}
+        # weights_dec: a trained lh.mp.MPDecoder(rule="nspa", groups="all") -> neural layered SPA in the kernel
+        self.wdec = weights_dec
+        if weights_dec is not None:
+            assert weights_dec.rule == "nspa" and torch.equal(weights_dec.pg.bits, pg.bits)
+            self.W = weights_dec.weight.detach().float().contiguous()
+            self.ET = pg.etype.to(torch.int32).contiguous()
+            self.TL, self.NTY = self.W.shape
+        else:
+            self.W = torch.ones(1, device=dev)
+            self.ET = torch.zeros(1, dtype=torch.int32, device=dev)
+            self.TL, self.NTY = 1, 1
 
     def release(self):
         pass
@@ -144,7 +165,7 @@ class PersistentBP:
         """-> (L [B, n], used [B]); with return_state also (converged [B] bool, C [B, m, dc])."""
         self.stats["calls"] += 1
         if self.emulate:   # same algorithm with PyTorch ops (CPU tests), including the returned state
-            dec = self.dec if self.layered else _flood(self)
+            dec = self.wdec if self.wdec is not None else (self.dec if self.layered else _flood(self))
             L, c2v = dec.pg.init_state(llr.float())
             done = torch.zeros(llr.shape[0], dtype=torch.bool, device=llr.device)
             used = torch.zeros(llr.shape[0], dtype=torch.long, device=llr.device)
@@ -159,14 +180,28 @@ class PersistentBP:
                 return L[:, :self.n], used
             return L[:, :self.n], used, done, torch.cat(c2v, 1)
         B = llr.shape[0]
-        L = llr.float().contiguous().clone()
-        C = torch.zeros(B, self.m, self.dc, device=llr.device)
-        C2 = torch.empty_like(C) if not self.layered else C
-        used = torch.zeros(B, dtype=torch.int32, device=llr.device)
-        conv = torch.zeros(B, dtype=torch.int32, device=llr.device)
+        if self.reuse:
+            if B not in self._bufs:
+                C0 = torch.empty(B, self.m, self.dc, device=llr.device)
+                self._bufs[B] = dict(L=torch.empty(B, self.n, device=llr.device), C=C0,
+                                     C2=torch.empty_like(C0) if not self.layered else C0,
+                                     used=torch.empty(B, dtype=torch.int32, device=llr.device),
+                                     conv=torch.empty(B, dtype=torch.int32, device=llr.device))
+            bf = self._bufs[B]
+            L, C, C2, used, conv = bf["L"], bf["C"], bf["C2"], bf["used"], bf["conv"]
+            L.copy_(llr)
+        else:
+            L = llr.float().contiguous().clone()
+            C = torch.empty(B, self.m, self.dc, device=llr.device)          # zero-initialised by the kernel
+            C2 = torch.empty_like(C) if not self.layered else C
+            used = torch.empty(B, dtype=torch.int32, device=llr.device)
+            conv = torch.empty(B, dtype=torch.int32, device=llr.device)
         _k_persistent[(B,)](L, C, C2, used, conv, self.bits32, self.tstart, self.tcount, self.n, self.m,
-                            len(self.pg.slices), self.iters, DC=self.dc, BC=self.BC, BD=self.BD,
-                            LAYERED=self.layered, num_warps=self.num_warps)
+                            len(self.pg.slices), self.iters, self.ET, self.W, self.TL, self.NTY,
+                            DC=self.dc, BC=self.BC, BD=self.BD, LAYERED=self.layered,
+                            WEIGHTED=self.wdec is not None, num_warps=self.num_warps)
+        if return_state == "raw":            # int32 used / conv, no conversion kernels (PersistentHybrid fast check)
+            return L, used, conv, C
         if return_state:
             return L, used.long(), conv.bool(), C
         return L, used.long()
@@ -188,9 +223,13 @@ class PersistentHybrid:
     (checks are already ordered by base row), so the state is handed over without conversion."""
 
     def __init__(self, g, dec, front_iters, R, Tr, K, offset_fn, layered_front=False, select="ml",
-                 pert_rounds=None, emulate=False, front_warps=4, fused_tail=False, tail_warps=16):
+                 pert_rounds=None, emulate=False, front_warps=4, fused_tail=False, tail_warps=16, lean=False):
+        """lean=True (exp14): front buffers reused, no memsets, and one 1-byte device->host read
+        (conv.all()) to decide whether any frame needs the tail; the row list is built only then."""
         from .parallel import KRunner
-        self.front = PersistentBP(g, front_iters, layered=layered_front, num_warps=front_warps, emulate=emulate)
+        self.lean = lean and not emulate
+        self.front = PersistentBP(g, front_iters, layered=layered_front, num_warps=front_warps, emulate=emulate,
+                                  reuse=self.lean, weights_dec=dec if getattr(dec, "rule", "") == "nspa" else None)
         if fused_tail:   # tail iterations as one Triton launch each (layered decoder only)
             dec = LayeredFusedDecoder(dec, num_warps=tail_warps, emulate=emulate)
         self.slices = dec.pg.slices                         # flooding tail: one slice; layered tail: base rows
@@ -204,10 +243,17 @@ class PersistentHybrid:
     @torch.no_grad()
     def __call__(self, llr):
         self.stats["calls"] += 1
-        L, used, conv, C = self.front(llr, return_state=True)
-        rows = torch.nonzero(~conv).squeeze(1)              # the only host sync of a decode that converges
-        if rows.numel() == 0:
-            return L, used
+        if self.lean:
+            L, used, conv, C = self.front(llr, return_state="raw")
+            if bool(conv.all()):                            # one 1-byte read; no extra kernels when all converged
+                return L, used
+            rows = torch.nonzero(conv == 0).squeeze(1)
+            used = used.long()
+        else:
+            L, used, conv, C = self.front(llr, return_state=True)
+            rows = torch.nonzero(~conv).squeeze(1)          # the only host sync of a decode that converges
+            if rows.numel() == 0:
+                return L, used
         self.stats["tail_frames"] += rows.numel()
         Cr = C[rows]
         L2, used2 = self.tail(llr[rows], state=dict(L=L[rows], c2v=[Cr[:, a:b] for a, b in self.slices],
@@ -223,8 +269,9 @@ class PersistentHybrid:
 
 if HAVE_TRITON:
     @triton.jit
-    def _k_layered_iter(L, C, keep, ok, lmin, lmax, flips, hard, bits, tstart, tcount, n, LS, m, NT,
-                        DC: tl.constexpr, BC: tl.constexpr, BD: tl.constexpr, BN: tl.constexpr, STATS: tl.constexpr):
+    def _k_layered_iter(L, C, keep, ok, lmin, lmax, flips, hard, bits, tstart, tcount, n, LS, m, NT, ET, W, WROW, NTY,
+                        DC: tl.constexpr, BC: tl.constexpr, BD: tl.constexpr, BN: tl.constexpr, STATS: tl.constexpr,
+                        WEIGHTED: tl.constexpr):
         b = tl.program_id(0)
         if tl.load(keep + b) != 0:
             offc = tl.arange(0, BC)[:, None]
@@ -241,6 +288,9 @@ if HAVE_TRITON:
                 cv = tl.load(cp, mask=valid, other=0.0)
                 v = Lv - cv
                 new = _spa(v, valid)
+                if WEIGHTED:
+                    et = tl.load(ET + rows * DC + offd, mask=valid, other=0)
+                    new = new * tl.load(W + WROW * NTY + et, mask=valid, other=1.0)
                 tl.store(cp, new, mask=valid)
                 tl.store(L + b * LS + bit, v + new, mask=valid)
                 tl.debug_barrier()
@@ -279,8 +329,8 @@ class LayeredFusedDecoder:
     (layered SPA + syndrome + round statistics). ``emulate=True`` runs the same step with PyTorch ops."""
 
     def __init__(self, dec, num_warps=16, emulate=False):
-        assert dec.rule == "spa" and dec.pg.G > 1, "layered SPA decoder expected"
-        self.dec, self.pg, self.rule = dec, dec.pg, "spa"
+        assert dec.rule in ("spa", "nspa") and dec.pg.G > 1, "layered (neural) SPA decoder expected"
+        self.dec, self.pg, self.rule = dec, dec.pg, dec.rule
         pg = dec.pg
         dev = pg.bits.device
         self.bits32 = pg.bits.to(torch.int32).contiguous()
@@ -290,6 +340,13 @@ class LayeredFusedDecoder:
         self.BD = 1 << max(1, math.ceil(math.log2(pg.dc)))
         self.num_warps = num_warps
         self.emulate = emulate or not HAVE_TRITON or dev.type != "cuda"
+        if dec.rule == "nspa":
+            self.W = dec.weight.detach().float().contiguous()
+            self.ET = pg.etype.to(torch.int32).contiguous()
+            self.TL, self.NTY = self.W.shape
+        else:
+            self.W, self.ET = torch.ones(1, device=dev), torch.zeros(1, dtype=torch.int32, device=dev)
+            self.TL, self.NTY = 1, 1
 
     def parameters(self):
         return self.dec.parameters()
@@ -322,7 +379,9 @@ class LayeredFusedDecoder:
                               aux["lmin"] if stats else dummy, aux["lmax"] if stats else dummy,
                               aux["flips"] if stats else dummy, aux["hard8"] if stats else k8,
                               self.bits32, self.tstart, self.tcount, pg.n, pg.n + 1, pg.m, len(pg.slices),
-                              DC=pg.dc, BC=self.BC, BD=self.BD, BN=256, STATS=bool(stats), num_warps=self.num_warps)
+                              self.ET, self.W, min(t, self.TL - 1), self.NTY,
+                              DC=pg.dc, BC=self.BC, BD=self.BD, BN=256, STATS=bool(stats),
+                              WEIGHTED=self.rule == "nspa", num_warps=self.num_warps)
         if stats:
             aux["hard"].copy_(aux["hard8"].bool())
         return ok.bool()

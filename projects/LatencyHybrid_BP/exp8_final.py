@@ -47,8 +47,8 @@ from lh.parallel import KRunner, learned_offsets  # noqa: E402
 from lh.sgt_port import load_sgt  # noqa: E402
 from lh.fused import FusedBP, FusedHybrid, FusedSGT  # noqa: E402
 from lh.persistent import PersistentBP, PersistentHybrid  # noqa: E402
-from lh.train import train_kway  # noqa: E402
-from exp1_pareto import error_rates, plot, report_md, time_b1, time_batch  # noqa: E402
+from lh.train import train_kway, train_noms  # noqa: E402
+from exp1_pareto import Original, error_rates, plot, report_md, time_b1, time_batch  # noqa: E402
 
 SGT_POINTS = {"5G_BG1_k528_n704": (3.5, 3.75), "5G_BG1_k1056_n1408": (2.75, 3.0), "5G_BG2_k128_n256": (3.0, 3.5)}
 # published (COMPARISON.md) FER at those points, for the reproduction check
@@ -95,6 +95,15 @@ def main():
     ap.add_argument("--ref-tail-row", action="store_true",
                     help="also run the LH v1 row with the exp12 path (4-warp front, PyTorch tail) for comparison")
     ap.add_argument("--validate", action="store_true", help="compare fast vs exp12 LH path on frames before timing")
+    ap.add_argument("--lean", action="store_true", help="exp14: reused front buffers, no memsets, cheap check")
+    ap.add_argument("--base-rule", default="spa", choices=["spa", "nspa"],
+                    help="exp15: nspa = neural layered SPA (learned weight per iteration and base edge) as the BP")
+    ap.add_argument("--base-minutes", type=float, default=15.0)
+    ap.add_argument("--base-iters", type=int, default=10, help="unrolled layered iterations for the neural BP")
+    ap.add_argument("--versions", default="1,2", help="LH module versions to train / load")
+    ap.add_argument("--baseline-rows", action="store_true",
+                    help="add the original BP(50) and original SGT 5x10 decoders (latency baselines, fewer frames)")
+    ap.add_argument("--baseline-frames", type=int, default=131072)
     ap.add_argument("--check-every", type=int, default=5)
     ap.add_argument("--fer-frames", type=int, default=1048576)
     ap.add_argument("--fer-frames-lo", type=int, default=262144)
@@ -107,6 +116,8 @@ def main():
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     if args.quick:
         args.minutes_v1 = args.minutes_v2 = 0.05
+        args.base_minutes = 0.05
+        args.baseline_frames = 64
         args.emulate = True
         args.fer_frames, args.fer_frames_lo, args.b1_frames, args.batches = 128, 64, 4, "16"
     batches = [int(b) for b in args.batches.split(",")]
@@ -138,10 +149,35 @@ def main():
         log(f"\n=== {name}: n={g.n} m={g.m} E={g.num_edges} | eval {lo}, {op} dB (COMPARISON.md points) ===")
         res = dict(ebnos=[lo, op], ebno_op=op, models={}, rows={}, published=PUBLISHED[name])
         dec = MPDecoder(g, "spa", groups="all" if args.layered_lh else 1).to(dev)
+        spa_layered = dec
+        if args.base_rule == "nspa":
+            assert args.layered_lh, "--base-rule nspa needs --layered-lh"
+            dec = MPDecoder(g, "nspa", groups="all", t_learn=args.base_iters).to(dev)
+            import glob as _g
+            hit = sorted(_g.glob(os.path.join(args.load_dir, "**", f"{name}_nspa_layered.pt"), recursive=True)) \
+                if args.load_dir else []
+            if hit:
+                dec.load_state_dict(torch.load(hit[0], map_location=dev)["state_dict"])
+                log(f"  neural layered SPA: loaded {hit[0]}")
+            else:
+                log(f"  training neural layered SPA: {dec.weight.numel()} weights, {args.base_iters} unrolled "
+                    f"iterations, {args.base_minutes} min")
+                binfo = train_noms(dec, code, spec["band"], minutes=args.base_minutes, iters=args.base_iters,
+                                   batch=128 if g.n <= 800 else 64, lr=1e-2, log=log, quick=args.quick)
+                torch.save(dict(config=dec.config(), state_dict=dec.state_dict(), code=name, train=binfo),
+                           os.path.join(out, "models", f"{name}_nspa_layered.pt"))
+                res["models"]["neural layered SPA"] = dict(params=dec.weight.numel(), steps=binfo["steps"],
+                                                           minutes=binfo["minutes"])
+            dec.eval()
+            for p in dec.parameters():
+                p.requires_grad_(False)
+            w = dec.weight.detach()
+            log(f"  neural SPA weights: mean {float(w.mean()):.3f}, min {float(w.min()):.3f}, max {float(w.max()):.3f}")
         sgt = load_sgt(name, dev)
         log(f"  SGT checkpoint: {getattr(sgt, 'trained_from', None)}")
         nets = {}
-        for ver, mins, d in ((1, args.minutes_v1, 24), (2, args.minutes_v2, 32)):
+        vers = [int(v) for v in args.versions.split(",")]
+        for ver, mins, d in [x for x in ((1, args.minutes_v1, 24), (2, args.minutes_v2, 32)) if x[0] in vers]:
             hyb = Hybrid(dec, T0, R, Tr, d=d, pool=True, keep_msgs=True, n_copies=K, version=ver).to(dev)
             npar = sum(p.numel() for p in hyb.net.parameters())
             import glob as _g
@@ -185,6 +221,10 @@ def main():
                 for T in (25, 100):
                     rows.append((f"Persistent layered BP({T}) warps={w}", f"BP persistent layered w{w}", T, 4096,
                                  (lambda T=T, w=w: PersistentBP(g, T, True, num_warps=w, emulate=em))))
+                    if args.lean:
+                        rows.append((f"Persistent layered BP({T}) warps={w} reused buffers", f"BP persistent reuse w{w}",
+                                     T, 4096, (lambda T=T, w=w: PersistentBP(g, T, True, num_warps=w, emulate=em,
+                                                                            reuse=True))))
         if sgt is not None and not args.no_sgt:
             for S, T in ((4, 10), (4, 40)):
                 rows.append((f"SGT {S + 1}x{T} + fused BP", "SGT fused", (S + 1) * T, 1024 if g.n > 800 else 2048,
@@ -204,7 +244,13 @@ def main():
                                  (lambda h=hyb, Rr=Rr, fi=fi, layered=layered: PersistentHybrid(
                                      g, dec, fi, Rr, Tr, K, learned_offsets(h, args.chunk), layered_front=layered,
                                      select=args.select, pert_rounds=args.pert_rounds, emulate=em,
-                                     front_warps=args.front_warps, fused_tail=args.fused_tail))))
+                                     front_warps=args.front_warps, fused_tail=args.fused_tail, lean=args.lean))))
+                    if args.lean and ver == 1:   # the same row on the exp13 path, for a same-session comparison
+                        rows.append((f"LH v1 exp13 path ({fi}+{Tr}+{Rr}x{Tr})", "LH v1 exp13 path", fi + Tr + Rr * Tr, 4096,
+                                     (lambda h=hyb, Rr=Rr, fi=fi, layered=layered: PersistentHybrid(
+                                         g, dec, fi, Rr, Tr, K, learned_offsets(h, args.chunk), layered_front=layered,
+                                         select=args.select, pert_rounds=args.pert_rounds, emulate=em,
+                                         front_warps=args.front_warps, fused_tail=args.fused_tail))))
                     if args.ref_tail_row and ver == 1 and Rr == min(int(x) for x in args.caps_rounds.split(",")):
                         rows.append((f"LH v1 exp12 path (4-warp front, PyTorch tail) ({fi}+{Tr}+{Rr}x{Tr})",
                                      "LH v1 exp12 path", fi + Tr + Rr * Tr, 4096,
@@ -215,11 +261,12 @@ def main():
             from exp7_fused import compare
             fi = args.layered_front_iters
             Rr = min(int(x) for x in args.caps_rounds.split(","))
-            mk = lambda fw, ft: PersistentHybrid(g, dec, fi, Rr, Tr, K, learned_offsets(nets[1], args.chunk),
-                                                 layered_front=True, select=args.select, pert_rounds=args.pert_rounds,
-                                                 front_warps=fw, fused_tail=ft)
+            mk = lambda fw, ft, ln=False: PersistentHybrid(g, dec, fi, Rr, Tr, K, learned_offsets(nets[1], args.chunk),
+                                                          layered_front=True, select=args.select,
+                                                          pert_rounds=args.pert_rounds, front_warps=fw, fused_tail=ft,
+                                                          lean=ln)
             try:
-                v = compare(mk(args.front_warps, True), mk(4, False), code, lo, 16384, 1024)
+                v = compare(mk(args.front_warps, True, args.lean), mk(4, False), code, lo, 16384, 1024)
                 res["validation"] = {"LH fast path vs exp12 path": v}
                 log(f"  validation LH fast path vs exp12 path: {v}")
             except Exception as ex:  # noqa: BLE001
@@ -227,14 +274,29 @@ def main():
         torch.manual_seed(99)
         b1 = [code.sample(1, op)[1] for _ in range(args.b1_frames)]
         xb = {b: code.sample(b, op)[1] for b in batches}
-        for label, fam, T, fb, make in rows:
+        if args.baseline_rows:   # the starting point: original BP and the original BP-SGT decoder
+            nb = args.baseline_frames
+            rows.insert(0, ("BP(50) original (common.bp)", "baseline", 50, 4096, lambda: Original(g, 50),
+                            dict(lo=nb // 2, op=nb)))
+            if sgt is not None:
+                rows.insert(1, ("SGT 5x10 original decoder", "baseline SGT", 50, 512 if g.n > 800 else 1024,
+                                (lambda m=sgt: Orig(_with_sched(m, 4, 10), g)), dict(lo=nb // 2, op=nb)))
+        if args.base_rule == "nspa":   # plain vs neural layered BP, same kernel, reused buffers
+            for T in (25, 100):
+                rows.append((f"Persistent layered SPA({T}) w16", "BP layered SPA", T, 4096,
+                             (lambda T=T: PersistentBP(g, T, True, num_warps=16, emulate=em, reuse=True))))
+                rows.append((f"Persistent neural layered SPA({T}) w16", "BP neural layered SPA", T, 4096,
+                             (lambda T=T: PersistentBP(g, T, True, num_warps=16, emulate=em, reuse=True,
+                                                       weights_dec=dec))))
+        for label, fam, T, fb, make, *opt in rows:
+            nfr = opt[0] if opt else dict(lo=args.fer_frames_lo, op=args.fer_frames)
             r = dict(family=fam, iters_cap=T, errors={})
             res["rows"][label] = r
             fn = None
             try:
                 fn = make()
                 fbat = fb if dev.type == "cuda" else 32
-                for e, nf in ((lo, args.fer_frames_lo), (op, args.fer_frames)):
+                for e, nf in ((lo, nfr["lo"]), (op, nfr["op"])):
                     r["errors"][f"{e:.2f}"] = error_rates(fn, code, e, nf, fbat, seed=int(e * 1000))
                 r["fer_op"] = r["errors"][f"{op:.2f}"]["fer"]
                 r["b1"] = time_b1(fn, b1, dev)

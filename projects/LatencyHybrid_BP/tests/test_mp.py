@@ -89,6 +89,7 @@ def main():
     ok &= test_persistent()
     ok &= test_layered_hybrid()
     ok &= test_fused_tail()
+    ok &= test_neural_spa()
     ok &= test_sgt_port()
     ok &= test_v2()
     print("ALL PASS" if ok else "SOME FAILED")
@@ -353,6 +354,34 @@ def test_fused_tail():
     nd = int(((a < 0) != (c < 0)).any(1).sum())
     ok &= check("PersistentHybrid fused tail (emulated) == KRunner layered", torch.equal(ua, uc) and nd <= 1,
                 f"{nd} frames with other bits")
+    return ok
+
+
+def test_neural_spa():
+    from lh.persistent import LayeredFusedDecoder, PersistentBP
+    from lh.train import train_noms
+    torch.manual_seed(13)
+    code = load("5G_BG2_k128_n256")
+    g = code.graph
+    _, llr = code.sample(48, 1.75)
+    lay = MPDecoder(g, "spa", groups="all")
+    nsp = MPDecoder(g, "nspa", groups="all", t_learn=10).eval()
+    r0, u0 = Runner(lay, 25, check_every=5, graph=False)(llr)
+    r1, u1 = Runner(nsp, 25, check_every=5, graph=False)(llr)
+    ok = check("neural SPA (weights = 1) == layered SPA", torch.equal(u0, u1) and float((r0 - r1).abs().max()) < 1e-4)
+    p1, q1 = PersistentBP(g, 25, True, emulate=True, weights_dec=nsp)(llr)
+    ok &= check("PersistentBP neural (emulated, weights = 1) == layered SPA", torch.equal(q1, u0))
+    nsp.train()
+    info = train_noms(nsp, code, (1.0, 3.0), minutes=0.02, iters=6, batch=16, lr=1e-2, quick=True,
+                      log=lambda *a: None)
+    nsp.eval()
+    moved = float((nsp.weight - 1).abs().max())
+    r2, u2 = Runner(nsp, 25, check_every=5, graph=False)(llr)
+    r3, u3 = Runner(LayeredFusedDecoder(nsp, emulate=True), 25, check_every=5, graph=False)(llr)
+    p4, q4 = PersistentBP(g, 25, True, emulate=True, weights_dec=nsp)(llr)
+    ok &= check("trained neural SPA: Runner == one-launch step == persistent (emulated)",
+                info["steps"] > 0 and moved > 0 and torch.equal(u2, u3) and torch.equal(u2, q4)
+                and float((r2 - r3).abs().max()) < 1e-4, f"max |w - 1| {moved:.3f}")
     return ok
 
 

@@ -113,11 +113,14 @@ class MPDecoder(nn.Module):
 
     def __init__(self, g, rule="spa", groups=1, alpha=0.75, t_learn=20, clip=None, init_scale=0.8):
         super().__init__()
-        assert rule in ("spa", "nms", "noms")
+        assert rule in ("spa", "nms", "noms", "nspa")
         self.pg = PaddedGraph(g, groups)
         self.rule, self.alpha, self.t_learn = rule, alpha, t_learn
-        self.clip = clip if clip is not None else (None if rule == "spa" else 64.0)
+        self.clip = clip if clip is not None else (None if rule in ("spa", "nspa") else 64.0)
         self.groups_arg = groups
+        if rule == "nspa":   # neural SPA: learned weight per (iteration, base-graph edge type) on every c2v message
+            T = self.pg.num_types + 1
+            self.weight = nn.Parameter(torch.ones(t_learn, T))
         if rule == "noms":
             T = self.pg.num_types + 1                      # last type = padding
             self.scale = nn.Parameter(torch.full((t_learn, T), float(init_scale)))
@@ -131,6 +134,9 @@ class MPDecoder(nn.Module):
         mask = self.pg.gmask[gi]
         if self.rule == "spa":
             return cn_spa(v, mask)
+        if self.rule == "nspa":
+            w = self.weight[min(t, self.t_learn - 1)][self.pg.getype[gi]].to(v.dtype)
+            return cn_spa(v, mask, eps=1e-6 if self.training else 1e-7) * w
         mag = min_extrinsic(v, mask)
         if self.rule == "nms":
             mag = self.alpha * mag
