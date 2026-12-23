@@ -35,3 +35,8 @@ Neural layered SPA (learned weight per iteration x base edge type, in the persis
 Worse FER at cap 100 on every code (1.4-3.7x) and more iterations; dropped. Same-session original decoders:
 BP(50) 4.39 / 6.62 / 3.43 ms, BP-SGT 5x10 4.91 / 9.63 / 3.91 ms. Summary: EXP15_SUMMARY.md.
 
+## Exp 17 (2026-12-23, gouravanirudh/lh-ldpc-exp17-t4) -- DONE
+Front-length sweep (7 / 12 / 17 / 27 plain iterations in the graphed RegBP front before the K-copy tail), no training.
+Front 12: 1408 p99 1.51 -> 0.44 ms, mean 0.363 -> 0.281 ms at the same FER. New default. Best: 0.124 / 0.281 / 0.086 ms
+mean, FER 4.4e-5 / 1.79e-4 / 1.4e-5 (39x / 34x / 46x faster than the original BP-SGT 5x10). Summary: EXP17_SUMMARY.md.
+

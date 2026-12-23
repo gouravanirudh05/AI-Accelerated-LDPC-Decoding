@@ -47,11 +47,12 @@ Same session (exp10): every decoder on the fused Triton BP; FER at the COMPARISO
 | (1408, 1056) | 2.54e-3 (2662), 1.85 / 9.91 ms | 4.54e-4 (476), 0.53 / 0.74 ms | 4.13e-4 (433), 0.41 / 0.65 ms | **2.39e-4 (251), 0.55 / 1.81 ms** |
 | (256, 128) | 1.54e-4 (162), 0.50 / 0.60 ms | 3.6e-5 (38), 0.49 / 0.68 ms | 4.5e-5 (47), 0.35 / 0.46 ms | **1.9e-5 (20), 0.35 / 0.46 ms** |
 
-Best decoder so far (exp16): LatencyHybrid on row-layered BP with a register-resident generated kernel
-(`lh/regkernel.py`) launched through a CUDA graph, cap 100 layered iterations: FER 4.0e-5 / 1.8e-4 / 1.4e-5
-(2.5-2.6x below BP-SGT 5x40) at **0.128 / 0.355 / 0.084 ms mean** and 0.19 / 1.41 / 0.12 ms p99 --
-**37x / 27x / 47x faster than the original BP-SGT 5x10 decoder**. Plain layered BP on the same kernel:
-0.083 / 0.226 / 0.049 ms.
+Best decoder so far (exp17): LatencyHybrid on row-layered BP with a register-resident generated kernel
+(`lh/regkernel.py`) launched through a CUDA graph, 12 plain iterations inside that one launch, then K = 4 learned
+copies for the few unsolved frames, cap ~100 layered iterations: FER 4.4e-5 / 1.8e-4 / 1.4e-5 (2.4-2.6x below
+BP-SGT 5x40) at **0.124 / 0.281 / 0.086 ms mean** and 0.21 / 0.44 / 0.12 ms p99 -- **39x / 34x / 46x lower mean
+and 53-70x lower p99 than the original BP-SGT 5x10 decoder**. Plain layered BP on the same kernel: 0.083 / 0.226 /
+0.049 ms.
 
 * The original BP-SGT decoder (`SparseGTBPDecoder.decode`, exp6) takes 4.78 / 9.66 / 3.94 ms mean on these codes:
   the LatencyHybrid decoder is 13-18x faster at 2-5x lower FER.
