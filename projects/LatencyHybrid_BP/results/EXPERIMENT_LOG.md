@@ -40,3 +40,8 @@ Front-length sweep (7 / 12 / 17 / 27 plain iterations in the graphed RegBP front
 Front 12: 1408 p99 1.51 -> 0.44 ms, mean 0.363 -> 0.281 ms at the same FER. New default. Best: 0.124 / 0.281 / 0.086 ms
 mean, FER 4.4e-5 / 1.79e-4 / 1.4e-5 (39x / 34x / 46x faster than the original BP-SGT 5x10). Summary: EXP17_SUMMARY.md.
 
+## Exp 18 (2026-12-23, gouravanirudh/lh-ldpc-exp18-t4) -- DONE
+FER curves (5 points per code, >= 100 errors) + latency vs Eb/N0. LH has the lowest FER everywhere: 0.72-0.92x of
+row-layered BP(200), 0.34-0.70x of BP-SGT 5x40. At/above the operating points +0.04-0.05 ms over layered BP(200);
+at low Eb/N0 (FER >= 1e-2) its mean / p99 are 2-6x layered BP (host-driven tail runs to the cap). Summary: EXP18_SUMMARY.md.
+
