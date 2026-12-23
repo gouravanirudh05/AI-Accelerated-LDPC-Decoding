@@ -291,6 +291,8 @@ def _reset_stats(st, offsets=False):
     aux["lmax"].copy_(Ln)
     aux["flips"].zero_()
     aux["hard"].copy_(Ln < 0)
+    if "hard8" in aux:
+        aux["hard8"].copy_(Ln < 0)
 
 
 class PriorTiltHand:

@@ -84,22 +84,26 @@ class KRunner(Runner):
             frozen = lambda: aux["stop"] | st["done"]      # a converged copy is frozen at its codeword
         else:
             frozen = lambda: st["done"]
-        keep = (~frozen()).to(self.dtype)
+        fast = hasattr(dec, "iterate_inplace")
         for t in range(a, b):
-            nL, nc = dec.iterate(L, c2v, t, keep)
-            L.copy_(nL)
-            for x, y in zip(c2v, nc):
-                x.copy_(y)
-            if t >= self.stats_from:
-                Ln = L[:, :pg.n]
-                aux["lmin"].copy_(torch.minimum(aux["lmin"], Ln))
-                aux["lmax"].copy_(torch.maximum(aux["lmax"], Ln))
-                h = Ln < 0
-                aux["flips"].add_((h != aux["hard"]).to(self.dtype))
-                aux["hard"].copy_(h)
             act = ~frozen()
+            if fast:
+                ok = dec.iterate_inplace(st, t, act, t >= self.stats_from)
+            else:
+                nL, nc = dec.iterate(L, c2v, t, act.to(self.dtype))
+                L.copy_(nL)
+                for x, y in zip(c2v, nc):
+                    x.copy_(y)
+                if t >= self.stats_from:
+                    Ln = L[:, :pg.n]
+                    aux["lmin"].copy_(torch.minimum(aux["lmin"], Ln))
+                    aux["lmax"].copy_(torch.maximum(aux["lmax"], Ln))
+                    h = Ln < 0
+                    aux["flips"].add_((h != aux["hard"]).to(self.dtype))
+                    aux["hard"].copy_(h)
+                ok = (pg.syndrome(L) == 0).all(1)
             st["used"].add_(act.long())
-            ok = (pg.syndrome(L) == 0).all(1) & act
+            ok = ok & act
             st["done"].logical_or_(ok)
             if grouped:
                 z = torch.zeros_like(aux["grp"])
@@ -108,7 +112,6 @@ class KRunner(Runner):
                 else:                                         # perturbation phase: only copy 0 stops a frame
                     g = z.scatter_reduce(0, aux["grp"], (st["done"] & (aux["copy"] == 0)).long(), "amax")
                 aux["stop"].logical_or_(g[aux["grp"]].bool())
-            keep = (~frozen()).to(self.dtype)
 
     # ------------------------------------------------------------- decode
     @torch.no_grad()

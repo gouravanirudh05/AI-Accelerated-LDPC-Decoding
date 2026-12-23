@@ -90,6 +90,11 @@ def main():
                     help="exp12: LH trained and run on row-layered SPA (persistent layered front + layered tail)")
     ap.add_argument("--caps-rounds", default="6,36", help="rounds R evaluated per LH model (cap = front + Tr + R Tr)")
     ap.add_argument("--warps", default="4", help="num_warps values for the persistent BP rows")
+    ap.add_argument("--front-warps", type=int, default=4, help="num_warps of the persistent LH front")
+    ap.add_argument("--fused-tail", action="store_true", help="LH tail iterations as one Triton launch each")
+    ap.add_argument("--ref-tail-row", action="store_true",
+                    help="also run the LH v1 row with the exp12 path (4-warp front, PyTorch tail) for comparison")
+    ap.add_argument("--validate", action="store_true", help="compare fast vs exp12 LH path on frames before timing")
     ap.add_argument("--check-every", type=int, default=5)
     ap.add_argument("--fer-frames", type=int, default=1048576)
     ap.add_argument("--fer-frames-lo", type=int, default=262144)
@@ -198,7 +203,27 @@ def main():
                                  f"LH v{ver} persistent", fi + Tr + Rr * Tr, 4096,
                                  (lambda h=hyb, Rr=Rr, fi=fi, layered=layered: PersistentHybrid(
                                      g, dec, fi, Rr, Tr, K, learned_offsets(h, args.chunk), layered_front=layered,
-                                     select=args.select, pert_rounds=args.pert_rounds, emulate=em))))
+                                     select=args.select, pert_rounds=args.pert_rounds, emulate=em,
+                                     front_warps=args.front_warps, fused_tail=args.fused_tail))))
+                    if args.ref_tail_row and ver == 1 and Rr == min(int(x) for x in args.caps_rounds.split(",")):
+                        rows.append((f"LH v1 exp12 path (4-warp front, PyTorch tail) ({fi}+{Tr}+{Rr}x{Tr})",
+                                     "LH v1 exp12 path", fi + Tr + Rr * Tr, 4096,
+                                     (lambda h=hyb, Rr=Rr, fi=fi, layered=layered: PersistentHybrid(
+                                         g, dec, fi, Rr, Tr, K, learned_offsets(h, args.chunk), layered_front=layered,
+                                         select=args.select, pert_rounds=args.pert_rounds, emulate=em))))
+        if args.validate and args.fused_tail and 1 in nets and dev.type == "cuda":
+            from exp7_fused import compare
+            fi = args.layered_front_iters
+            Rr = min(int(x) for x in args.caps_rounds.split(","))
+            mk = lambda fw, ft: PersistentHybrid(g, dec, fi, Rr, Tr, K, learned_offsets(nets[1], args.chunk),
+                                                 layered_front=True, select=args.select, pert_rounds=args.pert_rounds,
+                                                 front_warps=fw, fused_tail=ft)
+            try:
+                v = compare(mk(args.front_warps, True), mk(4, False), code, lo, 16384, 1024)
+                res["validation"] = {"LH fast path vs exp12 path": v}
+                log(f"  validation LH fast path vs exp12 path: {v}")
+            except Exception as ex:  # noqa: BLE001
+                log(f"  validation failed: {type(ex).__name__}: {str(ex)[:300]}")
         torch.manual_seed(99)
         b1 = [code.sample(1, op)[1] for _ in range(args.b1_frames)]
         xb = {b: code.sample(b, op)[1] for b in batches}

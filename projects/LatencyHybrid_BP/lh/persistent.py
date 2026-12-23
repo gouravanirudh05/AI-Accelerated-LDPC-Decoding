@@ -188,9 +188,11 @@ class PersistentHybrid:
     (checks are already ordered by base row), so the state is handed over without conversion."""
 
     def __init__(self, g, dec, front_iters, R, Tr, K, offset_fn, layered_front=False, select="ml",
-                 pert_rounds=None, emulate=False):
+                 pert_rounds=None, emulate=False, front_warps=4, fused_tail=False, tail_warps=16):
         from .parallel import KRunner
-        self.front = PersistentBP(g, front_iters, layered=layered_front, emulate=emulate)
+        self.front = PersistentBP(g, front_iters, layered=layered_front, num_warps=front_warps, emulate=emulate)
+        if fused_tail:   # tail iterations as one Triton launch each (layered decoder only)
+            dec = LayeredFusedDecoder(dec, num_warps=tail_warps, emulate=emulate)
         self.slices = dec.pg.slices                         # flooding tail: one slice; layered tail: base rows
         assert torch.equal(self.front.pg.bits, dec.pg.bits), "check orders differ"
         self.tail = KRunner(dec, Tr, R, Tr, K, offset_fn, check_every=Tr, select=select, pert_rounds=pert_rounds)
@@ -213,3 +215,114 @@ class PersistentHybrid:
         L[rows] = L2
         used[rows] = used2
         return L, used
+
+
+# ----------------------------------------------------------------------------------------------------------
+# One layered iteration for a whole batch of rows in ONE launch (used inside lh.engine.Runner / KRunner blocks,
+# e.g. the tail of the layered hybrid): layered SPA pass over all tiles, syndrome, round statistics.
+
+if HAVE_TRITON:
+    @triton.jit
+    def _k_layered_iter(L, C, keep, ok, lmin, lmax, flips, hard, bits, tstart, tcount, n, LS, m, NT,
+                        DC: tl.constexpr, BC: tl.constexpr, BD: tl.constexpr, BN: tl.constexpr, STATS: tl.constexpr):
+        b = tl.program_id(0)
+        if tl.load(keep + b) != 0:
+            offc = tl.arange(0, BC)[:, None]
+            offd = tl.arange(0, BD)[None, :]
+            for t in range(NT):
+                s0 = tl.load(tstart + t)
+                cnt = tl.load(tcount + t)
+                rows = s0 + offc
+                msk = (offc < cnt) & (offd < DC)
+                bit = tl.load(bits + rows * DC + offd, mask=msk, other=n)
+                valid = msk & (bit < n)
+                Lv = tl.load(L + b * LS + bit, mask=valid, other=0.0)
+                cp = C + (b * m + rows) * DC + offd
+                cv = tl.load(cp, mask=valid, other=0.0)
+                v = Lv - cv
+                new = _spa(v, valid)
+                tl.store(cp, new, mask=valid)
+                tl.store(L + b * LS + bit, v + new, mask=valid)
+                tl.debug_barrier()
+            unsat = tl.sum(tl.zeros([BC], dtype=tl.int32), 0)
+            for t in range(NT):
+                s0 = tl.load(tstart + t)
+                cnt = tl.load(tcount + t)
+                rows = s0 + offc
+                msk = (offc < cnt) & (offd < DC)
+                bit = tl.load(bits + rows * DC + offd, mask=msk, other=n)
+                valid = msk & (bit < n)
+                Lv = tl.load(L + b * LS + bit, mask=valid, other=0.0)
+                unsat += tl.sum(tl.sum(((Lv < 0) & valid).to(tl.int32), 1) % 2, 0)
+            tl.store(ok + b, (unsat == 0).to(tl.int8))
+            if STATS:
+                for s in range(0, n, BN):
+                    offs = s + tl.arange(0, BN)
+                    mk = offs < n
+                    Lv = tl.load(L + b * LS + offs, mask=mk, other=0.0)
+                    lo = tl.load(lmin + b * n + offs, mask=mk, other=0.0)
+                    hi = tl.load(lmax + b * n + offs, mask=mk, other=0.0)
+                    tl.store(lmin + b * n + offs, tl.minimum(lo, Lv), mask=mk)
+                    tl.store(lmax + b * n + offs, tl.maximum(hi, Lv), mask=mk)
+                    h = (Lv < 0).to(tl.int8)
+                    ho = tl.load(hard + b * n + offs, mask=mk, other=0)
+                    fl = tl.load(flips + b * n + offs, mask=mk, other=0.0)
+                    tl.store(flips + b * n + offs, fl + (h != ho).to(tl.float32), mask=mk)
+                    tl.store(hard + b * n + offs, h, mask=mk)
+        else:
+            tl.store(ok + b, 0)
+
+
+class LayeredFusedDecoder:
+    """Drop-in for lh.mp.MPDecoder(groups="all") inside lh.engine.Runner / lh.parallel.KRunner: same pg, same
+    differentiable ``iterate`` (training), plus ``iterate_inplace`` = one Triton launch per iteration for all rows
+    (layered SPA + syndrome + round statistics). ``emulate=True`` runs the same step with PyTorch ops."""
+
+    def __init__(self, dec, num_warps=16, emulate=False):
+        assert dec.rule == "spa" and dec.pg.G > 1, "layered SPA decoder expected"
+        self.dec, self.pg, self.rule = dec, dec.pg, "spa"
+        pg = dec.pg
+        dev = pg.bits.device
+        self.bits32 = pg.bits.to(torch.int32).contiguous()
+        self.tstart = torch.tensor([a for a, _ in pg.slices], dtype=torch.int32, device=dev)
+        self.tcount = torch.tensor([b - a for a, b in pg.slices], dtype=torch.int32, device=dev)
+        self.BC = 1 << max(1, math.ceil(math.log2(int(self.tcount.max()))))
+        self.BD = 1 << max(1, math.ceil(math.log2(pg.dc)))
+        self.num_warps = num_warps
+        self.emulate = emulate or not HAVE_TRITON or dev.type != "cuda"
+
+    def parameters(self):
+        return self.dec.parameters()
+
+    def iterate(self, L, c2v, t, keep=None):
+        return self.dec.iterate(L, c2v, t, keep)
+
+    def iterate_inplace(self, st, t, keep, stats):
+        """st: Runner state (L [S, n+1], C base [S, m, dc] behind st["c2v"], aux stats). keep: [S] bool.
+        Updates st in place; returns ok [S] bool (all checks satisfied after this iteration, kept rows only)."""
+        pg, aux, S = self.pg, st["aux"], st["L"].shape[0]
+        if self.emulate:
+            kf = keep.to(st["L"].dtype)
+            nL, nc = self.dec.iterate(st["L"], st["c2v"], t, kf)
+            st["L"].copy_(nL)
+            for x, y in zip(st["c2v"], nc):
+                x.copy_(y)
+            if stats and aux:
+                Ln = st["L"][:, :pg.n]
+                aux["lmin"].copy_(torch.where(keep[:, None], torch.minimum(aux["lmin"], Ln), aux["lmin"]))
+                aux["lmax"].copy_(torch.where(keep[:, None], torch.maximum(aux["lmax"], Ln), aux["lmax"]))
+                h = Ln < 0
+                aux["flips"].add_(((h != aux["hard"]) & keep[:, None]).to(aux["flips"].dtype))
+                aux["hard"].copy_(torch.where(keep[:, None], h, aux["hard"]))
+            return (pg.syndrome(st["L"]) == 0).all(1) & keep
+        ok = torch.empty(S, dtype=torch.int8, device=st["L"].device)
+        k8 = keep.to(torch.int8)
+        dummy = st["L"]
+        _k_layered_iter[(S,)](st["L"], st["C"], k8, ok,
+                              aux["lmin"] if stats else dummy, aux["lmax"] if stats else dummy,
+                              aux["flips"] if stats else dummy, aux["hard8"] if stats else k8,
+                              self.bits32, self.tstart, self.tcount, pg.n, pg.n + 1, pg.m, len(pg.slices),
+                              DC=pg.dc, BC=self.BC, BD=self.BD, BN=256, STATS=bool(stats), num_warps=self.num_warps)
+        if stats:
+            aux["hard"].copy_(aux["hard8"].bool())
+        return ok.bool()

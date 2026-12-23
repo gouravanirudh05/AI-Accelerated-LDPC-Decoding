@@ -43,7 +43,8 @@ class Runner:
     def _alloc(self, S, dev):
         pg = self.pg
         z = lambda *s: torch.zeros(*s, device=dev, dtype=self.dtype)
-        return dict(prior=z(S, pg.n), L=z(S, pg.n + 1), c2v=[z(S, b - a, pg.dc) for a, b in pg.slices],
+        C = z(S, pg.m, pg.dc)          # one contiguous buffer; the per-group c2v tensors are views into it
+        return dict(prior=z(S, pg.n), L=z(S, pg.n + 1), C=C, c2v=[C[:, a:b] for a, b in pg.slices],
                     used=torch.zeros(S, dtype=torch.long, device=dev),
                     done=torch.zeros(S, dtype=torch.bool, device=dev),
                     aux=self._aux_alloc(S, dev))
@@ -51,7 +52,8 @@ class Runner:
     def _aux_alloc(self, S, dev):
         """Extra per-frame state needed by hooks (statistics over the last round)."""
         n = self.pg.n
-        return dict(lmin=torch.zeros(S, n, device=dev, dtype=self.dtype),
+        return dict(hard8=torch.zeros(S, n, device=dev, dtype=torch.int8),
+                    lmin=torch.zeros(S, n, device=dev, dtype=self.dtype),
                     lmax=torch.zeros(S, n, device=dev, dtype=self.dtype),
                     flips=torch.zeros(S, n, device=dev, dtype=self.dtype),
                     hard=torch.zeros(S, n, device=dev, dtype=torch.bool),
@@ -68,8 +70,7 @@ class Runner:
     def _tensors(st):
         yield "prior", st["prior"]
         yield "L", st["L"]
-        for i, t in enumerate(st["c2v"]):
-            yield f"c2v{i}", t
+        yield "C", st["C"]                 # covers every c2v view
         yield "used", st["used"]
         yield "done", st["done"]
         for k, t in st["aux"].items():
@@ -91,25 +92,27 @@ class Runner:
         if a in self.hooks:
             self.hooks[a](self, st)
         L, c2v = st["L"], st["c2v"]
-        keep = (~st["done"]).to(self.dtype)
         aux = st["aux"]
+        fast = hasattr(dec, "iterate_inplace")   # one-launch iteration (lh.persistent.LayeredFusedDecoder)
         for t in range(a, b):
-            nL, nc = dec.iterate(L, c2v, t, keep)
-            L.copy_(nL)
-            for x, y in zip(c2v, nc):
-                x.copy_(y)
-            if aux and t >= self.stats_from:
-                Ln = L[:, :pg.n]
-                aux["lmin"].copy_(torch.minimum(aux["lmin"], Ln))
-                aux["lmax"].copy_(torch.maximum(aux["lmax"], Ln))
-                h = Ln < 0
-                aux["flips"].add_((h != aux["hard"]).to(self.dtype))
-                aux["hard"].copy_(h)
             act = ~st["done"]
+            if fast:
+                ok = dec.iterate_inplace(st, t, act, bool(aux) and t >= self.stats_from)
+            else:
+                nL, nc = dec.iterate(L, c2v, t, act.to(self.dtype))
+                L.copy_(nL)
+                for x, y in zip(c2v, nc):
+                    x.copy_(y)
+                if aux and t >= self.stats_from:
+                    Ln = L[:, :pg.n]
+                    aux["lmin"].copy_(torch.minimum(aux["lmin"], Ln))
+                    aux["lmax"].copy_(torch.maximum(aux["lmax"], Ln))
+                    h = Ln < 0
+                    aux["flips"].add_((h != aux["hard"]).to(self.dtype))
+                    aux["hard"].copy_(h)
+                ok = (pg.syndrome(L) == 0).all(1)
             st["used"].add_(act.long())
-            ok = (pg.syndrome(L) == 0).all(1) & act
-            st["done"].logical_or_(ok)
-            keep = (~st["done"]).to(self.dtype)
+            st["done"].logical_or_(ok & act)
 
     def _graph(self, st, S, a, b):
         key = (S, a, b)

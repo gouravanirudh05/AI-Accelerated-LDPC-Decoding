@@ -88,6 +88,7 @@ def main():
     ok &= test_ml_select()
     ok &= test_persistent()
     ok &= test_layered_hybrid()
+    ok &= test_fused_tail()
     ok &= test_sgt_port()
     ok &= test_v2()
     print("ALL PASS" if ok else "SOME FAILED")
@@ -322,6 +323,36 @@ def test_layered_hybrid():
                               emulate=True)(llr)
     ok &= check("PersistentHybrid flooding (zero offsets) == BP(40)", torch.equal(u5, ruf) and
                 float((o5 - rf).abs().max()) < 1e-3)
+    return ok
+
+
+def test_fused_tail():
+    from lh.hybrid import Hybrid
+    from lh.parallel import KRunner, learned_offsets
+    from lh.persistent import LayeredFusedDecoder, PersistentHybrid
+    torch.manual_seed(12)
+    code = load("5G_BG2_k128_n256")
+    g = code.graph
+    _, llr = code.sample(48, 1.5)
+    lay = MPDecoder(g, "spa", groups="all")
+    fast = LayeredFusedDecoder(lay, emulate=True)
+    r0, u0 = Runner(lay, 20, check_every=5, graph=False)(llr)
+    r1, u1 = Runner(fast, 20, check_every=5, graph=False)(llr)
+    ok = check("Runner with one-launch layered step (emulated) == Runner layered",
+               torch.equal(u0, u1) and float((r0 - r1).abs().max()) < 1e-4)
+    hyb = Hybrid(lay, 10, 4, 3, d=16, pool=True, n_copies=4, version=2)
+    with torch.no_grad():
+        hyb.net.head.weight.normal_(0, 0.5)
+    a, ua = KRunner(lay, 10, 5, 3, 4, learned_offsets(hyb, 16), check_every=3, select="ml", pert_rounds=4)(llr)
+    b, ub = KRunner(fast, 10, 5, 3, 4, learned_offsets(hyb, 16), check_every=3, select="ml", pert_rounds=4)(llr)
+    nd = int(((a < 0) != (b < 0)).any(1).sum())
+    ok &= check("KRunner with one-launch layered step (emulated) == KRunner layered",
+                torch.equal(ua, ub) and nd <= 1, f"{nd} frames with other bits")
+    c, uc = PersistentHybrid(g, lay, 7, 5, 3, 4, learned_offsets(hyb, 16), layered_front=True, select="ml",
+                             pert_rounds=4, emulate=True, front_warps=16, fused_tail=True)(llr)
+    nd = int(((a < 0) != (c < 0)).any(1).sum())
+    ok &= check("PersistentHybrid fused tail (emulated) == KRunner layered", torch.equal(ua, uc) and nd <= 1,
+                f"{nd} frames with other bits")
     return ok
 
 

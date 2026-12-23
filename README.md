@@ -47,6 +47,10 @@ Same session (exp10): every decoder on the fused Triton BP; FER at the COMPARISO
 | (1408, 1056) | 2.54e-3 (2662), 1.85 / 9.91 ms | 4.54e-4 (476), 0.53 / 0.74 ms | 4.13e-4 (433), 0.41 / 0.65 ms | **2.39e-4 (251), 0.55 / 1.81 ms** |
 | (256, 128) | 1.54e-4 (162), 0.50 / 0.60 ms | 3.6e-5 (38), 0.49 / 0.68 ms | 4.5e-5 (47), 0.35 / 0.46 ms | **1.9e-5 (20), 0.35 / 0.46 ms** |
 
+Best decoder so far (exp13): LatencyHybrid on row-layered BP (persistent 16-warp front, one-launch tail),
+cap 100 layered iterations: FER 3.9e-5 / 1.72e-4 / 1.7e-5 (2.1-2.7x below BP-SGT 5x40) at 0.32 / 0.59 / 0.27 ms
+mean and 0.42 / 1.67 / 0.35 ms p99.
+
 * The original BP-SGT decoder (`SparseGTBPDecoder.decode`, exp6) takes 4.78 / 9.66 / 3.94 ms mean on these codes:
   the LatencyHybrid decoder is 13-18x faster at 2-5x lower FER.
 * Plain BP on the GPU: original `common/bp.py` BP(50) 4.3-5.7 ms -> fused Triton BP 0.33-0.37 ms (exp7) ->

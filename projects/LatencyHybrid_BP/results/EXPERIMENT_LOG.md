@@ -15,6 +15,8 @@
 | 11 | persistent Triton BP: one launch per decode, device-side early stop, flooding + layered | gouravanirudh/lh-ldpc-exp11-t4 | done: persistent layered 0.31 / 0.66 / 0.15 ms at B=1, half the FER of BP(50) at cap 50, 5-35x throughput (EXP11_SUMMARY.md) |
 | 12 | LH retrained on row-layered SPA + persistent layered front (T0 10, Tr 3, caps 25/100) + num_warps 4/8/16 sweep | gouravanirudh/lh-ldpc-exp12-t4 | done: 16 warps -> persistent layered fastest BP (0.21/0.40/0.14 ms); LH-layered best FER, latency needs fast tail (EXP12_SUMMARY.md) |
 
+| 13 | layered LH, 16-warp persistent front + one-launch layered tail (lh.persistent.LayeredFusedDecoder), exp12 models loaded, validation vs exp12 path | gouravanirudh/lh-ldpc-exp13-t4 | done: same decisions as exp12 path, 1.6-2.8x lower latency; best decoder on all codes (EXP13_SUMMARY.md) |
+
 Next candidates (code to write once 9/10/11 report):
 * exp12: hybrid on the persistent kernel (persistent front-end for T0 - Tr iterations, state hand-off to KRunner)
   and, if layered wins, a module retrained on layered BP states;
