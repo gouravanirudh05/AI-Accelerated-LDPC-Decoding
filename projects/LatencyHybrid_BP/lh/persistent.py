@@ -223,13 +223,17 @@ class PersistentHybrid:
     (checks are already ordered by base row), so the state is handed over without conversion."""
 
     def __init__(self, g, dec, front_iters, R, Tr, K, offset_fn, layered_front=False, select="ml",
-                 pert_rounds=None, emulate=False, front_warps=4, fused_tail=False, tail_warps=16, lean=False):
+                 pert_rounds=None, emulate=False, front_warps=4, fused_tail=False, tail_warps=16, lean=False,
+                 front=None):
         """lean=True (exp14): front buffers reused, no memsets, and one 1-byte device->host read
-        (conv.all()) to decide whether any frame needs the tail; the row list is built only then."""
+        (conv.all()) to decide whether any frame needs the tail; the row list is built only then.
+        front (exp16): a ready front object with the PersistentBP raw interface, e.g. lh.regkernel.RegBP or
+        lh.regkernel.GraphedFront (which also returns the all-converged flag computed on the device)."""
         from .parallel import KRunner
-        self.lean = lean and not emulate
-        self.front = PersistentBP(g, front_iters, layered=layered_front, num_warps=front_warps, emulate=emulate,
-                                  reuse=self.lean, weights_dec=dec if getattr(dec, "rule", "") == "nspa" else None)
+        self.lean = (lean or front is not None) and not emulate
+        self.front = front if front is not None else PersistentBP(
+            g, front_iters, layered=layered_front, num_warps=front_warps, emulate=emulate, reuse=self.lean,
+            weights_dec=dec if getattr(dec, "rule", "") == "nspa" else None)
         if fused_tail:   # tail iterations as one Triton launch each (layered decoder only)
             dec = LayeredFusedDecoder(dec, num_warps=tail_warps, emulate=emulate)
         self.slices = dec.pg.slices                         # flooding tail: one slice; layered tail: base rows
@@ -244,8 +248,10 @@ class PersistentHybrid:
     def __call__(self, llr):
         self.stats["calls"] += 1
         if self.lean:
-            L, used, conv, C = self.front(llr, return_state="raw")
-            if bool(conv.all()):                            # one 1-byte read; no extra kernels when all converged
+            res = self.front(llr, return_state="raw")
+            L, used, conv, C = res[:4]
+            allc = bool(res[4]) if len(res) > 4 else bool(conv.all())
+            if allc:                                        # one 1-byte read; no extra kernels when all converged
                 return L, used
             rows = torch.nonzero(conv == 0).squeeze(1)
             used = used.long()

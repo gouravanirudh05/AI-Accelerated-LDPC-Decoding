@@ -159,3 +159,77 @@ def train_kway(hyb, pool, K, minutes=15.0, batch=32, lr=1e-3, avg_w=0.1, refill_
     hyb.net.eval()
     return dict(steps=step, minutes=(time.time() - t0) / 60, history=hist,
                 pool_fail_rate=pool.kept / max(1, pool.seen))
+
+
+@torch.no_grad()
+def _state_after(dec, llr, T1):
+    """Neural / plain layered BP for T1 iterations from the channel prior (no early stop needed: only frames
+    still unconverged at T1 are kept). -> (L, c2v, converged)."""
+    L, c2v = dec.pg.init_state(llr)
+    for t in range(T1):
+        L, c2v = dec.iterate(L, c2v, t)
+    return L, c2v, (dec.pg.syndrome(L) == 0).all(1)
+
+
+def train_boost_stage2(dec, code, band, T1, T2, minutes=10.0, batch=128, lr=1e-2, pool_size=8192, refresh_every=300,
+                       log=print, quick=False):
+    """Kwak et al. (arXiv 2310.07194) boosting for a neural layered SPA (rule "nspa", t_learn >= T1 + T2):
+    the weights of iterations < T1 (stage 1, already trained) are frozen; the weights of iterations
+    T1 .. T1 + T2 - 1 (the post decoder, which continues the same message passing with messages kept) are
+    trained ONLY on frames that stage 1 leaves unconverged after T1 iterations, with the multi-iteration BCE
+    loss. Iterations >= T1 + T2 reuse the last weight row (as in the kernels)."""
+    assert dec.rule == "nspa" and dec.t_learn >= T1 + T2
+    mask = torch.zeros_like(dec.weight)
+    mask[T1:] = 1.0
+    hk = dec.weight.register_hook(lambda gr: gr * mask)
+    opt = torch.optim.Adam([dec.weight], lr=lr)
+    lo, hi = band
+    mband = (lo - 0.5, hi)
+
+    def mine(want):
+        got, tries = [], 0
+        while sum(x[0].shape[0] for x in got) < want and tries < (2 if quick else 400):
+            c, llr = code.sample(batch * 8, mband)
+            L, c2v, done = _state_after(dec, llr, T1)
+            bad = ~done
+            if bad.any():
+                got.append([x[bad] for x in [c, llr, L, *c2v]])
+            tries += 1
+        if not got:
+            return None
+        return [torch.cat([g[i] for g in got])[:want] for i in range(len(got[0]))]
+
+    t0, step, hist, pool = time.time(), 0, [], None
+    budget = minutes * 60.0
+    try:
+        while True:
+            el = time.time() - t0
+            if el > budget or (quick and step >= 3):
+                break
+            for gr in opt.param_groups:
+                gr["lr"] = lr * 0.5 * (1 + math.cos(math.pi * min(1.0, el / budget)))
+            if step % refresh_every == 0:
+                pool = mine(pool_size if not quick else 64)
+                if pool is None:
+                    log("    boost stage 2: no stage-1 failures found")
+                    break
+            idx = torch.randint(0, pool[0].shape[0], (batch,), device=pool[0].device)
+            x = [t[idx] for t in pool]
+            c, L, c2v = x[0], x[2], list(x[3:])
+            outs = []
+            for t in range(T1, T1 + T2):
+                L, c2v = dec.iterate(L, c2v, t)
+                outs.append(L[:, :dec.pg.n])
+            loss = bce_multi(outs, c)
+            opt.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_([dec.weight], 1.0)
+            opt.step()
+            step += 1
+            if step % 200 == 0 or step == 1:
+                hist.append(dict(step=step, sec=round(el, 1), loss=loss.item()))
+                log(f"    boost step {step:6d}  {el / 60:5.1f} min  loss {loss.item():.4f}  pool {pool[0].shape[0]}")
+    finally:
+        hk.remove()
+    return dict(steps=step, minutes=(time.time() - t0) / 60, history=hist,
+                pool_frames=0 if pool is None else int(pool[0].shape[0]))

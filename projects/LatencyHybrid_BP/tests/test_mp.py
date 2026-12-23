@@ -92,6 +92,7 @@ def main():
     ok &= test_neural_spa()
     ok &= test_sgt_port()
     ok &= test_v2()
+    ok &= test_regkernel()
     print("ALL PASS" if ok else "SOME FAILED")
     sys.exit(0 if ok else 1)
 
@@ -427,5 +428,59 @@ def test_v2():
     return ok
 
 
+def test_regkernel():
+    """exp16: RegBP (register-resident persistent layered SPA): emulated path == PersistentBP layered; the
+    generated Triton source compiles to Python; inline stopping keeps valid decisions; PersistentHybrid with a
+    RegBP front == default front."""
+    import ast
+    from lh.persistent import PersistentBP, PersistentHybrid
+    from lh.regkernel import RegBP, _gen_source, tile_shapes
+    torch.manual_seed(12)
+    ok = True
+    for cname in ("5G_BG2_k128_n256", "5G_BG1_k528_n704"):
+        code = load(cname)
+        g = code.graph
+        _, llr = code.sample(48, 2.0)
+        a, ua = PersistentBP(g, 20, layered=True, emulate=True)(llr)
+        rb = RegBP(g, 20, emulate=True)
+        b, ub = rb(llr)
+        ok &= check(f"RegBP pass (emulated) == PersistentBP layered [{cname}]",
+                    torch.equal(ua, ub) and torch.equal(a < 0, b < 0))
+        c, uc = RegBP(g, 20, inline=True, emulate=True)(llr)
+        pg = rb.pg
+        Lp = torch.nn.functional.pad(c, (0, 1))
+        sat_c = (pg.syndrome(Lp) == 0).all(1)
+        ok &= check(f"RegBP inline: stopped frames satisfy all checks, never earlier [{cname}]",
+                    bool(sat_c[uc < 20].all()) and bool((uc >= ub).all()),
+                    f"mean it {float(uc.float().mean()):.2f} vs {float(ub.float().mean()):.2f}")
+        tiles = tile_shapes(pg)
+        for inl in (False, True):
+            for wt in (False, True):
+                ast.parse(_gen_source("_k_test", tiles, inl, wt, True))
+        ok &= check(f"RegBP generated sources parse ({len(tiles)} tiles, shapes "
+                    f"{sorted(set((t[3], t[4]) for t in tiles))}) [{cname}]", True)
+    code = load("5G_BG2_k128_n256")
+    g = code.graph
+    _, llr = code.sample(48, 1.5)
+    lay = MPDecoder(g, "spa", groups="all")
+    zero = lambda runner, st: torch.zeros_like(st["prior"])
+    o1, u1 = PersistentHybrid(g, lay, 7, 5, 3, 4, zero, layered_front=True, select="ml", pert_rounds=4,
+                              emulate=True)(llr)
+    o2, u2 = PersistentHybrid(g, lay, 7, 5, 3, 4, zero, layered_front=True, select="ml", pert_rounds=4,
+                              emulate=True, front=RegBP(g, 7, emulate=True))(llr)
+    ok &= check("PersistentHybrid with RegBP front == default front (emulated)",
+                torch.equal(u1, u2) and torch.equal(o1 < 0, o2 < 0))
+    from lh.train import train_boost_stage2, train_noms
+    nd = MPDecoder(g, "nspa", groups="all", t_learn=8)
+    train_noms(nd, code, (1.0, 2.0), minutes=0.02, iters=4, batch=16, quick=True, log=lambda *a: None)
+    w0 = nd.weight.detach().clone()
+    info = train_boost_stage2(nd, code, (1.0, 2.0), 4, 4, minutes=0.02, batch=8, quick=True, log=lambda *a: None)
+    ok &= check("boosted neural SPA: stage-1 weights frozen, stage-2 weights trained",
+                torch.equal(nd.weight[:4], w0[:4]) and not torch.equal(nd.weight[4:], w0[4:]),
+                f"{info['steps']} steps, pool {info['pool_frames']}")
+    return ok
+
+
 if __name__ == "__main__":
     main()
+

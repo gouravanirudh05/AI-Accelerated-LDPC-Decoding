@@ -23,3 +23,10 @@ Next candidates (code to write once 9/10/11 report):
 * exp12: hybrid on the persistent kernel (persistent front-end for T0 - Tr iterations, state hand-off to KRunner)
   and, if layered wins, a module retrained on layered BP states;
 * multi-codeword slots (many code blocks per launch) and an early-give-up classifier for p99 at low SNR.
+
+## Exp 16 (2026-12-23, gouravanirudh/lh-ldpc-exp16-t4) -- DONE
+Fixed-overhead breakdown + register-resident generated kernel (lh/regkernel.py RegBP) + CUDA-graph B = 1 launch.
+Plain layered BP 0.083 / 0.226 / 0.049 ms (2x lower than exp14 at the same FER); LH v1 cap 100 with the graphed
+RegBP front 0.128 / 0.355 / 0.084 ms mean at FER 4.0e-5 / 1.8e-4 / 1.4e-5 = 37x / 27x / 47x faster than the original
+BP-SGT 5x10. Inline syndrome: slower, dropped. Summary: EXP16_SUMMARY.md.
+

@@ -388,10 +388,47 @@ in one process per session.
 
 ---
 
+## 4b. Update 2026-12-23: newer papers and what we take from them
+
+Context: by Exp 14 the layered hybrid (persistent BP front, K = 4 learned copies, likelihood selection) is
+0.16-0.50 ms per B = 1 decode on a T4 at 2.2-2.7x lower FER than BP-SGT 5x40. Our own ablations decide
+which new ideas are worth GPU time: protograph pooling gave the same FER as a local module, and the v2
+module (message features, edge-gated attention) was about equal to v1. **Module capacity is not the
+limit**, so generic GNN-architecture advances have low expected value here. What produced our gains
+is the K-copy ensemble with a best-of-K loss and likelihood selection, plus GPU work on the BP itself.
+
+| Paper | Idea | Decision |
+|---|---|---|
+| Krieg, Bezner, ten Brink, *SECS: soft ensemble-combining stage*, arXiv 2608.09563 [full text] | Shallow diverse BP members are poor correctors but good sorters: sum their clipped extrinsics into one LLR, then re-encode (OSD) | **Adopt in part**: a last-chance round that starts plain BP from the combined extrinsics of the K copies (cheap reduction). OSD rejected on 704 / 1408: Gaussian elimination at B = 1 costs far more than our budget |
+| *Row-Boosted Ensemble BP*, arXiv 2608.09560 [full text] | Each member boosts the check messages of a few rows (beta in 0-12); gate decoder first; ML-in-list; 5G NR BG1 (144,96) tested | **Adopt as a learned variant**: per-copy learned check-message weights (per iteration and base edge type) need no module at all and run inside the persistent kernel; this is also the "learned static" control our K-copy GNN never had |
+| *PanDEMonium*, arXiv 2612.17800 [full text] | K copies with fixed random prior perturbations race in parallel, first valid wins; 2.4x lower p99 than Relay-BP | **Reject the first-valid rule**: on classical codes it picks wrong codewords (our Exp 6-9); keep copy-0 gating and likelihood selection. Keep the "free parallel copies at B = 1" idea (already ours) |
+| Joint end-to-end training of weighted BP ensembles, arXiv 2610.33559 [abstract] | Best-member objective trains complementary members | Already our `train_kway` (best-of-K + 0.1 mean); closest published match |
+| *WideBP*, arXiv 2612.10436 [abstract] | Wider not deeper: parallel branches, each pruning different faults | Same direction as our copies; quantum-specific pruning not applicable |
+| Papageorgiou, Paliouras, *Core-lock scheduling for 5G NR*, arXiv 2611.08400 [full text] | Layered NMS skips extension layers once the normalised core syndrome <= 0.2; 10-31 % lower latency, no BLER loss | **Deferred**: needs an info-bit (core-only) stopping rule and BLER metric, while all our FER numbers count every code bit; our rate-matched codes have only ~6-8 extension rows |
+| Malek, *GBPNet*, arXiv 2611.06874 [full text] | Cascaded variable-node sublayers + learned message scaling, progressive and high-SNR training; beats CrossMPT on short codes | **Reject the architecture** (more work per iteration, short codes only); **keep the training tricks** (progressive / high-SNR) as candidates for the neural layered SPA |
+| C&R residual BP, arXiv 2610.14387; enhanced IDS for 5G, arXiv 2611.09184 [abstract] | Informed dynamic scheduling cuts iterations | Reject for GPU: residual scheduling is sequential and kills parallelism |
+| Score-based ECC decoder, arXiv 2605.28358; BeliefFlow, arXiv 2612.30168 [abstract] | Denoising / continuous-time neural decoders | Reject: many network evaluations per frame, far above a 0.2 ms budget |
+| GNN theory and rewiring (over-squashing surveys 2605.00951, ERR 2603.11944, S3GNN 2605.23467, sheaf resistance 2610.04157) [abstract] | Long-range information flow in deep GNNs | Reject: our module is shallow and its capacity is not the bottleneck (pooling did not help); 2601.07419 (position paper) also finds these fixes rarely matter in practice |
+
+GPU-side items added from our own Exp 14 measurements (not from a paper): a fixed overhead of about
+0.05-0.09 ms per B = 1 decode outside the iterations (Python, Triton launcher, small copies) and a
+per-tile dependent load of bit indices plus a second syndrome pass per iteration. Exp 16 tests CUDA-graph
+launch, a register-resident generated kernel (`lh/regkernel.py`) and a syndrome taken inside the layered pass.
+
+What "state of the art" can honestly mean for this work: lowest measured B = 1 latency on a T4 at a given
+FER for these three 5G NR codes, against same-session baselines that include layered SPA at a high
+iteration cap, a learned (boosted) neural min-sum, and the original BP-SGT, with FER curves at 4 or more
+Eb/N0 points and at least 100 frame errors wherever a ratio is claimed. No claim against cuPHY, FPGA or
+ASIC decoders unless they are measured.
+
+---
+
 ## 5. References
 
 Read in full text for this survey: DecodeX (2511.02952), PriorTilt (2611.13373), Neural Syndrome
-Flow (2612.00301), Relay-BP (2506.01779), Gong-Cammerer-Renes feedback GNN (2310.17758).
+Flow (2612.00301), Relay-BP (2506.01779), Gong-Cammerer-Renes feedback GNN (2310.17758); for the
+2026-12-23 update also SECS (2608.09563), Row-Boosted Ensemble BP (2608.09560), PanDEMonium (2612.17800),
+Core-lock scheduling (2611.08400) and GBPNet (2611.06874).
 All others: abstract only.
 
 Hybrids and post-processing
