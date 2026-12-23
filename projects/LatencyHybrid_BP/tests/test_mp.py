@@ -470,6 +470,16 @@ def test_regkernel():
                               emulate=True, front=RegBP(g, 7, emulate=True))(llr)
     ok &= check("PersistentHybrid with RegBP front == default front (emulated)",
                 torch.equal(u1, u2) and torch.equal(o1 < 0, o2 < 0))
+    det = lambda runner, st: (0.7 * st["aux"]["copy"].to(st["L"].dtype)[:, None]
+                              * torch.sign(st["L"][:, :runner.pg.n]) * (st["L"][:, :runner.pg.n].abs() < 2))
+    _, llr2 = code.sample(64, 1.0)
+    o3, u3 = PersistentHybrid(g, lay, 7, 8, 3, 4, det, layered_front=True, select="ml", pert_rounds=2,
+                              emulate=True)(llr2)
+    o4, u4 = PersistentHybrid(g, lay, 7, 8, 3, 4, det, layered_front=True, select="ml", pert_rounds=2,
+                              emulate=True, warm_tail=True)(llr2)
+    nd = int(((o3 < 0) != (o4 < 0)).any(1).sum())
+    ok &= check("warm-started grouped tail (emulated) == KRunner tail", torch.equal(u3, u4) and nd == 0,
+                f"{nd} frames with other bits, mean it {float(u3.float().mean()):.2f}")
     from lh.train import train_boost_stage2, train_noms
     nd = MPDecoder(g, "nspa", groups="all", t_learn=8)
     train_noms(nd, code, (1.0, 2.0), minutes=0.02, iters=4, batch=16, quick=True, log=lambda *a: None)

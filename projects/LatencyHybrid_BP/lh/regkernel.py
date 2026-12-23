@@ -280,3 +280,131 @@ class GraphedFront:
         if llr.shape[0] == 1 and self.gr.g is not None:
             return self.gr(llr)
         return self.bp(llr, return_state="raw")
+
+
+# ----------------------------------------------------------------------------------------------------------
+# Warm-started grouped continuation (exp19): the plain-BP part of the K-copy tail in ONE launch.
+
+def _gen_source_warm(kname, tiles):
+    T = len(tiles)
+    L = []
+    w = L.append
+    w("import triton")
+    w("import triton.language as tl")
+    w("from lh.persistent import _spa")
+    w("")
+    w("")
+    w("@triton.jit")
+    w(f"def {kname}(L, C, act, grp, used_out, conv_out, bits, n, LS, m, maxit, K, DC: tl.constexpr):")
+    w("    r = tl.program_id(0)")
+    w("    f = r // K")
+    w("    a = tl.load(act + r).to(tl.int32)")
+    w("    zero = tl.sum(tl.zeros([2], dtype=tl.int32), 0)")
+    w("    it = zero")
+    w("    conv = zero")
+    w("    if a != 0:")
+    w("        bL = r * LS")
+    for t, (s0, cnt, deg, BC, BD) in enumerate(tiles):
+        w(f"        oc{t} = tl.arange(0, {BC})[:, None]")
+        w(f"        od{t} = tl.arange(0, {BD})[None, :]")
+        w(f"        bit{t} = tl.load(bits + ({s0} + oc{t}) * DC + od{t}, mask=(oc{t} < {cnt}) & (od{t} < {deg}), other=n)")
+        w(f"        ok{t} = bit{t} < n")
+        w(f"        c{t} = tl.load(C + (r * m + {s0} + oc{t}) * DC + od{t}, mask=ok{t}, other=0.0)")
+    w("        stop = zero")
+    w("        while (it < maxit) & (conv == 0) & (stop == 0):")
+    for t in range(T):
+        w(f"            Lv = tl.load(L + bL + bit{t}, mask=ok{t}, other=0.0)")
+        w(f"            v = Lv - c{t}")
+        w(f"            nw = _spa(v, ok{t})")
+        w(f"            c{t} = nw")
+        w(f"            tl.store(L + bL + bit{t}, v + nw, mask=ok{t})")
+        w("            tl.debug_barrier()")
+    w("            it += 1")
+    w("            unsat = zero")
+    for t in range(T):
+        w(f"            Ls{t} = tl.load(L + bL + bit{t}, mask=ok{t}, other=0.0)")
+    for t in range(T):
+        w(f"            unsat += tl.sum(tl.sum(((Ls{t} < 0) & ok{t}).to(tl.int32), 1) % 2, 0)")
+    w("            conv = (unsat == 0).to(tl.int32)")
+    w("            if conv != 0:")
+    w("                tl.atomic_xchg(grp + f, 1)")
+    w("            stop = tl.atomic_max(grp + f, 0)                # read the frame flag (any copy converged)")
+    for t, (s0, cnt, deg, BC, BD) in enumerate(tiles):
+        w(f"        tl.store(C + (r * m + {s0} + oc{t}) * DC + od{t}, c{t}, mask=ok{t})")
+    w("    tl.store(used_out + r, it)")
+    w("    tl.store(conv_out + r, conv)")
+    return "\n".join(L) + "\n"
+
+
+def _load_generated(kname, src):
+    d = os.path.join(tempfile.gettempdir(), "lh_regkernels")
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, f"{kname}.py")
+    with open(path, "w") as f:
+        f.write(src)
+    spec = importlib.util.spec_from_file_location(kname, path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[kname] = mod
+    spec.loader.exec_module(mod)
+    return getattr(mod, kname)
+
+
+class WarmTail:
+    """Continuation of lh.parallel.KRunner after its perturbation phase (plain layered SPA on all copies, messages
+    kept, offsets removed): every row runs in one program of one launch, warm-started from the runner state
+    (L [S, n+1], C [S, m, dc]); a row stops when its own copy satisfies all checks or when any copy of the same
+    frame has (device-side flag per frame, rows are frame-major with K copies). Same stopping rule as KRunner
+    select="ml" after the perturbation phase, without host syncs and with the register-resident kernel."""
+
+    def __init__(self, pg, num_warps=16, emulate=False, dec=None):
+        self.pg, self.num_warps = pg, num_warps
+        self.dec = dec                                      # MPDecoder(groups="all") for the emulated path
+        self.emulate = emulate or not HAVE_TRITON or pg.bits.device.type != "cuda"
+        self.tiles = tile_shapes(pg)
+        self.bits32 = pg.bits.to(torch.int32).contiguous()
+        self.kern = None
+        if not self.emulate:
+            key = ("warm", tuple(self.tiles))
+            if key not in _CACHE:
+                h = hashlib.sha1(repr(key).encode()).hexdigest()[:12]
+                _CACHE[key] = _load_generated(f"_k_warm_{h}", _gen_source_warm(f"_k_warm_{h}", self.tiles))
+            self.kern = _CACHE[key]
+
+    def __call__(self, st, rows, K, iters):
+        """Runs up to ``iters`` iterations on rows [0, rows) of the runner state st (frame-major, K copies);
+        inactive rows: st["done"] or st["aux"]["stop"]. Updates st["L"], st["C"], st["used"], st["done"]."""
+        if iters <= 0:
+            return
+        pg = self.pg
+        act = ~(st["done"][:rows] | st["aux"]["stop"][:rows])
+        if self.emulate:
+            dec = self.dec
+            done = st["done"][:rows].clone()
+            stop = st["aux"]["stop"][:rows].clone()
+            grp = torch.arange(rows, device=act.device) // K
+            for t in range(iters):
+                a = ~(done | stop)
+                if not bool(a.any()):
+                    break
+                L, c2v = st["L"][:rows], [c[:rows] for c in st["c2v"]]
+                nL, nc = dec.iterate(L, c2v, 1000, a.to(L.dtype))
+                st["L"][:rows].copy_(nL)
+                for x, y in zip(c2v, nc):
+                    x.copy_(y)
+                st["used"][:rows] += a.long()
+                ok = (pg.syndrome(st["L"][:rows]) == 0).all(1) & a
+                done |= ok
+                fs = torch.zeros(rows // K + 1, dtype=torch.long, device=act.device).scatter_reduce(
+                    0, grp, done.long(), "amax")
+                stop |= fs[grp].bool()
+            st["done"][:rows] = done
+            st["aux"]["stop"][:rows] = stop
+            return
+        dev = act.device
+        grp = torch.zeros(rows // K + 1, dtype=torch.int32, device=dev)
+        used = torch.empty(rows, dtype=torch.int32, device=dev)
+        conv = torch.empty(rows, dtype=torch.int32, device=dev)
+        self.kern[(rows,)](st["L"], st["C"], act.to(torch.int8), grp, used, conv, self.bits32, pg.n, pg.n + 1, pg.m,
+                           iters, K, DC=pg.dc, num_warps=self.num_warps)
+        st["used"][:rows] += used.long()
+        st["done"][:rows] |= conv.bool()

@@ -224,7 +224,7 @@ class PersistentHybrid:
 
     def __init__(self, g, dec, front_iters, R, Tr, K, offset_fn, layered_front=False, select="ml",
                  pert_rounds=None, emulate=False, front_warps=4, fused_tail=False, tail_warps=16, lean=False,
-                 front=None):
+                 front=None, warm_tail=False, warm_warps=16):
         """lean=True (exp14): front buffers reused, no memsets, and one 1-byte device->host read
         (conv.all()) to decide whether any frame needs the tail; the row list is built only then.
         front (exp16): a ready front object with the PersistentBP raw interface, e.g. lh.regkernel.RegBP or
@@ -238,7 +238,13 @@ class PersistentHybrid:
             dec = LayeredFusedDecoder(dec, num_warps=tail_warps, emulate=emulate)
         self.slices = dec.pg.slices                         # flooding tail: one slice; layered tail: base rows
         assert torch.equal(self.front.pg.bits, dec.pg.bits), "check orders differ"
-        self.tail = KRunner(dec, Tr, R, Tr, K, offset_fn, check_every=Tr, select=select, pert_rounds=pert_rounds)
+        warm = None
+        if warm_tail:   # exp19: plain continuation of the tail in one warm-started register-resident launch
+            from .regkernel import WarmTail
+            base = dec.dec if isinstance(dec, LayeredFusedDecoder) else dec
+            warm = WarmTail(base.pg, num_warps=warm_warps, emulate=emulate, dec=base)
+        self.tail = KRunner(dec, Tr, R, Tr, K, offset_fn, check_every=Tr, select=select, pert_rounds=pert_rounds,
+                            warm=warm)
         self.stats = dict(calls=0, tail_frames=0)
 
     def release(self):

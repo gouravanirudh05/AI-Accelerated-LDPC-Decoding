@@ -26,7 +26,7 @@ from .hybrid import _reset_stats
 
 class KRunner(Runner):
     def __init__(self, dec, T0, R, Tr, K, offset_fn, check_every=5, dtype=torch.float32, plain_copy0=None,
-                 select="first", pert_rounds=None):
+                 select="first", pert_rounds=None, warm=None):
         """select="first": a frame stops when any copy converges, that copy is the output (exp3-exp8).
         select="ml": during the first ``pert_rounds`` rounds (perturbation phase) a frame stops early only
         when its plain copy 0 converges; at the end of the perturbation phase and afterwards any converged
@@ -34,6 +34,9 @@ class KRunner(Runner):
         messages kept); output = the converged copy with the largest channel correlation sum(llr * sign(L))
         (most likely codeword among the candidates), else the copy with the fewest unsatisfied checks."""
         self.T0, self.R, self.Tr, self.K, self.offset_fn = T0, R, Tr, K, offset_fn
+        # warm (exp19): lh.regkernel.WarmTail -- with select="ml", every iteration after the perturbation phase runs
+        # in one warm-started launch with a device-side "any copy converged" stop (no host syncs)
+        self.warm = warm if select == "ml" else None
         self.plain_copy0 = (K > 1) if plain_copy0 is None else plain_copy0
         assert select in ("first", "ml")
         self.select = select
@@ -172,6 +175,10 @@ class KRunner(Runner):
         aux["stop"].copy_(st2["done"])
         fids = ids[act]
         for bi, (a, b) in enumerate(phaseB):
+            if self.warm is not None and a >= self.pert_end:
+                self._clear_hook(st2)                      # the hook of block a (offsets off), then one launch
+                self.warm(st2, FK, K, self.T0 + self.R * self.Tr - a)
+                break
             self._run_block(st2, S2, a, b)
             if bi < len(phaseB) - 1:
                 self.stats["host_syncs"] += 1
