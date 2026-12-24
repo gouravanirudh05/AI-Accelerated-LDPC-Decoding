@@ -27,13 +27,13 @@ class Runner:
         """dec: lh.mp.MPDecoder. hooks: {iteration index: fn(state) -> None} run before
         that iteration (in place, inside the captured graph)."""
         self.dec, self.pg, self.iters = dec, dec.pg, iters
-        self.K = max(1, min(check_every or iters, iters))
+        self.blk = max(1, min(check_every or iters, iters))
         self.dtype, self.compact = dtype, compact
         self.hooks = hooks or {}
         dev = self.pg.bits.device
         self.graph = graph and dev.type == "cuda"
         # blocks: split at every K iterations and at every hook position
-        cuts = sorted(set(list(range(0, iters, self.K)) + [h for h in self.hooks if 0 < h < iters]))
+        cuts = sorted(set(list(range(0, iters, self.blk)) + [h for h in self.hooks if 0 < h < iters]))
         self.blocks = [(a, b) for a, b in zip(cuts, cuts[1:] + [iters])]
         self._graphs, self._bufs, self._pool = {}, {}, None
         self.stats = dict(calls=0, host_syncs=0)

@@ -268,11 +268,10 @@ def main():
             if hyb is not None:
                 rows.append(("Learned (GNN) K=4, 2 rounds, cleared", 4096, False,
                              mk("Learned (GNN) K=4, 2 rounds, cleared", lambda: learned_offsets(hyb, 512), 4, 2, False)))
-            lab = "Gauss .3 K=4, 2 rounds, cleared (exp24)"
-            rows.append((lab, 4096, False, mk(lab, lambda: gauss_offsets(0.3), 4, 2, False)))
             for sg in (0.3, 0.6):
                 for K in (4, 16):
-                    for mode, pr, keep in (("fixed draw kept", 1, True), ("re-drawn every round", 28, False)):
+                    for mode, pr, keep in (("2 rounds, cleared", 2, False), ("fixed draw kept", 1, True),
+                                           ("re-drawn every round", 28, False)):
                         lab = f"Gauss {sg} K={K}, {mode}"
                         rows.append((lab, 4096, False, mk(lab, lambda sg=sg: gauss_offsets(sg), K, pr, keep)))
         if args.only:

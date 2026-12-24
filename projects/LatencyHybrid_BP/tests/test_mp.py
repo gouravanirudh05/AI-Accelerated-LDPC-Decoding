@@ -488,6 +488,18 @@ def test_regkernel():
     ok &= check("boosted neural SPA: stage-1 weights frozen, stage-2 weights trained",
                 torch.equal(nd.weight[:4], w0[:4]) and not torch.equal(nd.weight[4:], w0[4:]),
                 f"{info['steps']} steps, pool {info['pool_frames']}")
+    # regression (exp25): Runner's block size used to overwrite KRunner.K (copies = check_every)
+    from lh.parallel import KRunner, gauss_offsets
+    code = load("5G_BG2_k128_n256")
+    dec = MPDecoder(code.graph, "spa", groups="all")
+    for K in (4, 16):
+        kr = KRunner(dec, 3, 4, 3, K, gauss_offsets(0.3), check_every=3, select="ml", pert_rounds=2)
+        torch.manual_seed(2)
+        _, llr = code.sample(64, 1.0)
+        kr.diag = {}
+        L, used = kr(llr)
+        ok &= check(f"KRunner keeps K = {K} copies (block size {kr.blk})", kr.K == K and kr.blk == 3,
+                    f"K {kr.K}, tail frames {kr.diag.get('tail_frames')}")
     return ok
 
 
