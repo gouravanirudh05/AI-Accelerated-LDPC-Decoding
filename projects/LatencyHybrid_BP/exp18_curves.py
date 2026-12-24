@@ -135,7 +135,7 @@ def main():
             if args.warm:
                 rows += [("LatencyHybrid front 12, cap 100, warm tail", 4096, False, lambda: lh(100, warm=True)),
                          ("LatencyHybrid front 12, cap 200, warm tail", 4096, False, lambda: lh(200, warm=True))]
-                if dev.type == "cuda":
+                if dev.type == "cuda" and not args.round_kernel:
                     from exp7_fused import compare
                     try:
                         v = compare(lh(100, warm=True), lh(100), code, grid[0], 16384, 1024)
@@ -155,7 +155,8 @@ def main():
                     res["validation_round_kernel_vs_warm"] = v
                     log(f"  validation round kernel vs per-iteration tail (batched, {grid[0]} dB): {v}")
                 except Exception as ex_:  # noqa: BLE001
-                    log(f"  validation failed: {type(ex_).__name__}: {str(ex_)[:300]}")
+                    log(f"  validation failed: {type(ex_).__name__}: {str(ex_)[:4000]}")
+                    raise SystemExit("round kernel failed; stopping before the long rows")
         if args.skip_baselines:
             rows = [r for r in rows if r[0] == "Layered BP(200)" or r[0].startswith("LatencyHybrid")]
         if args.round_kernel:
