@@ -67,6 +67,9 @@ def main():
     ap.add_argument("--round-kernel", action="store_true",
                     help="exp20: add LH rows whose tail blocks run in one register-resident launch (+ warm tail); "
                          "keeps only the warm-tail LH rows as reference")
+    ap.add_argument("--fast-b1", action="store_true",
+                    help="exp22: B = 1 path with every host-side tail step in CUDA graphs (lh/fastb1.py); its FER is "
+                         "that of the exp20 decoder (batches run the same object), so only latency is measured")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -74,7 +77,7 @@ def main():
     em = dev.type != "cuda" or not HAVE_TRITON
     if args.quick:
         args.min_errors, args.max_frames, args.max_frames_slow, args.b1_frames = 2, 64, 64, 3
-    out = args.out or (("/kaggle/working/results/" + ("exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
+    out = args.out or (("/kaggle/working/results/" + ("exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
                        else os.path.join(HERE, "results", "exp18_local"))
     os.makedirs(out, exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a")
@@ -157,20 +160,57 @@ def main():
                 except Exception as ex_:  # noqa: BLE001
                     log(f"  validation failed: {type(ex_).__name__}: {str(ex_)[:4000]}")
                     raise SystemExit("round kernel failed; stopping before the long rows")
+        if hyb is not None and args.fast_b1:
+            from lh.fastb1 import FastHybridB1
+
+            def fast(cap, comp=False, f=12, Tr=3):
+                R = max(1, round((cap - f - Tr) / Tr))
+                return FastHybridB1(g, dec, f, R, Tr, 4, learned_offsets(hyb, 512), ex, pert_rounds=4, warps=w,
+                                    compile_module=(hyb, "net") if comp else None, log=log)
+            rows += [("LatencyHybrid cap 100, B=1 graphed tail", 4096, False, lambda: fast(100), True),
+                     ("LatencyHybrid cap 200, B=1 graphed tail", 4096, False, lambda: fast(200), True)]
+            if dev.type == "cuda":
+                try:
+                    fa, fb_ = fast(100), lh(100, warm=True, rk=True)
+                    torch.manual_seed(4321)
+                    other = oit = tails = 0
+                    for _ in range(3000):
+                        _, x = code.sample(1, grid[0])
+                        La, ua = fa(x)
+                        La, ua = (La < 0).clone(), ua.clone()
+                        Lb, ub = fb_(x)
+                        other += int((La != (Lb < 0)).any())
+                        oit += int((ua.view(-1) != ub.view(-1)).any())
+                    tails = fa.stats["tail_frames"]
+                    v = dict(frames=3000, tail_frames=tails, other_decisions=other, other_iters=oit)
+                    res["validation_fast_b1"] = v
+                    log(f"  validation B=1 graphed tail vs exp20 path (B=1, {grid[0]} dB): {v}")
+                except Exception as ex_:  # noqa: BLE001
+                    log(f"  validation failed: {type(ex_).__name__}: {str(ex_)[:4000]}")
+                    raise SystemExit("fast B=1 path failed; stopping")
+            rows.append(("LatencyHybrid cap 100, B=1 graphed tail, compiled module", 4096, False,
+                         lambda: fast(100, True), True))
         if args.skip_baselines:
             rows = [r for r in rows if r[0] == "Layered BP(200)" or r[0].startswith("LatencyHybrid")]
         if args.round_kernel:
-            rows = [r for r in rows if not r[0].startswith("LatencyHybrid") or "warm" in r[0]]
-        for label, fb, slow, make in rows:
+            rows = [r for r in rows if not r[0].startswith("LatencyHybrid") or "warm" in r[0] or "B=1" in r[0]]
+        if args.fast_b1:
+            rows = [r for r in rows if "warm tail + round kernel" in r[0] or "B=1" in r[0] or r[0] == "Layered BP(200)"]
+        for label, fb, slow, make, *lat_only in rows:
             r = res["rows"].setdefault(label, dict(points={}))
             fn = None
             try:
                 fn = make()
                 for e in grid:
-                    pt = fer_until(fn, code, e, args.min_errors, args.max_frames_slow if slow else args.max_frames,
-                                   fb if dev.type == "cuda" else 16, seed=int(e * 1000) + 17)
+                    if lat_only:   # FER = that of the batched fallback (another row); latency only
+                        pt = dict(fer=float("nan"), frame_errors=0, frames=0, mean_iters=float("nan"))
+                    else:
+                        pt = fer_until(fn, code, e, args.min_errors, args.max_frames_slow if slow else args.max_frames,
+                                       fb if dev.type == "cuda" else 16, seed=int(e * 1000) + 17)
                     torch.manual_seed(int(e * 100) + 3)
                     xs = [code.sample(1, e)[1] for _ in range(args.b1_frames)]
+                    for x in xs[:50]:              # warm-up incl. tail frames (graphs, compilation)
+                        fn(x)
                     pt["b1"] = time_b1(fn, xs, dev)
                     r["points"][f"{e:.2f}"] = pt
                     log(f"    {label:34s} {e:.2f} dB: FER {pt['fer']:.2e} ({pt['frame_errors']} / {pt['frames']}) "

@@ -54,3 +54,10 @@ low Eb/N0 still dominated by the host-driven perturbation phase. Summary: EXP19_
 Each tail block (Tr iterations + round statistics + stopping rule) in one register-resident launch (RoundKernel).
 Correct (same frame errors), but only -3 to -12 % mean / -3 to -9 % p99 at low Eb/N0. Exp 21 profiles a tail frame.
 
+## Exp 21 (2026-12-24, gouravanirudh/lh-ldpc-exp21-t4) -- DONE (profiling)
+A tail frame costs ~3.5-4.8 ms: ~2 ms host-side PyTorch work (hand-off, expansion, checks, selection), ~0.55 ms per
+module call in its graph, < 1.5 ms of BP iterations. Summary: EXP21_SUMMARY.md.
+
+## Exp 22 (2026-12-24, gouravanirudh/lh-ldpc-exp22-t4) -- pushed
+B = 1 path with every tail step in CUDA graphs (lh/fastb1.py FastHybridB1), with and without torch.compile on the module.
+
