@@ -1,0 +1,307 @@
+device cuda | torch 2.11.0+cu130 | triton True | Tesla T4
+
+=== 5G_BG1_k528_n704: n=768 m=240 | Eb/N0 [3.25, 3.5] | RegBP warps 8 ===
+  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k528_n704_lh_v1.pt
+  SGT checkpoint: None
+  rows: Layered BP(200); Learned (GNN) K=4, 2 rounds, cleared; Gauss 0.3 K=4, 2 rounds, cleared; Gauss 0.3 K=4, fixed draw kept; Gauss 0.3 K=4, re-drawn every round; Gauss 0.3 K=16, 2 rounds, cleared; Gauss 0.3 K=16, fixed draw kept; Gauss 0.3 K=16, re-drawn every round; Gauss 0.6 K=4, 2 rounds, cleared; Gauss 0.6 K=4, fixed draw kept; Gauss 0.6 K=4, re-drawn every round; Gauss 0.6 K=16, 2 rounds, cleared; Gauss 0.6 K=16, fixed draw kept; Gauss 0.6 K=16, re-drawn every round
+    Layered BP(200)                    3.25 dB: FER 1.35e-03 (305 / 225280) it 4.76 | B=1 0.097 ms p99 0.161
+    Layered BP(200)                    3.50 dB: FER 2.14e-04 (300 / 1400832) it 3.85 | B=1 0.087 ms p99 0.149
+    diag Learned (GNN) K=4, 2 rounds, cleared 3.25 dB: {"tail_frames": 2088, "copy0_conv": 864, "any_pert_conv": 1571, "pert_conv_new_cw": 931, "chosen_not0": 970, "distinct_cw_sum": 1796.0} | offset rms/llr rms per copy [0.304, 0.248, 0.247, 0.302]
+    Learned (GNN) K=4, 2 rounds, cleared 3.25 dB: FER 9.22e-04 (302 / 327680) it 4.52 | B=1 0.132 ms p99 0.244
+    diag Learned (GNN) K=4, 2 rounds, cleared 3.50 dB: {"tail_frames": 2898, "copy0_conv": 1278, "any_pert_conv": 2344, "pert_conv_new_cw": 1342, "chosen_not0": 1378, "distinct_cw_sum": 2620.0} | offset rms/llr rms per copy [0.304, 0.25, 0.249, 0.304]
+    Learned (GNN) K=4, 2 rounds, cleared 3.50 dB: FER 1.49e-04 (301 / 2015232) it 3.81 | B=1 0.129 ms p99 0.215
+    diag Gauss 0.3 K=4, 2 rounds, cleared 3.25 dB: {"tail_frames": 2349, "copy0_conv": 1265, "any_pert_conv": 1025, "pert_conv_new_cw": 795, "chosen_not0": 845, "distinct_cw_sum": 2060.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, 2 rounds, cleared   3.25 dB: FER 8.10e-04 (302 / 372736) it 4.53 | B=1 0.133 ms p99 0.213
+    diag Gauss 0.3 K=4, 2 rounds, cleared 3.50 dB: {"tail_frames": 4028, "copy0_conv": 2317, "any_pert_conv": 1885, "pert_conv_new_cw": 1441, "chosen_not0": 1476, "distinct_cw_sum": 3758.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, 2 rounds, cleared   3.50 dB: FER 1.07e-04 (300 / 2805760) it 3.81 | B=1 0.126 ms p99 0.201
+    diag Gauss 0.3 K=4, fixed draw kept 3.25 dB: {"tail_frames": 1105, "copy0_conv": 796, "any_pert_conv": 110, "pert_conv_new_cw": 16, "chosen_not0": 29, "distinct_cw_sum": 812.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, fixed draw kept     3.25 dB: FER 1.71e-03 (301 / 176128) it 4.60 | B=1 0.139 ms p99 0.205
+    diag Gauss 0.3 K=4, fixed draw kept 3.50 dB: {"tail_frames": 1517, "copy0_conv": 1174, "any_pert_conv": 169, "pert_conv_new_cw": 53, "chosen_not0": 69, "distinct_cw_sum": 1227.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, fixed draw kept     3.50 dB: FER 2.84e-04 (301 / 1060864) it 3.82 | B=1 0.127 ms p99 0.211
+    diag Gauss 0.3 K=4, re-drawn every round 3.25 dB: {"tail_frames": 1105, "copy0_conv": 806, "any_pert_conv": 99, "pert_conv_new_cw": 1, "chosen_not0": 2, "distinct_cw_sum": 807.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, re-drawn every round 3.25 dB: FER 1.73e-03 (305 / 176128) it 4.60 | B=1 0.139 ms p99 0.222
+    diag Gauss 0.3 K=4, re-drawn every round 3.50 dB: {"tail_frames": 1563, "copy0_conv": 1252, "any_pert_conv": 171, "pert_conv_new_cw": 22, "chosen_not0": 23, "distinct_cw_sum": 1274.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, re-drawn every round 3.50 dB: FER 2.72e-04 (300 / 1101824) it 3.82 | B=1 0.132 ms p99 0.222
+    diag Gauss 0.3 K=16, 2 rounds, cleared 3.25 dB: {"tail_frames": 3678, "copy0_conv": 1799, "any_pert_conv": 2056, "pert_conv_new_cw": 1599, "chosen_not0": 1670, "distinct_cw_sum": 3398.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, 2 rounds, cleared  3.25 dB: FER 5.25e-04 (303 / 577536) it 4.50 | B=1 0.136 ms p99 0.207
+    diag Gauss 0.3 K=16, 2 rounds, cleared 3.50 dB: {"tail_frames": 5999, "copy0_conv": 3078, "any_pert_conv": 3693, "pert_conv_new_cw": 2742, "chosen_not0": 2790, "distinct_cw_sum": 5821.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, 2 rounds, cleared  3.50 dB: FER 5.56e-05 (233 / 4194304) it 3.80 | B=1 0.128 ms p99 0.201
+    diag Gauss 0.3 K=16, fixed draw kept 3.25 dB: {"tail_frames": 1155, "copy0_conv": 813, "any_pert_conv": 174, "pert_conv_new_cw": 42, "chosen_not0": 106, "distinct_cw_sum": 855.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, fixed draw kept    3.25 dB: FER 1.67e-03 (308 / 184320) it 4.60 | B=1 0.138 ms p99 0.246
+    diag Gauss 0.3 K=16, fixed draw kept 3.50 dB: {"tail_frames": 1709, "copy0_conv": 1267, "any_pert_conv": 373, "pert_conv_new_cw": 155, "chosen_not0": 218, "distinct_cw_sum": 1423.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, fixed draw kept    3.50 dB: FER 2.49e-04 (300 / 1204224) it 3.82 | B=1 0.126 ms p99 0.203
+    diag Gauss 0.3 K=16, re-drawn every round 3.25 dB: {"tail_frames": 1105, "copy0_conv": 806, "any_pert_conv": 144, "pert_conv_new_cw": 6, "chosen_not0": 12, "distinct_cw_sum": 812.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, re-drawn every round 3.25 dB: FER 1.70e-03 (300 / 176128) it 4.60 | B=1 0.141 ms p99 0.284
+    diag Gauss 0.3 K=16, re-drawn every round 3.50 dB: {"tail_frames": 1692, "copy0_conv": 1358, "any_pert_conv": 330, "pert_conv_new_cw": 46, "chosen_not0": 49, "distinct_cw_sum": 1404.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, re-drawn every round 3.50 dB: FER 2.53e-04 (301 / 1191936) it 3.82 | B=1 0.136 ms p99 0.215
+    diag Gauss 0.6 K=4, 2 rounds, cleared 3.25 dB: {"tail_frames": 2257, "copy0_conv": 1234, "any_pert_conv": 793, "pert_conv_new_cw": 733, "chosen_not0": 783, "distinct_cw_sum": 1967.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, 2 rounds, cleared   3.25 dB: FER 8.42e-04 (300 / 356352) it 4.53 | B=1 0.140 ms p99 0.227
+    diag Gauss 0.6 K=4, 2 rounds, cleared 3.50 dB: {"tail_frames": 4318, "copy0_conv": 2570, "any_pert_conv": 1609, "pert_conv_new_cw": 1479, "chosen_not0": 1525, "distinct_cw_sum": 4049.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, 2 rounds, cleared   3.50 dB: FER 9.91e-05 (300 / 3026944) it 3.81 | B=1 0.128 ms p99 0.205
+    diag Gauss 0.6 K=4, fixed draw kept 3.25 dB: {"tail_frames": 1080, "copy0_conv": 787, "any_pert_conv": 6, "pert_conv_new_cw": 0, "chosen_not0": 26, "distinct_cw_sum": 787.0} | offset rms/llr rms per copy [0.599, 0.599, 0.6, 0.6]
+    Gauss 0.6 K=4, fixed draw kept     3.25 dB: FER 1.74e-03 (300 / 172032) it 4.61 | B=1 0.136 ms p99 0.199
+    diag Gauss 0.6 K=4, fixed draw kept 3.50 dB: {"tail_frames": 1445, "copy0_conv": 1153, "any_pert_conv": 9, "pert_conv_new_cw": 0, "chosen_not0": 12, "distinct_cw_sum": 1153.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, fixed draw kept     3.50 dB: FER 3.01e-04 (303 / 1007616) it 3.83 | B=1 0.128 ms p99 0.201
+    diag Gauss 0.6 K=4, re-drawn every round 3.25 dB: {"tail_frames": 1080, "copy0_conv": 787, "any_pert_conv": 6, "pert_conv_new_cw": 0, "chosen_not0": 1, "distinct_cw_sum": 787.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, re-drawn every round 3.25 dB: FER 1.74e-03 (300 / 172032) it 4.61 | B=1 0.141 ms p99 0.222
+    diag Gauss 0.6 K=4, re-drawn every round 3.50 dB: {"tail_frames": 1445, "copy0_conv": 1153, "any_pert_conv": 9, "pert_conv_new_cw": 0, "chosen_not0": 0, "distinct_cw_sum": 1153.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, re-drawn every round 3.50 dB: FER 3.01e-04 (303 / 1007616) it 3.83 | B=1 0.138 ms p99 0.232
+    diag Gauss 0.6 K=16, 2 rounds, cleared 3.25 dB: {"tail_frames": 3639, "copy0_conv": 1850, "any_pert_conv": 1617, "pert_conv_new_cw": 1511, "chosen_not0": 1593, "distinct_cw_sum": 3362.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=16, 2 rounds, cleared  3.25 dB: FER 5.27e-04 (300 / 569344) it 4.51 | B=1 0.138 ms p99 0.208
+    diag Gauss 0.6 K=16, 2 rounds, cleared 3.50 dB: {"tail_frames": 5999, "copy0_conv": 3278, "any_pert_conv": 2786, "pert_conv_new_cw": 2537, "chosen_not0": 2586, "distinct_cw_sum": 5816.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=16, 2 rounds, cleared  3.50 dB: FER 5.67e-05 (238 / 4194304) it 3.80 | B=1 0.131 ms p99 0.213
+    diag Gauss 0.6 K=16, fixed draw kept 3.25 dB: {"tail_frames": 1080, "copy0_conv": 787, "any_pert_conv": 12, "pert_conv_new_cw": 0, "chosen_not0": 81, "distinct_cw_sum": 787.0} | offset rms/llr rms per copy [0.6, 0.599, 0.6, 0.6, 0.599, 0.6]
+    Gauss 0.6 K=16, fixed draw kept    3.25 dB: FER 1.74e-03 (300 / 172032) it 4.61 | B=1 0.134 ms p99 0.216
+    diag Gauss 0.6 K=16, fixed draw kept 3.50 dB: {"tail_frames": 1445, "copy0_conv": 1152, "any_pert_conv": 21, "pert_conv_new_cw": 1, "chosen_not0": 77, "distinct_cw_sum": 1153.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=16, fixed draw kept    3.50 dB: FER 3.01e-04 (303 / 1007616) it 3.83 | B=1 0.131 ms p99 0.222
+    diag Gauss 0.6 K=16, re-drawn every round 3.25 dB: {"tail_frames": 1080, "copy0_conv": 787, "any_pert_conv": 12, "pert_conv_new_cw": 0, "chosen_not0": 2, "distinct_cw_sum": 787.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=16, re-drawn every round 3.25 dB: FER 1.74e-03 (300 / 172032) it 4.61 | B=1 0.142 ms p99 0.222
+    diag Gauss 0.6 K=16, re-drawn every round 3.50 dB: {"tail_frames": 1445, "copy0_conv": 1153, "any_pert_conv": 21, "pert_conv_new_cw": 0, "chosen_not0": 0, "distinct_cw_sum": 1153.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=16, re-drawn every round 3.50 dB: FER 3.01e-04 (303 / 1007616) it 3.83 | B=1 0.138 ms p99 0.233
+
+=== 5G_BG1_k1056_n1408: n=1536 m=480 | Eb/N0 [2.75, 3.0] | RegBP warps 32 ===
+  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k1056_n1408_lh_v1.pt
+  SGT checkpoint: None
+  rows: Layered BP(200); Learned (GNN) K=4, 2 rounds, cleared; Gauss 0.3 K=4, 2 rounds, cleared; Gauss 0.3 K=4, fixed draw kept; Gauss 0.3 K=4, re-drawn every round; Gauss 0.3 K=16, 2 rounds, cleared; Gauss 0.3 K=16, fixed draw kept; Gauss 0.3 K=16, re-drawn every round; Gauss 0.6 K=4, 2 rounds, cleared; Gauss 0.6 K=4, fixed draw kept; Gauss 0.6 K=4, re-drawn every round; Gauss 0.6 K=16, 2 rounds, cleared; Gauss 0.6 K=16, fixed draw kept; Gauss 0.6 K=16, re-drawn every round
+    Layered BP(200)                    2.75 dB: FER 4.20e-03 (310 / 73728) it 7.47 | B=1 0.312 ms p99 0.944
+    Layered BP(200)                    3.00 dB: FER 2.35e-04 (300 / 1277952) it 5.30 | B=1 0.230 ms p99 0.420
+    diag Learned (GNN) K=4, 2 rounds, cleared 2.75 dB: {"tail_frames": 1461, "copy0_conv": 669, "any_pert_conv": 1036, "pert_conv_new_cw": 474, "chosen_not0": 529, "distinct_cw_sum": 1143.0} | offset rms/llr rms per copy [0.139, 0.201, 0.131, 0.202]
+    Learned (GNN) K=4, 2 rounds, cleared 2.75 dB: FER 3.70e-03 (318 / 86016) it 6.86 | B=1 0.355 ms p99 2.522
+    diag Learned (GNN) K=4, 2 rounds, cleared 3.00 dB: {"tail_frames": 2927, "copy0_conv": 1554, "any_pert_conv": 2444, "pert_conv_new_cw": 1080, "chosen_not0": 1132, "distinct_cw_sum": 2634.0} | offset rms/llr rms per copy [0.139, 0.2, 0.132, 0.201]
+    Learned (GNN) K=4, 2 rounds, cleared 3.00 dB: FER 1.93e-04 (300 / 1552384) it 5.25 | B=1 0.263 ms p99 0.452
+    diag Gauss 0.3 K=4, 2 rounds, cleared 2.75 dB: {"tail_frames": 1386, "copy0_conv": 829, "any_pert_conv": 383, "pert_conv_new_cw": 250, "chosen_not0": 309, "distinct_cw_sum": 1079.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, 2 rounds, cleared   2.75 dB: FER 3.75e-03 (307 / 81920) it 6.91 | B=1 0.335 ms p99 1.638
+    diag Gauss 0.3 K=4, 2 rounds, cleared 3.00 dB: {"tail_frames": 2886, "copy0_conv": 2036, "any_pert_conv": 978, "pert_conv_new_cw": 556, "chosen_not0": 615, "distinct_cw_sum": 2592.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, 2 rounds, cleared   3.00 dB: FER 1.96e-04 (300 / 1531904) it 5.26 | B=1 0.263 ms p99 0.479
+    diag Gauss 0.3 K=4, fixed draw kept 2.75 dB: {"tail_frames": 1070, "copy0_conv": 745, "any_pert_conv": 95, "pert_conv_new_cw": 3, "chosen_not0": 20, "distinct_cw_sum": 748.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, fixed draw kept     2.75 dB: FER 5.24e-03 (322 / 61440) it 7.03 | B=1 0.335 ms p99 1.419
+    diag Gauss 0.3 K=4, fixed draw kept 3.00 dB: {"tail_frames": 1830, "copy0_conv": 1524, "any_pert_conv": 240, "pert_conv_new_cw": 12, "chosen_not0": 24, "distinct_cw_sum": 1536.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, fixed draw kept     3.00 dB: FER 3.12e-04 (300 / 962560) it 5.27 | B=1 0.262 ms p99 0.454
+    diag Gauss 0.3 K=4, re-drawn every round 2.75 dB: {"tail_frames": 1070, "copy0_conv": 748, "any_pert_conv": 95, "pert_conv_new_cw": 0, "chosen_not0": 1, "distinct_cw_sum": 748.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, re-drawn every round 2.75 dB: FER 5.24e-03 (322 / 61440) it 7.03 | B=1 0.393 ms p99 2.063
+    diag Gauss 0.3 K=4, re-drawn every round 3.00 dB: {"tail_frames": 1837, "copy0_conv": 1540, "any_pert_conv": 245, "pert_conv_new_cw": 3, "chosen_not0": 5, "distinct_cw_sum": 1543.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, re-drawn every round 3.00 dB: FER 3.10e-04 (300 / 966656) it 5.27 | B=1 0.275 ms p99 0.459
+    diag Gauss 0.3 K=16, 2 rounds, cleared 2.75 dB: {"tail_frames": 1725, "copy0_conv": 972, "any_pert_conv": 644, "pert_conv_new_cw": 442, "chosen_not0": 549, "distinct_cw_sum": 1414.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, 2 rounds, cleared  2.75 dB: FER 3.04e-03 (311 / 102400) it 6.85 | B=1 0.338 ms p99 1.823
+    diag Gauss 0.3 K=16, 2 rounds, cleared 3.00 dB: {"tail_frames": 4312, "copy0_conv": 2883, "any_pert_conv": 1936, "pert_conv_new_cw": 1140, "chosen_not0": 1232, "distinct_cw_sum": 4023.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, 2 rounds, cleared  3.00 dB: FER 1.31e-04 (300 / 2293760) it 5.25 | B=1 0.264 ms p99 0.460
+    diag Gauss 0.3 K=16, fixed draw kept 2.75 dB: {"tail_frames": 1070, "copy0_conv": 741, "any_pert_conv": 119, "pert_conv_new_cw": 8, "chosen_not0": 46, "distinct_cw_sum": 749.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, fixed draw kept    2.75 dB: FER 5.22e-03 (321 / 61440) it 7.03 | B=1 0.339 ms p99 1.543
+    diag Gauss 0.3 K=16, fixed draw kept 3.00 dB: {"tail_frames": 1864, "copy0_conv": 1529, "any_pert_conv": 340, "pert_conv_new_cw": 39, "chosen_not0": 79, "distinct_cw_sum": 1568.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, fixed draw kept    3.00 dB: FER 3.07e-04 (302 / 983040) it 5.27 | B=1 0.263 ms p99 0.449
+    diag Gauss 0.3 K=16, re-drawn every round 2.75 dB: {"tail_frames": 1070, "copy0_conv": 748, "any_pert_conv": 124, "pert_conv_new_cw": 1, "chosen_not0": 3, "distinct_cw_sum": 749.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, re-drawn every round 2.75 dB: FER 5.22e-03 (321 / 61440) it 7.03 | B=1 0.401 ms p99 2.341
+    diag Gauss 0.3 K=16, re-drawn every round 3.00 dB: {"tail_frames": 1855, "copy0_conv": 1556, "any_pert_conv": 329, "pert_conv_new_cw": 5, "chosen_not0": 6, "distinct_cw_sum": 1561.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, re-drawn every round 3.00 dB: FER 3.06e-04 (300 / 978944) it 5.27 | B=1 0.280 ms p99 0.487
+    diag Gauss 0.6 K=4, 2 rounds, cleared 2.75 dB: {"tail_frames": 1320, "copy0_conv": 786, "any_pert_conv": 257, "pert_conv_new_cw": 233, "chosen_not0": 294, "distinct_cw_sum": 1019.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, 2 rounds, cleared   2.75 dB: FER 3.87e-03 (301 / 77824) it 6.92 | B=1 0.336 ms p99 1.609
+    diag Gauss 0.6 K=4, 2 rounds, cleared 3.00 dB: {"tail_frames": 2886, "copy0_conv": 2079, "any_pert_conv": 589, "pert_conv_new_cw": 514, "chosen_not0": 573, "distinct_cw_sum": 2593.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, 2 rounds, cleared   3.00 dB: FER 1.96e-04 (300 / 1531904) it 5.26 | B=1 0.264 ms p99 0.451
+    diag Gauss 0.6 K=4, fixed draw kept 2.75 dB: {"tail_frames": 1070, "copy0_conv": 748, "any_pert_conv": 7, "pert_conv_new_cw": 0, "chosen_not0": 29, "distinct_cw_sum": 748.0} | offset rms/llr rms per copy [0.6, 0.6, 0.599, 0.599]
+    Gauss 0.6 K=4, fixed draw kept     2.75 dB: FER 5.24e-03 (322 / 61440) it 7.03 | B=1 0.336 ms p99 1.423
+    diag Gauss 0.6 K=4, fixed draw kept 3.00 dB: {"tail_frames": 1793, "copy0_conv": 1498, "any_pert_conv": 37, "pert_conv_new_cw": 1, "chosen_not0": 23, "distinct_cw_sum": 1499.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, fixed draw kept     3.00 dB: FER 3.18e-04 (300 / 942080) it 5.27 | B=1 0.262 ms p99 0.451
+    diag Gauss 0.6 K=4, re-drawn every round 2.75 dB: {"tail_frames": 1070, "copy0_conv": 748, "any_pert_conv": 8, "pert_conv_new_cw": 0, "chosen_not0": 3, "distinct_cw_sum": 748.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, re-drawn every round 2.75 dB: FER 5.24e-03 (322 / 61440) it 7.03 | B=1 0.392 ms p99 2.096
+    diag Gauss 0.6 K=4, re-drawn every round 3.00 dB: {"tail_frames": 1793, "copy0_conv": 1499, "any_pert_conv": 36, "pert_conv_new_cw": 0, "chosen_not0": 0, "distinct_cw_sum": 1499.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, re-drawn every round 3.00 dB: FER 3.18e-04 (300 / 942080) it 5.27 | B=1 0.282 ms p99 0.468
+    diag Gauss 0.6 K=16, 2 rounds, cleared 2.75 dB: {"tail_frames": 1660, "copy0_conv": 961, "any_pert_conv": 437, "pert_conv_new_cw": 399, "chosen_not0": 502, "distinct_cw_sum": 1360.0} | offset rms/llr rms per copy [0.6, 0.6, 0.599, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=16, 2 rounds, cleared  2.75 dB: FER 3.05e-03 (300 / 98304) it 6.86 | B=1 0.340 ms p99 1.813
+    diag Gauss 0.6 K=16, 2 rounds, cleared 3.00 dB: {"tail_frames": 4204, "copy0_conv": 2882, "any_pert_conv": 1212, "pert_conv_new_cw": 1031, "chosen_not0": 1123, "distinct_cw_sum": 3913.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=16, 2 rounds, cleared  3.00 dB: FER 1.35e-04 (301 / 2232320) it 5.25 | B=1 0.277 ms p99 0.468
+    diag Gauss 0.6 K=16, fixed draw kept 2.75 dB: {"tail_frames": 1070, "copy0_conv": 748, "any_pert_conv": 13, "pert_conv_new_cw": 0, "chosen_not0": 51, "distinct_cw_sum": 748.0} | offset rms/llr rms per copy [0.6, 0.6, 0.599, 0.599, 0.6, 0.6]
+    Gauss 0.6 K=16, fixed draw kept    2.75 dB: FER 5.24e-03 (322 / 61440) it 7.03 | B=1 0.347 ms p99 2.222
+    diag Gauss 0.6 K=16, fixed draw kept 3.00 dB: {"tail_frames": 1813, "copy0_conv": 1518, "any_pert_conv": 45, "pert_conv_new_cw": 1, "chosen_not0": 56, "distinct_cw_sum": 1519.0} | offset rms/llr rms per copy [0.6, 0.6, 0.599, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=16, fixed draw kept    3.00 dB: FER 3.14e-04 (300 / 954368) it 5.27 | B=1 0.269 ms p99 0.476
+    diag Gauss 0.6 K=16, re-drawn every round 2.75 dB: {"tail_frames": 1070, "copy0_conv": 748, "any_pert_conv": 13, "pert_conv_new_cw": 0, "chosen_not0": 7, "distinct_cw_sum": 748.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=16, re-drawn every round 2.75 dB: FER 5.24e-03 (322 / 61440) it 7.03 | B=1 0.405 ms p99 2.252
+    diag Gauss 0.6 K=16, re-drawn every round 3.00 dB: {"tail_frames": 1793, "copy0_conv": 1499, "any_pert_conv": 46, "pert_conv_new_cw": 0, "chosen_not0": 4, "distinct_cw_sum": 1499.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=16, re-drawn every round 3.00 dB: FER 3.18e-04 (300 / 942080) it 5.27 | B=1 0.280 ms p99 0.488
+
+=== 5G_BG2_k128_n256: n=304 m=176 | Eb/N0 [2.5, 3.0] | RegBP warps 16 ===
+  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG2_k128_n256_lh_v1.pt
+  SGT checkpoint: None
+  rows: Layered BP(200); Learned (GNN) K=4, 2 rounds, cleared; Gauss 0.3 K=4, 2 rounds, cleared; Gauss 0.3 K=4, fixed draw kept; Gauss 0.3 K=4, re-drawn every round; Gauss 0.3 K=16, 2 rounds, cleared; Gauss 0.3 K=16, fixed draw kept; Gauss 0.3 K=16, re-drawn every round; Gauss 0.6 K=4, 2 rounds, cleared; Gauss 0.6 K=4, fixed draw kept; Gauss 0.6 K=4, re-drawn every round; Gauss 0.6 K=16, 2 rounds, cleared; Gauss 0.6 K=16, fixed draw kept; Gauss 0.6 K=16, re-drawn every round
+    Layered BP(200)                    2.50 dB: FER 3.51e-03 (302 / 86016) it 5.04 | B=1 0.065 ms p99 0.196
+    Layered BP(200)                    3.00 dB: FER 2.90e-04 (304 / 1048576) it 3.44 | B=1 0.053 ms p99 0.088
+    diag Learned (GNN) K=4, 2 rounds, cleared 2.50 dB: {"tail_frames": 1365, "copy0_conv": 466, "any_pert_conv": 943, "pert_conv_new_cw": 614, "chosen_not0": 679, "distinct_cw_sum": 1080.0} | offset rms/llr rms per copy [0.392, 0.336, 0.351, 0.343]
+    Learned (GNN) K=4, 2 rounds, cleared 2.50 dB: FER 2.94e-03 (301 / 102400) it 4.50 | B=1 0.109 ms p99 1.312
+    diag Learned (GNN) K=4, 2 rounds, cleared 3.00 dB: {"tail_frames": 2309, "copy0_conv": 1018, "any_pert_conv": 1831, "pert_conv_new_cw": 1048, "chosen_not0": 1096, "distinct_cw_sum": 2066.0} | offset rms/llr rms per copy [0.399, 0.355, 0.364, 0.351]
+    Learned (GNN) K=4, 2 rounds, cleared 3.00 dB: FER 2.37e-04 (300 / 1265664) it 3.39 | B=1 0.087 ms p99 0.148
+    diag Gauss 0.3 K=4, 2 rounds, cleared 2.50 dB: {"tail_frames": 1365, "copy0_conv": 608, "any_pert_conv": 643, "pert_conv_new_cw": 457, "chosen_not0": 532, "distinct_cw_sum": 1065.0} | offset rms/llr rms per copy [0.301, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, 2 rounds, cleared   2.50 dB: FER 3.08e-03 (315 / 102400) it 4.56 | B=1 0.111 ms p99 0.733
+    diag Gauss 0.3 K=4, 2 rounds, cleared 3.00 dB: {"tail_frames": 2360, "copy0_conv": 1317, "any_pert_conv": 1295, "pert_conv_new_cw": 802, "chosen_not0": 848, "distinct_cw_sum": 2119.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, 2 rounds, cleared   3.00 dB: FER 2.32e-04 (300 / 1294336) it 3.39 | B=1 0.088 ms p99 0.163
+    diag Gauss 0.3 K=4, fixed draw kept 2.50 dB: {"tail_frames": 1020, "copy0_conv": 588, "any_pert_conv": 255, "pert_conv_new_cw": 138, "chosen_not0": 185, "distinct_cw_sum": 726.0} | offset rms/llr rms per copy [0.3, 0.3, 0.301, 0.3]
+    Gauss 0.3 K=4, fixed draw kept     2.50 dB: FER 3.94e-03 (307 / 77824) it 4.62 | B=1 0.106 ms p99 0.548
+    diag Gauss 0.3 K=4, fixed draw kept 3.00 dB: {"tail_frames": 1767, "copy0_conv": 1168, "any_pert_conv": 644, "pert_conv_new_cw": 339, "chosen_not0": 369, "distinct_cw_sum": 1507.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, fixed draw kept     3.00 dB: FER 3.14e-04 (302 / 962560) it 3.40 | B=1 0.087 ms p99 0.137
+    diag Gauss 0.3 K=4, re-drawn every round 2.50 dB: {"tail_frames": 1071, "copy0_conv": 723, "any_pert_conv": 244, "pert_conv_new_cw": 47, "chosen_not0": 76, "distinct_cw_sum": 770.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, re-drawn every round 2.50 dB: FER 3.80e-03 (311 / 81920) it 4.64 | B=1 0.155 ms p99 0.891
+    diag Gauss 0.3 K=4, re-drawn every round 3.00 dB: {"tail_frames": 1801, "copy0_conv": 1465, "any_pert_conv": 616, "pert_conv_new_cw": 76, "chosen_not0": 105, "distinct_cw_sum": 1541.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=4, re-drawn every round 3.00 dB: FER 3.07e-04 (302 / 983040) it 3.40 | B=1 0.093 ms p99 0.143
+    diag Gauss 0.3 K=16, 2 rounds, cleared 2.50 dB: {"tail_frames": 1797, "copy0_conv": 669, "any_pert_conv": 1198, "pert_conv_new_cw": 846, "chosen_not0": 954, "distinct_cw_sum": 1517.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, 2 rounds, cleared  2.50 dB: FER 2.25e-03 (304 / 135168) it 4.46 | B=1 0.105 ms p99 0.719
+    diag Gauss 0.3 K=16, 2 rounds, cleared 3.00 dB: {"tail_frames": 3493, "copy0_conv": 1619, "any_pert_conv": 2658, "pert_conv_new_cw": 1661, "chosen_not0": 1720, "distinct_cw_sum": 3281.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, 2 rounds, cleared  3.00 dB: FER 1.60e-04 (301 / 1884160) it 3.38 | B=1 0.087 ms p99 0.135
+    diag Gauss 0.3 K=16, fixed draw kept 2.50 dB: {"tail_frames": 1365, "copy0_conv": 633, "any_pert_conv": 696, "pert_conv_new_cw": 455, "chosen_not0": 585, "distinct_cw_sum": 1090.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, fixed draw kept    2.50 dB: FER 3.01e-03 (308 / 102400) it 4.52 | B=1 0.102 ms p99 0.553
+    diag Gauss 0.3 K=16, fixed draw kept 3.00 dB: {"tail_frames": 2650, "copy0_conv": 1286, "any_pert_conv": 1768, "pert_conv_new_cw": 1137, "chosen_not0": 1228, "distinct_cw_sum": 2427.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.299, 0.3]
+    Gauss 0.3 K=16, fixed draw kept    3.00 dB: FER 2.09e-04 (300 / 1433600) it 3.39 | B=1 0.091 ms p99 0.169
+    diag Gauss 0.3 K=16, re-drawn every round 2.50 dB: {"tail_frames": 1234, "copy0_conv": 825, "any_pert_conv": 513, "pert_conv_new_cw": 111, "chosen_not0": 211, "distinct_cw_sum": 936.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, re-drawn every round 2.50 dB: FER 3.39e-03 (319 / 94208) it 4.62 | B=1 0.137 ms p99 0.921
+    diag Gauss 0.3 K=16, re-drawn every round 3.00 dB: {"tail_frames": 2207, "copy0_conv": 1792, "any_pert_conv": 1269, "pert_conv_new_cw": 174, "chosen_not0": 250, "distinct_cw_sum": 1971.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16, re-drawn every round 3.00 dB: FER 2.49e-04 (300 / 1204224) it 3.40 | B=1 0.096 ms p99 0.162
+    diag Gauss 0.6 K=4, 2 rounds, cleared 2.50 dB: {"tail_frames": 1300, "copy0_conv": 632, "any_pert_conv": 423, "pert_conv_new_cw": 376, "chosen_not0": 437, "distinct_cw_sum": 1008.0} | offset rms/llr rms per copy [0.601, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, 2 rounds, cleared   2.50 dB: FER 3.13e-03 (308 / 98304) it 4.56 | B=1 0.132 ms p99 0.774
+    diag Gauss 0.6 K=4, 2 rounds, cleared 3.00 dB: {"tail_frames": 2227, "copy0_conv": 1331, "any_pert_conv": 801, "pert_conv_new_cw": 654, "chosen_not0": 706, "distinct_cw_sum": 1985.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, 2 rounds, cleared   3.00 dB: FER 2.46e-04 (300 / 1220608) it 3.39 | B=1 0.089 ms p99 0.135
+    diag Gauss 0.6 K=4, fixed draw kept 2.50 dB: {"tail_frames": 932, "copy0_conv": 629, "any_pert_conv": 19, "pert_conv_new_cw": 3, "chosen_not0": 42, "distinct_cw_sum": 632.0} | offset rms/llr rms per copy [0.6, 0.6, 0.601, 0.6]
+    Gauss 0.6 K=4, fixed draw kept     2.50 dB: FER 4.45e-03 (310 / 69632) it 4.68 | B=1 0.107 ms p99 0.579
+    diag Gauss 0.6 K=4, fixed draw kept 3.00 dB: {"tail_frames": 1439, "copy0_conv": 1162, "any_pert_conv": 72, "pert_conv_new_cw": 9, "chosen_not0": 24, "distinct_cw_sum": 1171.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.601]
+    Gauss 0.6 K=4, fixed draw kept     3.00 dB: FER 3.83e-04 (301 / 786432) it 3.41 | B=1 0.088 ms p99 0.134
+    diag Gauss 0.6 K=4, re-drawn every round 2.50 dB: {"tail_frames": 932, "copy0_conv": 631, "any_pert_conv": 17, "pert_conv_new_cw": 0, "chosen_not0": 17, "distinct_cw_sum": 631.0} | offset rms/llr rms per copy [0.599, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, re-drawn every round 2.50 dB: FER 4.45e-03 (310 / 69632) it 4.68 | B=1 0.138 ms p99 0.892
+    diag Gauss 0.6 K=4, re-drawn every round 3.00 dB: {"tail_frames": 1439, "copy0_conv": 1171, "any_pert_conv": 62, "pert_conv_new_cw": 0, "chosen_not0": 8, "distinct_cw_sum": 1171.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=4, re-drawn every round 3.00 dB: FER 3.83e-04 (301 / 786432) it 3.41 | B=1 0.095 ms p99 0.135
+    diag Gauss 0.6 K=16, 2 rounds, cleared 2.50 dB: {"tail_frames": 1738, "copy0_conv": 749, "any_pert_conv": 820, "pert_conv_new_cw": 702, "chosen_not0": 803, "distinct_cw_sum": 1452.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=16, 2 rounds, cleared  2.50 dB: FER 2.32e-03 (304 / 131072) it 4.49 | B=1 0.109 ms p99 0.762
+    diag Gauss 0.6 K=16, 2 rounds, cleared 3.00 dB: {"tail_frames": 3297, "copy0_conv": 1799, "any_pert_conv": 1633, "pert_conv_new_cw": 1280, "chosen_not0": 1347, "distinct_cw_sum": 3079.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6, 0.599, 0.6]
+    Gauss 0.6 K=16, 2 rounds, cleared  3.00 dB: FER 1.69e-04 (301 / 1781760) it 3.38 | B=1 0.092 ms p99 0.145
+    diag Gauss 0.6 K=16, fixed draw kept 2.50 dB: {"tail_frames": 932, "copy0_conv": 628, "any_pert_conv": 49, "pert_conv_new_cw": 10, "chosen_not0": 124, "distinct_cw_sum": 638.0} | offset rms/llr rms per copy [0.6, 0.601, 0.6, 0.6, 0.599, 0.601]
+    Gauss 0.6 K=16, fixed draw kept    2.50 dB: FER 4.42e-03 (308 / 69632) it 4.68 | B=1 0.108 ms p99 0.589
+    diag Gauss 0.6 K=16, fixed draw kept 3.00 dB: {"tail_frames": 1468, "copy0_conv": 1172, "any_pert_conv": 141, "pert_conv_new_cw": 33, "chosen_not0": 104, "distinct_cw_sum": 1205.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6, 0.599, 0.599]
+    Gauss 0.6 K=16, fixed draw kept    3.00 dB: FER 3.76e-04 (302 / 802816) it 3.41 | B=1 0.090 ms p99 0.140
+    diag Gauss 0.6 K=16, re-drawn every round 2.50 dB: {"tail_frames": 932, "copy0_conv": 631, "any_pert_conv": 42, "pert_conv_new_cw": 1, "chosen_not0": 61, "distinct_cw_sum": 632.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.6, 0.6, 0.6]
+    Gauss 0.6 K=16, re-drawn every round 2.50 dB: FER 4.44e-03 (309 / 69632) it 4.68 | B=1 0.142 ms p99 0.913
+    diag Gauss 0.6 K=16, re-drawn every round 3.00 dB: {"tail_frames": 1468, "copy0_conv": 1195, "any_pert_conv": 123, "pert_conv_new_cw": 5, "chosen_not0": 43, "distinct_cw_sum": 1200.0} | offset rms/llr rms per copy [0.6, 0.6, 0.6, 0.599, 0.6, 0.6]
+    Gauss 0.6 K=16, re-drawn every round 3.00 dB: FER 3.76e-04 (302 / 802816) it 3.41 | B=1 0.105 ms p99 0.196
+
+# Experiment 18: FER curves and B = 1 latency vs Eb/N0 (T4, one session per code)
+
+
+
+FER: frames until >= 300 frame errors or 4194304 frames (1048576 for the SGT rows); latency: B = 1 mean / p99 over 1000 frames at every point.
+
+
+
+## 5G_BG1_k528_n704
+
+FER (frame errors / frames):
+
+| decoder | 3.25 dB | 3.5 dB |
+|---|---|---|
+| Layered BP(200) | 1.35e-03 (305/225280) | 2.14e-04 (300/1400832) |
+| Learned (GNN) K=4, 2 rounds, cleared | 9.22e-04 (302/327680) | 1.49e-04 (301/2015232) |
+| Gauss 0.3 K=4, 2 rounds, cleared | 8.10e-04 (302/372736) | 1.07e-04 (300/2805760) |
+| Gauss 0.3 K=4, fixed draw kept | 1.71e-03 (301/176128) | 2.84e-04 (301/1060864) |
+| Gauss 0.3 K=4, re-drawn every round | 1.73e-03 (305/176128) | 2.72e-04 (300/1101824) |
+| Gauss 0.3 K=16, 2 rounds, cleared | 5.25e-04 (303/577536) | 5.56e-05 (233/4194304) |
+| Gauss 0.3 K=16, fixed draw kept | 1.67e-03 (308/184320) | 2.49e-04 (300/1204224) |
+| Gauss 0.3 K=16, re-drawn every round | 1.70e-03 (300/176128) | 2.53e-04 (301/1191936) |
+| Gauss 0.6 K=4, 2 rounds, cleared | 8.42e-04 (300/356352) | 9.91e-05 (300/3026944) |
+| Gauss 0.6 K=4, fixed draw kept | 1.74e-03 (300/172032) | 3.01e-04 (303/1007616) |
+| Gauss 0.6 K=4, re-drawn every round | 1.74e-03 (300/172032) | 3.01e-04 (303/1007616) |
+| Gauss 0.6 K=16, 2 rounds, cleared | 5.27e-04 (300/569344) | 5.67e-05 (238/4194304) |
+| Gauss 0.6 K=16, fixed draw kept | 1.74e-03 (300/172032) | 3.01e-04 (303/1007616) |
+| Gauss 0.6 K=16, re-drawn every round | 1.74e-03 (300/172032) | 3.01e-04 (303/1007616) |
+
+B = 1 mean / p99 ms:
+
+| decoder | 3.25 dB | 3.5 dB |
+|---|---|---|
+| Layered BP(200) | 0.097 / 0.161 | 0.087 / 0.149 |
+| Learned (GNN) K=4, 2 rounds, cleared | 0.132 / 0.244 | 0.129 / 0.215 |
+| Gauss 0.3 K=4, 2 rounds, cleared | 0.133 / 0.213 | 0.126 / 0.201 |
+| Gauss 0.3 K=4, fixed draw kept | 0.139 / 0.205 | 0.127 / 0.211 |
+| Gauss 0.3 K=4, re-drawn every round | 0.139 / 0.222 | 0.132 / 0.222 |
+| Gauss 0.3 K=16, 2 rounds, cleared | 0.136 / 0.207 | 0.128 / 0.201 |
+| Gauss 0.3 K=16, fixed draw kept | 0.138 / 0.246 | 0.126 / 0.203 |
+| Gauss 0.3 K=16, re-drawn every round | 0.141 / 0.284 | 0.136 / 0.215 |
+| Gauss 0.6 K=4, 2 rounds, cleared | 0.140 / 0.227 | 0.128 / 0.205 |
+| Gauss 0.6 K=4, fixed draw kept | 0.136 / 0.199 | 0.128 / 0.201 |
+| Gauss 0.6 K=4, re-drawn every round | 0.141 / 0.222 | 0.138 / 0.232 |
+| Gauss 0.6 K=16, 2 rounds, cleared | 0.138 / 0.208 | 0.131 / 0.213 |
+| Gauss 0.6 K=16, fixed draw kept | 0.134 / 0.216 | 0.131 / 0.222 |
+| Gauss 0.6 K=16, re-drawn every round | 0.142 / 0.222 | 0.138 / 0.233 |
+
+## 5G_BG1_k1056_n1408
+
+FER (frame errors / frames):
+
+| decoder | 2.75 dB | 3.0 dB |
+|---|---|---|
+| Layered BP(200) | 4.20e-03 (310/73728) | 2.35e-04 (300/1277952) |
+| Learned (GNN) K=4, 2 rounds, cleared | 3.70e-03 (318/86016) | 1.93e-04 (300/1552384) |
+| Gauss 0.3 K=4, 2 rounds, cleared | 3.75e-03 (307/81920) | 1.96e-04 (300/1531904) |
+| Gauss 0.3 K=4, fixed draw kept | 5.24e-03 (322/61440) | 3.12e-04 (300/962560) |
+| Gauss 0.3 K=4, re-drawn every round | 5.24e-03 (322/61440) | 3.10e-04 (300/966656) |
+| Gauss 0.3 K=16, 2 rounds, cleared | 3.04e-03 (311/102400) | 1.31e-04 (300/2293760) |
+| Gauss 0.3 K=16, fixed draw kept | 5.22e-03 (321/61440) | 3.07e-04 (302/983040) |
+| Gauss 0.3 K=16, re-drawn every round | 5.22e-03 (321/61440) | 3.06e-04 (300/978944) |
+| Gauss 0.6 K=4, 2 rounds, cleared | 3.87e-03 (301/77824) | 1.96e-04 (300/1531904) |
+| Gauss 0.6 K=4, fixed draw kept | 5.24e-03 (322/61440) | 3.18e-04 (300/942080) |
+| Gauss 0.6 K=4, re-drawn every round | 5.24e-03 (322/61440) | 3.18e-04 (300/942080) |
+| Gauss 0.6 K=16, 2 rounds, cleared | 3.05e-03 (300/98304) | 1.35e-04 (301/2232320) |
+| Gauss 0.6 K=16, fixed draw kept | 5.24e-03 (322/61440) | 3.14e-04 (300/954368) |
+| Gauss 0.6 K=16, re-drawn every round | 5.24e-03 (322/61440) | 3.18e-04 (300/942080) |
+
+B = 1 mean / p99 ms:
+
+| decoder | 2.75 dB | 3.0 dB |
+|---|---|---|
+| Layered BP(200) | 0.312 / 0.944 | 0.230 / 0.420 |
+| Learned (GNN) K=4, 2 rounds, cleared | 0.355 / 2.522 | 0.263 / 0.452 |
+| Gauss 0.3 K=4, 2 rounds, cleared | 0.335 / 1.638 | 0.263 / 0.479 |
+| Gauss 0.3 K=4, fixed draw kept | 0.335 / 1.419 | 0.262 / 0.454 |
+| Gauss 0.3 K=4, re-drawn every round | 0.393 / 2.063 | 0.275 / 0.459 |
+| Gauss 0.3 K=16, 2 rounds, cleared | 0.338 / 1.823 | 0.264 / 0.460 |
+| Gauss 0.3 K=16, fixed draw kept | 0.339 / 1.543 | 0.263 / 0.449 |
+| Gauss 0.3 K=16, re-drawn every round | 0.401 / 2.341 | 0.280 / 0.487 |
+| Gauss 0.6 K=4, 2 rounds, cleared | 0.336 / 1.609 | 0.264 / 0.451 |
+| Gauss 0.6 K=4, fixed draw kept | 0.336 / 1.423 | 0.262 / 0.451 |
+| Gauss 0.6 K=4, re-drawn every round | 0.392 / 2.096 | 0.282 / 0.468 |
+| Gauss 0.6 K=16, 2 rounds, cleared | 0.340 / 1.813 | 0.277 / 0.468 |
+| Gauss 0.6 K=16, fixed draw kept | 0.347 / 2.222 | 0.269 / 0.476 |
+| Gauss 0.6 K=16, re-drawn every round | 0.405 / 2.252 | 0.280 / 0.488 |
+
+## 5G_BG2_k128_n256
+
+FER (frame errors / frames):
+
+| decoder | 2.5 dB | 3.0 dB |
+|---|---|---|
+| Layered BP(200) | 3.51e-03 (302/86016) | 2.90e-04 (304/1048576) |
+| Learned (GNN) K=4, 2 rounds, cleared | 2.94e-03 (301/102400) | 2.37e-04 (300/1265664) |
+| Gauss 0.3 K=4, 2 rounds, cleared | 3.08e-03 (315/102400) | 2.32e-04 (300/1294336) |
+| Gauss 0.3 K=4, fixed draw kept | 3.94e-03 (307/77824) | 3.14e-04 (302/962560) |
+| Gauss 0.3 K=4, re-drawn every round | 3.80e-03 (311/81920) | 3.07e-04 (302/983040) |
+| Gauss 0.3 K=16, 2 rounds, cleared | 2.25e-03 (304/135168) | 1.60e-04 (301/1884160) |
+| Gauss 0.3 K=16, fixed draw kept | 3.01e-03 (308/102400) | 2.09e-04 (300/1433600) |
+| Gauss 0.3 K=16, re-drawn every round | 3.39e-03 (319/94208) | 2.49e-04 (300/1204224) |
+| Gauss 0.6 K=4, 2 rounds, cleared | 3.13e-03 (308/98304) | 2.46e-04 (300/1220608) |
+| Gauss 0.6 K=4, fixed draw kept | 4.45e-03 (310/69632) | 3.83e-04 (301/786432) |
+| Gauss 0.6 K=4, re-drawn every round | 4.45e-03 (310/69632) | 3.83e-04 (301/786432) |
+| Gauss 0.6 K=16, 2 rounds, cleared | 2.32e-03 (304/131072) | 1.69e-04 (301/1781760) |
+| Gauss 0.6 K=16, fixed draw kept | 4.42e-03 (308/69632) | 3.76e-04 (302/802816) |
+| Gauss 0.6 K=16, re-drawn every round | 4.44e-03 (309/69632) | 3.76e-04 (302/802816) |
+
+B = 1 mean / p99 ms:
+
+| decoder | 2.5 dB | 3.0 dB |
+|---|---|---|
+| Layered BP(200) | 0.065 / 0.196 | 0.053 / 0.088 |
+| Learned (GNN) K=4, 2 rounds, cleared | 0.109 / 1.312 | 0.087 / 0.148 |
+| Gauss 0.3 K=4, 2 rounds, cleared | 0.111 / 0.733 | 0.088 / 0.163 |
+| Gauss 0.3 K=4, fixed draw kept | 0.106 / 0.548 | 0.087 / 0.137 |
+| Gauss 0.3 K=4, re-drawn every round | 0.155 / 0.891 | 0.093 / 0.143 |
+| Gauss 0.3 K=16, 2 rounds, cleared | 0.105 / 0.719 | 0.087 / 0.135 |
+| Gauss 0.3 K=16, fixed draw kept | 0.102 / 0.553 | 0.091 / 0.169 |
+| Gauss 0.3 K=16, re-drawn every round | 0.137 / 0.921 | 0.096 / 0.162 |
+| Gauss 0.6 K=4, 2 rounds, cleared | 0.132 / 0.774 | 0.089 / 0.135 |
+| Gauss 0.6 K=4, fixed draw kept | 0.107 / 0.579 | 0.088 / 0.134 |
+| Gauss 0.6 K=4, re-drawn every round | 0.138 / 0.892 | 0.095 / 0.135 |
+| Gauss 0.6 K=16, 2 rounds, cleared | 0.109 / 0.762 | 0.092 / 0.145 |
+| Gauss 0.6 K=16, fixed draw kept | 0.108 / 0.589 | 0.090 / 0.140 |
+| Gauss 0.6 K=16, re-drawn every round | 0.142 / 0.913 | 0.105 / 0.196 |
+done

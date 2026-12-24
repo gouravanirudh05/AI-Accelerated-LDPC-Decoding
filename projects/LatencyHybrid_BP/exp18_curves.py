@@ -83,6 +83,9 @@ def main():
                     help="exp25: noise-aided ensembles at their own best settings (offsets kept for the whole tail, "
                          "fixed or re-drawn every round; sigma .3/.6; K 4/16) + decoder diagnostics; batch 4096 for "
                          "every row so all rows see the same frames")
+    ap.add_argument("--ksweep", action="store_true",
+                    help="exp26: noise-aided ensemble scaling, K = 16 / 32 / 64, sigma .3 / .45, 2 cleared rounds; "
+                         "plus K = 16 with 1 and 3 perturbation rounds")
     ap.add_argument("--only", default=None, help="comma list of row-label prefixes to keep")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--out", default=None)
@@ -91,7 +94,7 @@ def main():
     em = dev.type != "cuda" or not HAVE_TRITON
     if args.quick:
         args.min_errors, args.max_frames, args.max_frames_slow, args.b1_frames = 2, 64, 64, 3
-    out = args.out or (("/kaggle/working/results/" + ("exp25" if args.ablate2 else "exp24" if args.ablate else "exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
+    out = args.out or (("/kaggle/working/results/" + ("exp26" if args.ksweep else "exp25" if args.ablate2 else "exp24" if args.ablate else "exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
                        else os.path.join(HERE, "results", "exp18_local"))
     os.makedirs(out, exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a")
@@ -111,7 +114,7 @@ def main():
     for name in args.codes.split(","):
         code = load(name, dev)
         g = code.graph
-        grid = ABL_GRID[name] if (args.ablate or args.ablate2) else GRID[name]
+        grid = ABL_GRID[name] if (args.ablate or args.ablate2 or args.ksweep) else GRID[name]
         w = WARPS[name]
         log(f"\n=== {name}: n={g.n} m={g.m} | Eb/N0 {grid} | RegBP warps {w} ===")
         res = dict(grid=grid, rows={})
@@ -274,6 +277,25 @@ def main():
                                            ("re-drawn every round", 28, False)):
                         lab = f"Gauss {sg} K={K}, {mode}"
                         rows.append((lab, 4096, False, mk(lab, lambda sg=sg: gauss_offsets(sg), K, pr, keep)))
+        if args.ksweep:
+            from lh.fastb1 import FastHybridB1
+            rows = [r for r in rows if r[0] == "Layered BP(200)"]
+
+            def mk2(label, sg, K, pr):
+                def f():
+                    o = diag_offsets(gauss_offsets(sg), K, dev)
+                    h = FastHybridB1(g, dec, 12, 28, 3, K, o, ex, pert_rounds=pr, warps=w)
+                    h.ref.tail.diag = {}
+                    diags[label] = (h, o)
+                    return h
+                return f
+            for sg in (0.3, 0.45):
+                for K in (16, 32, 64):
+                    lab = f"Gauss {sg} K={K}, 2 rounds, cleared"
+                    rows.append((lab, 4096, False, mk2(lab, sg, K, 2)))
+            for pr in (1, 3):
+                lab = f"Gauss 0.3 K=16, {pr} round{'s' if pr > 1 else ''}, cleared"
+                rows.append((lab, 4096, False, mk2(lab, 0.3, 16, pr)))
         if args.only:
             keep = [x.strip() for x in args.only.split(",")]
             rows = [r for r in rows if any(r[0].startswith(k) for k in keep)]

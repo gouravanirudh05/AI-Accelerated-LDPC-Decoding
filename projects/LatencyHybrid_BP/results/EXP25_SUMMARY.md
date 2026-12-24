@@ -26,3 +26,38 @@ The buggy first run is kept in `exp25_t4_buggyK3/`.
   perturbed copies converge to a codeword copy 0 lacks in 28-40 % of tail frames (noise copies, cleared: 16-30 %).
 
 The re-run with the fix (gouravanirudh/lh-ldpc-exp25-t4, version 2) repeats the sweep with real K = 4 / 16.
+
+## Re-run with the fix (gouravanirudh/lh-ldpc-exp25-t4 v2; real K; same frames for every row; >= 300 errors
+except 704 @3.5 dB K = 16, which reached the 4.2M-frame cap with 233 / 238 errors)
+
+FER / FER of layered BP(200):
+| code, Eb/N0 | BP(200) | learned K4 | gauss .3 K4 | gauss .6 K4 | **gauss .3 K16** | gauss .6 K16 | gauss .3 K4 kept | gauss .3 K16 kept | gauss .3 K16 re-drawn |
+|---|---|---|---|---|---|---|---|---|---|
+| 704, 3.25 | 1.35e-3 | 0.68 | 0.60 | 0.62 | **0.39** | 0.39 | 1.27 | 1.24 | 1.26 |
+| 704, 3.5 | 2.14e-4 | 0.70 | 0.50 | 0.46 | **0.26** | 0.26 | 1.33 | 1.16 | 1.18 |
+| 1408, 2.75 | 4.20e-3 | 0.88 | 0.89 | 0.92 | **0.72** | 0.73 | 1.25 | 1.24 | 1.24 |
+| 1408, 3.0 | 2.35e-4 | 0.82 | 0.83 | 0.83 | **0.56** | 0.57 | 1.33 | 1.31 | 1.30 |
+| 256, 2.5 | 3.51e-3 | 0.84 | 0.88 | 0.89 | **0.64** | 0.66 | 1.12 | 0.86 | 0.97 |
+| 256, 3.0 | 2.90e-4 | 0.82 | 0.80 | 0.85 | **0.55** | 0.58 | 1.08 | 0.72 | 0.86 |
+
+B = 1 mean / p99 ms (graphed B = 1 path, 1000 frames per point):
+| code, Eb/N0 | BP(200) | learned K4 | gauss .3 K4 | gauss .3 K16 |
+|---|---|---|---|---|
+| 704, 3.25 | 0.097 / 0.161 | 0.132 / 0.244 | 0.133 / 0.213 | 0.136 / 0.207 |
+| 704, 3.5 | 0.087 / 0.149 | 0.129 / 0.215 | 0.126 / 0.201 | 0.128 / 0.201 |
+| 1408, 2.75 | 0.312 / 0.944 | 0.355 / 2.52 | 0.335 / 1.64 | 0.338 / 1.82 |
+| 1408, 3.0 | 0.230 / 0.420 | 0.263 / 0.452 | 0.263 / 0.479 | 0.264 / 0.460 |
+| 256, 2.5 | 0.065 / 0.196 | 0.109 / 1.31 | 0.111 / 0.733 | 0.105 / 0.719 |
+| 256, 3.0 | 0.053 / 0.088 | 0.087 / 0.148 | 0.088 / 0.163 | 0.087 / 0.135 |
+
+Findings:
+* **The ensemble scales with K.** 16 noise-aided copies (sigma 0.3 or 0.6, two 3-iteration perturbation rounds, then
+  cleared) give 0.26-0.39x of BP(200) on 704, 0.56-0.72x on 1408 and 0.55-0.64x on 256, at the same B = 1 mean as
+  4 copies (16 copies of one frame fill the idle GPU at B = 1): +0.04 ms mean over plain BP at the operating points.
+* **The learned GNN (4 copies, as trained) is no better than 4 noise copies** (704: 0.68-0.70 vs 0.46-0.60; 1408 / 256:
+  within noise) and its low-Eb/N0 p99 is higher (one module call per round).
+* Keeping the noise for the whole tail (fixed or re-drawn) is worse than plain BP: the perturbed copies stop
+  converging. Perturb briefly, then clear.
+* Diagnostics: learned offsets are 0.13-0.40 x rms(llr); its perturbed copies converge more often than noise copies
+  (any_pert_conv 71-80 % vs 28-55 % of tail frames) but to fewer *correct* new codewords.
+* Low-Eb/N0 p99 is still above plain BP's (1408 at 2.75 dB: 1.8 vs 0.94 ms; 256 at 2.5 dB: 0.72 vs 0.20 ms).
