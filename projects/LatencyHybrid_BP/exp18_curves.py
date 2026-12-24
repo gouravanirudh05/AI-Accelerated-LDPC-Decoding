@@ -70,6 +70,9 @@ def main():
     ap.add_argument("--fast-b1", action="store_true",
                     help="exp22: B = 1 path with every host-side tail step in CUDA graphs (lh/fastb1.py); its FER is "
                          "that of the exp20 decoder (batches run the same object), so only latency is measured")
+    ap.add_argument("--pert-list", default=None,
+                    help="exp23: learned-round counts to compare (e.g. 4,3,2,1), cap 100, graphed B = 1 tail; FER from "
+                         "the batched path with the same round count")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -77,7 +80,7 @@ def main():
     em = dev.type != "cuda" or not HAVE_TRITON
     if args.quick:
         args.min_errors, args.max_frames, args.max_frames_slow, args.b1_frames = 2, 64, 64, 3
-    out = args.out or (("/kaggle/working/results/" + ("exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
+    out = args.out or (("/kaggle/working/results/" + ("exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
                        else os.path.join(HERE, "results", "exp18_local"))
     os.makedirs(out, exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a")
@@ -190,11 +193,19 @@ def main():
                     raise SystemExit("fast B=1 path failed; stopping")
             rows.append(("LatencyHybrid cap 100, B=1 graphed tail, compiled module", 4096, False,
                          lambda: fast(100, True), True))
-        if args.skip_baselines:
+        if hyb is not None and args.pert_list:
+            from lh.fastb1 import FastHybridB1
+            rows = [r for r in rows if r[0] == "Layered BP(200)"]
+            for pr in [int(x) for x in args.pert_list.split(",")]:
+                rows.append((f"LatencyHybrid cap 100, {pr} learned round{'s' if pr > 1 else ''}, B=1 graphed tail",
+                             4096, False,
+                             lambda pr=pr: FastHybridB1(g, dec, 12, 28, 3, 4, learned_offsets(hyb, 512), ex,
+                                                        pert_rounds=pr, warps=w)))
+        if args.skip_baselines and not args.pert_list:
             rows = [r for r in rows if r[0] == "Layered BP(200)" or r[0].startswith("LatencyHybrid")]
         if args.round_kernel:
             rows = [r for r in rows if not r[0].startswith("LatencyHybrid") or "warm" in r[0] or "B=1" in r[0]]
-        if args.fast_b1:
+        if args.fast_b1 and not args.pert_list:
             rows = [r for r in rows if "warm tail + round kernel" in r[0] or "B=1" in r[0] or r[0] == "Layered BP(200)"]
         for label, fb, slow, make, *lat_only in rows:
             r = res["rows"].setdefault(label, dict(points={}))
