@@ -69,3 +69,27 @@ Learned-round sweep (4 / 3 / 2 / 1) without retraining. 2 rounds = new default: 
 p99 -30 to -35 % vs 4 rounds; op-point latency unchanged. Best decoder now: 0.113 / 0.259 / 0.076 ms mean at the op points.
 Summary: EXP23_SUMMARY.md.
 
+
+## Exp 24 / 24b (2026-12-24) -- DONE
+Learned GNN vs untrained perturbations, same decoder and frames: noise-aided copies match or beat the GNN (704: 0.61-0.69x
+vs 0.93-0.94x of BP(200)). Run with the copy-count bug (3 copies). Summary: EXP24_SUMMARY.md.
+
+## Exp 25 (2026-12-24) -- DONE (bug found, fixed, re-run)
+Diagnostics exposed the copy-count bug (below). Fixed re-run: 16 noise copies, perturbed for 2 rounds then cleared:
+0.26-0.39x (704), 0.56-0.72x (1408), 0.55-0.64x (256) of layered BP(200) at +0.04 ms B = 1 mean; learned GNN (4 copies)
+no better than 4 noise copies; keeping the noise for the whole tail is worse than BP. Summary: EXP25_SUMMARY.md.
+
+### Copy-count bug and the claims it affects
+`lh.engine.Runner.__init__` stored check_every in `self.K`, overwriting `KRunner.K` (set before `super().__init__`).
+Every batched K-copy tail ran check_every copies: 5 in exp3-exp8 (Tr = 5), 3 from exp9 to the first exp25 run. The B = 1
+graphed path (exp22-25) used the requested K; training (train_kway) used the requested K. Fixed in cb70486 (`Runner.blk`).
+Claims that rest on 3- or 5-copy runs (re-read them in that light):
+* exp3: "K = 4 / 8 / 16 identical, training concentrated the useful correction in one copy" -- all ran 5 copies; void.
+* exp4: "2 and 4 copies identical" -- both ran 5 copies; void.
+* exp9-exp23 hybrid FER (incl. "2.5x below BP-SGT 5x40", "best decoder 0.79-0.97x of BP(200)", "2 learned rounds as
+  default", the exp10 README table): measured with 3 copies, while the exp22-23 B = 1 latency used 4 copies.
+* exp24: "K = 16 no better than K = 4" -- both ran 3 copies; void.
+* exp6-exp9 comparisons against BP-SGT used 5 / 3 copies; the BP-SGT rows themselves are unaffected.
+
+## Exp 26 (2026-12-24, gourasri/lh-ldpc-exp26-t4) -- RUNNING
+Noise-ensemble scaling: K = 16 / 32 / 64, sigma 0.3 / 0.45, plus K = 16 with 1 / 3 perturbation rounds.

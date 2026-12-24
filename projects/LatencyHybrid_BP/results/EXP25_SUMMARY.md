@@ -58,6 +58,8 @@ Findings:
   within noise) and its low-Eb/N0 p99 is higher (one module call per round).
 * Keeping the noise for the whole tail (fixed or re-drawn) is worse than plain BP: the perturbed copies stop
   converging. Perturb briefly, then clear.
-* Diagnostics: learned offsets are 0.13-0.40 x rms(llr); its perturbed copies converge more often than noise copies
-  (any_pert_conv 71-80 % vs 28-55 % of tail frames) but to fewer *correct* new codewords.
+* Diagnostics (copies 1-3; the copy-0 column of the offset diagnostic is measured before copy 0 is masked to zero and is
+  ignored): learned offsets are 0.13-0.36 x rms(llr); its perturbed copies converge more often than noise copies
+  (some perturbed copy converged in 69-75 % of tail frames vs 28-47 %), yet its FER is no better. Why (wrong valid
+  codewords stopping the frame early?) is not measured yet: the next run classifies every frame error.
 * Low-Eb/N0 p99 is still above plain BP's (1408 at 2.75 dB: 1.8 vs 0.94 ms; 256 at 2.5 dB: 0.72 vs 0.20 ms).
