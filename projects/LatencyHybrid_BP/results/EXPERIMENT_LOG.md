@@ -104,3 +104,12 @@ all codes; gate failed. Training unstable (704 scale to upper clamp, 1408 to low
 all give the Gaussian FER: FER is insensitive to the perturbation (25x range of offset rms). Error classes: "no codeword"
 is 78% / 96% / 72% of K16 errors, ML-certified 5% / 0.3% / 15%. B = 4096 throughput of K16: 0.51 / 0.87 / 0.52x of
 BP(200). Summary: EXP27_SUMMARY.md.
+
+## Exp 28 (2026-12-24, gouravanirudh/lh-ldpc-exp28-t4) -- DONE
+Gaussian K = 16 sigma sweep (0 ... 3), K = 1 reference, one shared draw. sigma 0 == K = 1 exactly; sigma 0.001 already
+gives 0.55-0.80x of BP(200) (diversity of trajectories), strength adds ~2x more on 704 only, flat from 0.3 to 3; one
+shared draw loses almost all of the gain. Summary: EXP28_SUMMARY.md.
+
+## Exp 29 (2026-12-24, gourasri/lh-ldpc-exp29-t4) -- RUNNING
+The user's trained sparse GT (BP-SGT checkpoints) as copy proposals in the ensemble: 1 SGT copy + 14 Gauss vs 16 Gauss;
+copy 0 + SGT vs copy 0 + Gauss (K = 2); sparse Gauss on the 10% least confident bits (sigma 1 / 3). No training.

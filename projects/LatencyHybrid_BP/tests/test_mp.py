@@ -512,6 +512,34 @@ def test_regkernel():
     st = dict(prior=torch.randn(8, 20).repeat_interleave(4, 0))
     o = gauss_shared_offsets(0.3, 4)(None, st).view(8, 4, 20)
     ok &= check("shared draw: all copies of a frame get the same offsets", bool((o == o[:, :1]).all()), "")
+    # exp29: SGT as copy proposal (zero-init head -> SGT copy offset = current offset = 0; noise copies non-zero);
+    # sparse Gauss touches exactly k bits per row; a full KRunner decode with the SGT copy runs
+    import sys as _sys
+    _sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),
+                                     "SparseGT_BP"))
+    from sgt.sgt_decoder import SparseGTBPDecoder
+    from lh.sgt_offsets import sgt_mixed_offsets, sparse_gauss_offsets
+    gg = dec.pg.g
+    sm = SparseGTBPDecoder(int(gg.vn_type.max()) + 1, d=16, heads=2, hidden=32, k_frac=0.1)
+    torch.manual_seed(4)
+    _, llr = code.sample(4, 1.0)
+    Kc = 4
+    pr = llr.repeat_interleave(Kc, 0)
+    stt = dict(prior=pr, L=torch.nn.functional.pad(pr + 0.5 * torch.randn_like(pr), (0, 1)),
+               c2v=[torch.randn_like(t) for t in dec.pg.init_state(pr)[1]], aux=dict(offset=torch.zeros_like(pr)))
+    oo = sgt_mixed_offsets(sm, dec, Kc, 1, 0.3)(None, stt).view(4, Kc, -1)
+    ok &= check("SGT copy proposal: zero-init SGT copy offset 0, noise copies non-zero",
+                float(oo[:, 1].abs().max()) == 0.0 and float(oo[:, 2:].abs().min(-1).values.max()) >= 0
+                and float(oo[:, 2:].abs().sum()) > 0, "")
+    os_ = sparse_gauss_offsets(1.0, 0.1)(None, stt)
+    kk = max(1, int(round(0.1 * pr.shape[1])))
+    ok &= check("sparse Gauss: k non-zero offsets per row", bool(((os_ != 0).sum(1) <= kk).all()) and
+                bool(((os_ != 0).sum(1) > 0).all()), f"k {kk}")
+    kr = KRunner(dec, 3, 4, 3, 4, sgt_mixed_offsets(sm, dec, 4, 1, 0.3), check_every=3, select="ml", pert_rounds=2)
+    torch.manual_seed(6)
+    _, llr = code.sample(32, 1.0)
+    L4, u4 = kr(llr)
+    ok &= check("KRunner decode with an SGT copy runs", L4.shape[0] == 32, f"mean it {float(u4.float().mean()):.2f}")
     # exp27: untrained NoiseNet == gauss sigma0 offsets (same RNG draws); NoiseNet trains
     from lh.hybrid import FailurePool, GraphCtx
     from lh.noisenet import NoiseNet, noise_offsets, train_noise
