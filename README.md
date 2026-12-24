@@ -53,9 +53,14 @@ prior offsets from the pooled GNN) for 2 learned rounds, then a warm-started pla
 likely converged copy wins; at B = 1 every tail step is a pre-recorded CUDA graph (`lh/fastb1.py`). Cap ~100 layered
 iterations. At the operating points (704 @3.75, 1408 @3.0, 256 @3.5 dB): FER 4.0e-5 / 1.8e-4 / 1.7e-5 at
 **0.113 / 0.259 / 0.076 ms mean** and 0.15 / 0.45 / 0.10 ms p99 -- **42x / 37x / 52x lower mean than the original
-BP-SGT 5x10 decoder**, at FER about 2.5x below BP-SGT 5x40. FER curves at five Eb/N0 points (exp18-23): lowest FER of all
-measured decoders, 0.79-0.97x of row-layered BP(200) on the same kernel; plain layered BP stays the latency winner when
-frame errors are frequent (FER >= 1e-2). Plain layered BP on the same kernel: 0.080 / 0.231 / 0.047 ms.
+BP-SGT 5x10 decoder**, at FER about 2.5x below BP-SGT 5x40. FER curves at five Eb/N0 points (exp18-23): 0.79-0.97x of
+row-layered BP(200) on the same kernel. Plain layered BP on the same kernel: 0.080 / 0.231 / 0.047 ms (faster).
+
+**Correction (exp24/24b, same frames, >= 300 errors per point):** untrained noise-aided copies (Gaussian noise on the
+channel LLRs of copies 1-3, same decoder) match the learned GNN on 1408 / 256 and beat it on 704 (0.61-0.69x vs
+0.93-0.94x of BP(200)), with no module call. The learned module is therefore not the source of the FER gain; the
+gain comes from the ensemble design (copy 0 kept plain, messages kept, ML selection). Most of the latency gain over
+BP-SGT comes from the GPU kernels: plain layered BP alone is 60x / 42x / 84x faster than the original BP-SGT 5x10.
 
 * The original BP-SGT decoder (`SparseGTBPDecoder.decode`, exp6) takes 4.78 / 9.66 / 3.94 ms mean on these codes:
   the LatencyHybrid decoder is 13-18x faster at 2-5x lower FER.
