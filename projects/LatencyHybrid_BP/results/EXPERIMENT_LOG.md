@@ -132,3 +132,19 @@ remaining role is a per-frame decision (which frames need copies / early give-up
   point (256 @ 3.0, 26/46, p .024); fine-tuning removed it. Mean latency equal
   with k = 10 %, low-SNR p99 still worse than Gauss K16 on 1408 / 256. Per the pre-registered rule: no more per-bit
   proposal variants; next is a per-frame decision role. See EXP30_SUMMARY.md.
+
+* **Exp 31 (pre-registered, written before any run): sparse GT as a per-frame give-up decision.** Decoder: the
+  K = 16 Gauss-copy ensemble (front 12, cap 99). A frame unsolved after the front is scored; above a threshold the
+  decoder gives up (front decision = sure frame error) instead of running the K-copy tail. Low Eb/N0 points where
+  failures set the latency: 704 {2.75, 3.0}, 1408 {2.375, 2.5}, 256 {2.0, 2.25} dB. Scorers on the same frames:
+  syndrome-weight rule (no training), MLP on 10 frame statistics, the user's SGT checkpoint (warm start, k = 10 %)
+  with a mean / max pooled readout. Labels: K = 16 ensemble fails. Thresholds calibrated on a validation set (+2 / 5 /
+  10 % FER), FER measured on a separate test set. References: plain layered BP through the same hook (K = 1, cap 201)
+  with the rule, BP(200).
+  **Gate:** on the test frames, with every scorer's threshold set to give exactly round(5 %) of the ensemble's errors
+  as false give-ups, the SGT catches more ensemble failures than the rule AND than the MLP (exact McNemar on the
+  caught sets, pooled over the two points of a code, p < 0.05), on >= 2 of 3 codes; and at the validation-calibrated
+  5 % threshold the SGT gate's B = 1 p99 is no worse than 1.05 x the rule gate's and the MLP gate's on those codes.
+  **Interpretation fixed in advance:** SGT > MLP and > rule -> a GNN-specific result. MLP ~ SGT (no significant
+  difference), both > rule -> "a learned per-frame scheduler helps", not a GNN result. Rule ~ learned -> no value
+  from learning; the give-up hook is a systems result only.

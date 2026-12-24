@@ -46,6 +46,40 @@ class FastHybridB1:
                     log(f"    torch.compile failed, eager module: {type(e).__name__}: {str(e)[:200]}")
         self.front = GraphedFront(RegBP(g, front_iters, num_warps=warps), example[:1])
         self._build(example[:1])
+        self.gate_graph = None   # exp31: set_gate() -> one graph replay + 1-byte read decides "give up" after the front
+
+    def set_gate(self, score_fn, thr, log=None):
+        """exp31: give up on a frame unsolved after the front when score_fn(llr, L, C) > thr (copy-0 front output
+        returned). score_fn runs on the front graph's static outputs, captured once; eager fallback if capture fails.
+        The same rule goes to the batched fallback (self.ref.gate)."""
+        dev = self.inp["llr"].device
+        self.gate_thr = torch.full((1,), float(thr), device=dev)
+        self.gate_flag = torch.zeros(1, dtype=torch.bool, device=dev)
+        i = self.inp
+
+        def f():
+            self.gate_flag.copy_((score_fn(i["llr"], i["L"], i["C"]).float().view(-1)[:1] > self.gate_thr))
+        self.gate_fn = f
+        self.gate_graph = None
+        try:
+            s = torch.cuda.Stream()
+            s.wait_stream(torch.cuda.current_stream())
+            with torch.cuda.stream(s):
+                for _ in range(3):
+                    f()
+            torch.cuda.current_stream().wait_stream(s)
+            gr = torch.cuda.CUDAGraph()
+            with torch.cuda.graph(gr):
+                f()
+            torch.cuda.synchronize()
+            self.gate_graph = gr
+        except Exception as e:  # noqa: BLE001
+            torch.cuda.synchronize()
+            if log:
+                log(f"    gate capture failed, eager gate: {type(e).__name__}: {str(e)[:200]}")
+        self.ref.gate = lambda llr, L, C: score_fn(llr, L, C).float().view(-1) > float(thr)
+        self.gate_on = True
+        return self
 
     def release(self):
         self.ref.release()
@@ -135,6 +169,14 @@ class FastHybridB1:
         L, used, conv, C, allc = self.front(llr)
         if bool(allc):
             return L, used
+        if getattr(self, "gate_on", False):
+            if self.gate_graph is not None:
+                self.gate_graph.replay()
+            else:
+                self.gate_fn()
+            if bool(self.gate_flag):
+                self.stats["given_up"] = self.stats.get("given_up", 0) + 1
+                return L, used
         self.stats["tail_frames"] += 1
         self.g_a.replay()
         if not bool(self.flag):

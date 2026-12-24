@@ -251,6 +251,7 @@ class PersistentHybrid:
         self.tail = KRunner(dec, Tr, R, Tr, K, offset_fn, check_every=Tr, select=select, pert_rounds=pert_rounds,
                             warm=warm, round_kernel=rk)
         self.stats = dict(calls=0, tail_frames=0)
+        self.gate = None        # exp31: callable(llr, L, C) -> bool [rows] "give up"; given-up rows keep the front output
 
     def release(self):
         self.tail.release()
@@ -269,6 +270,12 @@ class PersistentHybrid:
         else:
             L, used, conv, C = self.front(llr, return_state=True)
             rows = torch.nonzero(~conv).squeeze(1)          # the only host sync of a decode that converges
+            if rows.numel() == 0:
+                return L, used
+        if self.gate is not None:                           # exp31: per-frame give-up decision on the front state
+            give = self.gate(llr[rows], L[rows], C[rows])
+            self.stats["given_up"] = self.stats.get("given_up", 0) + int(give.sum())
+            rows = rows[~give]
             if rows.numel() == 0:
                 return L, used
         self.stats["tail_frames"] += rows.numel()

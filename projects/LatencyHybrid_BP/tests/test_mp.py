@@ -568,6 +568,68 @@ def test_regkernel():
     info = train_noise(net, dec, pool, 4, 6, 3, R=2, Tc=2, minutes=0.05, batch=4, log=lambda *a: None, quick=True)
     w = net.ha.weight.abs().sum() + net.hb.weight.abs().sum()
     ok &= check("NoiseNet trains (heads leave zero)", info["steps"] > 0 and float(w) > 0, f"{info['steps']} steps")
+    # exp31: per-frame give-up gate after the front
+    from lh.giveup import (MLPScorer, RuleScorer, SGTScorer, collect, front_state, giveup_fer, make_score_fn,
+                           train_scorer)
+    code = load("5G_BG2_k128_n256")
+    g = code.graph
+    lay = MPDecoder(g, "spa", groups="all")
+    mkh = lambda K, R, o: PersistentHybrid(g, lay, 12, R, 3, K, o, layered_front=True, select="ml", pert_rounds=2,
+                                           emulate=True, front=RegBP(g, 12, emulate=True), warm_tail=True)
+    torch.manual_seed(11)
+    c, llr = code.sample(48, 1.25)
+    h1 = mkh(4, 6, gauss_offsets(0.3))
+    torch.manual_seed(1)
+    o1, u1 = h1(llr)
+    h2 = mkh(4, 6, gauss_offsets(0.3))
+    h2.gate = lambda x, L, C: torch.zeros(x.shape[0], dtype=torch.bool)
+    torch.manual_seed(1)
+    o2, u2 = h2(llr)
+    ok &= check("give-up gate that never fires == no gate", torch.equal(o1, o2) and torch.equal(u1, u2), "")
+    h3 = mkh(4, 6, gauss_offsets(0.3))
+    h3.gate = lambda x, L, C: torch.ones(x.shape[0], dtype=torch.bool)
+    L0, conv, C0 = front_state(h3, llr)
+    o3, u3 = h3(llr)
+    ok &= check("give-up gate that always fires returns the front output, no tail frames",
+                torch.equal(o3[:, :g.n], L0) and h3.stats["tail_frames"] == 0
+                and h3.stats["given_up"] == int((~conv).sum()), f"{int((~conv).sum())} given up")
+    rule, mlp = RuleScorer(g), MLPScorer()
+    sgs = SGTScorer(sm, g, k_frac=0.1)
+    fns = {k: make_score_fn(v, g, lay.pg, h3.slices) for k, v in (("rule", rule), ("mlp", mlp), ("sgt", sgs))}
+    sc = {k: f(llr, L0, C0) for k, f in fns.items()}
+    ok &= check("give-up scorers: one finite score per frame",
+                all(v.shape == (48,) and bool(torch.isfinite(v).all()) for v in sc.values()), "")
+    k1 = mkh(1, 10, gauss_offsets(0.0))
+    rec = collect(code, h1, {"ens": h1, "k1": k1}, [1.25], 64, 32, seed=3, keep=True,
+                  scorers={"rule": rule}, pg=lay.pg, slices=h1.slices)
+    errs = 0
+    for i in range(2):
+        torch.manual_seed(3 + i)
+        cc, xx = code.sample(32, 1.25)
+        errs += int(((h1(xx)[0][:, :g.n] < 0).float() != cc).any(1).sum())
+    pinf = giveup_fer(rec, "ens", rec["scores"]["rule"], float("inf"))
+    pall = giveup_fer(rec, "ens", rec["scores"]["rule"], -float("inf"))
+    nt = rec["y"]["ens"].numel()
+    ok &= check("give-up bookkeeping: no give-up == direct decode; all given up == non-tail errors + tail",
+                pinf["errors"] == errs and pall["errors"] == rec["nontail_err"]["ens"] + nt
+                and rec["states"]["llr"].shape[0] == nt == rec["scores"]["rule"].numel(),
+                f"{errs} errors, {nt} tail frames")
+    thr = float(rec["scores"]["rule"].median()) if nt else 0.0
+    pred = giveup_fer(rec, "k1", rec["scores"]["rule"], thr)
+    k1.gate = lambda x, L, C: fns["rule"](x, L, C) > thr
+    e2 = 0
+    for i in range(2):
+        torch.manual_seed(3 + i)
+        cc, xx = code.sample(32, 1.25)
+        e2 += int(((k1(xx)[0][:, :g.n] < 0).float() != cc).any(1).sum())
+    ok &= check("gated plain BP (K = 1, rule) errors == offline give-up bookkeeping", e2 == pred["errors"],
+                f"{e2} vs {pred['errors']}, given up {pred['given_up']}")
+    y = rec["y"]["ens"]
+    hm = train_scorer(mlp, rec["states"], y, g, lay.pg, h1.slices, 0.01, 16, 1e-2, max_steps=3)
+    r0 = sgs.read[0].weight.detach().clone()
+    hs = train_scorer(sgs, rec["states"], y, g, lay.pg, h1.slices, 0.05, 8, 1e-2, max_steps=3)
+    ok &= check("give-up scorers train (MLP, SGT readout moves)", hm["steps"] == 3 and hs["steps"] == 3
+                and not torch.equal(r0, sgs.read[0].weight), "")
     return ok
 
 
