@@ -110,6 +110,9 @@ Gaussian K = 16 sigma sweep (0 ... 3), K = 1 reference, one shared draw. sigma 0
 gives 0.55-0.80x of BP(200) (diversity of trajectories), strength adds ~2x more on 704 only, flat from 0.3 to 3; one
 shared draw loses almost all of the gain. Summary: EXP28_SUMMARY.md.
 
-## Exp 29 (2026-12-24, gourasri/lh-ldpc-exp29-t4) -- RUNNING
+## Exp 29 (2026-12-24, gourasri/lh-ldpc-exp29-t4) -- DONE, negative
 The user's trained sparse GT (BP-SGT checkpoints) as copy proposals in the ensemble: 1 SGT copy + 14 Gauss vs 16 Gauss;
 copy 0 + SGT vs copy 0 + Gauss (K = 2); sparse Gauss on the 10% least confident bits (sigma 1 / 3). No training.
+Result: 1 SGT copy + 14 Gauss == 16 Gauss; K = 2 SGT copy worse than a random copy on 704 (p < 0.01), slightly better
+on 1408 / 256 (p 0.07-0.35); sparse noise == dense; SGT call: 1408 low-SNR p99 1.8 -> 7.4 ms, throughput halved.
+Summary: EXP29_SUMMARY.md.

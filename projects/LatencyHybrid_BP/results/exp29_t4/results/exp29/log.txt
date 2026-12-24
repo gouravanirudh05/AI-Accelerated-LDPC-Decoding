@@ -1,0 +1,241 @@
+device cuda | torch 2.11.0+cu130 | triton True | Tesla T4
+
+=== 5G_BG1_k528_n704: n=768 m=240 | Eb/N0 [3.25, 3.5] | RegBP warps 8 ===
+  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG1_k528_n704_5G_BG1_k528_n704_sgt.pt
+  rows: Layered BP(200); Gauss 0.3 K=16; SGT copy + 14 Gauss, K=16; Gauss 0.3 K=2; SGT K=2 (copy 0 + SGT); Sparse Gauss 1 on 10% least confident, K=16; Sparse Gauss 3 on 10% least confident, K=16
+    errors Layered BP(200) 3.25 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 5, 'no_codeword': 297}
+    Layered BP(200)                    3.25 dB: FER 1.35e-03 (305 / 225280) it 4.76 | B=1 0.095 ms p99 0.160
+    Layered BP(200) throughput B=4096 @ 3.50 dB: 794914 cw/s
+    errors Layered BP(200) 3.50 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 10, 'no_codeword': 287}
+    Layered BP(200)                    3.50 dB: FER 2.14e-04 (300 / 1400832) it 3.85 | B=1 0.085 ms p99 0.159
+    diag Gauss 0.3 K=16 3.25 dB: {"tail_frames": 3678, "copy0_conv": 1801, "any_pert_conv": 2063, "pert_conv_new_cw": 1597, "chosen_not0": 1668, "distinct_cw_sum": 3399.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    errors Gauss 0.3 K=16 3.25 dB: {'ml_certified': 6, 'wrong_cw_lower_corr': 15, 'no_codeword': 281}
+    Gauss 0.3 K=16                     3.25 dB: FER 5.23e-04 (302 / 577536) it 4.50 | B=1 0.130 ms p99 0.191
+    diag Gauss 0.3 K=16 3.50 dB: {"tail_frames": 5999, "copy0_conv": 3077, "any_pert_conv": 3683, "pert_conv_new_cw": 2743, "chosen_not0": 2791, "distinct_cw_sum": 5821.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16 throughput B=4096 @ 3.50 dB: 399561 cw/s
+    errors Gauss 0.3 K=16 3.50 dB: {'ml_certified': 12, 'wrong_cw_lower_corr': 39, 'no_codeword': 182}
+    Gauss 0.3 K=16                     3.50 dB: FER 5.56e-05 (233 / 4194304) it 3.80 | B=1 0.121 ms p99 0.209
+    diag SGT copy + 14 Gauss, K=16 3.25 dB: {"tail_frames": 3704, "copy0_conv": 1611, "any_pert_conv": 2899, "pert_conv_new_cw": 1815, "chosen_not0": 1891, "distinct_cw_sum": 3426.0} | offset rms/llr rms per copy [0.3, 0.117, 0.3, 0.3, 0.3, 0.3]
+    errors SGT copy + 14 Gauss, K=16 3.25 dB: {'ml_certified': 7, 'wrong_cw_lower_corr': 15, 'no_codeword': 279}
+    SGT copy + 14 Gauss, K=16          3.25 dB: FER 5.18e-04 (301 / 581632) it 4.50 | B=1 0.130 ms p99 0.198
+    diag SGT copy + 14 Gauss, K=16 3.50 dB: {"tail_frames": 5999, "copy0_conv": 2783, "any_pert_conv": 4989, "pert_conv_new_cw": 3033, "chosen_not0": 3082, "distinct_cw_sum": 5817.0} | offset rms/llr rms per copy [0.3, 0.116, 0.3, 0.3, 0.3, 0.3]
+    SGT copy + 14 Gauss, K=16 throughput B=4096 @ 3.50 dB: 191206 cw/s
+    errors SGT copy + 14 Gauss, K=16 3.50 dB: {'ml_certified': 12, 'wrong_cw_lower_corr': 42, 'no_codeword': 186}
+    SGT copy + 14 Gauss, K=16          3.50 dB: FER 5.72e-05 (240 / 4194304) it 3.80 | B=1 0.126 ms p99 0.218
+    diag Gauss 0.3 K=2 3.25 dB: {"tail_frames": 1529, "copy0_conv": 930, "any_pert_conv": 405, "pert_conv_new_cw": 304, "chosen_not0": 324, "distinct_cw_sum": 1234.0} | offset rms/llr rms per copy [0.3, 0.3]
+    errors Gauss 0.3 K=2 3.25 dB: {'ml_certified': 2, 'wrong_cw_lower_corr': 5, 'no_codeword': 295}
+    Gauss 0.3 K=2                      3.25 dB: FER 1.25e-03 (302 / 241664) it 4.57 | B=1 0.129 ms p99 0.214
+    diag Gauss 0.3 K=2 3.50 dB: {"tail_frames": 2561, "copy0_conv": 1647, "any_pert_conv": 816, "pert_conv_new_cw": 632, "chosen_not0": 651, "distinct_cw_sum": 2279.0} | offset rms/llr rms per copy [0.3, 0.3]
+    Gauss 0.3 K=2 throughput B=4096 @ 3.50 dB: 450649 cw/s
+    errors Gauss 0.3 K=2 3.50 dB: {'ml_certified': 4, 'wrong_cw_lower_corr': 14, 'no_codeword': 282}
+    Gauss 0.3 K=2                      3.50 dB: FER 1.68e-04 (300 / 1781760) it 3.82 | B=1 0.120 ms p99 0.192
+    diag SGT K=2 (copy 0 + SGT) 3.25 dB: {"tail_frames": 1411, "copy0_conv": 769, "any_pert_conv": 753, "pert_conv_new_cw": 344, "chosen_not0": 374, "distinct_cw_sum": 1113.0} | offset rms/llr rms per copy [0.3, 0.116]
+    errors SGT K=2 (copy 0 + SGT) 3.25 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 4, 'no_codeword': 298}
+    SGT K=2 (copy 0 + SGT)             3.25 dB: FER 1.35e-03 (305 / 225280) it 4.57 | B=1 0.128 ms p99 0.204
+    diag SGT K=2 (copy 0 + SGT) 3.50 dB: {"tail_frames": 1948, "copy0_conv": 1190, "any_pert_conv": 1071, "pert_conv_new_cw": 471, "chosen_not0": 492, "distinct_cw_sum": 1661.0} | offset rms/llr rms per copy [0.3, 0.116]
+    SGT K=2 (copy 0 + SGT) throughput B=4096 @ 3.50 dB: 202708 cw/s
+    errors SGT K=2 (copy 0 + SGT) 3.50 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 10, 'no_codeword': 287}
+    SGT K=2 (copy 0 + SGT)             3.50 dB: FER 2.18e-04 (300 / 1376256) it 3.82 | B=1 0.126 ms p99 0.200
+    diag Sparse Gauss 1 on 10% least confident, K=16 3.25 dB: {"tail_frames": 3433, "copy0_conv": 1697, "any_pert_conv": 1567, "pert_conv_new_cw": 1457, "chosen_not0": 1532, "distinct_cw_sum": 3154.0} | offset rms/llr rms per copy [0.317, 0.317, 0.316, 0.317, 0.317, 0.316]
+    errors Sparse Gauss 1 on 10% least confident, K=16 3.25 dB: {'ml_certified': 5, 'wrong_cw_lower_corr': 15, 'no_codeword': 281}
+    Sparse Gauss 1 on 10% least confident, K=16 3.25 dB: FER 5.61e-04 (301 / 536576) it 4.50 | B=1 0.131 ms p99 0.210
+    diag Sparse Gauss 1 on 10% least confident, K=16 3.50 dB: {"tail_frames": 5999, "copy0_conv": 3189, "any_pert_conv": 2868, "pert_conv_new_cw": 2614, "chosen_not0": 2669, "distinct_cw_sum": 5803.0} | offset rms/llr rms per copy [0.317, 0.317, 0.317, 0.317, 0.317, 0.317]
+    Sparse Gauss 1 on 10% least confident, K=16 throughput B=4096 @ 3.50 dB: 387560 cw/s
+    errors Sparse Gauss 1 on 10% least confident, K=16 3.50 dB: {'ml_certified': 12, 'wrong_cw_lower_corr': 39, 'no_codeword': 196}
+    Sparse Gauss 1 on 10% least confident, K=16 3.50 dB: FER 5.89e-05 (247 / 4194304) it 3.80 | B=1 0.121 ms p99 0.201
+    diag Sparse Gauss 3 on 10% least confident, K=16 3.25 dB: {"tail_frames": 3639, "copy0_conv": 1861, "any_pert_conv": 1600, "pert_conv_new_cw": 1500, "chosen_not0": 1580, "distinct_cw_sum": 3361.0} | offset rms/llr rms per copy [0.949, 0.95, 0.948, 0.95, 0.949, 0.95]
+    errors Sparse Gauss 3 on 10% least confident, K=16 3.25 dB: {'ml_certified': 6, 'wrong_cw_lower_corr': 15, 'no_codeword': 279}
+    Sparse Gauss 3 on 10% least confident, K=16 3.25 dB: FER 5.27e-04 (300 / 569344) it 4.51 | B=1 0.130 ms p99 0.202
+    diag Sparse Gauss 3 on 10% least confident, K=16 3.50 dB: {"tail_frames": 5999, "copy0_conv": 3272, "any_pert_conv": 2733, "pert_conv_new_cw": 2539, "chosen_not0": 2599, "distinct_cw_sum": 5812.0} | offset rms/llr rms per copy [0.951, 0.95, 0.95, 0.951, 0.95, 0.951]
+    Sparse Gauss 3 on 10% least confident, K=16 throughput B=4096 @ 3.50 dB: 389638 cw/s
+    errors Sparse Gauss 3 on 10% least confident, K=16 3.50 dB: {'ml_certified': 12, 'wrong_cw_lower_corr': 39, 'no_codeword': 188}
+    Sparse Gauss 3 on 10% least confident, K=16 3.50 dB: FER 5.70e-05 (239 / 4194304) it 3.80 | B=1 0.122 ms p99 0.196
+
+=== 5G_BG1_k1056_n1408: n=1536 m=480 | Eb/N0 [2.75, 3.0] | RegBP warps 32 ===
+  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408_sgt.pt
+  rows: Layered BP(200); Gauss 0.3 K=16; SGT copy + 14 Gauss, K=16; Gauss 0.3 K=2; SGT K=2 (copy 0 + SGT); Sparse Gauss 1 on 10% least confident, K=16; Sparse Gauss 3 on 10% least confident, K=16
+    errors Layered BP(200) 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 310}
+    Layered BP(200)                    2.75 dB: FER 4.20e-03 (310 / 73728) it 7.47 | B=1 0.309 ms p99 0.936
+    Layered BP(200) throughput B=4096 @ 3.00 dB: 126706 cw/s
+    errors Layered BP(200) 3.00 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 6, 'no_codeword': 294}
+    Layered BP(200)                    3.00 dB: FER 2.35e-04 (300 / 1277952) it 5.30 | B=1 0.226 ms p99 0.415
+    diag Gauss 0.3 K=16 2.75 dB: {"tail_frames": 1725, "copy0_conv": 976, "any_pert_conv": 647, "pert_conv_new_cw": 438, "chosen_not0": 545, "distinct_cw_sum": 1414.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    errors Gauss 0.3 K=16 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 311}
+    Gauss 0.3 K=16                     2.75 dB: FER 3.04e-03 (311 / 102400) it 6.85 | B=1 0.335 ms p99 1.817
+    diag Gauss 0.3 K=16 3.00 dB: {"tail_frames": 4312, "copy0_conv": 2886, "any_pert_conv": 1936, "pert_conv_new_cw": 1137, "chosen_not0": 1229, "distinct_cw_sum": 4023.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16 throughput B=4096 @ 3.00 dB: 107567 cw/s
+    errors Gauss 0.3 K=16 3.00 dB: {'ml_certified': 1, 'wrong_cw_lower_corr': 10, 'no_codeword': 289}
+    Gauss 0.3 K=16                     3.00 dB: FER 1.31e-04 (300 / 2293760) it 5.25 | B=1 0.257 ms p99 0.450
+    diag SGT copy + 14 Gauss, K=16 2.75 dB: {"tail_frames": 1725, "copy0_conv": 829, "any_pert_conv": 1232, "pert_conv_new_cw": 590, "chosen_not0": 698, "distinct_cw_sum": 1419.0} | offset rms/llr rms per copy [0.3, 0.106, 0.3, 0.3, 0.3, 0.3]
+    errors SGT copy + 14 Gauss, K=16 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 306}
+    SGT copy + 14 Gauss, K=16          2.75 dB: FER 2.99e-03 (306 / 102400) it 6.83 | B=1 0.444 ms p99 7.390
+    diag SGT copy + 14 Gauss, K=16 3.00 dB: {"tail_frames": 4372, "copy0_conv": 2535, "any_pert_conv": 3568, "pert_conv_new_cw": 1548, "chosen_not0": 1642, "distinct_cw_sum": 4083.0} | offset rms/llr rms per copy [0.3, 0.111, 0.3, 0.3, 0.3, 0.3]
+    SGT copy + 14 Gauss, K=16 throughput B=4096 @ 3.00 dB: 50919 cw/s
+    errors SGT copy + 14 Gauss, K=16 3.00 dB: {'ml_certified': 1, 'wrong_cw_lower_corr': 10, 'no_codeword': 289}
+    SGT copy + 14 Gauss, K=16          3.00 dB: FER 1.29e-04 (300 / 2322432) it 5.25 | B=1 0.272 ms p99 0.456
+    diag Gauss 0.3 K=2 2.75 dB: {"tail_frames": 1194, "copy0_conv": 750, "any_pert_conv": 198, "pert_conv_new_cw": 129, "chosen_not0": 166, "distinct_cw_sum": 879.0} | offset rms/llr rms per copy [0.3, 0.3]
+    errors Gauss 0.3 K=2 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 315}
+    Gauss 0.3 K=2                      2.75 dB: FER 4.52e-03 (315 / 69632) it 6.98 | B=1 0.340 ms p99 1.579
+    diag Gauss 0.3 K=2 3.00 dB: {"tail_frames": 2253, "copy0_conv": 1711, "any_pert_conv": 473, "pert_conv_new_cw": 248, "chosen_not0": 293, "distinct_cw_sum": 1959.0} | offset rms/llr rms per copy [0.3, 0.3]
+    Gauss 0.3 K=2 throughput B=4096 @ 3.00 dB: 110470 cw/s
+    errors Gauss 0.3 K=2 3.00 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 6, 'no_codeword': 294}
+    Gauss 0.3 K=2                      3.00 dB: FER 2.50e-04 (300 / 1200128) it 5.26 | B=1 0.262 ms p99 0.454
+    diag SGT K=2 (copy 0 + SGT) 2.75 dB: {"tail_frames": 1194, "copy0_conv": 640, "any_pert_conv": 691, "pert_conv_new_cw": 250, "chosen_not0": 286, "distinct_cw_sum": 890.0} | offset rms/llr rms per copy [0.3, 0.106]
+    errors SGT K=2 (copy 0 + SGT) 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 304}
+    SGT K=2 (copy 0 + SGT)             2.75 dB: FER 4.37e-03 (304 / 69632) it 6.94 | B=1 0.443 ms p99 7.238
+    diag SGT K=2 (copy 0 + SGT) 3.00 dB: {"tail_frames": 2326, "copy0_conv": 1469, "any_pert_conv": 1601, "pert_conv_new_cw": 563, "chosen_not0": 603, "distinct_cw_sum": 2032.0} | offset rms/llr rms per copy [0.3, 0.112]
+    SGT K=2 (copy 0 + SGT) throughput B=4096 @ 3.00 dB: 50800 cw/s
+    errors SGT K=2 (copy 0 + SGT) 3.00 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 7, 'no_codeword': 294}
+    SGT K=2 (copy 0 + SGT)             3.00 dB: FER 2.44e-04 (301 / 1232896) it 5.26 | B=1 0.270 ms p99 0.462
+    diag Sparse Gauss 1 on 10% least confident, K=16 2.75 dB: {"tail_frames": 1725, "copy0_conv": 974, "any_pert_conv": 461, "pert_conv_new_cw": 438, "chosen_not0": 548, "distinct_cw_sum": 1412.0} | offset rms/llr rms per copy [0.316, 0.317, 0.317, 0.316, 0.316, 0.317]
+    errors Sparse Gauss 1 on 10% least confident, K=16 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 313}
+    Sparse Gauss 1 on 10% least confident, K=16 2.75 dB: FER 3.06e-03 (313 / 102400) it 6.85 | B=1 0.338 ms p99 1.996
+    diag Sparse Gauss 1 on 10% least confident, K=16 3.00 dB: {"tail_frames": 4323, "copy0_conv": 2922, "any_pert_conv": 1236, "pert_conv_new_cw": 1112, "chosen_not0": 1204, "distinct_cw_sum": 4034.0} | offset rms/llr rms per copy [0.317, 0.317, 0.317, 0.317, 0.317, 0.317]
+    Sparse Gauss 1 on 10% least confident, K=16 throughput B=4096 @ 3.00 dB: 110263 cw/s
+    errors Sparse Gauss 1 on 10% least confident, K=16 3.00 dB: {'ml_certified': 1, 'wrong_cw_lower_corr': 10, 'no_codeword': 289}
+    Sparse Gauss 1 on 10% least confident, K=16 3.00 dB: FER 1.31e-04 (300 / 2297856) it 5.25 | B=1 0.259 ms p99 0.455
+    diag Sparse Gauss 3 on 10% least confident, K=16 2.75 dB: {"tail_frames": 1660, "copy0_conv": 955, "any_pert_conv": 428, "pert_conv_new_cw": 404, "chosen_not0": 509, "distinct_cw_sum": 1359.0} | offset rms/llr rms per copy [0.948, 0.95, 0.951, 0.949, 0.948, 0.951]
+    errors Sparse Gauss 3 on 10% least confident, K=16 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 301}
+    Sparse Gauss 3 on 10% least confident, K=16 2.75 dB: FER 3.06e-03 (301 / 98304) it 6.86 | B=1 0.339 ms p99 1.940
+    diag Sparse Gauss 3 on 10% least confident, K=16 3.00 dB: {"tail_frames": 4245, "copy0_conv": 2894, "any_pert_conv": 1138, "pert_conv_new_cw": 1062, "chosen_not0": 1153, "distinct_cw_sum": 3956.0} | offset rms/llr rms per copy [0.95, 0.95, 0.95, 0.95, 0.95, 0.95]
+    Sparse Gauss 3 on 10% least confident, K=16 throughput B=4096 @ 3.00 dB: 108997 cw/s
+    errors Sparse Gauss 3 on 10% least confident, K=16 3.00 dB: {'ml_certified': 1, 'wrong_cw_lower_corr': 11, 'no_codeword': 289}
+    Sparse Gauss 3 on 10% least confident, K=16 3.00 dB: FER 1.33e-04 (301 / 2256896) it 5.25 | B=1 0.264 ms p99 0.464
+
+=== 5G_BG2_k128_n256: n=304 m=176 | Eb/N0 [2.5, 3.0] | RegBP warps 16 ===
+  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG2_k128_n256_5G_BG2_k128_n256_sgt.pt
+  rows: Layered BP(200); Gauss 0.3 K=16; SGT copy + 14 Gauss, K=16; Gauss 0.3 K=2; SGT K=2 (copy 0 + SGT); Sparse Gauss 1 on 10% least confident, K=16; Sparse Gauss 3 on 10% least confident, K=16
+    errors Layered BP(200) 2.50 dB: {'ml_certified': 6, 'wrong_cw_lower_corr': 7, 'no_codeword': 289}
+    Layered BP(200)                    2.50 dB: FER 3.51e-03 (302 / 86016) it 5.04 | B=1 0.073 ms p99 0.227
+    Layered BP(200) throughput B=4096 @ 3.00 dB: 944676 cw/s
+    errors Layered BP(200) 3.00 dB: {'ml_certified': 25, 'wrong_cw_lower_corr': 18, 'no_codeword': 261}
+    Layered BP(200)                    3.00 dB: FER 2.90e-04 (304 / 1048576) it 3.44 | B=1 0.053 ms p99 0.097
+    diag Gauss 0.3 K=16 2.50 dB: {"tail_frames": 1797, "copy0_conv": 668, "any_pert_conv": 1197, "pert_conv_new_cw": 847, "chosen_not0": 955, "distinct_cw_sum": 1517.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    errors Gauss 0.3 K=16 2.50 dB: {'ml_certified': 9, 'wrong_cw_lower_corr': 11, 'no_codeword': 284}
+    Gauss 0.3 K=16                     2.50 dB: FER 2.25e-03 (304 / 135168) it 4.46 | B=1 0.107 ms p99 0.745
+    diag Gauss 0.3 K=16 3.00 dB: {"tail_frames": 3493, "copy0_conv": 1617, "any_pert_conv": 2661, "pert_conv_new_cw": 1662, "chosen_not0": 1721, "distinct_cw_sum": 3281.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]
+    Gauss 0.3 K=16 throughput B=4096 @ 3.00 dB: 490956 cw/s
+    errors Gauss 0.3 K=16 3.00 dB: {'ml_certified': 45, 'wrong_cw_lower_corr': 40, 'no_codeword': 215}
+    Gauss 0.3 K=16                     3.00 dB: FER 1.59e-04 (300 / 1884160) it 3.38 | B=1 0.088 ms p99 0.139
+    diag SGT copy + 14 Gauss, K=16 2.50 dB: {"tail_frames": 1797, "copy0_conv": 621, "any_pert_conv": 1301, "pert_conv_new_cw": 896, "chosen_not0": 1005, "distinct_cw_sum": 1519.0} | offset rms/llr rms per copy [0.3, 0.234, 0.3, 0.3, 0.3, 0.3]
+    errors SGT copy + 14 Gauss, K=16 2.50 dB: {'ml_certified': 9, 'wrong_cw_lower_corr': 10, 'no_codeword': 282}
+    SGT copy + 14 Gauss, K=16          2.50 dB: FER 2.23e-03 (301 / 135168) it 4.45 | B=1 0.118 ms p99 1.850
+    diag SGT copy + 14 Gauss, K=16 3.00 dB: {"tail_frames": 3566, "copy0_conv": 1561, "any_pert_conv": 2918, "pert_conv_new_cw": 1793, "chosen_not0": 1853, "distinct_cw_sum": 3355.0} | offset rms/llr rms per copy [0.3, 0.267, 0.3, 0.3, 0.3, 0.3]
+    SGT copy + 14 Gauss, K=16 throughput B=4096 @ 3.00 dB: 320906 cw/s
+    errors SGT copy + 14 Gauss, K=16 3.00 dB: {'ml_certified': 46, 'wrong_cw_lower_corr': 40, 'no_codeword': 214}
+    SGT copy + 14 Gauss, K=16          3.00 dB: FER 1.57e-04 (300 / 1916928) it 3.38 | B=1 0.088 ms p99 0.141
+    diag Gauss 0.3 K=2 2.50 dB: {"tail_frames": 1116, "copy0_conv": 611, "any_pert_conv": 302, "pert_conv_new_cw": 207, "chosen_not0": 245, "distinct_cw_sum": 818.0} | offset rms/llr rms per copy [0.301, 0.3]
+    errors Gauss 0.3 K=2 2.50 dB: {'ml_certified': 5, 'wrong_cw_lower_corr': 7, 'no_codeword': 299}
+    Gauss 0.3 K=2                      2.50 dB: FER 3.62e-03 (311 / 86016) it 4.60 | B=1 0.104 ms p99 0.723
+    diag Gauss 0.3 K=2 3.00 dB: {"tail_frames": 1784, "copy0_conv": 1185, "any_pert_conv": 573, "pert_conv_new_cw": 338, "chosen_not0": 363, "distinct_cw_sum": 1523.0} | offset rms/llr rms per copy [0.3, 0.3]
+    Gauss 0.3 K=2 throughput B=4096 @ 3.00 dB: 599686 cw/s
+    errors Gauss 0.3 K=2 3.00 dB: {'ml_certified': 24, 'wrong_cw_lower_corr': 16, 'no_codeword': 261}
+    Gauss 0.3 K=2                      3.00 dB: FER 3.10e-04 (301 / 970752) it 3.40 | B=1 0.086 ms p99 0.121
+    diag SGT K=2 (copy 0 + SGT) 2.50 dB: {"tail_frames": 1166, "copy0_conv": 562, "any_pert_conv": 511, "pert_conv_new_cw": 303, "chosen_not0": 339, "distinct_cw_sum": 865.0} | offset rms/llr rms per copy [0.301, 0.234]
+    errors SGT K=2 (copy 0 + SGT) 2.50 dB: {'ml_certified': 6, 'wrong_cw_lower_corr': 6, 'no_codeword': 301}
+    SGT K=2 (copy 0 + SGT)             2.50 dB: FER 3.47e-03 (313 / 90112) it 4.57 | B=1 0.116 ms p99 1.797
+    diag SGT K=2 (copy 0 + SGT) 3.00 dB: {"tail_frames": 1883, "copy0_conv": 1138, "any_pert_conv": 885, "pert_conv_new_cw": 485, "chosen_not0": 516, "distinct_cw_sum": 1623.0} | offset rms/llr rms per copy [0.3, 0.266]
+    SGT K=2 (copy 0 + SGT) throughput B=4096 @ 3.00 dB: 369866 cw/s
+    errors SGT K=2 (copy 0 + SGT) 3.00 dB: {'ml_certified': 24, 'wrong_cw_lower_corr': 16, 'no_codeword': 260}
+    SGT K=2 (copy 0 + SGT)             3.00 dB: FER 2.92e-04 (300 / 1028096) it 3.40 | B=1 0.086 ms p99 0.122
+    diag Sparse Gauss 1 on 10% least confident, K=16 2.50 dB: {"tail_frames": 1738, "copy0_conv": 677, "any_pert_conv": 1018, "pert_conv_new_cw": 779, "chosen_not0": 883, "distinct_cw_sum": 1459.0} | offset rms/llr rms per copy [0.314, 0.315, 0.313, 0.313, 0.314, 0.315]
+    errors Sparse Gauss 1 on 10% least confident, K=16 2.50 dB: {'ml_certified': 7, 'wrong_cw_lower_corr': 10, 'no_codeword': 283}
+    Sparse Gauss 1 on 10% least confident, K=16 2.50 dB: FER 2.29e-03 (300 / 131072) it 4.47 | B=1 0.103 ms p99 0.806
+    diag Sparse Gauss 1 on 10% least confident, K=16 3.00 dB: {"tail_frames": 3379, "copy0_conv": 1640, "any_pert_conv": 2273, "pert_conv_new_cw": 1528, "chosen_not0": 1589, "distinct_cw_sum": 3173.0} | offset rms/llr rms per copy [0.314, 0.315, 0.314, 0.314, 0.314, 0.315]
+    Sparse Gauss 1 on 10% least confident, K=16 throughput B=4096 @ 3.00 dB: 468234 cw/s
+    errors Sparse Gauss 1 on 10% least confident, K=16 3.00 dB: {'ml_certified': 46, 'wrong_cw_lower_corr': 36, 'no_codeword': 218}
+    Sparse Gauss 1 on 10% least confident, K=16 3.00 dB: FER 1.65e-04 (300 / 1818624) it 3.38 | B=1 0.097 ms p99 0.161
+    diag Sparse Gauss 3 on 10% least confident, K=16 2.50 dB: {"tail_frames": 1738, "copy0_conv": 739, "any_pert_conv": 756, "pert_conv_new_cw": 711, "chosen_not0": 815, "distinct_cw_sum": 1451.0} | offset rms/llr rms per copy [0.942, 0.944, 0.939, 0.94, 0.943, 0.945]
+    errors Sparse Gauss 3 on 10% least confident, K=16 2.50 dB: {'ml_certified': 7, 'wrong_cw_lower_corr': 10, 'no_codeword': 289}
+    Sparse Gauss 3 on 10% least confident, K=16 2.50 dB: FER 2.33e-03 (306 / 131072) it 4.49 | B=1 0.104 ms p99 0.841
+    diag Sparse Gauss 3 on 10% least confident, K=16 3.00 dB: {"tail_frames": 3297, "copy0_conv": 1786, "any_pert_conv": 1400, "pert_conv_new_cw": 1291, "chosen_not0": 1360, "distinct_cw_sum": 3077.0} | offset rms/llr rms per copy [0.942, 0.945, 0.943, 0.944, 0.942, 0.944]
+    Sparse Gauss 3 on 10% least confident, K=16 throughput B=4096 @ 3.00 dB: 475060 cw/s
+    errors Sparse Gauss 3 on 10% least confident, K=16 3.00 dB: {'ml_certified': 46, 'wrong_cw_lower_corr': 35, 'no_codeword': 220}
+    Sparse Gauss 3 on 10% least confident, K=16 3.00 dB: FER 1.69e-04 (301 / 1781760) it 3.38 | B=1 0.086 ms p99 0.122
+
+# Experiment 18: FER curves and B = 1 latency vs Eb/N0 (T4, one session per code)
+
+
+
+FER: frames until >= 300 frame errors or 4194304 frames (1048576 for the SGT rows); latency: B = 1 mean / p99 over 1000 frames at every point.
+
+
+
+## 5G_BG1_k528_n704
+
+FER (frame errors / frames):
+
+| decoder | 3.25 dB | 3.5 dB |
+|---|---|---|
+| Layered BP(200) | 1.35e-03 (305/225280) | 2.14e-04 (300/1400832) |
+| Gauss 0.3 K=16 | 5.23e-04 (302/577536) | 5.56e-05 (233/4194304) |
+| SGT copy + 14 Gauss, K=16 | 5.18e-04 (301/581632) | 5.72e-05 (240/4194304) |
+| Gauss 0.3 K=2 | 1.25e-03 (302/241664) | 1.68e-04 (300/1781760) |
+| SGT K=2 (copy 0 + SGT) | 1.35e-03 (305/225280) | 2.18e-04 (300/1376256) |
+| Sparse Gauss 1 on 10% least confident, K=16 | 5.61e-04 (301/536576) | 5.89e-05 (247/4194304) |
+| Sparse Gauss 3 on 10% least confident, K=16 | 5.27e-04 (300/569344) | 5.70e-05 (239/4194304) |
+
+B = 1 mean / p99 ms:
+
+| decoder | 3.25 dB | 3.5 dB |
+|---|---|---|
+| Layered BP(200) | 0.095 / 0.160 | 0.085 / 0.159 |
+| Gauss 0.3 K=16 | 0.130 / 0.191 | 0.121 / 0.209 |
+| SGT copy + 14 Gauss, K=16 | 0.130 / 0.198 | 0.126 / 0.218 |
+| Gauss 0.3 K=2 | 0.129 / 0.214 | 0.120 / 0.192 |
+| SGT K=2 (copy 0 + SGT) | 0.128 / 0.204 | 0.126 / 0.200 |
+| Sparse Gauss 1 on 10% least confident, K=16 | 0.131 / 0.210 | 0.121 / 0.201 |
+| Sparse Gauss 3 on 10% least confident, K=16 | 0.130 / 0.202 | 0.122 / 0.196 |
+
+## 5G_BG1_k1056_n1408
+
+FER (frame errors / frames):
+
+| decoder | 2.75 dB | 3.0 dB |
+|---|---|---|
+| Layered BP(200) | 4.20e-03 (310/73728) | 2.35e-04 (300/1277952) |
+| Gauss 0.3 K=16 | 3.04e-03 (311/102400) | 1.31e-04 (300/2293760) |
+| SGT copy + 14 Gauss, K=16 | 2.99e-03 (306/102400) | 1.29e-04 (300/2322432) |
+| Gauss 0.3 K=2 | 4.52e-03 (315/69632) | 2.50e-04 (300/1200128) |
+| SGT K=2 (copy 0 + SGT) | 4.37e-03 (304/69632) | 2.44e-04 (301/1232896) |
+| Sparse Gauss 1 on 10% least confident, K=16 | 3.06e-03 (313/102400) | 1.31e-04 (300/2297856) |
+| Sparse Gauss 3 on 10% least confident, K=16 | 3.06e-03 (301/98304) | 1.33e-04 (301/2256896) |
+
+B = 1 mean / p99 ms:
+
+| decoder | 2.75 dB | 3.0 dB |
+|---|---|---|
+| Layered BP(200) | 0.309 / 0.936 | 0.226 / 0.415 |
+| Gauss 0.3 K=16 | 0.335 / 1.817 | 0.257 / 0.450 |
+| SGT copy + 14 Gauss, K=16 | 0.444 / 7.390 | 0.272 / 0.456 |
+| Gauss 0.3 K=2 | 0.340 / 1.579 | 0.262 / 0.454 |
+| SGT K=2 (copy 0 + SGT) | 0.443 / 7.238 | 0.270 / 0.462 |
+| Sparse Gauss 1 on 10% least confident, K=16 | 0.338 / 1.996 | 0.259 / 0.455 |
+| Sparse Gauss 3 on 10% least confident, K=16 | 0.339 / 1.940 | 0.264 / 0.464 |
+
+## 5G_BG2_k128_n256
+
+FER (frame errors / frames):
+
+| decoder | 2.5 dB | 3.0 dB |
+|---|---|---|
+| Layered BP(200) | 3.51e-03 (302/86016) | 2.90e-04 (304/1048576) |
+| Gauss 0.3 K=16 | 2.25e-03 (304/135168) | 1.59e-04 (300/1884160) |
+| SGT copy + 14 Gauss, K=16 | 2.23e-03 (301/135168) | 1.57e-04 (300/1916928) |
+| Gauss 0.3 K=2 | 3.62e-03 (311/86016) | 3.10e-04 (301/970752) |
+| SGT K=2 (copy 0 + SGT) | 3.47e-03 (313/90112) | 2.92e-04 (300/1028096) |
+| Sparse Gauss 1 on 10% least confident, K=16 | 2.29e-03 (300/131072) | 1.65e-04 (300/1818624) |
+| Sparse Gauss 3 on 10% least confident, K=16 | 2.33e-03 (306/131072) | 1.69e-04 (301/1781760) |
+
+B = 1 mean / p99 ms:
+
+| decoder | 2.5 dB | 3.0 dB |
+|---|---|---|
+| Layered BP(200) | 0.073 / 0.227 | 0.053 / 0.097 |
+| Gauss 0.3 K=16 | 0.107 / 0.745 | 0.088 / 0.139 |
+| SGT copy + 14 Gauss, K=16 | 0.118 / 1.850 | 0.088 / 0.141 |
+| Gauss 0.3 K=2 | 0.104 / 0.723 | 0.086 / 0.121 |
+| SGT K=2 (copy 0 + SGT) | 0.116 / 1.797 | 0.086 / 0.122 |
+| Sparse Gauss 1 on 10% least confident, K=16 | 0.103 / 0.806 | 0.097 / 0.161 |
+| Sparse Gauss 3 on 10% least confident, K=16 | 0.104 / 0.841 | 0.086 / 0.122 |
+done

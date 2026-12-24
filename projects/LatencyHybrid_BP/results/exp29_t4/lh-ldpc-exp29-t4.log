@@ -1,0 +1,277 @@
+[{"stream_name":"stdout","time":1.885760286,"data":"Thu Dec 24 10:13:29 2026       \n"}
+,{"stream_name":"stdout","time":1.885794117,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.885799772,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.885803949,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.885808086,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.8858121030000001,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.885816194,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.885825922,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.968109701,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.9681321729999999,"data":"| N/A   58C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.968137634,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.968142214,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.968147231,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.9681516719999999,"data":"| N/A   53C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.968155591,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.968159699,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.968852866,"data":"\n"}
+,{"stream_name":"stdout","time":1.968869392,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.9688750860000002,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.9688797089999999,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.968884331,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.968888864,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.970849233,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.970867169,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":2.304056964,"data":"$ LatencyHybrid_BP/exp18_curves.py --sgtmix --tput --min-errors 300\n"}
+,{"stream_name":"stdout","time":12.428925373,"data":"device cuda | torch 2.11.0+cu130 | triton True | Tesla T4\n"}
+,{"stream_name":"stdout","time":12.770714838,"data":"\n"}
+,{"stream_name":"stdout","time":12.770740433,"data":"=== 5G_BG1_k528_n704: n=768 m=240 | Eb/N0 [3.25, 3.5] | RegBP warps 8 ===\n"}
+,{"stream_name":"stdout","time":15.099073781,"data":"  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG1_k528_n704_5G_BG1_k528_n704_sgt.pt\n"}
+,{"stream_name":"stdout","time":15.102033303,"data":"  rows: Layered BP(200); Gauss 0.3 K=16; SGT copy + 14 Gauss, K=16; Gauss 0.3 K=2; SGT K=2 (copy 0 + SGT); Sparse Gauss 1 on 10% least confident, K=16; Sparse Gauss 3 on 10% least confident, K=16\n"}
+,{"stream_name":"stdout","time":21.936466415,"data":"    errors Layered BP(200) 3.25 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 5, 'no_codeword': 297}\n"}
+,{"stream_name":"stdout","time":21.936511668,"data":"    Layered BP(200)                    3.25 dB: FER 1.35e-03 (305 / 225280) it 4.76 | B=1 0.095 ms p99 0.160\n"}
+,{"stream_name":"stdout","time":25.581703525,"data":"    Layered BP(200) throughput B=4096 @ 3.50 dB: 794914 cw/s\n"}
+,{"stream_name":"stdout","time":25.581741331,"data":"    errors Layered BP(200) 3.50 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 10, 'no_codeword': 287}\n"}
+,{"stream_name":"stdout","time":25.581746607,"data":"    Layered BP(200)                    3.50 dB: FER 2.14e-04 (300 / 1400832) it 3.85 | B=1 0.085 ms p99 0.159\n"}
+,{"stream_name":"stdout","time":39.576621644,"data":"    diag Gauss 0.3 K=16 3.25 dB: {\"tail_frames\": 3678, \"copy0_conv\": 1801, \"any_pert_conv\": 2063, \"pert_conv_new_cw\": 1597, \"chosen_not0\": 1668, \"distinct_cw_sum\": 3399.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":39.71795899,"data":"    errors Gauss 0.3 K=16 3.25 dB: {'ml_certified': 6, 'wrong_cw_lower_corr': 15, 'no_codeword': 281}\n"}
+,{"stream_name":"stdout","time":39.717979866,"data":"    Gauss 0.3 K=16                     3.25 dB: FER 5.23e-04 (302 / 577536) it 4.50 | B=1 0.130 ms p99 0.191\n"}
+,{"stream_name":"stdout","time":53.479034852,"data":"    diag Gauss 0.3 K=16 3.50 dB: {\"tail_frames\": 5999, \"copy0_conv\": 3077, \"any_pert_conv\": 3683, \"pert_conv_new_cw\": 2743, \"chosen_not0\": 2791, \"distinct_cw_sum\": 5821.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":53.737747646,"data":"    Gauss 0.3 K=16 throughput B=4096 @ 3.50 dB: 399561 cw/s\n"}
+,{"stream_name":"stdout","time":53.737774778,"data":"    errors Gauss 0.3 K=16 3.50 dB: {'ml_certified': 12, 'wrong_cw_lower_corr': 39, 'no_codeword': 182}\n"}
+,{"stream_name":"stdout","time":53.737780438,"data":"    Gauss 0.3 K=16                     3.50 dB: FER 5.56e-05 (233 / 4194304) it 3.80 | B=1 0.121 ms p99 0.209\n"}
+,{"stream_name":"stderr","time":64.791716453,"data":"/kaggle/working/src/LatencyHybrid_BP/exp18_curves.py:432: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":64.791773655,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":64.791781769,"data":"  d[\"offset_rms_over_llr_rms_per_copy\"] = [float((a[0, k] / a[1, k].clamp_min(1e-9)).sqrt())\n"}
+,{"stream_name":"stdout","time":64.795116252,"data":"    diag SGT copy + 14 Gauss, K=16 3.25 dB: {\"tail_frames\": 3704, \"copy0_conv\": 1611, \"any_pert_conv\": 2899, \"pert_conv_new_cw\": 1815, \"chosen_not0\": 1891, \"distinct_cw_sum\": 3426.0} | offset rms/llr rms per copy [0.3, 0.117, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":64.937316897,"data":"    errors SGT copy + 14 Gauss, K=16 3.25 dB: {'ml_certified': 7, 'wrong_cw_lower_corr': 15, 'no_codeword': 279}\n"}
+,{"stream_name":"stdout","time":64.937338142,"data":"    SGT copy + 14 Gauss, K=16          3.25 dB: FER 5.18e-04 (301 / 581632) it 4.50 | B=1 0.130 ms p99 0.198\n"}
+,{"stream_name":"stdout","time":89.846424142,"data":"    diag SGT copy + 14 Gauss, K=16 3.50 dB: {\"tail_frames\": 5999, \"copy0_conv\": 2783, \"any_pert_conv\": 4989, \"pert_conv_new_cw\": 3033, \"chosen_not0\": 3082, \"distinct_cw_sum\": 5817.0} | offset rms/llr rms per copy [0.3, 0.116, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":90.243977454,"data":"    SGT copy + 14 Gauss, K=16 throughput B=4096 @ 3.50 dB: 191206 cw/s\n"}
+,{"stream_name":"stdout","time":90.244006192,"data":"    errors SGT copy + 14 Gauss, K=16 3.50 dB: {'ml_certified': 12, 'wrong_cw_lower_corr': 42, 'no_codeword': 186}\n"}
+,{"stream_name":"stdout","time":90.24401164,"data":"    SGT copy + 14 Gauss, K=16          3.50 dB: FER 5.72e-05 (240 / 4194304) it 3.80 | B=1 0.126 ms p99 0.218\n"}
+,{"stream_name":"stdout","time":98.109067173,"data":"    diag Gauss 0.3 K=2 3.25 dB: {\"tail_frames\": 1529, \"copy0_conv\": 930, \"any_pert_conv\": 405, \"pert_conv_new_cw\": 304, \"chosen_not0\": 324, \"distinct_cw_sum\": 1234.0} | offset rms/llr rms per copy [0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":98.249754622,"data":"    errors Gauss 0.3 K=2 3.25 dB: {'ml_certified': 2, 'wrong_cw_lower_corr': 5, 'no_codeword': 295}\n"}
+,{"stream_name":"stdout","time":98.249776069,"data":"    Gauss 0.3 K=2                      3.25 dB: FER 1.25e-03 (302 / 241664) it 4.57 | B=1 0.129 ms p99 0.214\n"}
+,{"stream_name":"stdout","time":103.966836211,"data":"    diag Gauss 0.3 K=2 3.50 dB: {\"tail_frames\": 2561, \"copy0_conv\": 1647, \"any_pert_conv\": 816, \"pert_conv_new_cw\": 632, \"chosen_not0\": 651, \"distinct_cw_sum\": 2279.0} | offset rms/llr rms per copy [0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":104.208926846,"data":"    Gauss 0.3 K=2 throughput B=4096 @ 3.50 dB: 450649 cw/s\n"}
+,{"stream_name":"stdout","time":104.208958942,"data":"    errors Gauss 0.3 K=2 3.50 dB: {'ml_certified': 4, 'wrong_cw_lower_corr': 14, 'no_codeword': 282}\n"}
+,{"stream_name":"stdout","time":104.208963366,"data":"    Gauss 0.3 K=2                      3.50 dB: FER 1.68e-04 (300 / 1781760) it 3.82 | B=1 0.120 ms p99 0.192\n"}
+,{"stream_name":"stdout","time":108.211003024,"data":"    diag SGT K=2 (copy 0 + SGT) 3.25 dB: {\"tail_frames\": 1411, \"copy0_conv\": 769, \"any_pert_conv\": 753, \"pert_conv_new_cw\": 344, \"chosen_not0\": 374, \"distinct_cw_sum\": 1113.0} | offset rms/llr rms per copy [0.3, 0.116]\n"}
+,{"stream_name":"stdout","time":108.35068674,"data":"    errors SGT K=2 (copy 0 + SGT) 3.25 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 4, 'no_codeword': 298}\n"}
+,{"stream_name":"stdout","time":108.350714378,"data":"    SGT K=2 (copy 0 + SGT)             3.25 dB: FER 1.35e-03 (305 / 225280) it 4.57 | B=1 0.128 ms p99 0.204\n"}
+,{"stream_name":"stdout","time":116.421513195,"data":"    diag SGT K=2 (copy 0 + SGT) 3.50 dB: {\"tail_frames\": 1948, \"copy0_conv\": 1190, \"any_pert_conv\": 1071, \"pert_conv_new_cw\": 471, \"chosen_not0\": 492, \"distinct_cw_sum\": 1661.0} | offset rms/llr rms per copy [0.3, 0.116]\n"}
+,{"stream_name":"stdout","time":116.80368915,"data":"    SGT K=2 (copy 0 + SGT) throughput B=4096 @ 3.50 dB: 202708 cw/s\n"}
+,{"stream_name":"stdout","time":116.803721557,"data":"    errors SGT K=2 (copy 0 + SGT) 3.50 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 10, 'no_codeword': 287}\n"}
+,{"stream_name":"stdout","time":116.804672125,"data":"    SGT K=2 (copy 0 + SGT)             3.50 dB: FER 2.18e-04 (300 / 1376256) it 3.82 | B=1 0.126 ms p99 0.200\n"}
+,{"stream_name":"stdout","time":119.898115915,"data":"    diag Sparse Gauss 1 on 10% least confident, K=16 3.25 dB: {\"tail_frames\": 3433, \"copy0_conv\": 1697, \"any_pert_conv\": 1567, \"pert_conv_new_cw\": 1457, \"chosen_not0\": 1532, \"distinct_cw_sum\": 3154.0} | offset rms/llr rms per copy [0.317, 0.317, 0.316, 0.317, 0.317, 0.316]\n"}
+,{"stream_name":"stdout","time":120.041290813,"data":"    errors Sparse Gauss 1 on 10% least confident, K=16 3.25 dB: {'ml_certified': 5, 'wrong_cw_lower_corr': 15, 'no_codeword': 281}\n"}
+,{"stream_name":"stdout","time":120.041315499,"data":"    Sparse Gauss 1 on 10% least confident, K=16 3.25 dB: FER 5.61e-04 (301 / 536576) it 4.50 | B=1 0.131 ms p99 0.210\n"}
+,{"stream_name":"stdout","time":134.331115441,"data":"    diag Sparse Gauss 1 on 10% least confident, K=16 3.50 dB: {\"tail_frames\": 5999, \"copy0_conv\": 3189, \"any_pert_conv\": 2868, \"pert_conv_new_cw\": 2614, \"chosen_not0\": 2669, \"distinct_cw_sum\": 5803.0} | offset rms/llr rms per copy [0.317, 0.317, 0.317, 0.317, 0.317, 0.317]\n"}
+,{"stream_name":"stdout","time":134.592544814,"data":"    Sparse Gauss 1 on 10% least confident, K=16 throughput B=4096 @ 3.50 dB: 387560 cw/s\n"}
+,{"stream_name":"stdout","time":134.592570845,"data":"    errors Sparse Gauss 1 on 10% least confident, K=16 3.50 dB: {'ml_certified': 12, 'wrong_cw_lower_corr': 39, 'no_codeword': 196}\n"}
+,{"stream_name":"stdout","time":134.592576547,"data":"    Sparse Gauss 1 on 10% least confident, K=16 3.50 dB: FER 5.89e-05 (247 / 4194304) it 3.80 | B=1 0.121 ms p99 0.201\n"}
+,{"stream_name":"stdout","time":137.805626062,"data":"    diag Sparse Gauss 3 on 10% least confident, K=16 3.25 dB: {\"tail_frames\": 3639, \"copy0_conv\": 1861, \"any_pert_conv\": 1600, \"pert_conv_new_cw\": 1500, \"chosen_not0\": 1580, \"distinct_cw_sum\": 3361.0} | offset rms/llr rms per copy [0.949, 0.95, 0.948, 0.95, 0.949, 0.95]\n"}
+,{"stream_name":"stdout","time":137.947520214,"data":"    errors Sparse Gauss 3 on 10% least confident, K=16 3.25 dB: {'ml_certified': 6, 'wrong_cw_lower_corr': 15, 'no_codeword': 279}\n"}
+,{"stream_name":"stdout","time":137.947560284,"data":"    Sparse Gauss 3 on 10% least confident, K=16 3.25 dB: FER 5.27e-04 (300 / 569344) it 4.51 | B=1 0.130 ms p99 0.202\n"}
+,{"stream_name":"stdout","time":152.087835252,"data":"    diag Sparse Gauss 3 on 10% least confident, K=16 3.50 dB: {\"tail_frames\": 5999, \"copy0_conv\": 3272, \"any_pert_conv\": 2733, \"pert_conv_new_cw\": 2539, \"chosen_not0\": 2599, \"distinct_cw_sum\": 5812.0} | offset rms/llr rms per copy [0.951, 0.95, 0.95, 0.951, 0.95, 0.951]\n"}
+,{"stream_name":"stdout","time":152.349889409,"data":"    Sparse Gauss 3 on 10% least confident, K=16 throughput B=4096 @ 3.50 dB: 389638 cw/s\n"}
+,{"stream_name":"stdout","time":152.349919317,"data":"    errors Sparse Gauss 3 on 10% least confident, K=16 3.50 dB: {'ml_certified': 12, 'wrong_cw_lower_corr': 39, 'no_codeword': 188}\n"}
+,{"stream_name":"stdout","time":152.349924965,"data":"    Sparse Gauss 3 on 10% least confident, K=16 3.50 dB: FER 5.70e-05 (239 / 4194304) it 3.80 | B=1 0.122 ms p99 0.196\n"}
+,{"stream_name":"stdout","time":152.996373999,"data":"\n"}
+,{"stream_name":"stdout","time":152.99640146,"data":"=== 5G_BG1_k1056_n1408: n=1536 m=480 | Eb/N0 [2.75, 3.0] | RegBP warps 32 ===\n"}
+,{"stream_name":"stdout","time":153.417467928,"data":"  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408_sgt.pt\n"}
+,{"stream_name":"stdout","time":153.423552561,"data":"  rows: Layered BP(200); Gauss 0.3 K=16; SGT copy + 14 Gauss, K=16; Gauss 0.3 K=2; SGT K=2 (copy 0 + SGT); Sparse Gauss 1 on 10% least confident, K=16; Sparse Gauss 3 on 10% least confident, K=16\n"}
+,{"stream_name":"stdout","time":156.773124381,"data":"    errors Layered BP(200) 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 310}\n"}
+,{"stream_name":"stdout","time":156.773169704,"data":"    Layered BP(200)                    2.75 dB: FER 4.20e-03 (310 / 73728) it 7.47 | B=1 0.309 ms p99 0.936\n"}
+,{"stream_name":"stdout","time":169.425367359,"data":"    Layered BP(200) throughput B=4096 @ 3.00 dB: 126706 cw/s\n"}
+,{"stream_name":"stdout","time":169.425434746,"data":"    errors Layered BP(200) 3.00 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 6, 'no_codeword': 294}\n"}
+,{"stream_name":"stdout","time":169.425441322,"data":"    Layered BP(200)                    3.00 dB: FER 2.35e-04 (300 / 1277952) it 5.30 | B=1 0.226 ms p99 0.415\n"}
+,{"stream_name":"stdout","time":181.391897795,"data":"    diag Gauss 0.3 K=16 2.75 dB: {\"tail_frames\": 1725, \"copy0_conv\": 976, \"any_pert_conv\": 647, \"pert_conv_new_cw\": 438, \"chosen_not0\": 545, \"distinct_cw_sum\": 1414.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":181.739044489,"data":"    errors Gauss 0.3 K=16 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 311}\n"}
+,{"stream_name":"stdout","time":181.739067514,"data":"    Gauss 0.3 K=16                     2.75 dB: FER 3.04e-03 (311 / 102400) it 6.85 | B=1 0.335 ms p99 1.817\n"}
+,{"stream_name":"stdout","time":207.086694438,"data":"    diag Gauss 0.3 K=16 3.00 dB: {\"tail_frames\": 4312, \"copy0_conv\": 2886, \"any_pert_conv\": 1936, \"pert_conv_new_cw\": 1137, \"chosen_not0\": 1229, \"distinct_cw_sum\": 4023.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":207.813399587,"data":"    Gauss 0.3 K=16 throughput B=4096 @ 3.00 dB: 107567 cw/s\n"}
+,{"stream_name":"stdout","time":207.813450255,"data":"    errors Gauss 0.3 K=16 3.00 dB: {'ml_certified': 1, 'wrong_cw_lower_corr': 10, 'no_codeword': 289}\n"}
+,{"stream_name":"stdout","time":207.813457041,"data":"    Gauss 0.3 K=16                     3.00 dB: FER 1.31e-04 (300 / 2293760) it 5.25 | B=1 0.257 ms p99 0.450\n"}
+,{"stream_name":"stdout","time":227.836830028,"data":"    diag SGT copy + 14 Gauss, K=16 2.75 dB: {\"tail_frames\": 1725, \"copy0_conv\": 829, \"any_pert_conv\": 1232, \"pert_conv_new_cw\": 590, \"chosen_not0\": 698, \"distinct_cw_sum\": 1419.0} | offset rms/llr rms per copy [0.3, 0.106, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":228.292969558,"data":"    errors SGT copy + 14 Gauss, K=16 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 306}\n"}
+,{"stream_name":"stdout","time":228.292994637,"data":"    SGT copy + 14 Gauss, K=16          2.75 dB: FER 2.99e-03 (306 / 102400) it 6.83 | B=1 0.444 ms p99 7.390\n"}
+,{"stream_name":"stdout","time":286.239452422,"data":"    diag SGT copy + 14 Gauss, K=16 3.00 dB: {\"tail_frames\": 4372, \"copy0_conv\": 2535, \"any_pert_conv\": 3568, \"pert_conv_new_cw\": 1548, \"chosen_not0\": 1642, \"distinct_cw_sum\": 4083.0} | offset rms/llr rms per copy [0.3, 0.111, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":287.487624427,"data":"    SGT copy + 14 Gauss, K=16 throughput B=4096 @ 3.00 dB: 50919 cw/s\n"}
+,{"stream_name":"stdout","time":287.487657207,"data":"    errors SGT copy + 14 Gauss, K=16 3.00 dB: {'ml_certified': 1, 'wrong_cw_lower_corr': 10, 'no_codeword': 289}\n"}
+,{"stream_name":"stdout","time":287.487664595,"data":"    SGT copy + 14 Gauss, K=16          3.00 dB: FER 1.29e-04 (300 / 2322432) it 5.25 | B=1 0.272 ms p99 0.456\n"}
+,{"stream_name":"stdout","time":295.129548927,"data":"    diag Gauss 0.3 K=2 2.75 dB: {\"tail_frames\": 1194, \"copy0_conv\": 750, \"any_pert_conv\": 198, \"pert_conv_new_cw\": 129, \"chosen_not0\": 166, \"distinct_cw_sum\": 879.0} | offset rms/llr rms per copy [0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":295.483198141,"data":"    errors Gauss 0.3 K=2 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 315}\n"}
+,{"stream_name":"stdout","time":295.483223585,"data":"    Gauss 0.3 K=2                      2.75 dB: FER 4.52e-03 (315 / 69632) it 6.98 | B=1 0.340 ms p99 1.579\n"}
+,{"stream_name":"stdout","time":308.049167729,"data":"    diag Gauss 0.3 K=2 3.00 dB: {\"tail_frames\": 2253, \"copy0_conv\": 1711, \"any_pert_conv\": 473, \"pert_conv_new_cw\": 248, \"chosen_not0\": 293, \"distinct_cw_sum\": 1959.0} | offset rms/llr rms per copy [0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":308.767454413,"data":"    Gauss 0.3 K=2 throughput B=4096 @ 3.00 dB: 110470 cw/s\n"}
+,{"stream_name":"stdout","time":308.767483237,"data":"    errors Gauss 0.3 K=2 3.00 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 6, 'no_codeword': 294}\n"}
+,{"stream_name":"stdout","time":308.76749257,"data":"    Gauss 0.3 K=2                      3.00 dB: FER 2.50e-04 (300 / 1200128) it 5.26 | B=1 0.262 ms p99 0.454\n"}
+,{"stream_name":"stdout","time":322.311522493,"data":"    diag SGT K=2 (copy 0 + SGT) 2.75 dB: {\"tail_frames\": 1194, \"copy0_conv\": 640, \"any_pert_conv\": 691, \"pert_conv_new_cw\": 250, \"chosen_not0\": 286, \"distinct_cw_sum\": 890.0} | offset rms/llr rms per copy [0.3, 0.106]\n"}
+,{"stream_name":"stdout","time":322.766576585,"data":"    errors SGT K=2 (copy 0 + SGT) 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 304}\n"}
+,{"stream_name":"stdout","time":322.766606031,"data":"    SGT K=2 (copy 0 + SGT)             2.75 dB: FER 4.37e-03 (304 / 69632) it 6.94 | B=1 0.443 ms p99 7.238\n"}
+,{"stream_name":"stdout","time":353.370945774,"data":"    diag SGT K=2 (copy 0 + SGT) 3.00 dB: {\"tail_frames\": 2326, \"copy0_conv\": 1469, \"any_pert_conv\": 1601, \"pert_conv_new_cw\": 563, \"chosen_not0\": 603, \"distinct_cw_sum\": 2032.0} | offset rms/llr rms per copy [0.3, 0.112]\n"}
+,{"stream_name":"stdout","time":354.622285969,"data":"    SGT K=2 (copy 0 + SGT) throughput B=4096 @ 3.00 dB: 50800 cw/s\n"}
+,{"stream_name":"stdout","time":354.622317757,"data":"    errors SGT K=2 (copy 0 + SGT) 3.00 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 7, 'no_codeword': 294}\n"}
+,{"stream_name":"stdout","time":354.622324505,"data":"    SGT K=2 (copy 0 + SGT)             3.00 dB: FER 2.44e-04 (301 / 1232896) it 5.26 | B=1 0.270 ms p99 0.462\n"}
+,{"stream_name":"stdout","time":357.819215693,"data":"    diag Sparse Gauss 1 on 10% least confident, K=16 2.75 dB: {\"tail_frames\": 1725, \"copy0_conv\": 974, \"any_pert_conv\": 461, \"pert_conv_new_cw\": 438, \"chosen_not0\": 548, \"distinct_cw_sum\": 1412.0} | offset rms/llr rms per copy [0.316, 0.317, 0.317, 0.316, 0.316, 0.317]\n"}
+,{"stream_name":"stdout","time":358.169600285,"data":"    errors Sparse Gauss 1 on 10% least confident, K=16 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 313}\n"}
+,{"stream_name":"stdout","time":358.16962818,"data":"    Sparse Gauss 1 on 10% least confident, K=16 2.75 dB: FER 3.06e-03 (313 / 102400) it 6.85 | B=1 0.338 ms p99 1.996\n"}
+,{"stream_name":"stdout","time":383.59362518,"data":"    diag Sparse Gauss 1 on 10% least confident, K=16 3.00 dB: {\"tail_frames\": 4323, \"copy0_conv\": 2922, \"any_pert_conv\": 1236, \"pert_conv_new_cw\": 1112, \"chosen_not0\": 1204, \"distinct_cw_sum\": 4034.0} | offset rms/llr rms per copy [0.317, 0.317, 0.317, 0.317, 0.317, 0.317]\n"}
+,{"stream_name":"stdout","time":384.315715138,"data":"    Sparse Gauss 1 on 10% least confident, K=16 throughput B=4096 @ 3.00 dB: 110263 cw/s\n"}
+,{"stream_name":"stdout","time":384.315756446,"data":"    errors Sparse Gauss 1 on 10% least confident, K=16 3.00 dB: {'ml_certified': 1, 'wrong_cw_lower_corr': 10, 'no_codeword': 289}\n"}
+,{"stream_name":"stdout","time":384.31576299,"data":"    Sparse Gauss 1 on 10% least confident, K=16 3.00 dB: FER 1.31e-04 (300 / 2297856) it 5.25 | B=1 0.259 ms p99 0.455\n"}
+,{"stream_name":"stdout","time":387.415276215,"data":"    diag Sparse Gauss 3 on 10% least confident, K=16 2.75 dB: {\"tail_frames\": 1660, \"copy0_conv\": 955, \"any_pert_conv\": 428, \"pert_conv_new_cw\": 404, \"chosen_not0\": 509, \"distinct_cw_sum\": 1359.0} | offset rms/llr rms per copy [0.948, 0.95, 0.951, 0.949, 0.948, 0.951]\n"}
+,{"stream_name":"stdout","time":387.766729664,"data":"    errors Sparse Gauss 3 on 10% least confident, K=16 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 301}\n"}
+,{"stream_name":"stdout","time":387.766777188,"data":"    Sparse Gauss 3 on 10% least confident, K=16 2.75 dB: FER 3.06e-03 (301 / 98304) it 6.86 | B=1 0.339 ms p99 1.940\n"}
+,{"stream_name":"stdout","time":412.875829476,"data":"    diag Sparse Gauss 3 on 10% least confident, K=16 3.00 dB: {\"tail_frames\": 4245, \"copy0_conv\": 2894, \"any_pert_conv\": 1138, \"pert_conv_new_cw\": 1062, \"chosen_not0\": 1153, \"distinct_cw_sum\": 3956.0} | offset rms/llr rms per copy [0.95, 0.95, 0.95, 0.95, 0.95, 0.95]\n"}
+,{"stream_name":"stdout","time":413.60625909,"data":"    Sparse Gauss 3 on 10% least confident, K=16 throughput B=4096 @ 3.00 dB: 108997 cw/s\n"}
+,{"stream_name":"stdout","time":413.606283539,"data":"    errors Sparse Gauss 3 on 10% least confident, K=16 3.00 dB: {'ml_certified': 1, 'wrong_cw_lower_corr': 11, 'no_codeword': 289}\n"}
+,{"stream_name":"stdout","time":413.606287899,"data":"    Sparse Gauss 3 on 10% least confident, K=16 3.00 dB: FER 1.33e-04 (301 / 2256896) it 5.25 | B=1 0.264 ms p99 0.464\n"}
+,{"stream_name":"stdout","time":414.13053807,"data":"\n"}
+,{"stream_name":"stdout","time":414.130567049,"data":"=== 5G_BG2_k128_n256: n=304 m=176 | Eb/N0 [2.5, 3.0] | RegBP warps 16 ===\n"}
+,{"stream_name":"stdout","time":414.525068079,"data":"  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG2_k128_n256_5G_BG2_k128_n256_sgt.pt\n"}
+,{"stream_name":"stdout","time":414.530537333,"data":"  rows: Layered BP(200); Gauss 0.3 K=16; SGT copy + 14 Gauss, K=16; Gauss 0.3 K=2; SGT K=2 (copy 0 + SGT); Sparse Gauss 1 on 10% least confident, K=16; Sparse Gauss 3 on 10% least confident, K=16\n"}
+,{"stream_name":"stdout","time":416.411779099,"data":"    errors Layered BP(200) 2.50 dB: {'ml_certified': 6, 'wrong_cw_lower_corr': 7, 'no_codeword': 289}\n"}
+,{"stream_name":"stdout","time":416.411809174,"data":"    Layered BP(200)                    2.50 dB: FER 3.51e-03 (302 / 86016) it 5.04 | B=1 0.073 ms p99 0.227\n"}
+,{"stream_name":"stdout","time":418.415403156,"data":"    Layered BP(200) throughput B=4096 @ 3.00 dB: 944676 cw/s\n"}
+,{"stream_name":"stdout","time":418.415429469,"data":"    errors Layered BP(200) 3.00 dB: {'ml_certified': 25, 'wrong_cw_lower_corr': 18, 'no_codeword': 261}\n"}
+,{"stream_name":"stdout","time":418.415606763,"data":"    Layered BP(200)                    3.00 dB: FER 2.90e-04 (304 / 1048576) it 3.44 | B=1 0.053 ms p99 0.097\n"}
+,{"stream_name":"stdout","time":425.053254811,"data":"    diag Gauss 0.3 K=16 2.50 dB: {\"tail_frames\": 1797, \"copy0_conv\": 668, \"any_pert_conv\": 1197, \"pert_conv_new_cw\": 847, \"chosen_not0\": 955, \"distinct_cw_sum\": 1517.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":425.172358135,"data":"    errors Gauss 0.3 K=16 2.50 dB: {'ml_certified': 9, 'wrong_cw_lower_corr': 11, 'no_codeword': 284}\n"}
+,{"stream_name":"stdout","time":425.17238633,"data":"    Gauss 0.3 K=16                     2.50 dB: FER 2.25e-03 (304 / 135168) it 4.46 | B=1 0.107 ms p99 0.745\n"}
+,{"stream_name":"stdout","time":430.373078268,"data":"    diag Gauss 0.3 K=16 3.00 dB: {\"tail_frames\": 3493, \"copy0_conv\": 1617, \"any_pert_conv\": 2661, \"pert_conv_new_cw\": 1662, \"chosen_not0\": 1721, \"distinct_cw_sum\": 3281.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":430.575605153,"data":"    Gauss 0.3 K=16 throughput B=4096 @ 3.00 dB: 490956 cw/s\n"}
+,{"stream_name":"stdout","time":430.5756273,"data":"    errors Gauss 0.3 K=16 3.00 dB: {'ml_certified': 45, 'wrong_cw_lower_corr': 40, 'no_codeword': 215}\n"}
+,{"stream_name":"stdout","time":430.575644455,"data":"    Gauss 0.3 K=16                     3.00 dB: FER 1.59e-04 (300 / 1884160) it 3.38 | B=1 0.088 ms p99 0.139\n"}
+,{"stream_name":"stdout","time":432.462693355,"data":"    diag SGT copy + 14 Gauss, K=16 2.50 dB: {\"tail_frames\": 1797, \"copy0_conv\": 621, \"any_pert_conv\": 1301, \"pert_conv_new_cw\": 896, \"chosen_not0\": 1005, \"distinct_cw_sum\": 1519.0} | offset rms/llr rms per copy [0.3, 0.234, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":432.592264583,"data":"    errors SGT copy + 14 Gauss, K=16 2.50 dB: {'ml_certified': 9, 'wrong_cw_lower_corr': 10, 'no_codeword': 282}\n"}
+,{"stream_name":"stdout","time":432.592285183,"data":"    SGT copy + 14 Gauss, K=16          2.50 dB: FER 2.23e-03 (301 / 135168) it 4.45 | B=1 0.118 ms p99 1.850\n"}
+,{"stream_name":"stdout","time":439.404610786,"data":"    diag SGT copy + 14 Gauss, K=16 3.00 dB: {\"tail_frames\": 3566, \"copy0_conv\": 1561, \"any_pert_conv\": 2918, \"pert_conv_new_cw\": 1793, \"chosen_not0\": 1853, \"distinct_cw_sum\": 3355.0} | offset rms/llr rms per copy [0.3, 0.267, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":439.659223067,"data":"    SGT copy + 14 Gauss, K=16 throughput B=4096 @ 3.00 dB: 320906 cw/s\n"}
+,{"stream_name":"stdout","time":439.659268104,"data":"    errors SGT copy + 14 Gauss, K=16 3.00 dB: {'ml_certified': 46, 'wrong_cw_lower_corr': 40, 'no_codeword': 214}\n"}
+,{"stream_name":"stdout","time":439.659274076,"data":"    SGT copy + 14 Gauss, K=16          3.00 dB: FER 1.57e-04 (300 / 1916928) it 3.38 | B=1 0.088 ms p99 0.141\n"}
+,{"stream_name":"stdout","time":443.979590303,"data":"    diag Gauss 0.3 K=2 2.50 dB: {\"tail_frames\": 1116, \"copy0_conv\": 611, \"any_pert_conv\": 302, \"pert_conv_new_cw\": 207, \"chosen_not0\": 245, \"distinct_cw_sum\": 818.0} | offset rms/llr rms per copy [0.301, 0.3]\n"}
+,{"stream_name":"stdout","time":444.095327744,"data":"    errors Gauss 0.3 K=2 2.50 dB: {'ml_certified': 5, 'wrong_cw_lower_corr': 7, 'no_codeword': 299}\n"}
+,{"stream_name":"stdout","time":444.095348015,"data":"    Gauss 0.3 K=2                      2.50 dB: FER 3.62e-03 (311 / 86016) it 4.60 | B=1 0.104 ms p99 0.723\n"}
+,{"stream_name":"stdout","time":446.653603659,"data":"    diag Gauss 0.3 K=2 3.00 dB: {\"tail_frames\": 1784, \"copy0_conv\": 1185, \"any_pert_conv\": 573, \"pert_conv_new_cw\": 338, \"chosen_not0\": 363, \"distinct_cw_sum\": 1523.0} | offset rms/llr rms per copy [0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":446.835063386,"data":"    Gauss 0.3 K=2 throughput B=4096 @ 3.00 dB: 599686 cw/s\n"}
+,{"stream_name":"stdout","time":446.835092594,"data":"    errors Gauss 0.3 K=2 3.00 dB: {'ml_certified': 24, 'wrong_cw_lower_corr': 16, 'no_codeword': 261}\n"}
+,{"stream_name":"stdout","time":446.83509835,"data":"    Gauss 0.3 K=2                      3.00 dB: FER 3.10e-04 (301 / 970752) it 3.40 | B=1 0.086 ms p99 0.121\n"}
+,{"stream_name":"stdout","time":448.069571269,"data":"    diag SGT K=2 (copy 0 + SGT) 2.50 dB: {\"tail_frames\": 1166, \"copy0_conv\": 562, \"any_pert_conv\": 511, \"pert_conv_new_cw\": 303, \"chosen_not0\": 339, \"distinct_cw_sum\": 865.0} | offset rms/llr rms per copy [0.301, 0.234]\n"}
+,{"stream_name":"stdout","time":448.196820876,"data":"    errors SGT K=2 (copy 0 + SGT) 2.50 dB: {'ml_certified': 6, 'wrong_cw_lower_corr': 6, 'no_codeword': 301}\n"}
+,{"stream_name":"stdout","time":448.19684488,"data":"    SGT K=2 (copy 0 + SGT)             2.50 dB: FER 3.47e-03 (313 / 90112) it 4.57 | B=1 0.116 ms p99 1.797\n"}
+,{"stream_name":"stdout","time":451.741976521,"data":"    diag SGT K=2 (copy 0 + SGT) 3.00 dB: {\"tail_frames\": 1883, \"copy0_conv\": 1138, \"any_pert_conv\": 885, \"pert_conv_new_cw\": 485, \"chosen_not0\": 516, \"distinct_cw_sum\": 1623.0} | offset rms/llr rms per copy [0.3, 0.266]\n"}
+,{"stream_name":"stdout","time":451.973567487,"data":"    SGT K=2 (copy 0 + SGT) throughput B=4096 @ 3.00 dB: 369866 cw/s\n"}
+,{"stream_name":"stdout","time":451.973609874,"data":"    errors SGT K=2 (copy 0 + SGT) 3.00 dB: {'ml_certified': 24, 'wrong_cw_lower_corr': 16, 'no_codeword': 260}\n"}
+,{"stream_name":"stdout","time":451.973709273,"data":"    SGT K=2 (copy 0 + SGT)             3.00 dB: FER 2.92e-04 (300 / 1028096) it 3.40 | B=1 0.086 ms p99 0.122\n"}
+,{"stream_name":"stdout","time":453.134112318,"data":"    diag Sparse Gauss 1 on 10% least confident, K=16 2.50 dB: {\"tail_frames\": 1738, \"copy0_conv\": 677, \"any_pert_conv\": 1018, \"pert_conv_new_cw\": 779, \"chosen_not0\": 883, \"distinct_cw_sum\": 1459.0} | offset rms/llr rms per copy [0.314, 0.315, 0.313, 0.313, 0.314, 0.315]\n"}
+,{"stream_name":"stdout","time":453.248655687,"data":"    errors Sparse Gauss 1 on 10% least confident, K=16 2.50 dB: {'ml_certified': 7, 'wrong_cw_lower_corr': 10, 'no_codeword': 283}\n"}
+,{"stream_name":"stdout","time":453.248684938,"data":"    Sparse Gauss 1 on 10% least confident, K=16 2.50 dB: FER 2.29e-03 (300 / 131072) it 4.47 | B=1 0.103 ms p99 0.806\n"}
+,{"stream_name":"stdout","time":458.337177358,"data":"    diag Sparse Gauss 1 on 10% least confident, K=16 3.00 dB: {\"tail_frames\": 3379, \"copy0_conv\": 1640, \"any_pert_conv\": 2273, \"pert_conv_new_cw\": 1528, \"chosen_not0\": 1589, \"distinct_cw_sum\": 3173.0} | offset rms/llr rms per copy [0.314, 0.315, 0.314, 0.314, 0.314, 0.315]\n"}
+,{"stream_name":"stdout","time":458.555596566,"data":"    Sparse Gauss 1 on 10% least confident, K=16 throughput B=4096 @ 3.00 dB: 468234 cw/s\n"}
+,{"stream_name":"stdout","time":458.555623771,"data":"    errors Sparse Gauss 1 on 10% least confident, K=16 3.00 dB: {'ml_certified': 46, 'wrong_cw_lower_corr': 36, 'no_codeword': 218}\n"}
+,{"stream_name":"stdout","time":458.555628724,"data":"    Sparse Gauss 1 on 10% least confident, K=16 3.00 dB: FER 1.65e-04 (300 / 1818624) it 3.38 | B=1 0.097 ms p99 0.161\n"}
+,{"stream_name":"stdout","time":459.733169165,"data":"    diag Sparse Gauss 3 on 10% least confident, K=16 2.50 dB: {\"tail_frames\": 1738, \"copy0_conv\": 739, \"any_pert_conv\": 756, \"pert_conv_new_cw\": 711, \"chosen_not0\": 815, \"distinct_cw_sum\": 1451.0} | offset rms/llr rms per copy [0.942, 0.944, 0.939, 0.94, 0.943, 0.945]\n"}
+,{"stream_name":"stdout","time":459.848556081,"data":"    errors Sparse Gauss 3 on 10% least confident, K=16 2.50 dB: {'ml_certified': 7, 'wrong_cw_lower_corr': 10, 'no_codeword': 289}\n"}
+,{"stream_name":"stdout","time":459.848574774,"data":"    Sparse Gauss 3 on 10% least confident, K=16 2.50 dB: FER 2.33e-03 (306 / 131072) it 4.49 | B=1 0.104 ms p99 0.841\n"}
+,{"stream_name":"stdout","time":464.847775637,"data":"    diag Sparse Gauss 3 on 10% least confident, K=16 3.00 dB: {\"tail_frames\": 3297, \"copy0_conv\": 1786, \"any_pert_conv\": 1400, \"pert_conv_new_cw\": 1291, \"chosen_not0\": 1360, \"distinct_cw_sum\": 3077.0} | offset rms/llr rms per copy [0.942, 0.945, 0.943, 0.944, 0.942, 0.944]\n"}
+,{"stream_name":"stdout","time":465.051403011,"data":"    Sparse Gauss 3 on 10% least confident, K=16 throughput B=4096 @ 3.00 dB: 475060 cw/s\n"}
+,{"stream_name":"stdout","time":465.051436155,"data":"    errors Sparse Gauss 3 on 10% least confident, K=16 3.00 dB: {'ml_certified': 46, 'wrong_cw_lower_corr': 35, 'no_codeword': 220}\n"}
+,{"stream_name":"stdout","time":465.051442972,"data":"    Sparse Gauss 3 on 10% least confident, K=16 3.00 dB: FER 1.69e-04 (301 / 1781760) it 3.38 | B=1 0.086 ms p99 0.122\n"}
+,{"stream_name":"stdout","time":465.565615485,"data":"\n"}
+,{"stream_name":"stdout","time":465.565640667,"data":"# Experiment 18: FER curves and B = 1 latency vs Eb/N0 (T4, one session per code)\n"}
+,{"stream_name":"stdout","time":465.565645193,"data":"\n"}
+,{"stream_name":"stdout","time":465.565648956,"data":"\n"}
+,{"stream_name":"stdout","time":465.565669365,"data":"\n"}
+,{"stream_name":"stdout","time":465.565672882,"data":"FER: frames until \u003e= 300 frame errors or 4194304 frames (1048576 for the SGT rows); latency: B = 1 mean / p99 over 1000 frames at every point.\n"}
+,{"stream_name":"stdout","time":465.565677216,"data":"\n"}
+,{"stream_name":"stdout","time":465.565680822,"data":"\n"}
+,{"stream_name":"stdout","time":465.565684313,"data":"\n"}
+,{"stream_name":"stdout","time":465.56568782,"data":"## 5G_BG1_k528_n704\n"}
+,{"stream_name":"stdout","time":465.565691705,"data":"\n"}
+,{"stream_name":"stdout","time":465.565695385,"data":"FER (frame errors / frames):\n"}
+,{"stream_name":"stdout","time":465.565699407,"data":"\n"}
+,{"stream_name":"stdout","time":465.565702888,"data":"| decoder | 3.25 dB | 3.5 dB |\n"}
+,{"stream_name":"stdout","time":465.565706214,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":465.565709862,"data":"| Layered BP(200) | 1.35e-03 (305/225280) | 2.14e-04 (300/1400832) |\n"}
+,{"stream_name":"stdout","time":465.565730151,"data":"| Gauss 0.3 K=16 | 5.23e-04 (302/577536) | 5.56e-05 (233/4194304) |\n"}
+,{"stream_name":"stdout","time":465.565733951,"data":"| SGT copy + 14 Gauss, K=16 | 5.18e-04 (301/581632) | 5.72e-05 (240/4194304) |\n"}
+,{"stream_name":"stdout","time":465.565737739,"data":"| Gauss 0.3 K=2 | 1.25e-03 (302/241664) | 1.68e-04 (300/1781760) |\n"}
+,{"stream_name":"stdout","time":465.565741297,"data":"| SGT K=2 (copy 0 + SGT) | 1.35e-03 (305/225280) | 2.18e-04 (300/1376256) |\n"}
+,{"stream_name":"stdout","time":465.565745163,"data":"| Sparse Gauss 1 on 10% least confident, K=16 | 5.61e-04 (301/536576) | 5.89e-05 (247/4194304) |\n"}
+,{"stream_name":"stdout","time":465.565748951,"data":"| Sparse Gauss 3 on 10% least confident, K=16 | 5.27e-04 (300/569344) | 5.70e-05 (239/4194304) |\n"}
+,{"stream_name":"stdout","time":465.565752639,"data":"\n"}
+,{"stream_name":"stdout","time":465.565756428,"data":"B = 1 mean / p99 ms:\n"}
+,{"stream_name":"stdout","time":465.565759922,"data":"\n"}
+,{"stream_name":"stdout","time":465.565763467,"data":"| decoder | 3.25 dB | 3.5 dB |\n"}
+,{"stream_name":"stdout","time":465.565767197,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":465.565770822,"data":"| Layered BP(200) | 0.095 / 0.160 | 0.085 / 0.159 |\n"}
+,{"stream_name":"stdout","time":465.56577462,"data":"| Gauss 0.3 K=16 | 0.130 / 0.191 | 0.121 / 0.209 |\n"}
+,{"stream_name":"stdout","time":465.565778506,"data":"| SGT copy + 14 Gauss, K=16 | 0.130 / 0.198 | 0.126 / 0.218 |\n"}
+,{"stream_name":"stdout","time":465.565782304,"data":"| Gauss 0.3 K=2 | 0.129 / 0.214 | 0.120 / 0.192 |\n"}
+,{"stream_name":"stdout","time":465.565786071,"data":"| SGT K=2 (copy 0 + SGT) | 0.128 / 0.204 | 0.126 / 0.200 |\n"}
+,{"stream_name":"stdout","time":465.565789754,"data":"| Sparse Gauss 1 on 10% least confident, K=16 | 0.131 / 0.210 | 0.121 / 0.201 |\n"}
+,{"stream_name":"stdout","time":465.565793739,"data":"| Sparse Gauss 3 on 10% least confident, K=16 | 0.130 / 0.202 | 0.122 / 0.196 |\n"}
+,{"stream_name":"stdout","time":465.565798325,"data":"\n"}
+,{"stream_name":"stdout","time":465.565802014,"data":"## 5G_BG1_k1056_n1408\n"}
+,{"stream_name":"stdout","time":465.565805842,"data":"\n"}
+,{"stream_name":"stdout","time":465.565809416,"data":"FER (frame errors / frames):\n"}
+,{"stream_name":"stdout","time":465.565813097,"data":"\n"}
+,{"stream_name":"stdout","time":465.565816937,"data":"| decoder | 2.75 dB | 3.0 dB |\n"}
+,{"stream_name":"stdout","time":465.565820734,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":465.565824201,"data":"| Layered BP(200) | 4.20e-03 (310/73728) | 2.35e-04 (300/1277952) |\n"}
+,{"stream_name":"stdout","time":465.565833095,"data":"| Gauss 0.3 K=16 | 3.04e-03 (311/102400) | 1.31e-04 (300/2293760) |\n"}
+,{"stream_name":"stdout","time":465.565837702,"data":"| SGT copy + 14 Gauss, K=16 | 2.99e-03 (306/102400) | 1.29e-04 (300/2322432) |\n"}
+,{"stream_name":"stdout","time":465.565842418,"data":"| Gauss 0.3 K=2 | 4.52e-03 (315/69632) | 2.50e-04 (300/1200128) |\n"}
+,{"stream_name":"stdout","time":465.56584629,"data":"| SGT K=2 (copy 0 + SGT) | 4.37e-03 (304/69632) | 2.44e-04 (301/1232896) |\n"}
+,{"stream_name":"stdout","time":465.565850231,"data":"| Sparse Gauss 1 on 10% least confident, K=16 | 3.06e-03 (313/102400) | 1.31e-04 (300/2297856) |\n"}
+,{"stream_name":"stdout","time":465.56585426,"data":"| Sparse Gauss 3 on 10% least confident, K=16 | 3.06e-03 (301/98304) | 1.33e-04 (301/2256896) |\n"}
+,{"stream_name":"stdout","time":465.565858264,"data":"\n"}
+,{"stream_name":"stdout","time":465.565863178,"data":"B = 1 mean / p99 ms:\n"}
+,{"stream_name":"stdout","time":465.565867237,"data":"\n"}
+,{"stream_name":"stdout","time":465.565870885,"data":"| decoder | 2.75 dB | 3.0 dB |\n"}
+,{"stream_name":"stdout","time":465.565874806,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":465.565878466,"data":"| Layered BP(200) | 0.309 / 0.936 | 0.226 / 0.415 |\n"}
+,{"stream_name":"stdout","time":465.565883051,"data":"| Gauss 0.3 K=16 | 0.335 / 1.817 | 0.257 / 0.450 |\n"}
+,{"stream_name":"stdout","time":465.565886695,"data":"| SGT copy + 14 Gauss, K=16 | 0.444 / 7.390 | 0.272 / 0.456 |\n"}
+,{"stream_name":"stdout","time":465.565890788,"data":"| Gauss 0.3 K=2 | 0.340 / 1.579 | 0.262 / 0.454 |\n"}
+,{"stream_name":"stdout","time":465.565894368,"data":"| SGT K=2 (copy 0 + SGT) | 0.443 / 7.238 | 0.270 / 0.462 |\n"}
+,{"stream_name":"stdout","time":465.565898175,"data":"| Sparse Gauss 1 on 10% least confident, K=16 | 0.338 / 1.996 | 0.259 / 0.455 |\n"}
+,{"stream_name":"stdout","time":465.565902159,"data":"| Sparse Gauss 3 on 10% least confident, K=16 | 0.339 / 1.940 | 0.264 / 0.464 |\n"}
+,{"stream_name":"stdout","time":465.565906251,"data":"\n"}
+,{"stream_name":"stdout","time":465.565910097,"data":"## 5G_BG2_k128_n256\n"}
+,{"stream_name":"stdout","time":465.565914078,"data":"\n"}
+,{"stream_name":"stdout","time":465.565917637,"data":"FER (frame errors / frames):\n"}
+,{"stream_name":"stdout","time":465.565921661,"data":"\n"}
+,{"stream_name":"stdout","time":465.565925216,"data":"| decoder | 2.5 dB | 3.0 dB |\n"}
+,{"stream_name":"stdout","time":465.565928845,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":465.565932882,"data":"| Layered BP(200) | 3.51e-03 (302/86016) | 2.90e-04 (304/1048576) |\n"}
+,{"stream_name":"stdout","time":465.565937288,"data":"| Gauss 0.3 K=16 | 2.25e-03 (304/135168) | 1.59e-04 (300/1884160) |\n"}
+,{"stream_name":"stdout","time":465.565941216,"data":"| SGT copy + 14 Gauss, K=16 | 2.23e-03 (301/135168) | 1.57e-04 (300/1916928) |\n"}
+,{"stream_name":"stdout","time":465.565945077,"data":"| Gauss 0.3 K=2 | 3.62e-03 (311/86016) | 3.10e-04 (301/970752) |\n"}
+,{"stream_name":"stdout","time":465.565949016,"data":"| SGT K=2 (copy 0 + SGT) | 3.47e-03 (313/90112) | 2.92e-04 (300/1028096) |\n"}
+,{"stream_name":"stdout","time":465.565953285,"data":"| Sparse Gauss 1 on 10% least confident, K=16 | 2.29e-03 (300/131072) | 1.65e-04 (300/1818624) |\n"}
+,{"stream_name":"stdout","time":465.565957313,"data":"| Sparse Gauss 3 on 10% least confident, K=16 | 2.33e-03 (306/131072) | 1.69e-04 (301/1781760) |\n"}
+,{"stream_name":"stdout","time":465.565961244,"data":"\n"}
+,{"stream_name":"stdout","time":465.565964852,"data":"B = 1 mean / p99 ms:\n"}
+,{"stream_name":"stdout","time":465.565968531,"data":"\n"}
+,{"stream_name":"stdout","time":465.565976365,"data":"| decoder | 2.5 dB | 3.0 dB |\n"}
+,{"stream_name":"stdout","time":465.565980191,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":465.56598389,"data":"| Layered BP(200) | 0.073 / 0.227 | 0.053 / 0.097 |\n"}
+,{"stream_name":"stdout","time":465.565987811,"data":"| Gauss 0.3 K=16 | 0.107 / 0.745 | 0.088 / 0.139 |\n"}
+,{"stream_name":"stdout","time":465.565991994,"data":"| SGT copy + 14 Gauss, K=16 | 0.118 / 1.850 | 0.088 / 0.141 |\n"}
+,{"stream_name":"stdout","time":465.565995844,"data":"| Gauss 0.3 K=2 | 0.104 / 0.723 | 0.086 / 0.121 |\n"}
+,{"stream_name":"stdout","time":465.565999797,"data":"| SGT K=2 (copy 0 + SGT) | 0.116 / 1.797 | 0.086 / 0.122 |\n"}
+,{"stream_name":"stdout","time":465.566003659,"data":"| Sparse Gauss 1 on 10% least confident, K=16 | 0.103 / 0.806 | 0.097 / 0.161 |\n"}
+,{"stream_name":"stdout","time":465.566007755,"data":"| Sparse Gauss 3 on 10% least confident, K=16 | 0.104 / 0.841 | 0.086 / 0.122 |\n"}
+,{"stream_name":"stdout","time":465.566011735,"data":"done\n"}
+,{"stream_name":"stdout","time":468.974188015,"data":"exit code 0\n"}
+,{"stream_name":"stderr","time":471.39455761,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":471.394584193,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":471.717393885,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":471.717422611,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":472.665689962,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":473.806203459,"data":"[NbConvertApp] Writing 423205 bytes to __results__.html\n"}
+]
