@@ -55,6 +55,12 @@ B = 1 mean / p99 ms, validation-calibrated 5 % threshold (the 10 % threshold is 
 * The hook itself costs ~0.15 ms on every frame that reaches the tail (statistics + one more graph replay and 1-byte
   read); the SGT scorer costs more. Net: p99 rises with every scorer at every point; mean falls only for the MLP on
   1408 (0.879 -> 0.847 ms at 5 %, 0.816 ms at 10 %).
+* Why p99 could not drop at all: p99 falls only if the doomed frames still running to the cap fall below 1 % of all
+  frames, i.e. recall > 1 - 1 % / (doomed share). Doomed share of frames: 1408 @ 2.375 9.0 % (needs ~89 % recall),
+  1408 @ 2.5 3.6 % (~72 %), 704 @ 2.75 2.9 % (~66 %), 256 @ 2.0 2.1 % (~53 %); at 704 @ 3.0 (0.5 %) and 256 @ 2.25
+  (0.7 %) doomed frames never set p99. Recall at the 5 % budget was 1-20 %, so the p99 half of the gate was out of reach
+  for any scorer at this decision point. A revisit should be scored on mean latency or tail compute, or at FER ~ 1 %,
+  against a plain-BP cap sweep.
 * Side finding: at these low Eb/N0 the 16-copy ensemble (cap 99) has lower FER than BP(200) (e.g. 1408 @ 2.375:
   11860 vs 13717 errors) and lower p99 on 704 @ 2.75, both 1408 points and both 256 points (1408 @ 2.375: 4.38 vs
   7.03 ms) -- largely because its cap is 99 vs 200; BP at a cap of 99 was not timed in this run.
