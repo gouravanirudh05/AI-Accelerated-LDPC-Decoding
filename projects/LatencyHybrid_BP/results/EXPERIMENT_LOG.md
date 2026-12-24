@@ -128,6 +128,7 @@ least two codes, with B = 1 p99 no worse than Gauss K = 16. If it fails: no more
 remaining role is a per-frame decision (which frames need copies / early give-up).
 
 * **Exp 30 DONE (gate FAILED).** Fine-tuned sparse GT as the K = 2 copy: never better than one Gauss copy (704
-  significantly worse, p .006 / < .001; 1408, 256 tie). Training signal flat (copy-correct 0-6 %). Mean latency equal
+  significantly worse, p .006 / < .001; 1408, 256 tie). Training signal flat (copy-correct 0.7-1.8 % mean). The untuned checkpoint beat Gauss K2 at one
+  point (256 @ 3.0, 26/46, p .024); fine-tuning removed it. Mean latency equal
   with k = 10 %, low-SNR p99 still worse than Gauss K16 on 1408 / 256. Per the pre-registered rule: no more per-bit
   proposal variants; next is a per-frame decision role. See EXP30_SUMMARY.md.

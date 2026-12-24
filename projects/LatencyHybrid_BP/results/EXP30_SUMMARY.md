@@ -40,8 +40,11 @@ noted.
 
 * **Gate: failed.** The fine-tuned SGT copy is never better than one random copy; on 704 it is significantly
   worse at both points; on 1408 and 256 it ties.
-* The Exp 29 lean ("SGT nominally better than a random copy on 1408 / 256") did not survive the bigger sample:
-  the checkpoint ties Gauss K2 on 1408 and is worse on 256 @ 3.0 (26/46, p .024).
+* The Exp 29 lean ("SGT nominally better than a random copy on 1408 / 256"): on 1408 it did not survive (the
+  checkpoint ties Gauss K2: 24/27, 49/45). On 256 @ 3.0 the **checkpoint is significantly better than a random
+  copy** (only-checkpoint 26 vs only-Gauss 46, p .024; FER ratio 0.99 vs 1.07). It is the only one of six points
+  where the SGT beats a random copy, one code, uncorrected for ~18 paired tests, and it was not the gate row.
+  Fine-tuning removed it (fine-tuned vs checkpoint on 256 @ 3.0: 52/32, p .038, fine-tuned worse).
 * The SGT copy does real work over copy 0 alone (0-1 frames lost vs 44-84 gained), as in Exp 29, so the module is
   not inert; it just finds the same frames a random push finds, or fewer.
 * Fine-tuning moved the model in both directions (better on 704 @ 3.5, worse on 256 @ 3.0); net it brought the
@@ -49,11 +52,14 @@ noted.
 
 ## Training signal
 
-* "SGT copy correct after 12 iterations" on training batches stayed at 0-6 % for all 30 minutes on every code;
-  the loss did not trend down (704: 0.20 -> 0.16-0.19, flat after step 200). |offset| / |llr| settled at ~0.01.
-* So the optimiser found no direction that turns copy-0 failures into successes. The training frames are the
-  hardest ones (wrong even after 99 plain iterations); the error classes show 95-99 % of the remaining errors on
-  704 / 1408 are "no codeword found", i.e. the decoder is not near a valid codeword at all.
+* "SGT copy correct after 12 iterations" on training batches averaged 1.6 % / 0.7 % / 1.8 % (704 / 1408 / 256;
+  max 6 / 6 / 12 %) and the loss was flat after the first ~200 steps on all three codes (mean of first 5 logged vs
+  last 5: 0.171 -> 0.175, 0.144 -> 0.141, 0.339 -> 0.360). |offset| / |llr| settled at 0.010 / 0.007 / 0.020.
+* The negative result is for **this training recipe**. Training and inference differ in two ways: training scored
+  the copy after 12 iterations on frames copy 0 still gets wrong after 99, while at inference the SGT copy gets
+  ~85 iterations and runs on every frame unconverged at iteration 15 (an easier set: at 704 @ 3.25, copy 0 solved
+  791 of 1411 tail frames). A hypothesis, not tested: the training frames were too hard / the horizon too short to
+  give a gradient. 95-99 % of the remaining errors on 704 / 1408 are "no codeword found".
 
 ## Latency and throughput
 
@@ -63,7 +69,8 @@ noted.
 | 1408: same order | 0.335/1.61, 0.354/2.73, 0.333/1.81 | 0.259/0.452, 0.262/0.449, 0.260/0.453 | 83.6k/110k, 46.4k/106k, 42.6k/110k |
 | 256: same order | 0.116/0.87, 0.113/1.36, 0.105/0.74 | 0.093/0.134, 0.095/0.142, 0.097/0.163 | 427k/580k, 398k/500k, 282k/471k |
 
-* With k = 10 % the SGT call no longer costs mean latency (equal to Gauss K2 at every point).
+* With k = 10 % the SGT call costs little mean latency (within ~6 % of Gauss K2 at every point; largest gap
+  1408 @ 2.75: 0.354 vs 0.335 ms).
 * At low Eb/N0 its p99 is still worse than Gauss K16 on 1408 (2.73 vs 1.81 ms) and 256 (1.36 vs 0.74 ms), so the
   latency half of the gate fails too. Throughput at the low point is about half of Gauss K2 on 1408 (the
   attention call), equal to Gauss K16.
