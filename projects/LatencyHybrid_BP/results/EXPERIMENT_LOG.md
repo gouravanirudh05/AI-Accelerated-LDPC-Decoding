@@ -50,3 +50,7 @@ Warm-started grouped tail (lh/regkernel.WarmTail): plain continuation of the K-c
 Same FER; low-Eb/N0 mean -22 to -40 % (cap 100), cap 200 now about as fast as cap 100; op-point mean -3 to -9 %. p99 at
 low Eb/N0 still dominated by the host-driven perturbation phase. Summary: EXP19_SUMMARY.md.
 
+## Exp 20 (2026-12-24, gouravanirudh/lh-ldpc-exp20-t4 v3) -- DONE
+Each tail block (Tr iterations + round statistics + stopping rule) in one register-resident launch (RoundKernel).
+Correct (same frame errors), but only -3 to -12 % mean / -3 to -9 % p99 at low Eb/N0. Exp 21 profiles a tail frame.
+
