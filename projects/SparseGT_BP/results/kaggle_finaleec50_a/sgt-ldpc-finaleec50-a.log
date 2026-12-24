@@ -1,0 +1,289 @@
+[{"stream_name":"stdout","time":1.363948152,"data":"Thu Nov  5 08:07:58 2026       \n"}
+,{"stream_name":"stdout","time":1.363994481,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.363998796,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.364001264,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.364003649,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.3640058910000001,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.364008254,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.364010486,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.4286222419999999,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.428654229,"data":"| N/A   38C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.4286580660000001,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.428660762,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.42866339,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.428665974,"data":"| N/A   38C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.428668477,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.428670994,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.429277282,"data":"\n"}
+,{"stream_name":"stdout","time":1.429290081,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.4292939709999999,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.4292976450000001,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.429303162,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.4293105050000001,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.43087932,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.430892364,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":11.223199326,"data":"[queue 0] SparseGT_BP/final/run_sgt_final.py ['--group', 'normal', '--codes', 'mackay_96_48', '--config', 'sgt_eec50_config.json']\n"}
+,{"stream_name":"stdout","time":11.22418694,"data":"[queue 1] SparseGT_BP/final/run_sgt_final.py ['--group', '5g', '--codes', '5G_BG1_k1056_n1408', '--config', 'sgt_eec50_config.json']\n"}
+,{"stream_name":"stdout","time":13.968542622,"data":"device: cuda | torch 2.11.0+cu130 | Tesla T4\n"}
+,{"stream_name":"stdout","time":13.968573849,"data":"config: {'_note': 'EEC ablation, added beyond the fixed rule: ab_vn (k_frac 0.5), overall 1.24 over two seeds, the best EEC arm that keeps the top-k selection.', 'name': 'SGT-EEC50', 'overrides': {'attn': 'eec', 'k_frac': 0.5}}\n"}
+,{"stream_name":"stdout","time":14.052270157,"data":"device: cuda | torch 2.11.0+cu130 | Tesla T4\n"}
+,{"stream_name":"stdout","time":14.052293752,"data":"config: {'_note': 'EEC ablation, added beyond the fixed rule: ab_vn (k_frac 0.5), overall 1.24 over two seeds, the best EEC arm that keeps the top-k selection.', 'name': 'SGT-EEC50', 'overrides': {'attn': 'eec', 'k_frac': 0.5}}\n"}
+,{"stream_name":"stdout","time":14.45942775,"data":"\n"}
+,{"stream_name":"stdout","time":14.459482401,"data":"=== final_sgt_sgt_eec50_normal_mackay_96_48_mackay_96_48: training SGT-EEC50 (5x10 BP it) (59713 parameters) on ['mackay_96_48'] ===\n"}
+,{"stream_name":"stdout","time":14.50009427,"data":"\n"}
+,{"stream_name":"stdout","time":14.500172499,"data":"=== final_sgt_sgt_eec50_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408: training SGT-EEC50 (5x10 BP it) (63809 parameters) on ['5G_BG1_k1056_n1408'] ===\n"}
+,{"stream_name":"stdout","time":21.383611433,"data":"  hard pools (per band): [[1024, 1024, 1024, 394]]\n"}
+,{"stream_name":"stdout","time":28.70570408,"data":"  hard validation set: 4.25-5.00 dB: 1000, 5.00-5.75 dB: 1000, 5.75-6.50 dB: 152\n"}
+,{"stream_name":"stdout","time":29.404428566,"data":"  hard pools (per band): [[1024, 1024, 1024, 1024]]\n"}
+,{"stream_name":"stdout","time":86.147214316,"data":"  step    500 |    1.1 min | lr 1.0e-03 | loss 0.1923 (bce 0.1701, syn 0.2226) | val BER 1.85e-04 BLER 2.17e-03 | hard-set FER 0.434 0.406 0.421\n"}
+,{"stream_name":"stdout","time":133.164172882,"data":"  hard validation set: 3.50-3.67 dB: 1000, 3.67-3.83 dB: 1000, 3.83-4.00 dB: 1000\n"}
+,{"stream_name":"stdout","time":143.872758409,"data":"  step   1000 |    2.0 min | lr 1.0e-03 | loss 0.2194 (bce 0.1868, syn 0.3252) | val BER 1.85e-04 BLER 2.23e-03 | hard-set FER 0.465 0.400 0.336\n"}
+,{"stream_name":"stdout","time":201.022860546,"data":"  step   1500 |    3.0 min | lr 1.0e-03 | loss 0.2196 (bce 0.2053, syn 0.1433) | val BER 1.11e-04 BLER 1.24e-03 | hard-set FER 0.304 0.277 0.145\n"}
+,{"stream_name":"stdout","time":257.871762991,"data":"  step   2000 |    3.9 min | lr 1.0e-03 | loss 0.1698 (bce 0.1486, syn 0.2121) | val BER 1.41e-04 BLER 1.43e-03 | hard-set FER 0.326 0.260 0.138\n"}
+,{"stream_name":"stdout","time":315.633600355,"data":"  step   2500 |    4.9 min | lr 1.0e-03 | loss 0.1759 (bce 0.1527, syn 0.2323) | val BER 1.18e-04 BLER 1.36e-03 | hard-set FER 0.323 0.240 0.118\n"}
+,{"stream_name":"stdout","time":372.903322975,"data":"  step   3000 |    5.8 min | lr 1.0e-03 | loss 0.1677 (bce 0.1464, syn 0.2131) | val BER 1.27e-04 BLER 1.36e-03 | hard-set FER 0.290 0.219 0.132\n"}
+,{"stream_name":"stdout","time":430.082223671,"data":"  step   3500 |    6.8 min | lr 1.0e-03 | loss 0.1633 (bce 0.1422, syn 0.2113) | val BER 1.18e-04 BLER 1.24e-03 | hard-set FER 0.274 0.203 0.092\n"}
+,{"stream_name":"stdout","time":487.162534392,"data":"  step   4000 |    7.8 min | lr 1.0e-03 | loss 0.1653 (bce 0.1437, syn 0.2160) | val BER 1.06e-04 BLER 1.30e-03 | hard-set FER 0.269 0.195 0.099\n"}
+,{"stream_name":"stdout","time":543.420077029,"data":"  step   4500 |    8.7 min | lr 1.0e-03 | loss 0.1657 (bce 0.1464, syn 0.1932) | val BER 1.27e-04 BLER 1.36e-03 | hard-set FER 0.301 0.219 0.099\n"}
+,{"stream_name":"stdout","time":599.710479097,"data":"  step   5000 |    9.6 min | lr 1.0e-03 | loss 0.1645 (bce 0.1446, syn 0.1988) | val BER 9.30e-05 BLER 1.12e-03 | hard-set FER 0.264 0.192 0.072\n"}
+,{"stream_name":"stdout","time":657.276114429,"data":"  step   5500 |   10.6 min | lr 1.0e-03 | loss 0.1592 (bce 0.1399, syn 0.1931) | val BER 1.33e-04 BLER 1.55e-03 | hard-set FER 0.292 0.205 0.105\n"}
+,{"stream_name":"stdout","time":659.40849908,"data":"  step    500 |   10.5 min | lr 1.0e-03 | loss 0.0977 (bce 0.0797, syn 0.1805) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.004 0.003\n"}
+,{"stream_name":"stdout","time":714.154696498,"data":"  step   6000 |   11.5 min | lr 1.0e-03 | loss 0.1559 (bce 0.1413, syn 0.1467) | val BER 1.14e-04 BLER 1.30e-03 | hard-set FER 0.264 0.196 0.099\n"}
+,{"stream_name":"stdout","time":770.83677344,"data":"  step   6500 |   12.5 min | lr 1.0e-03 | loss 0.1422 (bce 0.1262, syn 0.1603) | val BER 1.05e-04 BLER 1.12e-03 | hard-set FER 0.239 0.176 0.105\n"}
+,{"stream_name":"stdout","time":827.431522114,"data":"  step   7000 |   13.4 min | lr 1.0e-03 | loss 0.1548 (bce 0.1361, syn 0.1878) | val BER 8.53e-05 BLER 1.05e-03 | hard-set FER 0.247 0.177 0.086\n"}
+,{"stream_name":"stdout","time":884.222810849,"data":"  step   7500 |   14.4 min | lr 1.0e-03 | loss 0.1499 (bce 0.1316, syn 0.1837) | val BER 1.16e-04 BLER 1.18e-03 | hard-set FER 0.249 0.174 0.112\n"}
+,{"stream_name":"stdout","time":941.283951526,"data":"  step   8000 |   15.3 min | lr 1.0e-03 | loss 0.1452 (bce 0.1287, syn 0.1654) | val BER 9.82e-05 BLER 1.12e-03 | hard-set FER 0.233 0.166 0.072\n"}
+,{"stream_name":"stdout","time":998.10210824,"data":"  step   8500 |   16.3 min | lr 1.0e-03 | loss 0.1679 (bce 0.1438, syn 0.2412) | val BER 8.40e-05 BLER 1.05e-03 | hard-set FER 0.253 0.152 0.079\n"}
+,{"stream_name":"stdout","time":1055.577115222,"data":"  step   9000 |   17.2 min | lr 1.0e-03 | loss 0.1494 (bce 0.1315, syn 0.1794) | val BER 1.02e-04 BLER 1.12e-03 | hard-set FER 0.247 0.167 0.086\n"}
+,{"stream_name":"stdout","time":1112.649161474,"data":"  step   9500 |   18.2 min | lr 1.0e-03 | loss 0.1499 (bce 0.1315, syn 0.1842) | val BER 9.56e-05 BLER 1.05e-03 | hard-set FER 0.208 0.147 0.072\n"}
+,{"stream_name":"stdout","time":1169.041566759,"data":"  step  10000 |   19.1 min | lr 1.0e-03 | loss 0.1451 (bce 0.1269, syn 0.1816) | val BER 9.43e-05 BLER 1.12e-03 | hard-set FER 0.205 0.148 0.079\n"}
+,{"stream_name":"stdout","time":1184.610846118,"data":"  step   1000 |   19.2 min | lr 1.0e-03 | loss 0.1094 (bce 0.0897, syn 0.1969) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.002 0.002\n"}
+,{"stream_name":"stdout","time":1225.461176887,"data":"  step  10500 |   20.1 min | lr 1.0e-03 | loss 0.1561 (bce 0.1368, syn 0.1933) | val BER 9.17e-05 BLER 9.92e-04 | hard-set FER 0.206 0.148 0.072\n"}
+,{"stream_name":"stdout","time":1282.412825552,"data":"  step  11000 |   21.0 min | lr 1.0e-03 | loss 0.1564 (bce 0.1376, syn 0.1884) | val BER 7.10e-05 BLER 8.06e-04 | hard-set FER 0.229 0.142 0.092\n"}
+,{"stream_name":"stdout","time":1338.898550052,"data":"  step  11500 |   22.0 min | lr 1.0e-03 | loss 0.1465 (bce 0.1323, syn 0.1428) | val BER 8.91e-05 BLER 8.68e-04 | hard-set FER 0.182 0.143 0.079\n"}
+,{"stream_name":"stdout","time":1395.176321941,"data":"  step  12000 |   22.9 min | lr 1.0e-03 | loss 0.1600 (bce 0.1417, syn 0.1830) | val BER 7.36e-05 BLER 8.06e-04 | hard-set FER 0.183 0.136 0.066\n"}
+,{"stream_name":"stdout","time":1451.907163639,"data":"  step  12500 |   23.8 min | lr 1.0e-03 | loss 0.1405 (bce 0.1262, syn 0.1431) | val BER 9.82e-05 BLER 1.05e-03 | hard-set FER 0.178 0.130 0.079\n"}
+,{"stream_name":"stdout","time":1508.721763172,"data":"  step  13000 |   24.8 min | lr 1.0e-03 | loss 0.1361 (bce 0.1179, syn 0.1820) | val BER 8.78e-05 BLER 9.30e-04 | hard-set FER 0.203 0.130 0.072\n"}
+,{"stream_name":"stdout","time":1565.996806234,"data":"  step  13500 |   25.7 min | lr 1.0e-03 | loss 0.1388 (bce 0.1240, syn 0.1476) | val BER 6.59e-05 BLER 7.44e-04 | hard-set FER 0.171 0.118 0.079\n"}
+,{"stream_name":"stdout","time":1622.433816906,"data":"  step  14000 |   26.7 min | lr 1.0e-03 | loss 0.1430 (bce 0.1241, syn 0.1894) | val BER 7.75e-05 BLER 8.06e-04 | hard-set FER 0.199 0.131 0.079\n"}
+,{"stream_name":"stdout","time":1679.246594953,"data":"  step  14500 |   27.6 min | lr 1.0e-03 | loss 0.1454 (bce 0.1275, syn 0.1788) | val BER 7.36e-05 BLER 9.30e-04 | hard-set FER 0.216 0.155 0.112\n"}
+,{"stream_name":"stdout","time":1709.527838141,"data":"  step   1500 |   28.0 min | lr 1.0e-03 | loss 0.0984 (bce 0.0784, syn 0.2006) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.002 0.001\n"}
+,{"stream_name":"stdout","time":1735.72017389,"data":"  step  15000 |   28.6 min | lr 1.0e-03 | loss 0.1336 (bce 0.1173, syn 0.1634) | val BER 7.49e-05 BLER 8.68e-04 | hard-set FER 0.183 0.122 0.079\n"}
+,{"stream_name":"stdout","time":1792.851392105,"data":"  step  15500 |   29.5 min | lr 1.0e-03 | loss 0.1419 (bce 0.1256, syn 0.1632) | val BER 7.49e-05 BLER 8.06e-04 | hard-set FER 0.173 0.135 0.059\n"}
+,{"stream_name":"stdout","time":1850.070147143,"data":"  step  16000 |   30.5 min | lr 1.0e-03 | loss 0.1509 (bce 0.1320, syn 0.1887) | val BER 9.95e-05 BLER 9.92e-04 | hard-set FER 0.180 0.127 0.066\n"}
+,{"stream_name":"stdout","time":1907.507081754,"data":"  step  16500 |   31.4 min | lr 1.0e-03 | loss 0.1368 (bce 0.1194, syn 0.1735) | val BER 6.20e-05 BLER 7.44e-04 | hard-set FER 0.163 0.113 0.066\n"}
+,{"stream_name":"stdout","time":1964.330580556,"data":"  step  17000 |   32.4 min | lr 1.0e-03 | loss 0.1358 (bce 0.1194, syn 0.1637) | val BER 7.62e-05 BLER 8.68e-04 | hard-set FER 0.159 0.110 0.066\n"}
+,{"stream_name":"stdout","time":2020.662590284,"data":"  step  17500 |   33.3 min | lr 1.0e-03 | loss 0.1419 (bce 0.1230, syn 0.1894) | val BER 8.14e-05 BLER 8.06e-04 | hard-set FER 0.181 0.123 0.072\n"}
+,{"stream_name":"stdout","time":2077.735081669,"data":"  step  18000 |   34.3 min | lr 1.0e-03 | loss 0.1510 (bce 0.1326, syn 0.1844) | val BER 6.85e-05 BLER 7.44e-04 | hard-set FER 0.185 0.113 0.059\n"}
+,{"stream_name":"stdout","time":2133.977197778,"data":"  step  18500 |   35.2 min | lr 1.0e-03 | loss 0.1402 (bce 0.1235, syn 0.1677) | val BER 6.85e-05 BLER 7.44e-04 | hard-set FER 0.165 0.117 0.072\n"}
+,{"stream_name":"stdout","time":2194.035372992,"data":"  step  19000 |   36.2 min | lr 1.0e-03 | loss 0.1440 (bce 0.1270, syn 0.1700) | val BER 7.62e-05 BLER 8.68e-04 | hard-set FER 0.164 0.116 0.053\n"}
+,{"stream_name":"stdout","time":2235.83077189,"data":"  step   2000 |   36.8 min | lr 1.0e-03 | loss 0.0663 (bce 0.0542, syn 0.1213) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.001 0.002\n"}
+,{"stream_name":"stdout","time":2254.12498679,"data":"  step  19500 |   37.2 min | lr 1.0e-03 | loss 0.1505 (bce 0.1319, syn 0.1859) | val BER 7.62e-05 BLER 8.68e-04 | hard-set FER 0.166 0.107 0.059\n"}
+,{"stream_name":"stdout","time":2315.599379384,"data":"  step  20000 |   38.2 min | lr 1.0e-03 | loss 0.1557 (bce 0.1363, syn 0.1937) | val BER 6.20e-05 BLER 7.44e-04 | hard-set FER 0.160 0.107 0.059\n"}
+,{"stream_name":"stdout","time":2374.144260659,"data":"  step  20500 |   39.2 min | lr 1.0e-03 | loss 0.1441 (bce 0.1241, syn 0.2005) | val BER 8.53e-05 BLER 9.30e-04 | hard-set FER 0.158 0.118 0.053\n"}
+,{"stream_name":"stdout","time":2433.227776845,"data":"  step  21000 |   40.2 min | lr 1.0e-03 | loss 0.1412 (bce 0.1260, syn 0.1523) | val BER 5.68e-05 BLER 6.82e-04 | hard-set FER 0.160 0.117 0.066\n"}
+,{"stream_name":"stdout","time":2492.621806835,"data":"  step  21500 |   41.2 min | lr 1.0e-03 | loss 0.1436 (bce 0.1267, syn 0.1691) | val BER 6.59e-05 BLER 9.30e-04 | hard-set FER 0.161 0.123 0.079\n"}
+,{"stream_name":"stdout","time":2550.991752627,"data":"  step  22000 |   42.2 min | lr 1.0e-03 | loss 0.1368 (bce 0.1198, syn 0.1697) | val BER 9.30e-05 BLER 1.05e-03 | hard-set FER 0.157 0.111 0.066\n"}
+,{"stream_name":"stdout","time":2609.768502906,"data":"  step  22500 |   43.1 min | lr 1.0e-03 | loss 0.1393 (bce 0.1244, syn 0.1498) | val BER 7.23e-05 BLER 8.06e-04 | hard-set FER 0.146 0.107 0.059\n"}
+,{"stream_name":"stdout","time":2667.783770193,"data":"  step  23000 |   44.1 min | lr 1.0e-03 | loss 0.1479 (bce 0.1312, syn 0.1676) | val BER 5.17e-05 BLER 6.82e-04 | hard-set FER 0.154 0.112 0.059\n"}
+,{"stream_name":"stdout","time":2725.820429367,"data":"  step  23500 |   45.1 min | lr 1.0e-03 | loss 0.1388 (bce 0.1221, syn 0.1672) | val BER 7.88e-05 BLER 8.68e-04 | hard-set FER 0.167 0.124 0.072\n"}
+,{"stream_name":"stdout","time":2761.538285965,"data":"  step   2500 |   45.5 min | lr 1.0e-03 | loss 0.0875 (bce 0.0710, syn 0.1647) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.002 0.002\n"}
+,{"stream_name":"stdout","time":2782.859525297,"data":"  step  24000 |   46.0 min | lr 1.0e-03 | loss 0.1408 (bce 0.1244, syn 0.1642) | val BER 7.49e-05 BLER 8.06e-04 | hard-set FER 0.155 0.110 0.072\n"}
+,{"stream_name":"stdout","time":2840.343438948,"data":"  step  24500 |   47.0 min | lr 1.0e-03 | loss 0.1441 (bce 0.1261, syn 0.1802) | val BER 5.17e-05 BLER 6.20e-04 | hard-set FER 0.168 0.124 0.072\n"}
+,{"stream_name":"stdout","time":2898.01612678,"data":"  step  25000 |   47.9 min | lr 1.0e-03 | loss 0.1444 (bce 0.1291, syn 0.1537) | val BER 6.98e-05 BLER 8.68e-04 | hard-set FER 0.166 0.105 0.066\n"}
+,{"stream_name":"stdout","time":2954.700662692,"data":"  step  25500 |   48.9 min | lr 1.0e-03 | loss 0.1380 (bce 0.1221, syn 0.1584) | val BER 6.59e-05 BLER 8.06e-04 | hard-set FER 0.156 0.115 0.053\n"}
+,{"stream_name":"stdout","time":2954.701845434,"data":"  plateau: lr -\u003e 5.0e-04 (restored best, score 0.1041)\n"}
+,{"stream_name":"stdout","time":3011.806557474,"data":"  step  26000 |   49.8 min | lr 5.0e-04 | loss 0.1500 (bce 0.1338, syn 0.1625) | val BER 7.75e-05 BLER 8.68e-04 | hard-set FER 0.149 0.107 0.066\n"}
+,{"stream_name":"stdout","time":3069.241315937,"data":"  step  26500 |   50.8 min | lr 5.0e-04 | loss 0.1432 (bce 0.1272, syn 0.1600) | val BER 6.72e-05 BLER 8.68e-04 | hard-set FER 0.149 0.111 0.066\n"}
+,{"stream_name":"stdout","time":3126.387099144,"data":"  step  27000 |   51.7 min | lr 5.0e-04 | loss 0.1377 (bce 0.1213, syn 0.1647) | val BER 8.65e-05 BLER 9.30e-04 | hard-set FER 0.152 0.111 0.059\n"}
+,{"stream_name":"stdout","time":3184.09983248,"data":"  step  27500 |   52.7 min | lr 5.0e-04 | loss 0.1580 (bce 0.1402, syn 0.1783) | val BER 7.75e-05 BLER 9.92e-04 | hard-set FER 0.150 0.107 0.072\n"}
+,{"stream_name":"stdout","time":3240.864290385,"data":"  step  28000 |   53.7 min | lr 5.0e-04 | loss 0.1418 (bce 0.1253, syn 0.1652) | val BER 6.98e-05 BLER 8.06e-04 | hard-set FER 0.148 0.104 0.066\n"}
+,{"stream_name":"stdout","time":3286.613960768,"data":"  step   3000 |   54.3 min | lr 1.0e-03 | loss 0.0714 (bce 0.0580, syn 0.1333) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.001 0.004 0.004\n"}
+,{"stream_name":"stdout","time":3297.562539718,"data":"  step  28500 |   54.6 min | lr 5.0e-04 | loss 0.1417 (bce 0.1270, syn 0.1468) | val BER 6.33e-05 BLER 7.44e-04 | hard-set FER 0.151 0.111 0.072\n"}
+,{"stream_name":"stdout","time":3297.563593569,"data":"  plateau: lr -\u003e 2.5e-04 (restored best, score 0.1041)\n"}
+,{"stream_name":"stdout","time":3354.620402478,"data":"  step  29000 |   55.5 min | lr 2.5e-04 | loss 0.1436 (bce 0.1259, syn 0.1763) | val BER 7.62e-05 BLER 9.30e-04 | hard-set FER 0.171 0.106 0.072\n"}
+,{"stream_name":"stdout","time":3411.542879147,"data":"  step  29500 |   56.5 min | lr 2.5e-04 | loss 0.1302 (bce 0.1149, syn 0.1524) | val BER 7.75e-05 BLER 9.30e-04 | hard-set FER 0.147 0.109 0.066\n"}
+,{"stream_name":"stdout","time":3468.357675475,"data":"  step  30000 |   57.4 min | lr 2.5e-04 | loss 0.1310 (bce 0.1156, syn 0.1540) | val BER 7.75e-05 BLER 8.68e-04 | hard-set FER 0.161 0.098 0.066\n"}
+,{"stream_name":"stdout","time":3524.29791158,"data":"  step  30500 |   58.4 min | lr 2.5e-04 | loss 0.1383 (bce 0.1228, syn 0.1556) | val BER 6.98e-05 BLER 9.30e-04 | hard-set FER 0.157 0.110 0.059\n"}
+,{"stream_name":"stdout","time":3581.479049357,"data":"  step  31000 |   59.3 min | lr 2.5e-04 | loss 0.1522 (bce 0.1347, syn 0.1747) | val BER 8.53e-05 BLER 9.92e-04 | hard-set FER 0.144 0.107 0.059\n"}
+,{"stream_name":"stdout","time":3638.066692155,"data":"  step  31500 |   60.3 min | lr 2.5e-04 | loss 0.1411 (bce 0.1249, syn 0.1616) | val BER 9.17e-05 BLER 1.05e-03 | hard-set FER 0.159 0.114 0.066\n"}
+,{"stream_name":"stdout","time":3695.164228892,"data":"  step  32000 |   61.2 min | lr 2.5e-04 | loss 0.1296 (bce 0.1139, syn 0.1572) | val BER 7.23e-05 BLER 8.68e-04 | hard-set FER 0.145 0.103 0.053\n"}
+,{"stream_name":"stdout","time":3753.311429186,"data":"  step  32500 |   62.2 min | lr 2.5e-04 | loss 0.1418 (bce 0.1256, syn 0.1624) | val BER 7.49e-05 BLER 9.30e-04 | hard-set FER 0.140 0.102 0.059\n"}
+,{"stream_name":"stdout","time":3809.860068028,"data":"  step  33000 |   63.1 min | lr 2.5e-04 | loss 0.1522 (bce 0.1343, syn 0.1786) | val BER 6.33e-05 BLER 7.44e-04 | hard-set FER 0.159 0.109 0.086\n"}
+,{"stream_name":"stdout","time":3812.143539167,"data":"  step   3500 |   63.0 min | lr 1.0e-03 | loss 0.0710 (bce 0.0559, syn 0.1516) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.001 0.003\n"}
+,{"stream_name":"stdout","time":3867.421555525,"data":"  step  33500 |   64.1 min | lr 2.5e-04 | loss 0.1398 (bce 0.1239, syn 0.1595) | val BER 7.88e-05 BLER 9.30e-04 | hard-set FER 0.152 0.105 0.079\n"}
+,{"stream_name":"stdout","time":3923.833389272,"data":"  step  34000 |   65.0 min | lr 2.5e-04 | loss 0.1459 (bce 0.1295, syn 0.1642) | val BER 6.33e-05 BLER 8.06e-04 | hard-set FER 0.141 0.112 0.059\n"}
+,{"stream_name":"stdout","time":3980.379853785,"data":"  step  34500 |   66.0 min | lr 2.5e-04 | loss 0.1252 (bce 0.1120, syn 0.1318) | val BER 8.78e-05 BLER 8.68e-04 | hard-set FER 0.148 0.104 0.072\n"}
+,{"stream_name":"stdout","time":4036.779800923,"data":"  step  35000 |   66.9 min | lr 2.5e-04 | loss 0.1415 (bce 0.1255, syn 0.1599) | val BER 7.49e-05 BLER 9.92e-04 | hard-set FER 0.150 0.113 0.072\n"}
+,{"stream_name":"stdout","time":4036.780826918,"data":"  plateau: lr -\u003e 1.3e-04 (restored best, score 0.1002)\n"}
+,{"stream_name":"stdout","time":4093.469203032,"data":"  step  35500 |   67.9 min | lr 1.3e-04 | loss 0.1399 (bce 0.1229, syn 0.1704) | val BER 6.72e-05 BLER 7.44e-04 | hard-set FER 0.165 0.116 0.059\n"}
+,{"stream_name":"stdout","time":4149.561844258,"data":"  step  36000 |   68.8 min | lr 1.3e-04 | loss 0.1454 (bce 0.1284, syn 0.1692) | val BER 6.07e-05 BLER 8.06e-04 | hard-set FER 0.148 0.100 0.059\n"}
+,{"stream_name":"stdout","time":4206.700001062,"data":"  step  36500 |   69.7 min | lr 1.3e-04 | loss 0.1324 (bce 0.1165, syn 0.1581) | val BER 7.62e-05 BLER 9.30e-04 | hard-set FER 0.153 0.105 0.066\n"}
+,{"stream_name":"stdout","time":4263.391536871,"data":"  step  37000 |   70.7 min | lr 1.3e-04 | loss 0.1355 (bce 0.1187, syn 0.1685) | val BER 8.53e-05 BLER 9.30e-04 | hard-set FER 0.160 0.110 0.066\n"}
+,{"stream_name":"stdout","time":4319.698141068,"data":"  step  37500 |   71.6 min | lr 1.3e-04 | loss 0.1232 (bce 0.1091, syn 0.1410) | val BER 7.88e-05 BLER 1.05e-03 | hard-set FER 0.161 0.116 0.066\n"}
+,{"stream_name":"stdout","time":4338.117691875,"data":"  step   4000 |   71.8 min | lr 1.0e-03 | loss 0.1171 (bce 0.0970, syn 0.2007) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.002 0.003\n"}
+,{"stream_name":"stdout","time":4377.294818678,"data":"  step  38000 |   72.6 min | lr 1.3e-04 | loss 0.1433 (bce 0.1267, syn 0.1659) | val BER 6.98e-05 BLER 9.30e-04 | hard-set FER 0.151 0.099 0.059\n"}
+,{"stream_name":"stdout","time":4377.295866134,"data":"  plateau: lr -\u003e 6.3e-05 (restored best, score 0.1002)\n"}
+,{"stream_name":"stdout","time":4434.542155622,"data":"  step  38500 |   73.5 min | lr 6.3e-05 | loss 0.1359 (bce 0.1203, syn 0.1555) | val BER 8.14e-05 BLER 9.30e-04 | hard-set FER 0.152 0.107 0.053\n"}
+,{"stream_name":"stdout","time":4490.899071637,"data":"  step  39000 |   74.5 min | lr 6.3e-05 | loss 0.1507 (bce 0.1331, syn 0.1763) | val BER 6.59e-05 BLER 8.06e-04 | hard-set FER 0.154 0.107 0.059\n"}
+,{"stream_name":"stdout","time":4547.97978525,"data":"  step  39500 |   75.4 min | lr 6.3e-05 | loss 0.1477 (bce 0.1303, syn 0.1734) | val BER 8.65e-05 BLER 1.05e-03 | hard-set FER 0.149 0.108 0.059\n"}
+,{"stream_name":"stdout","time":4605.361503686,"data":"  step  40000 |   76.4 min | lr 6.3e-05 | loss 0.1365 (bce 0.1194, syn 0.1705) | val BER 8.01e-05 BLER 9.92e-04 | hard-set FER 0.154 0.102 0.059\n"}
+,{"stream_name":"stdout","time":4662.111079035,"data":"  step  40500 |   77.3 min | lr 6.3e-05 | loss 0.1435 (bce 0.1285, syn 0.1500) | val BER 7.36e-05 BLER 9.30e-04 | hard-set FER 0.155 0.109 0.059\n"}
+,{"stream_name":"stdout","time":4719.285563113,"data":"  step  41000 |   78.3 min | lr 6.3e-05 | loss 0.1395 (bce 0.1229, syn 0.1668) | val BER 7.75e-05 BLER 9.92e-04 | hard-set FER 0.160 0.104 0.059\n"}
+,{"stream_name":"stdout","time":4719.286586316,"data":"  plateau: lr -\u003e 3.1e-05 (restored best, score 0.1002)\n"}
+,{"stream_name":"stdout","time":4776.180985983,"data":"  step  41500 |   79.2 min | lr 3.1e-05 | loss 0.1449 (bce 0.1275, syn 0.1742) | val BER 8.91e-05 BLER 1.05e-03 | hard-set FER 0.151 0.116 0.066\n"}
+,{"stream_name":"stdout","time":4821.894928421,"data":"  step  41899 |   80.0 min | lr 3.1e-05 | loss 0.1371 (bce 0.1203, syn 0.1676) | val BER 6.33e-05 BLER 8.06e-04 | hard-set FER 0.145 0.112 0.059\n"}
+,{"stream_name":"stdout","time":4821.929439919,"data":"GPU: Tesla T4 | NVML: True | energy counter: True\n"}
+,{"stream_name":"stdout","time":4825.201244388,"data":"  memory SGT-EEC50 (5x10 BP it)             train step B=256:    724.7 MB | inference B=4096:    666.1 MB | max train batch 4096\n"}
+,{"stream_name":"stdout","time":4828.954360122,"data":"  memory SGT-EEC50 (5x40 BP it)             train step B=256:   1062.2 MB | inference B=4096:    666.1 MB | max train batch 2048\n"}
+,{"stream_name":"stdout","time":4828.954387461,"data":"\n"}
+,{"stream_name":"stdout","time":4828.954392444,"data":"--- final_sgt_sgt_eec50_normal_mackay_96_48_mackay_96_48: evaluating on mackay_96_48 {'name': 'mackay_96_48', 'n': 96, 'k': 48, 'rate': 0.5, 'H_shape': [48, 96], 'edges': 288, 'rank': 48} ---\n"}
+,{"stream_name":"stdout","time":4833.000726892,"data":"  step   4470 |   80.0 min | lr 1.0e-03 | loss 0.0842 (bce 0.0678, syn 0.1644) | val BER 2.89e-07 BLER 6.10e-05 | hard-set FER 0.000 0.003 0.003\n"}
+,{"stream_name":"stdout","time":4833.001873127,"data":"  plateau: lr -\u003e 5.0e-04 (restored best, score 0.001)\n"}
+,{"stream_name":"stdout","time":4833.016383355,"data":"GPU: Tesla T4 | NVML: True | energy counter: True\n"}
+,{"stream_name":"stdout","time":4837.745144857,"data":"  memory SGT-EEC50 (5x10 BP it)             train step B=32:   1670.5 MB | inference B=1024:   1190.6 MB | max train batch 256\n"}
+,{"stream_name":"stdout","time":4843.655874867,"data":"  memory SGT-EEC50 (5x40 BP it)             train step B=32:   2528.3 MB | inference B=1024:   1190.6 MB | max train batch 128\n"}
+,{"stream_name":"stdout","time":4843.655906434,"data":"\n"}
+,{"stream_name":"stdout","time":4843.655913255,"data":"--- final_sgt_sgt_eec50_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408: evaluating on 5G_BG1_k1056_n1408 {'name': '5G_BG1_k1056_n1408', 'n': 1408, 'k': 1056, 'rate': 0.75, 'H_shape': [480, 1536], 'edges': 5856, 'rank': 480, 'bg': 'bg1', 'Z': 48, 'i_ls': 1, 'k_ldpc': 1056, 'fillers': 0, 'punctured': 128, 'base_rows_kept': 10, 'base_cols_kept': 32} ---\n"}
+,{"stream_name":"stdout","time":4871.222944844,"data":"  SGT-EEC50 (5x10 BP it)             1.00dB:5.7e-01 1.50dB:3.8e-01 2.00dB:2.0e-01 2.50dB:8.9e-02 3.00dB:3.1e-02 3.50dB:9.0e-03 4.00dB:2.1e-03 4.50dB:3.6e-04 5.00dB:5.5e-05 5.50dB:9.7e-06 6.00dB:4.0e-06 6.50dB:0.0e+00\n"}
+,{"stream_name":"stdout","time":4948.020780682,"data":"  SGT-EEC50 (5x10 BP it) + OSD-2     1.00dB:2.8e-01 1.50dB:1.6e-01 2.00dB:7.4e-02 2.50dB:3.3e-02 3.00dB:9.0e-03 3.50dB:2.6e-03 4.00dB:6.7e-04 4.50dB:1.3e-04 5.00dB:2.6e-05 5.50dB:1.0e-05 6.00dB:2.3e-06 6.50dB:6.7e-07\n"}
+,{"stream_name":"stdout","time":5001.572891638,"data":"  SGT-EEC50 (5x10 BP it)             2.00dB:7.5e-01 2.25dB:4.4e-01 2.50dB:1.4e-01 2.75dB:2.5e-02 3.00dB:2.5e-03 3.25dB:3.0e-04 3.50dB:3.8e-05 3.75dB:1.2e-05 4.00dB:0.0e+00\n"}
+,{"stream_name":"stdout","time":5024.895642434,"data":"  SGT-EEC50 (5x40 BP it)             1.00dB:5.3e-01 1.50dB:3.4e-01 2.00dB:1.8e-01 2.50dB:7.5e-02 3.00dB:2.6e-02 3.50dB:6.5e-03 4.00dB:1.5e-03 4.50dB:2.7e-04 5.00dB:3.5e-05 5.50dB:9.7e-06 6.00dB:2.0e-06 6.50dB:1.3e-06\n"}
+,{"stream_name":"stdout","time":5142.060852713,"data":"  SGT-EEC50 (5x40 BP it) + OSD-2     1.00dB:2.8e-01 1.50dB:1.6e-01 2.00dB:7.5e-02 2.50dB:3.1e-02 3.00dB:9.0e-03 3.50dB:2.4e-03 4.00dB:6.1e-04 4.50dB:9.5e-05 5.00dB:2.4e-05 5.50dB:7.7e-06 6.00dB:1.7e-06 6.50dB:1.0e-06\n"}
+,{"stream_name":"stdout","time":5167.433942646,"data":"  BP (50 it)                         1.00dB:5.8e-01 1.50dB:3.9e-01 2.00dB:2.1e-01 2.50dB:9.9e-02 3.00dB:3.6e-02 3.50dB:1.3e-02 4.00dB:3.3e-03 4.50dB:7.2e-04 5.00dB:1.5e-04 5.50dB:2.6e-05 6.00dB:7.0e-06 6.50dB:1.7e-06\n"}
+,{"stream_name":"stdout","time":5182.453529031,"data":"  profiling at Eb/N0 = 4.0 dB (idle GPU 30.0 W)\n"}
+,{"stream_name":"stdout","time":5199.7377177,"data":"    SGT-EEC50 (5x10 BP it) [fixed] | B=1  35.958 ms | B=4096      12090 cw/s |   67.1 W |  5250.56 uJ/cw\n"}
+,{"stream_name":"stdout","time":5217.224775807,"data":"    SGT-EEC50 (5x10 BP it) [fixed, CUDA graph] | B=1   4.702 ms | B=4096      11896 cw/s |   66.4 W |  5265.91 uJ/cw\n"}
+,{"stream_name":"stdout","time":5227.645962602,"data":"    SGT-EEC50 (5x10 BP it) [early-stop] | B=1   2.072 ms | B=4096      68042 cw/s |   32.0 W |  1810.05 uJ/cw\n"}
+,{"stream_name":"stdout","time":5240.110104157,"data":"    SGT-EEC50 (5x10 BP it) + OSD-2 [early-stop] | B=1   2.184 ms | B=4096      37734 cw/s |   31.4 W |  1086.76 uJ/cw\n"}
+,{"stream_name":"stdout","time":5265.042240662,"data":"    SGT-EEC50 (5x40 BP it) [fixed] | B=1 108.557 ms | B=4096       7844 cw/s |   65.7 W |  7781.32 uJ/cw\n"}
+,{"stream_name":"stdout","time":5287.033056752,"data":"    SGT-EEC50 (5x40 BP it) [fixed, CUDA graph] | B=1  17.366 ms | B=4096       7812 cw/s |   66.1 W |  7362.75 uJ/cw\n"}
+,{"stream_name":"stdout","time":5303.594660367,"data":"    SGT-EEC50 (5x40 BP it) [early-stop] | B=1   1.297 ms | B=4096      24229 cw/s |   32.6 W |  1223.44 uJ/cw\n"}
+,{"stream_name":"stdout","time":5321.983858257,"data":"    SGT-EEC50 (5x40 BP it) + OSD-2 [early-stop] | B=1   2.123 ms | B=4096      19400 cw/s |   31.2 W |  6516.07 uJ/cw\n"}
+,{"stream_name":"stdout","time":5331.364344211,"data":"    BP (50 it) [fixed]           | B=1  22.830 ms | B=4096      74497 cw/s |   49.7 W |  1218.54 uJ/cw\n"}
+,{"stream_name":"stdout","time":5339.490412266,"data":"    BP (50 it) [fixed, CUDA graph] | B=1   3.847 ms | B=4096      74875 cw/s |   68.3 W |   625.21 uJ/cw\n"}
+,{"stream_name":"stdout","time":5347.835951965,"data":"    BP (50 it) [early-stop]      | B=1   0.956 ms | B=4096      96565 cw/s |   31.8 W |  1271.89 uJ/cw\n"}
+,{"stream_name":"stdout","time":5348.898482033,"data":"  SGT-EEC50 (5x10 BP it) + OSD-2     2.00dB:6.3e-01 2.25dB:3.5e-01 2.50dB:9.0e-02 2.75dB:1.8e-02 3.00dB:1.9e-03 3.25dB:2.6e-04 3.50dB:2.8e-05 3.75dB:8.0e-06 4.00dB:0.0e+00\n"}
+,{"stream_name":"stdout","time":5351.751917087,"data":"    [cpu] SGT-EEC50 (5x10 BP it) [fixed] | B=1 27.98 ms | B=64 140.72 ms\n"}
+,{"stream_name":"stdout","time":5358.279370196,"data":"    [cpu] SGT-EEC50 (5x40 BP it) [fixed] | B=1 76.68 ms | B=64 323.59 ms\n"}
+,{"stream_name":"stdout","time":5359.770168044,"data":"    [cpu] BP (50 it) [fixed]     | B=1 12.66 ms | B=64 54.75 ms\n"}
+,{"stream_name":"stdout","time":5361.629697943,"data":"done\n"}
+,{"stream_name":"stdout","time":5365.539623948,"data":"[queue 0] SparseGT_BP/final/run_sgt_final.py ['--group', 'normal', '--codes', 'ccsds_128_64', '--config', 'sgt_eec50_config.json']\n"}
+,{"stream_name":"stdout","time":5367.824956952,"data":"device: cuda | torch 2.11.0+cu130 | Tesla T4\n"}
+,{"stream_name":"stdout","time":5367.824988596,"data":"config: {'_note': 'EEC ablation, added beyond the fixed rule: ab_vn (k_frac 0.5), overall 1.24 over two seeds, the best EEC arm that keeps the top-k selection.', 'name': 'SGT-EEC50', 'overrides': {'attn': 'eec', 'k_frac': 0.5}}\n"}
+,{"stream_name":"stdout","time":5368.044721652,"data":"\n"}
+,{"stream_name":"stdout","time":5368.044801642,"data":"=== final_sgt_sgt_eec50_normal_ccsds_128_64_ccsds_128_64: training SGT-EEC50 (5x10 BP it) (59841 parameters) on ['ccsds_128_64'] ===\n"}
+,{"stream_name":"stdout","time":5370.06681493,"data":"  hard pools (per band): [[1024, 1024, 1024, 872]]\n"}
+,{"stream_name":"stdout","time":5381.427337131,"data":"  hard validation set: 4.25-4.83 dB: 1000, 4.83-5.42 dB: 1000, 5.42-6.00 dB: 219\n"}
+,{"stream_name":"stdout","time":5454.445611674,"data":"  step    500 |    1.4 min | lr 1.0e-03 | loss 0.1993 (bce 0.1686, syn 0.3078) | val BER 3.74e-04 BLER 3.47e-03 | hard-set FER 0.555 0.471 0.388\n"}
+,{"stream_name":"stdout","time":5505.075893058,"data":"  SGT-EEC50 (5x40 BP it)             2.00dB:5.7e-01 2.25dB:2.5e-01 2.50dB:5.5e-02 2.75dB:6.3e-03 3.00dB:4.1e-04 3.25dB:4.2e-05 3.50dB:6.0e-06 3.75dB:0.0e+00\n"}
+,{"stream_name":"stdout","time":5528.240473266,"data":"  step   1000 |    2.6 min | lr 1.0e-03 | loss 0.1999 (bce 0.1684, syn 0.3151) | val BER 2.81e-04 BLER 3.29e-03 | hard-set FER 0.454 0.376 0.333\n"}
+,{"stream_name":"stdout","time":5604.527448718,"data":"  step   1500 |    3.9 min | lr 1.0e-03 | loss 0.1888 (bce 0.1605, syn 0.2834) | val BER 2.25e-04 BLER 2.29e-03 | hard-set FER 0.374 0.292 0.228\n"}
+,{"stream_name":"stdout","time":5680.665319147,"data":"  step   2000 |    5.2 min | lr 1.0e-03 | loss 0.2198 (bce 0.1883, syn 0.3149) | val BER 3.16e-04 BLER 4.03e-03 | hard-set FER 0.579 0.521 0.457\n"}
+,{"stream_name":"stdout","time":5757.201751217,"data":"  step   2500 |    6.4 min | lr 1.0e-03 | loss 0.2357 (bce 0.1898, syn 0.4585) | val BER 3.71e-04 BLER 3.97e-03 | hard-set FER 0.499 0.429 0.379\n"}
+,{"stream_name":"stdout","time":5788.226654056,"data":"  SGT-EEC50 (5x40 BP it) + OSD-2     2.00dB:5.6e-01 2.25dB:2.4e-01 2.50dB:5.3e-02 2.75dB:5.9e-03 3.00dB:4.0e-04 3.25dB:3.6e-05 3.50dB:6.0e-06 3.75dB:0.0e+00\n"}
+,{"stream_name":"stdout","time":5833.755615306,"data":"  step   3000 |    7.7 min | lr 1.0e-03 | loss 0.1917 (bce 0.1627, syn 0.2904) | val BER 3.26e-04 BLER 3.72e-03 | hard-set FER 0.493 0.438 0.429\n"}
+,{"stream_name":"stdout","time":5909.649080461,"data":"  step   3500 |    9.0 min | lr 1.0e-03 | loss 0.2064 (bce 0.1748, syn 0.3165) | val BER 3.52e-04 BLER 3.72e-03 | hard-set FER 0.526 0.430 0.406\n"}
+,{"stream_name":"stdout","time":5921.748012027,"data":"  BP (50 it)                         2.00dB:6.1e-01 2.25dB:2.9e-01 2.50dB:6.8e-02 2.75dB:9.5e-03 3.00dB:8.4e-04 3.25dB:7.8e-05 3.50dB:1.2e-05 3.75dB:2.0e-06 4.00dB:0.0e+00\n"}
+,{"stream_name":"stdout","time":5936.782605768,"data":"  profiling at Eb/N0 = 3.25 dB (idle GPU 66.6 W)\n"}
+,{"stream_name":"stdout","time":5957.551981366,"data":"    SGT-EEC50 (5x10 BP it) [fixed] | B=1  37.262 ms | B=512        638 cw/s |   64.7 W | 102114.96 uJ/cw\n"}
+,{"stream_name":"stdout","time":5983.858468914,"data":"    SGT-EEC50 (5x10 BP it) [fixed, CUDA graph] | B=1   7.173 ms | B=512        628 cw/s |   65.1 W | 103441.89 uJ/cw\n"}
+,{"stream_name":"stdout","time":5985.94287234,"data":"  step   4000 |   10.2 min | lr 1.0e-03 | loss 0.2308 (bce 0.1991, syn 0.3167) | val BER 4.69e-04 BLER 4.34e-03 | hard-set FER 0.665 0.584 0.498\n"}
+,{"stream_name":"stdout","time":5992.630431701,"data":"    SGT-EEC50 (5x10 BP it) [early-stop] | B=1   5.349 ms | B=512       6432 cw/s |   65.7 W |  8315.73 uJ/cw\n"}
+,{"stream_name":"stdout","time":6000.968859976,"data":"    SGT-EEC50 (5x10 BP it) + OSD-2 [early-stop] | B=1   7.132 ms | B=512       7917 cw/s |   66.0 W |  8647.92 uJ/cw\n"}
+,{"stream_name":"stdout","time":6029.446315504,"data":"    SGT-EEC50 (5x40 BP it) [fixed] | B=1 118.600 ms | B=512        399 cw/s |   66.1 W | 165396.48 uJ/cw\n"}
+,{"stream_name":"stdout","time":6062.321299343,"data":"  step   4500 |   11.5 min | lr 1.0e-03 | loss 0.1923 (bce 0.1661, syn 0.2622) | val BER 2.50e-04 BLER 2.67e-03 | hard-set FER 0.370 0.294 0.233\n"}
+,{"stream_name":"stdout","time":6062.322437186,"data":"  plateau: lr -\u003e 5.0e-04 (restored best, score 0.2981)\n"}
+,{"stream_name":"stdout","time":6063.67088264,"data":"    SGT-EEC50 (5x40 BP it) [fixed, CUDA graph] | B=1  20.818 ms | B=512        398 cw/s |   57.8 W | 145509.77 uJ/cw\n"}
+,{"stream_name":"stdout","time":6070.797336069,"data":"    SGT-EEC50 (5x40 BP it) [early-stop] | B=1   6.181 ms | B=512      13096 cw/s |   65.2 W |  5093.94 uJ/cw\n"}
+,{"stream_name":"stdout","time":6077.922662662,"data":"    SGT-EEC50 (5x40 BP it) + OSD-2 [early-stop] | B=1   6.168 ms | B=512      12760 cw/s |   64.7 W |  5125.49 uJ/cw\n"}
+,{"stream_name":"stdout","time":6090.101464045,"data":"    BP (50 it) [fixed]           | B=1  22.918 ms | B=512       3464 cw/s |   65.6 W | 18933.71 uJ/cw\n"}
+,{"stream_name":"stdout","time":6102.494999525,"data":"    BP (50 it) [fixed, CUDA graph] | B=1   3.512 ms | B=512       3476 cw/s |   65.4 W | 18785.16 uJ/cw\n"}
+,{"stream_name":"stdout","time":6109.320604295,"data":"    BP (50 it) [early-stop]      | B=1   5.147 ms | B=512      14677 cw/s |   64.9 W |  4585.74 uJ/cw\n"}
+,{"stream_name":"stdout","time":6136.326476183,"data":"    [cpu] SGT-EEC50 (5x10 BP it) [fixed] | B=1 73.56 ms | B=64 3646.77 ms\n"}
+,{"stream_name":"stdout","time":6138.835768229,"data":"  step   5000 |   12.8 min | lr 5.0e-04 | loss 0.1965 (bce 0.1659, syn 0.3057) | val BER 3.62e-04 BLER 3.84e-03 | hard-set FER 0.518 0.454 0.393\n"}
+,{"stream_name":"stdout","time":6179.107399919,"data":"    [cpu] SGT-EEC50 (5x40 BP it) [fixed] | B=1 169.52 ms | B=64 5582.71 ms\n"}
+,{"stream_name":"stdout","time":6185.237263632,"data":"    [cpu] BP (50 it) [fixed]     | B=1 29.79 ms | B=64 603.89 ms\n"}
+,{"stream_name":"stdout","time":6187.057437919,"data":"done\n"}
+,{"stream_name":"stdout","time":6215.577776621,"data":"  step   5500 |   14.1 min | lr 5.0e-04 | loss 0.2006 (bce 0.1652, syn 0.3542) | val BER 3.46e-04 BLER 3.97e-03 | hard-set FER 0.562 0.465 0.457\n"}
+,{"stream_name":"stdout","time":6291.748699315,"data":"  step   6000 |   15.3 min | lr 5.0e-04 | loss 0.1851 (bce 0.1558, syn 0.2926) | val BER 3.53e-04 BLER 3.35e-03 | hard-set FER 0.428 0.364 0.329\n"}
+,{"stream_name":"stdout","time":6367.973451756,"data":"  step   6500 |   16.6 min | lr 5.0e-04 | loss 0.1755 (bce 0.1493, syn 0.2620) | val BER 2.68e-04 BLER 2.67e-03 | hard-set FER 0.346 0.217 0.192\n"}
+,{"stream_name":"stdout","time":6444.0658972,"data":"  step   7000 |   17.9 min | lr 5.0e-04 | loss 0.1769 (bce 0.1529, syn 0.2404) | val BER 3.21e-04 BLER 3.29e-03 | hard-set FER 0.394 0.305 0.210\n"}
+,{"stream_name":"stdout","time":6520.307649968,"data":"  step   7500 |   19.2 min | lr 5.0e-04 | loss 0.3219 (bce 0.2707, syn 0.5119) | val BER 4.53e-04 BLER 4.77e-03 | hard-set FER 0.747 0.549 0.411\n"}
+,{"stream_name":"stdout","time":6596.563465262,"data":"  step   8000 |   20.4 min | lr 5.0e-04 | loss 0.2194 (bce 0.1792, syn 0.4016) | val BER 2.85e-04 BLER 3.22e-03 | hard-set FER 0.450 0.299 0.251\n"}
+,{"stream_name":"stdout","time":6672.843503307,"data":"  step   8500 |   21.7 min | lr 5.0e-04 | loss 0.2097 (bce 0.1791, syn 0.3055) | val BER 3.19e-04 BLER 4.15e-03 | hard-set FER 0.620 0.526 0.507\n"}
+,{"stream_name":"stdout","time":6749.195396485,"data":"  step   9000 |   23.0 min | lr 5.0e-04 | loss 0.2070 (bce 0.1732, syn 0.3381) | val BER 2.92e-04 BLER 3.22e-03 | hard-set FER 0.428 0.264 0.183\n"}
+,{"stream_name":"stdout","time":6825.270867821,"data":"  step   9500 |   24.2 min | lr 5.0e-04 | loss 0.2083 (bce 0.1751, syn 0.3322) | val BER 2.56e-04 BLER 2.73e-03 | hard-set FER 0.388 0.214 0.178\n"}
+,{"stream_name":"stdout","time":6825.271907992,"data":"  plateau: lr -\u003e 2.5e-04 (restored best, score 0.2516)\n"}
+,{"stream_name":"stdout","time":6901.471103268,"data":"  step  10000 |   25.5 min | lr 2.5e-04 | loss 0.1911 (bce 0.1662, syn 0.2486) | val BER 2.87e-04 BLER 2.79e-03 | hard-set FER 0.358 0.251 0.210\n"}
+,{"stream_name":"stdout","time":6977.50223614,"data":"  step  10500 |   26.8 min | lr 2.5e-04 | loss 0.1678 (bce 0.1437, syn 0.2407) | val BER 2.41e-04 BLER 2.36e-03 | hard-set FER 0.287 0.177 0.132\n"}
+,{"stream_name":"stdout","time":7053.719684735,"data":"  step  11000 |   28.0 min | lr 2.5e-04 | loss 0.1761 (bce 0.1514, syn 0.2472) | val BER 3.27e-04 BLER 3.04e-03 | hard-set FER 0.424 0.305 0.247\n"}
+,{"stream_name":"stdout","time":7129.927989432,"data":"  step  11500 |   29.3 min | lr 2.5e-04 | loss 0.1801 (bce 0.1533, syn 0.2687) | val BER 2.95e-04 BLER 2.79e-03 | hard-set FER 0.397 0.247 0.210\n"}
+,{"stream_name":"stdout","time":7205.998726218,"data":"  step  12000 |   30.6 min | lr 2.5e-04 | loss 0.1942 (bce 0.1664, syn 0.2782) | val BER 3.10e-04 BLER 2.98e-03 | hard-set FER 0.449 0.310 0.279\n"}
+,{"stream_name":"stdout","time":7282.074690313,"data":"  step  12500 |   31.9 min | lr 2.5e-04 | loss 0.1745 (bce 0.1550, syn 0.1948) | val BER 2.22e-04 BLER 2.17e-03 | hard-set FER 0.292 0.182 0.123\n"}
+,{"stream_name":"stdout","time":7358.28312629,"data":"  step  13000 |   33.1 min | lr 2.5e-04 | loss 0.1792 (bce 0.1519, syn 0.2727) | val BER 2.33e-04 BLER 2.36e-03 | hard-set FER 0.310 0.182 0.114\n"}
+,{"stream_name":"stdout","time":7434.563850535,"data":"  step  13500 |   34.4 min | lr 2.5e-04 | loss 0.1859 (bce 0.1595, syn 0.2641) | val BER 2.59e-04 BLER 2.73e-03 | hard-set FER 0.367 0.234 0.128\n"}
+,{"stream_name":"stdout","time":7434.564768022,"data":"  plateau: lr -\u003e 1.3e-04 (restored best, score 0.1988)\n"}
+,{"stream_name":"stdout","time":7510.785999203,"data":"  step  14000 |   35.7 min | lr 1.3e-04 | loss 0.1856 (bce 0.1584, syn 0.2723) | val BER 2.95e-04 BLER 2.98e-03 | hard-set FER 0.387 0.255 0.178\n"}
+,{"stream_name":"stdout","time":7587.100162454,"data":"  step  14500 |   36.9 min | lr 1.3e-04 | loss 0.1916 (bce 0.1645, syn 0.2708) | val BER 4.23e-04 BLER 3.78e-03 | hard-set FER 0.517 0.392 0.356\n"}
+,{"stream_name":"stdout","time":7663.408333206,"data":"  step  15000 |   38.2 min | lr 1.3e-04 | loss 0.2009 (bce 0.1701, syn 0.3076) | val BER 3.35e-04 BLER 3.29e-03 | hard-set FER 0.437 0.324 0.279\n"}
+,{"stream_name":"stdout","time":7739.506791676,"data":"  step  15500 |   39.5 min | lr 1.3e-04 | loss 0.1901 (bce 0.1634, syn 0.2667) | val BER 3.33e-04 BLER 3.22e-03 | hard-set FER 0.439 0.321 0.274\n"}
+,{"stream_name":"stdout","time":7815.660325701,"data":"  step  16000 |   40.7 min | lr 1.3e-04 | loss 0.1817 (bce 0.1547, syn 0.2694) | val BER 2.16e-04 BLER 2.42e-03 | hard-set FER 0.355 0.215 0.164\n"}
+,{"stream_name":"stdout","time":7891.889991002,"data":"  step  16500 |   42.0 min | lr 1.3e-04 | loss 0.1837 (bce 0.1581, syn 0.2566) | val BER 1.98e-04 BLER 2.17e-03 | hard-set FER 0.283 0.186 0.142\n"}
+,{"stream_name":"stdout","time":7891.890887767,"data":"  plateau: lr -\u003e 6.3e-05 (restored best, score 0.1988)\n"}
+,{"stream_name":"stdout","time":7968.090237911,"data":"  step  17000 |   43.3 min | lr 6.3e-05 | loss 0.1887 (bce 0.1626, syn 0.2605) | val BER 2.95e-04 BLER 3.04e-03 | hard-set FER 0.354 0.234 0.142\n"}
+,{"stream_name":"stdout","time":8044.333794705,"data":"  step  17500 |   44.6 min | lr 6.3e-05 | loss 0.1793 (bce 0.1545, syn 0.2483) | val BER 2.75e-04 BLER 2.73e-03 | hard-set FER 0.346 0.228 0.160\n"}
+,{"stream_name":"stdout","time":8120.332420234,"data":"  step  18000 |   45.8 min | lr 6.3e-05 | loss 0.1914 (bce 0.1631, syn 0.2832) | val BER 2.56e-04 BLER 2.67e-03 | hard-set FER 0.330 0.215 0.192\n"}
+,{"stream_name":"stdout","time":8196.318239611,"data":"  step  18500 |   47.1 min | lr 6.3e-05 | loss 0.1774 (bce 0.1494, syn 0.2798) | val BER 2.71e-04 BLER 2.85e-03 | hard-set FER 0.354 0.240 0.215\n"}
+,{"stream_name":"stdout","time":8272.713465184,"data":"  step  19000 |   48.4 min | lr 6.3e-05 | loss 0.1927 (bce 0.1643, syn 0.2837) | val BER 2.78e-04 BLER 2.73e-03 | hard-set FER 0.362 0.253 0.192\n"}
+,{"stream_name":"stdout","time":8348.911094137,"data":"  step  19500 |   49.6 min | lr 6.3e-05 | loss 0.1584 (bce 0.1333, syn 0.2507) | val BER 2.39e-04 BLER 2.54e-03 | hard-set FER 0.354 0.247 0.192\n"}
+,{"stream_name":"stdout","time":8348.912055735,"data":"  plateau: lr -\u003e 3.1e-05 (restored best, score 0.1988)\n"}
+,{"stream_name":"stdout","time":8425.150710814,"data":"  step  20000 |   50.9 min | lr 3.1e-05 | loss 0.1923 (bce 0.1649, syn 0.2740) | val BER 2.94e-04 BLER 2.85e-03 | hard-set FER 0.335 0.211 0.155\n"}
+,{"stream_name":"stdout","time":8501.264324691,"data":"  step  20500 |   52.2 min | lr 3.1e-05 | loss 0.1773 (bce 0.1516, syn 0.2566) | val BER 2.62e-04 BLER 2.54e-03 | hard-set FER 0.304 0.184 0.123\n"}
+,{"stream_name":"stdout","time":8577.323454889,"data":"  step  21000 |   53.4 min | lr 3.1e-05 | loss 0.1872 (bce 0.1586, syn 0.2863) | val BER 2.66e-04 BLER 2.54e-03 | hard-set FER 0.324 0.204 0.169\n"}
+,{"stream_name":"stdout","time":8653.524535359,"data":"  step  21500 |   54.7 min | lr 3.1e-05 | loss 0.1920 (bce 0.1631, syn 0.2898) | val BER 2.60e-04 BLER 2.48e-03 | hard-set FER 0.320 0.186 0.137\n"}
+,{"stream_name":"stdout","time":8729.729945216,"data":"  step  22000 |   56.0 min | lr 3.1e-05 | loss 0.1943 (bce 0.1650, syn 0.2928) | val BER 2.48e-04 BLER 2.54e-03 | hard-set FER 0.319 0.212 0.137\n"}
+,{"stream_name":"stdout","time":8805.813728436,"data":"  step  22500 |   57.2 min | lr 3.1e-05 | loss 0.1770 (bce 0.1514, syn 0.2563) | val BER 2.21e-04 BLER 2.36e-03 | hard-set FER 0.302 0.181 0.128\n"}
+,{"stream_name":"stdout","time":8805.814629543,"data":"  plateau: lr -\u003e 1.6e-05 (restored best, score 0.1988)\n"}
+,{"stream_name":"stdout","time":8882.035408363,"data":"  step  23000 |   58.5 min | lr 1.6e-05 | loss 0.1823 (bce 0.1555, syn 0.2678) | val BER 2.81e-04 BLER 2.85e-03 | hard-set FER 0.313 0.192 0.164\n"}
+,{"stream_name":"stdout","time":8958.268133002,"data":"  step  23500 |   59.8 min | lr 1.6e-05 | loss 0.1929 (bce 0.1647, syn 0.2822) | val BER 2.73e-04 BLER 2.79e-03 | hard-set FER 0.348 0.212 0.183\n"}
+,{"stream_name":"stdout","time":9034.328659485,"data":"  step  24000 |   61.1 min | lr 1.6e-05 | loss 0.1909 (bce 0.1633, syn 0.2761) | val BER 2.80e-04 BLER 2.79e-03 | hard-set FER 0.360 0.229 0.146\n"}
+,{"stream_name":"stdout","time":9110.451930963,"data":"  step  24500 |   62.3 min | lr 1.6e-05 | loss 0.1895 (bce 0.1607, syn 0.2883) | val BER 2.66e-04 BLER 2.67e-03 | hard-set FER 0.356 0.229 0.164\n"}
+,{"stream_name":"stdout","time":9186.680695966,"data":"  step  25000 |   63.6 min | lr 1.6e-05 | loss 0.1725 (bce 0.1475, syn 0.2500) | val BER 2.40e-04 BLER 2.54e-03 | hard-set FER 0.353 0.222 0.187\n"}
+,{"stream_name":"stdout","time":9262.737425025,"data":"  step  25500 |   64.9 min | lr 1.6e-05 | loss 0.1881 (bce 0.1605, syn 0.2765) | val BER 2.38e-04 BLER 2.54e-03 | hard-set FER 0.356 0.220 0.169\n"}
+,{"stream_name":"stdout","time":9262.738376229,"data":"  plateau: lr -\u003e 7.8e-06 (restored best, score 0.1988)\n"}
+,{"stream_name":"stdout","time":9262.738391207,"data":"  converged (lr below lr_min)\n"}
+,{"stream_name":"stdout","time":9262.752285813,"data":"GPU: Tesla T4 | NVML: True | energy counter: True\n"}
+,{"stream_name":"stdout","time":9265.783255469,"data":"  memory SGT-EEC50 (5x10 BP it)             train step B=256:   1146.3 MB | inference B=4096:   1025.1 MB | max train batch 2048\n"}
+,{"stream_name":"stdout","time":9270.837970323,"data":"  memory SGT-EEC50 (5x40 BP it)             train step B=256:   1746.3 MB | inference B=4096:   1025.1 MB | max train batch 2048\n"}
+,{"stream_name":"stdout","time":9270.837995929,"data":"\n"}
+,{"stream_name":"stdout","time":9270.838000579,"data":"--- final_sgt_sgt_eec50_normal_ccsds_128_64_ccsds_128_64: evaluating on ccsds_128_64 {'name': 'ccsds_128_64', 'n': 128, 'k': 64, 'rate': 0.5, 'H_shape': [64, 128], 'edges': 512, 'rank': 64} ---\n"}
+,{"stream_name":"stdout","time":9298.214592726,"data":"  SGT-EEC50 (5x10 BP it)             1.00dB:8.2e-01 1.50dB:6.1e-01 2.00dB:3.9e-01 2.50dB:1.9e-01 3.00dB:7.5e-02 3.50dB:2.1e-02 4.00dB:4.5e-03 4.50dB:6.4e-04 5.00dB:8.5e-05 5.50dB:7.7e-06 6.00dB:3.3e-07\n"}
+,{"stream_name":"stdout","time":9381.849541639,"data":"  SGT-EEC50 (5x10 BP it) + OSD-2     1.00dB:3.2e-01 1.50dB:1.8e-01 2.00dB:8.6e-02 2.50dB:3.1e-02 3.00dB:1.2e-02 3.50dB:3.0e-03 4.00dB:5.8e-04 4.50dB:1.1e-04 5.00dB:9.3e-06 5.50dB:6.7e-07 6.00dB:0.0e+00\n"}
+,{"stream_name":"stdout","time":9436.6338975,"data":"  SGT-EEC50 (5x40 BP it)             1.00dB:7.5e-01 1.50dB:5.4e-01 2.00dB:3.2e-01 2.50dB:1.4e-01 3.00dB:5.1e-02 3.50dB:1.3e-02 4.00dB:2.2e-03 4.50dB:2.5e-04 5.00dB:2.2e-05 5.50dB:1.3e-06 6.00dB:0.0e+00\n"}
+,{"stream_name":"stdout","time":9603.104162891,"data":"  SGT-EEC50 (5x40 BP it) + OSD-2     1.00dB:3.2e-01 1.50dB:1.9e-01 2.00dB:8.7e-02 2.50dB:2.9e-02 3.00dB:8.6e-03 3.50dB:2.2e-03 4.00dB:3.2e-04 4.50dB:3.8e-05 5.00dB:1.7e-06 5.50dB:3.3e-07 6.00dB:0.0e+00\n"}
+,{"stream_name":"stdout","time":9626.664799626,"data":"  BP (50 it)                         1.00dB:7.7e-01 1.50dB:5.7e-01 2.00dB:3.5e-01 2.50dB:1.6e-01 3.00dB:6.3e-02 3.50dB:1.6e-02 4.00dB:3.6e-03 4.50dB:5.2e-04 5.00dB:5.7e-05 5.50dB:5.0e-06 6.00dB:0.0e+00\n"}
+,{"stream_name":"stdout","time":9641.67640086,"data":"  profiling at Eb/N0 = 4.0 dB (idle GPU 34.6 W)\n"}
+,{"stream_name":"stdout","time":9662.327866515,"data":"    SGT-EEC50 (5x10 BP it) [fixed] | B=1  34.309 ms | B=4096       6951 cw/s |   65.1 W |  8672.13 uJ/cw\n"}
+,{"stream_name":"stdout","time":9685.3712314,"data":"    SGT-EEC50 (5x10 BP it) [fixed, CUDA graph] | B=1   5.380 ms | B=4096       6623 cw/s |   64.8 W |  8701.95 uJ/cw\n"}
+,{"stream_name":"stdout","time":9694.646499806,"data":"    SGT-EEC50 (5x10 BP it) [early-stop] | B=1   2.552 ms | B=4096      72444 cw/s |   36.2 W |  1814.03 uJ/cw\n"}
+,{"stream_name":"stdout","time":9708.072159825,"data":"    SGT-EEC50 (5x10 BP it) + OSD-2 [early-stop] | B=1   2.089 ms | B=4096      37156 cw/s |   34.4 W |  3796.07 uJ/cw\n"}
+,{"stream_name":"stdout","time":9736.608993436,"data":"    SGT-EEC50 (5x40 BP it) [fixed] | B=1 103.281 ms | B=4096       4519 cw/s |   65.2 W | 12600.74 uJ/cw\n"}
+,{"stream_name":"stdout","time":9765.523202123,"data":"    SGT-EEC50 (5x40 BP it) [fixed, CUDA graph] | B=1  18.728 ms | B=4096       4332 cw/s |   64.1 W | 12552.01 uJ/cw\n"}
+,{"stream_name":"stdout","time":9784.332706282,"data":"    SGT-EEC50 (5x40 BP it) [early-stop] | B=1   3.160 ms | B=4096      26070 cw/s |   34.6 W |  1637.66 uJ/cw\n"}
+,{"stream_name":"stdout","time":9802.70939083,"data":"    SGT-EEC50 (5x40 BP it) + OSD-2 [early-stop] | B=1   2.791 ms | B=4096      18979 cw/s |   34.2 W |  5604.33 uJ/cw\n"}
+,{"stream_name":"stdout","time":9813.503714146,"data":"    BP (50 it) [fixed]           | B=1  21.706 ms | B=4096      42048 cw/s |   67.1 W |  1468.34 uJ/cw\n"}
+,{"stream_name":"stdout","time":9823.561830778,"data":"    BP (50 it) [fixed, CUDA graph] | B=1   3.192 ms | B=4096      41932 cw/s |   66.1 W |  1177.97 uJ/cw\n"}
+,{"stream_name":"stdout","time":9831.751868438,"data":"    BP (50 it) [early-stop]      | B=1   2.868 ms | B=4096      92252 cw/s |   36.7 W |  1302.06 uJ/cw\n"}
+,{"stream_name":"stdout","time":9835.625182977,"data":"    [cpu] SGT-EEC50 (5x10 BP it) [fixed] | B=1 25.95 ms | B=64 148.52 ms\n"}
+,{"stream_name":"stdout","time":9841.833567043,"data":"    [cpu] SGT-EEC50 (5x40 BP it) [fixed] | B=1 67.32 ms | B=64 359.58 ms\n"}
+,{"stream_name":"stdout","time":9843.537427048,"data":"    [cpu] BP (50 it) [fixed]     | B=1 12.38 ms | B=64 65.35 ms\n"}
+,{"stream_name":"stdout","time":9845.163270045,"data":"done\n"}
+,{"stream_name":"stdout","time":9846.07840438,"data":"exit codes [0, 0]\n"}
+,{"stream_name":"stderr","time":9848.796531084,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":9848.796561477,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":9849.09826282,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":9849.098282242,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":9849.984801979,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":9851.064767167,"data":"[NbConvertApp] Writing 387300 bytes to __results__.html\n"}
+]

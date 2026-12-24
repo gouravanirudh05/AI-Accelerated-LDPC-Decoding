@@ -1,0 +1,396 @@
+device cuda | torch 2.11.0+cu130 | Tesla T4
+args {'codes': '5G_BG2_k128_n256,5G_BG1_k528_n704,5G_BG1_k1056_n1408', 'minutes': 12.0, 'check_every': 5, 'fer_frames': 204800, 'fer_frames_lo': 40960, 'b1_frames': 300, 'batches': '64,1024,4096', 'quick': False, 'out': None}
+
+=== 5G_BG2_k128_n256: n=304 m=176 E=926 | eval 3.0, 3.5 dB ===
+  training noms_flood: groups 1, 2360 params, 20 unrolled iterations, 12.0 min
+    step      1    0.0 min  loss 0.1071  pool 554
+    step    200    0.2 min  loss 0.0875  pool 554
+    step    400    0.3 min  loss 0.0892  pool 584
+    step    600    0.5 min  loss 0.0783  pool 509
+    step    800    0.6 min  loss 0.0855  pool 498
+    step   1000    0.8 min  loss 0.0781  pool 481
+    step   1200    1.0 min  loss 0.0857  pool 462
+    step   1400    1.1 min  loss 0.0887  pool 484
+    step   1600    1.3 min  loss 0.0875  pool 570
+    step   1800    1.4 min  loss 0.0827  pool 438
+    step   2000    1.6 min  loss 0.0822  pool 452
+    step   2200    1.7 min  loss 0.0847  pool 485
+    step   2400    1.9 min  loss 0.0778  pool 514
+    step   2600    2.0 min  loss 0.0829  pool 437
+    step   2800    2.2 min  loss 0.0832  pool 462
+    step   3000    2.3 min  loss 0.0783  pool 479
+    step   3200    2.5 min  loss 0.0877  pool 466
+    step   3400    2.6 min  loss 0.0833  pool 466
+    step   3600    2.8 min  loss 0.0821  pool 471
+    step   3800    2.9 min  loss 0.0851  pool 529
+    step   4000    3.1 min  loss 0.0824  pool 485
+    step   4200    3.2 min  loss 0.0781  pool 486
+    step   4400    3.4 min  loss 0.0835  pool 493
+    step   4600    3.6 min  loss 0.0885  pool 513
+    step   4800    3.7 min  loss 0.0831  pool 471
+    step   5000    3.9 min  loss 0.0780  pool 474
+    step   5200    4.0 min  loss 0.0810  pool 469
+    step   5400    4.2 min  loss 0.0876  pool 483
+    step   5600    4.3 min  loss 0.0780  pool 479
+    step   5800    4.5 min  loss 0.0909  pool 485
+    step   6000    4.6 min  loss 0.0863  pool 498
+    step   6200    4.8 min  loss 0.0806  pool 444
+    step   6400    4.9 min  loss 0.0830  pool 493
+    step   6600    5.1 min  loss 0.0811  pool 459
+    step   6800    5.2 min  loss 0.0846  pool 445
+    step   7000    5.4 min  loss 0.0779  pool 514
+    step   7200    5.5 min  loss 0.0849  pool 444
+    step   7400    5.7 min  loss 0.0833  pool 508
+    step   7600    5.8 min  loss 0.0788  pool 519
+    step   7800    6.0 min  loss 0.0866  pool 488
+    step   8000    6.1 min  loss 0.0912  pool 495
+    step   8200    6.3 min  loss 0.0825  pool 491
+    step   8400    6.4 min  loss 0.0860  pool 474
+    step   8600    6.6 min  loss 0.0778  pool 540
+    step   8800    6.7 min  loss 0.0848  pool 474
+    step   9000    6.9 min  loss 0.0799  pool 469
+    step   9200    7.0 min  loss 0.0888  pool 404
+    step   9400    7.2 min  loss 0.0812  pool 496
+    step   9600    7.4 min  loss 0.0787  pool 489
+    step   9800    7.5 min  loss 0.0799  pool 467
+    step  10000    7.7 min  loss 0.0859  pool 486
+    step  10200    7.8 min  loss 0.0844  pool 480
+    step  10400    8.0 min  loss 0.0811  pool 453
+    step  10600    8.1 min  loss 0.0870  pool 456
+    step  10800    8.3 min  loss 0.0784  pool 461
+    step  11000    8.4 min  loss 0.0854  pool 490
+    step  11200    8.6 min  loss 0.0854  pool 492
+    step  11400    8.7 min  loss 0.0878  pool 484
+    step  11600    8.9 min  loss 0.0867  pool 503
+    step  11800    9.0 min  loss 0.0854  pool 489
+    step  12000    9.2 min  loss 0.0878  pool 466
+    step  12200    9.3 min  loss 0.0868  pool 523
+    step  12400    9.5 min  loss 0.0837  pool 481
+    step  12600    9.6 min  loss 0.0848  pool 506
+    step  12800    9.8 min  loss 0.0851  pool 436
+    step  13000    9.9 min  loss 0.0793  pool 470
+    step  13200   10.1 min  loss 0.0882  pool 486
+    step  13400   10.3 min  loss 0.0796  pool 473
+    step  13600   10.4 min  loss 0.0870  pool 479
+    step  13800   10.6 min  loss 0.0842  pool 505
+    step  14000   10.7 min  loss 0.0884  pool 521
+    step  14200   10.9 min  loss 0.0848  pool 527
+    step  14400   11.0 min  loss 0.0908  pool 530
+    step  14600   11.2 min  loss 0.0860  pool 501
+    step  14800   11.3 min  loss 0.0864  pool 534
+    step  15000   11.5 min  loss 0.0820  pool 483
+    step  15200   11.6 min  loss 0.0774  pool 479
+    step  15400   11.8 min  loss 0.0831  pool 515
+    step  15600   11.9 min  loss 0.0827  pool 503
+  training noms_layered: groups 8, 1180 params, 10 unrolled iterations, 12.0 min
+    step      1    0.0 min  loss 0.1040  pool 568
+    step    200    0.5 min  loss 0.0886  pool 568
+    step    400    1.0 min  loss 0.0816  pool 628
+    step    600    1.5 min  loss 0.0790  pool 510
+    step    800    2.0 min  loss 0.0872  pool 486
+    step   1000    2.5 min  loss 0.0870  pool 496
+    step   1200    3.0 min  loss 0.0827  pool 546
+    step   1400    3.5 min  loss 0.0833  pool 513
+    step   1600    4.0 min  loss 0.0839  pool 507
+    step   1800    4.6 min  loss 0.0768  pool 532
+    step   2000    5.1 min  loss 0.0876  pool 519
+    step   2200    5.6 min  loss 0.0856  pool 503
+    step   2400    6.1 min  loss 0.0835  pool 537
+    step   2600    6.6 min  loss 0.0840  pool 463
+    step   2800    7.1 min  loss 0.0825  pool 517
+    step   3000    7.6 min  loss 0.0856  pool 506
+    step   3200    8.1 min  loss 0.0862  pool 485
+    step   3400    8.6 min  loss 0.0854  pool 498
+    step   3600    9.1 min  loss 0.0807  pool 507
+    step   3800    9.7 min  loss 0.0867  pool 510
+    step   4000   10.2 min  loss 0.0824  pool 524
+    step   4200   10.7 min  loss 0.0790  pool 563
+    step   4400   11.2 min  loss 0.0830  pool 500
+    step   4600   11.7 min  loss 0.0800  pool 488
+    BP(50) original          FER 1.03e-03 / 1.07e-04 (22 err) it 4.90 | B=1 3.597 ms p95 5.114 | B=64 6,751  B=1024 26,690  B=4096 78,954
+    SPA flood (10)           FER 2.39e-02 / 4.02e-03 (823 err) it 4.88 | B=1 0.955 ms p95 1.309 | B=64 35,862  B=1024 87,872  B=4096 104,712
+    SPA flood (20)           FER 3.20e-03 / 3.76e-04 (77 err) it 4.90 | B=1 1.040 ms p95 1.433 | B=64 23,445  B=1024 75,322  B=4096 98,951
+    SPA flood (30)           FER 1.86e-03 / 1.86e-04 (38 err) it 4.90 | B=1 1.080 ms p95 1.482 | B=64 22,857  B=1024 67,249  B=4096 95,275
+    SPA flood (50)           FER 1.03e-03 / 1.12e-04 (23 err) it 4.90 | B=1 1.042 ms p95 1.441 | B=64 23,158  B=1024 57,107  B=4096 88,825
+    SPA layered (5)          FER 2.92e-02 / 5.78e-03 (1183 err) it 2.84 | B=1 2.886 ms p95 3.058 | B=64 18,743  B=1024 148,733  B=4096 149,394
+    SPA layered (10)         FER 3.37e-03 / 4.10e-04 (84 err) it 2.86 | B=1 3.181 ms p95 3.094 | B=64 17,635  B=1024 95,157  B=4096 128,645
+    SPA layered (15)         FER 1.66e-03 / 1.86e-04 (38 err) it 2.86 | B=1 3.193 ms p95 3.071 | B=64 17,773  B=1024 93,443  B=4096 113,735
+    SPA layered (25)         FER 9.03e-04 / 9.77e-05 (20 err) it 2.86 | B=1 3.204 ms p95 3.058 | B=64 17,516  B=1024 94,097  B=4096 102,931
+    NMS flood (20)           FER 3.54e-03 / 3.22e-04 (66 err) it 5.17 | B=1 1.098 ms p95 1.493 | B=64 29,347  B=1024 79,826  B=4096 90,890
+    NMS flood (50)           FER 1.51e-03 / 1.27e-04 (26 err) it 5.17 | B=1 1.085 ms p95 1.467 | B=64 29,991  B=1024 75,351  B=4096 88,474
+    NOMS flood (10)          FER 3.95e-02 / 5.32e-03 (1090 err) it 5.20 | B=1 1.104 ms p95 1.471 | B=64 28,953  B=1024 86,655  B=4096 89,486
+    NOMS flood (15)          FER 5.98e-03 / 4.69e-04 (96 err) it 5.21 | B=1 1.185 ms p95 1.592 | B=64 27,156  B=1024 79,041  B=4096 87,297
+    NOMS flood (20)          FER 2.93e-03 / 2.34e-04 (48 err) it 5.21 | B=1 1.192 ms p95 1.588 | B=64 27,044  B=1024 74,444  B=4096 85,211
+    NOMS flood (30)          FER 2.29e-03 / 1.95e-04 (40 err) it 5.22 | B=1 1.204 ms p95 1.614 | B=64 26,984  B=1024 67,079  B=4096 82,923
+    NOMS flood fp16 (10)     FER 3.95e-02 / 5.32e-03 (1090 err) it 5.20 | B=1 1.176 ms p95 1.559 | B=64 30,985  B=1024 135,034  B=4096 130,626
+    NOMS flood fp16 (20)     FER 2.93e-03 / 2.29e-04 (47 err) it 5.21 | B=1 1.282 ms p95 1.714 | B=64 28,003  B=1024 106,801  B=4096 121,355
+    NOMS layered (5)         FER 5.46e-02 / 8.51e-03 (1742 err) it 3.08 | B=1 3.263 ms p95 3.320 | B=64 14,719  B=1024 128,428  B=4096 139,458
+    NOMS layered (8)         FER 5.81e-03 / 4.49e-04 (92 err) it 3.09 | B=1 3.544 ms p95 3.473 | B=64 14,190  B=1024 94,163  B=4096 125,540
+    NOMS layered (10)        FER 2.93e-03 / 2.29e-04 (47 err) it 3.09 | B=1 3.604 ms p95 3.496 | B=64 14,290  B=1024 81,566  B=4096 118,953
+    NOMS layered (15)        FER 1.90e-03 / 1.61e-04 (33 err) it 3.09 | B=1 3.594 ms p95 3.453 | B=64 14,339  B=1024 80,968  B=4096 105,819
+    NOMS layered fp16 (5)    FER 5.45e-02 / 8.52e-03 (1745 err) it 3.08 | B=1 3.512 ms p95 3.611 | B=64 14,210  B=1024 148,537  B=4096 221,595
+    NOMS layered fp16 (10)   FER 2.93e-03 / 2.25e-04 (46 err) it 3.09 | B=1 3.883 ms p95 3.755 | B=64 14,176  B=1024 85,162  B=4096 172,711
+
+=== 5G_BG1_k528_n704: n=768 m=240 E=2928 | eval 3.5, 3.75 dB ===
+  training noms_flood: groups 1, 4920 params, 20 unrolled iterations, 12.0 min
+    step      1    0.0 min  loss 0.0578  pool 411
+    step    200    0.3 min  loss 0.0499  pool 411
+    step    400    0.7 min  loss 0.0444  pool 385
+    step    600    1.0 min  loss 0.0435  pool 285
+    step    800    1.4 min  loss 0.0463  pool 283
+    step   1000    1.7 min  loss 0.0442  pool 244
+    step   1200    2.1 min  loss 0.0440  pool 294
+    step   1400    2.4 min  loss 0.0459  pool 252
+    step   1600    2.8 min  loss 0.0453  pool 275
+    step   1800    3.1 min  loss 0.0459  pool 216
+    step   2000    3.5 min  loss 0.0471  pool 228
+    step   2200    3.8 min  loss 0.0453  pool 240
+    step   2400    4.2 min  loss 0.0489  pool 256
+    step   2600    4.5 min  loss 0.0445  pool 213
+    step   2800    4.9 min  loss 0.0453  pool 243
+    step   3000    5.2 min  loss 0.0442  pool 220
+    step   3200    5.6 min  loss 0.0416  pool 262
+    step   3400    5.9 min  loss 0.0427  pool 222
+    step   3600    6.3 min  loss 0.0444  pool 190
+    step   3800    6.6 min  loss 0.0431  pool 227
+    step   4000    7.0 min  loss 0.0429  pool 228
+    step   4200    7.3 min  loss 0.0457  pool 203
+    step   4400    7.7 min  loss 0.0440  pool 209
+    step   4600    8.0 min  loss 0.0415  pool 223
+    step   4800    8.4 min  loss 0.0465  pool 236
+    step   5000    8.7 min  loss 0.0476  pool 214
+    step   5200    9.1 min  loss 0.0464  pool 219
+    step   5400    9.4 min  loss 0.0456  pool 216
+    step   5600    9.8 min  loss 0.0494  pool 229
+    step   5800   10.1 min  loss 0.0427  pool 199
+    step   6000   10.5 min  loss 0.0462  pool 223
+    step   6200   10.8 min  loss 0.0441  pool 217
+    step   6400   11.2 min  loss 0.0452  pool 248
+    step   6600   11.5 min  loss 0.0521  pool 228
+    step   6800   11.9 min  loss 0.0448  pool 198
+  training noms_layered: groups 10, 2460 params, 10 unrolled iterations, 12.0 min
+    step      1    0.0 min  loss 0.0559  pool 529
+    step    200    0.7 min  loss 0.0475  pool 529
+    step    400    1.3 min  loss 0.0424  pool 429
+    step    600    2.0 min  loss 0.0404  pool 312
+    step    800    2.6 min  loss 0.0416  pool 314
+    step   1000    3.2 min  loss 0.0442  pool 322
+    step   1200    3.9 min  loss 0.0449  pool 280
+    step   1400    4.5 min  loss 0.0427  pool 269
+    step   1600    5.2 min  loss 0.0444  pool 252
+    step   1800    5.8 min  loss 0.0406  pool 221
+    step   2000    6.5 min  loss 0.0429  pool 228
+    step   2200    7.1 min  loss 0.0399  pool 257
+    step   2400    7.8 min  loss 0.0402  pool 257
+    step   2600    8.4 min  loss 0.0413  pool 243
+    step   2800    9.1 min  loss 0.0444  pool 261
+    step   3000    9.7 min  loss 0.0438  pool 265
+    step   3200   10.4 min  loss 0.0426  pool 264
+    step   3400   11.0 min  loss 0.0448  pool 292
+    step   3600   11.7 min  loss 0.0434  pool 245
+    BP(50) original          FER 8.54e-04 / 1.03e-04 (21 err) it 6.27 | B=1 4.851 ms p95 6.609 | B=64 5,580  B=1024 34,179  B=4096 37,062
+    SPA flood (10)           FER 3.90e-02 / 1.11e-02 (2280 err) it 6.24 | B=1 1.223 ms p95 1.398 | B=64 21,561  B=1024 17,489  B=4096 17,906
+    SPA flood (20)           FER 2.93e-03 / 5.32e-04 (109 err) it 6.27 | B=1 1.424 ms p95 1.772 | B=64 16,114  B=1024 16,972  B=4096 17,701
+    SPA flood (30)           FER 1.54e-03 / 2.39e-04 (49 err) it 6.27 | B=1 1.376 ms p95 1.538 | B=64 16,106  B=1024 16,951  B=4096 17,579
+    SPA flood (50)           FER 8.54e-04 / 1.07e-04 (22 err) it 6.27 | B=1 1.361 ms p95 1.523 | B=64 16,148  B=1024 16,924  B=4096 17,303
+    SPA layered (5)          FER 4.85e-02 / 1.62e-02 (3312 err) it 3.32 | B=1 3.735 ms p95 3.781 | B=64 12,707  B=1024 42,075  B=4096 33,007
+    SPA layered (10)         FER 2.98e-03 / 7.28e-04 (149 err) it 3.35 | B=1 4.175 ms p95 4.030 | B=64 6,293  B=1024 34,485  B=4096 31,403
+    SPA layered (15)         FER 1.44e-03 / 2.93e-04 (60 err) it 3.35 | B=1 4.146 ms p95 4.051 | B=64 6,174  B=1024 34,373  B=4096 30,050
+    SPA layered (25)         FER 8.79e-04 / 1.61e-04 (33 err) it 3.35 | B=1 4.164 ms p95 4.125 | B=64 6,154  B=1024 34,320  B=4096 27,787
+    NMS flood (20)           FER 3.56e-03 / 4.93e-04 (101 err) it 6.54 | B=1 1.428 ms p95 1.634 | B=64 15,180  B=1024 17,982  B=4096 18,644
+    NMS flood (50)           FER 1.10e-03 / 1.42e-04 (29 err) it 6.55 | B=1 1.436 ms p95 1.612 | B=64 15,266  B=1024 17,951  B=4096 18,227
+    NOMS flood (10)          FER 8.72e-02 / 2.38e-02 (4874 err) it 6.63 | B=1 1.394 ms p95 1.538 | B=64 18,718  B=1024 17,571  B=4096 18,012
+    NOMS flood (15)          FER 7.10e-03 / 1.20e-03 (245 err) it 6.67 | B=1 1.560 ms p95 1.728 | B=64 14,480  B=1024 17,115  B=4096 17,718
+    NOMS flood (20)          FER 2.37e-03 / 2.59e-04 (53 err) it 6.67 | B=1 1.552 ms p95 1.735 | B=64 13,879  B=1024 16,839  B=4096 17,608
+    NOMS flood (30)          FER 1.49e-03 / 1.51e-04 (31 err) it 6.68 | B=1 1.539 ms p95 1.679 | B=64 14,159  B=1024 16,787  B=4096 17,461
+    NOMS flood fp16 (10)     FER 8.71e-02 / 2.38e-02 (4874 err) it 6.63 | B=1 1.473 ms p95 1.653 | B=64 20,900  B=1024 24,857  B=4096 25,587
+    NOMS flood fp16 (20)     FER 2.34e-03 / 2.64e-04 (54 err) it 6.67 | B=1 1.649 ms p95 1.821 | B=64 15,111  B=1024 23,613  B=4096 24,963
+    NOMS layered (5)         FER 1.19e-01 / 3.72e-02 (7610 err) it 3.50 | B=1 4.415 ms p95 4.594 | B=64 10,190  B=1024 38,077  B=4096 32,917
+    NOMS layered (8)         FER 7.93e-03 / 1.31e-03 (269 err) it 3.55 | B=1 4.876 ms p95 5.039 | B=64 6,445  B=1024 32,893  B=4096 31,216
+    NOMS layered (10)        FER 2.54e-03 / 4.25e-04 (87 err) it 3.56 | B=1 4.987 ms p95 5.239 | B=64 5,308  B=1024 30,510  B=4096 30,308
+    NOMS layered (15)        FER 1.22e-03 / 1.95e-04 (40 err) it 3.56 | B=1 4.971 ms p95 5.178 | B=64 5,340  B=1024 30,609  B=4096 28,867
+    NOMS layered fp16 (5)    FER 1.19e-01 / 3.72e-02 (7612 err) it 3.50 | B=1 4.826 ms p95 4.903 | B=64 9,662  B=1024 51,722  B=4096 47,621
+    NOMS layered fp16 (10)   FER 2.56e-03 / 4.25e-04 (87 err) it 3.56 | B=1 5.569 ms p95 5.891 | B=64 4,934  B=1024 38,518  B=4096 43,035
+
+=== 5G_BG1_k1056_n1408: n=1536 m=480 E=5856 | eval 3.0, 3.25 dB ===
+  training noms_flood: groups 1, 4920 params, 20 unrolled iterations, 12.0 min
+    step      1    0.0 min  loss 0.0529  pool 40
+    step    200    0.4 min  loss 0.0415  pool 40
+    step    400    0.8 min  loss 0.0393  pool 42
+    step    600    1.1 min  loss 0.0408  pool 31
+    step    800    1.5 min  loss 0.0381  pool 29
+    step   1000    1.9 min  loss 0.0408  pool 24
+    step   1200    2.3 min  loss 0.0381  pool 26
+    step   1400    2.7 min  loss 0.0394  pool 30
+    step   1600    3.1 min  loss 0.0366  pool 27
+    step   1800    3.4 min  loss 0.0367  pool 22
+    step   2000    3.8 min  loss 0.0367  pool 27
+    step   2200    4.2 min  loss 0.0377  pool 19
+    step   2400    4.6 min  loss 0.0372  pool 22
+    step   2600    5.0 min  loss 0.0368  pool 25
+    step   2800    5.4 min  loss 0.0346  pool 19
+    step   3000    5.7 min  loss 0.0374  pool 20
+    step   3200    6.1 min  loss 0.0393  pool 24
+    step   3400    6.5 min  loss 0.0365  pool 18
+    step   3600    6.9 min  loss 0.0381  pool 22
+    step   3800    7.3 min  loss 0.0371  pool 34
+    step   4000    7.7 min  loss 0.0377  pool 19
+    step   4200    8.0 min  loss 0.0409  pool 15
+    step   4400    8.4 min  loss 0.0396  pool 21
+    step   4600    8.8 min  loss 0.0381  pool 20
+    step   4800    9.2 min  loss 0.0381  pool 18
+    step   5000    9.6 min  loss 0.0385  pool 13
+    step   5200   10.0 min  loss 0.0412  pool 19
+    step   5400   10.3 min  loss 0.0397  pool 13
+    step   5600   10.7 min  loss 0.0448  pool 14
+    step   5800   11.1 min  loss 0.0411  pool 17
+    step   6000   11.5 min  loss 0.0440  pool 23
+    step   6200   11.9 min  loss 0.0457  pool 19
+  training noms_layered: groups 10, 2460 params, 10 unrolled iterations, 12.0 min
+    step      1    0.0 min  loss 0.0508  pool 72
+    step    200    0.6 min  loss 0.0429  pool 72
+    step    400    1.3 min  loss 0.0362  pool 54
+    step    600    1.9 min  loss 0.0350  pool 42
+    step    800    2.6 min  loss 0.0381  pool 38
+    step   1000    3.2 min  loss 0.0379  pool 42
+    step   1200    3.9 min  loss 0.0380  pool 41
+    step   1400    4.5 min  loss 0.0360  pool 41
+    step   1600    5.1 min  loss 0.0373  pool 38
+    step   1800    5.8 min  loss 0.0339  pool 36
+    step   2000    6.4 min  loss 0.0383  pool 18
+    step   2200    7.1 min  loss 0.0396  pool 37
+    step   2400    7.7 min  loss 0.0359  pool 28
+    step   2600    8.3 min  loss 0.0387  pool 26
+    step   2800    9.0 min  loss 0.0388  pool 24
+    step   3000    9.6 min  loss 0.0397  pool 10
+    step   3200   10.3 min  loss 0.0401  pool 20
+    step   3400   11.0 min  loss 0.0423  pool 19
+    step   3600   11.6 min  loss 0.0455  pool 19
+    BP(50) original          FER 7.81e-04 / 4.39e-05 (9 err) it 8.34 | B=1 5.957 ms p95 7.925 | B=64 5,476  B=1024 15,224  B=4096 16,979
+    SPA flood (10)           FER 2.78e-01 / 8.31e-02 (17017 err) it 8.17 | B=1 1.388 ms p95 1.436 | B=64 10,055  B=1024 8,838  B=4096 8,770
+    SPA flood (20)           FER 6.10e-03 / 4.83e-04 (99 err) it 8.33 | B=1 1.597 ms p95 2.110 | B=64 8,335  B=1024 8,190  B=4096 8,217
+    SPA flood (30)           FER 1.95e-03 / 1.12e-04 (23 err) it 8.33 | B=1 1.596 ms p95 2.121 | B=64 8,467  B=1024 8,101  B=4096 8,188
+    SPA flood (50)           FER 7.81e-04 / 4.39e-05 (9 err) it 8.34 | B=1 1.596 ms p95 2.107 | B=64 8,495  B=1024 8,102  B=4096 8,153
+    SPA layered (5)          FER 3.13e-01 / 1.00e-01 (20573 err) it 4.33 | B=1 3.902 ms p95 3.961 | B=64 11,373  B=1024 16,885  B=4096 16,619
+    SPA layered (10)         FER 6.98e-03 / 6.40e-04 (131 err) it 4.46 | B=1 4.455 ms p95 7.910 | B=64 6,096  B=1024 14,804  B=4096 15,094
+    SPA layered (15)         FER 2.03e-03 / 1.81e-04 (37 err) it 4.47 | B=1 4.477 ms p95 8.012 | B=64 6,054  B=1024 13,729  B=4096 14,770
+    SPA layered (25)         FER 7.57e-04 / 6.35e-05 (13 err) it 4.47 | B=1 4.479 ms p95 8.094 | B=64 6,031  B=1024 13,744  B=4096 14,470
+    NMS flood (20)           FER 1.70e-02 / 1.21e-03 (247 err) it 9.01 | B=1 1.709 ms p95 2.227 | B=64 8,100  B=1024 8,191  B=4096 8,211
+    NMS flood (50)           FER 1.78e-03 / 9.28e-05 (19 err) it 9.01 | B=1 1.685 ms p95 2.204 | B=64 8,169  B=1024 8,027  B=4096 8,128
+    NOMS flood (10)          FER 5.22e-01 / 2.10e-01 (43001 err) it 8.79 | B=1 1.542 ms p95 1.608 | B=64 9,401  B=1024 8,853  B=4096 8,813
+    NOMS flood (15)          FER 5.72e-02 / 6.35e-03 (1300 err) it 9.21 | B=1 1.790 ms p95 2.250 | B=64 7,142  B=1024 7,825  B=4096 7,838
+    NOMS flood (20)          FER 8.72e-03 / 4.05e-04 (83 err) it 9.22 | B=1 1.813 ms p95 2.371 | B=64 7,083  B=1024 7,723  B=4096 7,767
+    NOMS flood (30)          FER 2.93e-03 / 1.03e-04 (21 err) it 9.22 | B=1 1.824 ms p95 2.371 | B=64 7,022  B=1024 7,648  B=4096 7,741
+    NOMS flood fp16 (10)     FER 5.23e-01 / 2.10e-01 (43021 err) it 8.79 | B=1 1.602 ms p95 1.675 | B=64 13,292  B=1024 12,513  B=4096 12,768
+    NOMS flood fp16 (20)     FER 8.62e-03 / 3.91e-04 (80 err) it 9.22 | B=1 1.899 ms p95 2.478 | B=64 9,308  B=1024 10,829  B=4096 11,225
+    NOMS layered (5)         FER 6.07e-01 / 2.87e-01 (58856 err) it 4.61 | B=1 4.557 ms p95 4.659 | B=64 9,226  B=1024 16,440  B=4096 16,620
+    NOMS layered (8)         FER 5.92e-02 / 6.62e-03 (1356 err) it 5.02 | B=1 5.580 ms p95 7.777 | B=64 5,694  B=1024 14,383  B=4096 12,729
+    NOMS layered (10)        FER 1.29e-02 / 8.59e-04 (176 err) it 5.03 | B=1 6.288 ms p95 10.201 | B=64 4,708  B=1024 13,306  B=4096 11,038
+    NOMS layered (15)        FER 2.73e-03 / 1.22e-04 (25 err) it 5.03 | B=1 6.320 ms p95 10.317 | B=64 4,636  B=1024 12,341  B=4096 10,837
+    NOMS layered fp16 (5)    FER 6.07e-01 / 2.87e-01 (58851 err) it 4.61 | B=1 4.931 ms p95 4.976 | B=64 9,031  B=1024 26,848  B=4096 23,978
+    NOMS layered fp16 (10)   FER 1.28e-02 / 8.69e-04 (178 err) it 5.03 | B=1 6.826 ms p95 11.094 | B=64 4,546  B=1024 20,021  B=4096 15,924
+
+# Experiment 1: FER vs GPU latency of BP variants (one T4 session)
+
+
+
+All rows early-stopping. Runner rows: masked early stop, host check + batch compaction every 5 iterations, CUDA graph per block. Same frames for every row (seeded).
+
+
+
+## 5G_BG2_k128_n256
+
+Eval Eb/N0 3.0 and 3.5 dB; B=1 latency and throughput at 3.5 dB. Learned models: noms_flood: 2360 params, trained 12.0 min (15721 steps); noms_layered: 1180 params, trained 12.0 min (4710 steps)
+
+![pareto](pareto_5G_BG2_k128_n256.png)
+
+| decoder | FER @3.0 | FER @3.5 | frame errors @3.5 | mean iters @3.5 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP(50) original | 1.03e-03 | 1.07e-04 | 22 | 4.90 | 3.597 | 3.529 | 5.114 | 7.218 | 6,751 | 26,690 | 78,954 |
+| SPA flood (10) | 2.39e-02 | 4.02e-03 | 823 | 4.88 | 0.955 | 0.846 | 1.309 | 1.332 | 35,862 | 87,872 | 104,712 |
+| SPA flood (20) | 3.20e-03 | 3.76e-04 | 77 | 4.90 | 1.040 | 0.860 | 1.433 | 1.981 | 23,445 | 75,322 | 98,951 |
+| SPA flood (30) | 1.86e-03 | 1.86e-04 | 38 | 4.90 | 1.080 | 0.887 | 1.482 | 2.017 | 22,857 | 67,249 | 95,275 |
+| SPA flood (50) | 1.03e-03 | 1.12e-04 | 23 | 4.90 | 1.042 | 0.857 | 1.441 | 1.974 | 23,158 | 57,107 | 88,825 |
+| SPA layered (5) | 2.92e-02 | 5.78e-03 | 1183 | 2.84 | 2.886 | 2.861 | 3.058 | 3.141 | 18,743 | 148,733 | 149,394 |
+| SPA layered (10) | 3.37e-03 | 4.10e-04 | 84 | 2.86 | 3.181 | 2.991 | 3.094 | 5.538 | 17,635 | 95,157 | 128,645 |
+| SPA layered (15) | 1.66e-03 | 1.86e-04 | 38 | 2.86 | 3.193 | 2.983 | 3.071 | 5.673 | 17,773 | 93,443 | 113,735 |
+| SPA layered (25) | 9.03e-04 | 9.77e-05 | 20 | 2.86 | 3.204 | 2.982 | 3.058 | 5.730 | 17,516 | 94,097 | 102,931 |
+| NMS flood (20) | 3.54e-03 | 3.22e-04 | 66 | 5.17 | 1.098 | 0.883 | 1.493 | 1.682 | 29,347 | 79,826 | 90,890 |
+| NMS flood (50) | 1.51e-03 | 1.27e-04 | 26 | 5.17 | 1.085 | 0.876 | 1.467 | 1.500 | 29,991 | 75,351 | 88,474 |
+| NOMS flood (10) | 3.95e-02 | 5.32e-03 | 1090 | 5.20 | 1.104 | 0.937 | 1.471 | 1.564 | 28,953 | 86,655 | 89,486 |
+| NOMS flood (15) | 5.98e-03 | 4.69e-04 | 96 | 5.21 | 1.185 | 0.931 | 1.592 | 2.059 | 27,156 | 79,041 | 87,297 |
+| NOMS flood (20) | 2.93e-03 | 2.34e-04 | 48 | 5.21 | 1.192 | 0.940 | 1.588 | 1.723 | 27,044 | 74,444 | 85,211 |
+| NOMS flood (30) | 2.29e-03 | 1.95e-04 | 40 | 5.22 | 1.204 | 0.944 | 1.614 | 1.812 | 26,984 | 67,079 | 82,923 |
+| NOMS flood fp16 (10) | 3.95e-02 | 5.32e-03 | 1090 | 5.20 | 1.176 | 1.010 | 1.559 | 1.614 | 30,985 | 135,034 | 130,626 |
+| NOMS flood fp16 (20) | 2.93e-03 | 2.29e-04 | 47 | 5.21 | 1.282 | 1.015 | 1.714 | 1.945 | 28,003 | 106,801 | 121,355 |
+| NOMS layered (5) | 5.46e-02 | 8.51e-03 | 1742 | 3.08 | 3.263 | 3.255 | 3.320 | 3.376 | 14,719 | 128,428 | 139,458 |
+| NOMS layered (8) | 5.81e-03 | 4.49e-04 | 92 | 3.09 | 3.544 | 3.389 | 3.473 | 4.223 | 14,190 | 94,163 | 125,540 |
+| NOMS layered (10) | 2.93e-03 | 2.29e-04 | 47 | 3.09 | 3.604 | 3.391 | 3.496 | 4.209 | 14,290 | 81,566 | 118,953 |
+| NOMS layered (15) | 1.90e-03 | 1.61e-04 | 33 | 3.09 | 3.594 | 3.382 | 3.453 | 4.144 | 14,339 | 80,968 | 105,819 |
+| NOMS layered fp16 (5) | 5.45e-02 | 8.52e-03 | 1745 | 3.08 | 3.512 | 3.498 | 3.611 | 3.746 | 14,210 | 148,537 | 221,595 |
+| NOMS layered fp16 (10) | 2.93e-03 | 2.25e-04 | 46 | 3.09 | 3.883 | 3.652 | 3.755 | 4.634 | 14,176 | 85,162 | 172,711 |
+
+## 5G_BG1_k528_n704
+
+Eval Eb/N0 3.5 and 3.75 dB; B=1 latency and throughput at 3.75 dB. Learned models: noms_flood: 4920 params, trained 12.0 min (6856 steps); noms_layered: 2460 params, trained 12.0 min (3692 steps)
+
+![pareto](pareto_5G_BG1_k528_n704.png)
+
+| decoder | FER @3.5 | FER @3.75 | frame errors @3.75 | mean iters @3.75 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP(50) original | 8.54e-04 | 1.03e-04 | 21 | 6.27 | 4.851 | 4.644 | 6.609 | 8.765 | 5,580 | 34,179 | 37,062 |
+| SPA flood (10) | 3.90e-02 | 1.11e-02 | 2280 | 6.24 | 1.223 | 1.316 | 1.398 | 1.444 | 21,561 | 17,489 | 17,906 |
+| SPA flood (20) | 2.93e-03 | 5.32e-04 | 109 | 6.27 | 1.424 | 1.461 | 1.772 | 2.232 | 16,114 | 16,972 | 17,701 |
+| SPA flood (30) | 1.54e-03 | 2.39e-04 | 49 | 6.27 | 1.376 | 1.453 | 1.538 | 2.057 | 16,106 | 16,951 | 17,579 |
+| SPA flood (50) | 8.54e-04 | 1.07e-04 | 22 | 6.27 | 1.361 | 1.435 | 1.523 | 2.030 | 16,148 | 16,924 | 17,303 |
+| SPA layered (5) | 4.85e-02 | 1.62e-02 | 3312 | 3.32 | 3.735 | 3.728 | 3.781 | 3.904 | 12,707 | 42,075 | 33,007 |
+| SPA layered (10) | 2.98e-03 | 7.28e-04 | 149 | 3.35 | 4.175 | 3.888 | 4.030 | 7.677 | 6,293 | 34,485 | 31,403 |
+| SPA layered (15) | 1.44e-03 | 2.93e-04 | 60 | 3.35 | 4.146 | 3.861 | 4.051 | 7.754 | 6,174 | 34,373 | 30,050 |
+| SPA layered (25) | 8.79e-04 | 1.61e-04 | 33 | 3.35 | 4.164 | 3.868 | 4.125 | 7.743 | 6,154 | 34,320 | 27,787 |
+| NMS flood (20) | 3.56e-03 | 4.93e-04 | 101 | 6.54 | 1.428 | 1.479 | 1.634 | 2.102 | 15,180 | 17,982 | 18,644 |
+| NMS flood (50) | 1.10e-03 | 1.42e-04 | 29 | 6.55 | 1.436 | 1.482 | 1.612 | 2.149 | 15,266 | 17,951 | 18,227 |
+| NOMS flood (10) | 8.72e-02 | 2.38e-02 | 4874 | 6.63 | 1.394 | 1.476 | 1.538 | 1.579 | 18,718 | 17,571 | 18,012 |
+| NOMS flood (15) | 7.10e-03 | 1.20e-03 | 245 | 6.67 | 1.560 | 1.608 | 1.728 | 2.158 | 14,480 | 17,115 | 17,718 |
+| NOMS flood (20) | 2.37e-03 | 2.59e-04 | 53 | 6.67 | 1.552 | 1.594 | 1.735 | 2.279 | 13,879 | 16,839 | 17,608 |
+| NOMS flood (30) | 1.49e-03 | 1.51e-04 | 31 | 6.68 | 1.539 | 1.589 | 1.679 | 2.279 | 14,159 | 16,787 | 17,461 |
+| NOMS flood fp16 (10) | 8.71e-02 | 2.38e-02 | 4874 | 6.63 | 1.473 | 1.551 | 1.653 | 1.757 | 20,900 | 24,857 | 25,587 |
+| NOMS flood fp16 (20) | 2.34e-03 | 2.64e-04 | 54 | 6.67 | 1.649 | 1.698 | 1.821 | 2.420 | 15,111 | 23,613 | 24,963 |
+| NOMS layered (5) | 1.19e-01 | 3.72e-02 | 7610 | 3.50 | 4.415 | 4.393 | 4.594 | 4.693 | 10,190 | 38,077 | 32,917 |
+| NOMS layered (8) | 7.93e-03 | 1.31e-03 | 269 | 3.55 | 4.876 | 4.600 | 5.039 | 7.342 | 6,445 | 32,893 | 31,216 |
+| NOMS layered (10) | 2.54e-03 | 4.25e-04 | 87 | 3.56 | 4.987 | 4.532 | 5.239 | 9.265 | 5,308 | 30,510 | 30,308 |
+| NOMS layered (15) | 1.22e-03 | 1.95e-04 | 40 | 3.56 | 4.971 | 4.511 | 5.178 | 9.430 | 5,340 | 30,609 | 28,867 |
+| NOMS layered fp16 (5) | 1.19e-01 | 3.72e-02 | 7612 | 3.50 | 4.826 | 4.818 | 4.903 | 5.007 | 9,662 | 51,722 | 47,621 |
+| NOMS layered fp16 (10) | 2.56e-03 | 4.25e-04 | 87 | 3.56 | 5.569 | 5.080 | 5.891 | 10.218 | 4,934 | 38,518 | 43,035 |
+
+## 5G_BG1_k1056_n1408
+
+Eval Eb/N0 3.0 and 3.25 dB; B=1 latency and throughput at 3.25 dB. Learned models: noms_flood: 4920 params, trained 12.0 min (6242 steps); noms_layered: 2460 params, trained 12.0 min (3715 steps)
+
+![pareto](pareto_5G_BG1_k1056_n1408.png)
+
+| decoder | FER @3.0 | FER @3.25 | frame errors @3.25 | mean iters @3.25 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP(50) original | 7.81e-04 | 4.39e-05 | 9 | 8.34 | 5.957 | 5.798 | 7.925 | 9.012 | 5,476 | 15,224 | 16,979 |
+| SPA flood (10) | 2.78e-01 | 8.31e-02 | 17017 | 8.17 | 1.388 | 1.387 | 1.436 | 1.478 | 10,055 | 8,838 | 8,770 |
+| SPA flood (20) | 6.10e-03 | 4.83e-04 | 99 | 8.33 | 1.597 | 1.509 | 2.110 | 2.264 | 8,335 | 8,190 | 8,217 |
+| SPA flood (30) | 1.95e-03 | 1.12e-04 | 23 | 8.33 | 1.596 | 1.505 | 2.121 | 2.250 | 8,467 | 8,101 | 8,188 |
+| SPA flood (50) | 7.81e-04 | 4.39e-05 | 9 | 8.34 | 1.596 | 1.506 | 2.107 | 2.253 | 8,495 | 8,102 | 8,153 |
+| SPA layered (5) | 3.13e-01 | 1.00e-01 | 20573 | 4.33 | 3.902 | 3.893 | 3.961 | 4.065 | 11,373 | 16,885 | 16,619 |
+| SPA layered (10) | 6.98e-03 | 6.40e-04 | 131 | 4.46 | 4.455 | 4.030 | 7.910 | 8.262 | 6,096 | 14,804 | 15,094 |
+| SPA layered (15) | 2.03e-03 | 1.81e-04 | 37 | 4.47 | 4.477 | 4.043 | 8.012 | 8.307 | 6,054 | 13,729 | 14,770 |
+| SPA layered (25) | 7.57e-04 | 6.35e-05 | 13 | 4.47 | 4.479 | 4.041 | 8.094 | 8.347 | 6,031 | 13,744 | 14,470 |
+| NMS flood (20) | 1.70e-02 | 1.21e-03 | 247 | 9.01 | 1.709 | 1.560 | 2.227 | 2.639 | 8,100 | 8,191 | 8,211 |
+| NMS flood (50) | 1.78e-03 | 9.28e-05 | 19 | 9.01 | 1.685 | 1.536 | 2.204 | 2.760 | 8,169 | 8,027 | 8,128 |
+| NOMS flood (10) | 5.22e-01 | 2.10e-01 | 43001 | 8.79 | 1.542 | 1.538 | 1.608 | 1.714 | 9,401 | 8,853 | 8,813 |
+| NOMS flood (15) | 5.72e-02 | 6.35e-03 | 1300 | 9.21 | 1.790 | 1.667 | 2.250 | 2.311 | 7,142 | 7,825 | 7,838 |
+| NOMS flood (20) | 8.72e-03 | 4.05e-04 | 83 | 9.22 | 1.813 | 1.661 | 2.371 | 2.455 | 7,083 | 7,723 | 7,767 |
+| NOMS flood (30) | 2.93e-03 | 1.03e-04 | 21 | 9.22 | 1.824 | 1.672 | 2.371 | 2.435 | 7,022 | 7,648 | 7,741 |
+| NOMS flood fp16 (10) | 5.23e-01 | 2.10e-01 | 43021 | 8.79 | 1.602 | 1.597 | 1.675 | 1.785 | 13,292 | 12,513 | 12,768 |
+| NOMS flood fp16 (20) | 8.62e-03 | 3.91e-04 | 80 | 9.22 | 1.899 | 1.744 | 2.478 | 2.547 | 9,308 | 10,829 | 11,225 |
+| NOMS layered (5) | 6.07e-01 | 2.87e-01 | 58856 | 4.61 | 4.557 | 4.543 | 4.659 | 4.790 | 9,226 | 16,440 | 16,620 |
+| NOMS layered (8) | 5.92e-02 | 6.62e-03 | 1356 | 5.02 | 5.580 | 4.790 | 7.777 | 7.849 | 5,694 | 14,383 | 12,729 |
+| NOMS layered (10) | 1.29e-02 | 8.59e-04 | 176 | 5.03 | 6.288 | 4.770 | 10.201 | 10.296 | 4,708 | 13,306 | 11,038 |
+| NOMS layered (15) | 2.73e-03 | 1.22e-04 | 25 | 5.03 | 6.320 | 4.748 | 10.317 | 10.396 | 4,636 | 12,341 | 10,837 |
+| NOMS layered fp16 (5) | 6.07e-01 | 2.87e-01 | 58851 | 4.61 | 4.931 | 4.927 | 4.976 | 5.030 | 9,031 | 26,848 | 23,978 |
+| NOMS layered fp16 (10) | 1.28e-02 | 8.69e-04 | 178 | 5.03 | 6.826 | 5.156 | 11.094 | 11.181 | 4,546 | 20,021 | 15,924 |
+done

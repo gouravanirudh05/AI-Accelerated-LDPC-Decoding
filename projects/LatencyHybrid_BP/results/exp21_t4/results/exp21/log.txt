@@ -1,0 +1,16 @@
+5G_BG1_k528_n704 3.00 dB: 300 tail frames of 9228 (3.25 %), decode 44.736 ms (p99 11.725), it 40.3 | front 0.403 | tail 43.848 = blocks 29.482 + warm 11.881 (0.36 calls) + other 2.484 | outside 0.485
+   blocks: block 0-3: 13.522 ms (1.00); block 3-6: 14.295 ms (0.75); block 6-9: 0.604 ms (0.64); block 9-12: 0.548 ms (0.57); block 12-15: 0.513 ms (0.52)
+5G_BG1_k528_n704 3.75 dB: 23 tail frames of 60000 (0.04 %), decode 4.757 ms (p99 11.699), it 27.3 | front 0.537 | tail 3.770 = blocks 1.808 + warm 0.410 (0.17 calls) + other 1.551 | outside 0.451
+   blocks: block 0-3: 0.238 ms (1.00); block 3-6: 0.473 ms (0.43); block 6-9: 0.423 ms (0.39); block 9-12: 0.334 ms (0.30); block 12-15: 0.340 ms (0.30)
+   module alone (eager, 4 rows): 2.353 ms
+5G_BG1_k1056_n1408 2.50 dB: 300 tail frames of 2165 (13.86 %), decode 5.685 ms (p99 13.070), it 42.4 | front 0.500 | tail 4.782 = blocks 1.972 + warm 0.932 (0.39 calls) + other 1.878 | outside 0.403
+   blocks: block 0-3: 0.195 ms (1.00); block 3-6: 0.532 ms (0.70); block 6-9: 0.449 ms (0.59); block 9-12: 0.413 ms (0.54); block 12-15: 0.382 ms (0.50)
+5G_BG1_k1056_n1408 3.00 dB: 214 tail frames of 60000 (0.36 %), decode 4.609 ms (p99 11.689), it 21.9 | front 0.633 | tail 3.541 = blocks 1.670 + warm 0.221 (0.13 calls) + other 1.650 | outside 0.434
+   blocks: block 0-3: 0.230 ms (1.00); block 3-6: 0.500 ms (0.53); block 6-9: 0.373 ms (0.40); block 9-12: 0.306 ms (0.32); block 12-15: 0.261 ms (0.28)
+   module alone (eager, 4 rows): 2.215 ms
+5G_BG2_k128_n256 2.50 dB: 300 tail frames of 17151 (1.75 %), decode 10.750 ms (p99 9.163), it 35.9 | front 0.298 | tail 10.052 = blocks 2.429 + warm 5.584 (0.31 calls) + other 2.039 | outside 0.400
+   blocks: block 0-3: 0.183 ms (1.00); block 3-6: 0.668 ms (0.81); block 6-9: 0.595 ms (0.68); block 9-12: 0.520 ms (0.60); block 12-15: 0.462 ms (0.52)
+5G_BG2_k128_n256 3.50 dB: 19 tail frames of 60000 (0.03 %), decode 3.829 ms (p99 8.086), it 22.7 | front 0.296 | tail 3.087 = blocks 1.407 + warm 0.135 (0.11 calls) + other 1.546 | outside 0.445
+   blocks: block 0-3: 0.177 ms (1.00); block 3-6: 0.351 ms (0.42); block 6-9: 0.309 ms (0.37); block 9-12: 0.304 ms (0.37); block 12-15: 0.267 ms (0.32)
+   module alone (eager, 4 rows): 2.304 ms
+done

@@ -1,0 +1,160 @@
+[{"stream_name":"stdout","time":1.914412876,"data":"Thu Dec 24 07:28:31 2026       \n"}
+,{"stream_name":"stdout","time":1.914442872,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.914448541,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.914453457,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.914458193,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.914463076,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.914467497,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.9144719669999999,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":2.003793156,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":2.003830259,"data":"| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":2.00383701,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":2.003842339,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":2.003847345,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":2.003851991,"data":"| N/A   52C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":2.003855968,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":2.003860844,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":2.005675783,"data":"\n"}
+,{"stream_name":"stdout","time":2.005711216,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":2.00571795,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":2.00572334,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":2.005728935,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":2.005734421,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":2.007784402,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":2.007800333,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":2.344739325,"data":"$ LatencyHybrid_BP/exp18_curves.py --ablate --no-sgt --min-errors 300\n"}
+,{"stream_name":"stdout","time":18.423314216,"data":"device cuda | torch 2.11.0+cu130 | triton True | Tesla T4\n"}
+,{"stream_name":"stdout","time":18.789805529,"data":"\n"}
+,{"stream_name":"stdout","time":18.78983377,"data":"=== 5G_BG1_k528_n704: n=768 m=240 | Eb/N0 [3.25, 3.5] | RegBP warps 8 ===\n"}
+,{"stream_name":"stdout","time":19.763786729,"data":"  SGT checkpoint: None\n"}
+,{"stream_name":"stdout","time":27.714586601,"data":"    Layered BP(200)                    3.25 dB: FER 1.35e-03 (305 / 225280) it 4.76 | B=1 0.096 ms p99 0.161\n"}
+,{"stream_name":"stdout","time":31.169884475,"data":"    Layered BP(200)                    3.50 dB: FER 2.14e-04 (300 / 1400832) it 3.85 | B=1 0.087 ms p99 0.152\n"}
+,{"stream_name":"stdout","time":44.925728231,"data":"    Random tilt K=4, 2 rounds          3.25 dB: FER 1.07e-03 (301 / 282624) it 4.55 | B=1 0.133 ms p99 0.239\n"}
+,{"stream_name":"stdout","time":51.048423968,"data":"    Random tilt K=4, 2 rounds          3.50 dB: FER 1.42e-04 (301 / 2121728) it 3.81 | B=1 0.122 ms p99 0.199\n"}
+,{"stream_name":"stdout","time":52.830594476,"data":"    Random gauss 0.3 K=4, 2 rounds     3.25 dB: FER 9.36e-04 (303 / 323584) it 4.54 | B=1 0.131 ms p99 0.217\n"}
+,{"stream_name":"stdout","time":59.414093114,"data":"    Random gauss 0.3 K=4, 2 rounds     3.50 dB: FER 1.31e-04 (300 / 2297856) it 3.81 | B=1 0.123 ms p99 0.197\n"}
+,{"stream_name":"stdout","time":61.077192698,"data":"    Random gauss 0.6 K=4, 2 rounds     3.25 dB: FER 1.02e-03 (301 / 294912) it 4.55 | B=1 0.131 ms p99 0.207\n"}
+,{"stream_name":"stdout","time":67.923651545,"data":"    Random gauss 0.6 K=4, 2 rounds     3.50 dB: FER 1.26e-04 (300 / 2387968) it 3.81 | B=1 0.123 ms p99 0.198\n"}
+,{"stream_name":"stdout","time":77.318222458,"data":"    Random tilt K=16, 2 rounds         3.25 dB: FER 1.16e-03 (301 / 259072) it 4.57 | B=1 0.131 ms p99 0.212\n"}
+,{"stream_name":"stdout","time":87.289356602,"data":"    Random tilt K=16, 2 rounds         3.50 dB: FER 1.55e-04 (300 / 1934336) it 3.81 | B=1 0.122 ms p99 0.202\n"}
+,{"stream_name":"stdout","time":89.804621749,"data":"    Random gauss 0.3 K=16, 2 rounds    3.25 dB: FER 1.06e-03 (300 / 282624) it 4.56 | B=1 0.130 ms p99 0.192\n"}
+,{"stream_name":"stdout","time":100.651365653,"data":"    Random gauss 0.3 K=16, 2 rounds    3.50 dB: FER 1.41e-04 (300 / 2129920) it 3.81 | B=1 0.121 ms p99 0.200\n"}
+,{"stream_name":"stdout","time":102.220955499,"data":"\n"}
+,{"stream_name":"stdout","time":102.220987531,"data":"=== 5G_BG1_k1056_n1408: n=1536 m=480 | Eb/N0 [2.75, 3.0] | RegBP warps 32 ===\n"}
+,{"stream_name":"stdout","time":102.22573031,"data":"  SGT checkpoint: None\n"}
+,{"stream_name":"stdout","time":105.745951246,"data":"    Layered BP(200)                    2.75 dB: FER 4.20e-03 (310 / 73728) it 7.47 | B=1 0.313 ms p99 0.955\n"}
+,{"stream_name":"stdout","time":117.924065236,"data":"    Layered BP(200)                    3.00 dB: FER 2.35e-04 (300 / 1277952) it 5.30 | B=1 0.227 ms p99 0.416\n"}
+,{"stream_name":"stdout","time":129.453363111,"data":"    Random tilt K=4, 2 rounds          2.75 dB: FER 4.10e-03 (302 / 73728) it 6.94 | B=1 0.336 ms p99 1.597\n"}
+,{"stream_name":"stdout","time":143.265873589,"data":"    Random tilt K=4, 2 rounds          3.00 dB: FER 2.28e-04 (300 / 1314816) it 5.26 | B=1 0.262 ms p99 0.453\n"}
+,{"stream_name":"stdout","time":145.355927956,"data":"    Random gauss 0.3 K=4, 2 rounds     2.75 dB: FER 4.00e-03 (311 / 77824) it 6.93 | B=1 0.335 ms p99 1.548\n"}
+,{"stream_name":"stdout","time":160.309268208,"data":"    Random gauss 0.3 K=4, 2 rounds     3.00 dB: FER 2.09e-04 (300 / 1433600) it 5.26 | B=1 0.262 ms p99 0.449\n"}
+,{"stream_name":"stdout","time":162.352434845,"data":"    Random gauss 0.6 K=4, 2 rounds     2.75 dB: FER 4.07e-03 (300 / 73728) it 6.94 | B=1 0.350 ms p99 1.617\n"}
+,{"stream_name":"stdout","time":176.808092347,"data":"    Random gauss 0.6 K=4, 2 rounds     3.00 dB: FER 2.15e-04 (302 / 1404928) it 5.26 | B=1 0.260 ms p99 0.453\n"}
+,{"stream_name":"stdout","time":185.509820362,"data":"    Random tilt K=16, 2 rounds         2.75 dB: FER 3.77e-03 (301 / 79872) it 6.92 | B=1 0.336 ms p99 1.749\n"}
+,{"stream_name":"stdout","time":202.609969427,"data":"    Random tilt K=16, 2 rounds         3.00 dB: FER 2.20e-04 (300 / 1364992) it 5.26 | B=1 0.264 ms p99 0.455\n"}
+,{"stream_name":"stdout","time":204.974669971,"data":"    Random gauss 0.3 K=16, 2 rounds    2.75 dB: FER 3.85e-03 (300 / 77824) it 6.91 | B=1 0.334 ms p99 1.697\n"}
+,{"stream_name":"stdout","time":222.924991197,"data":"    Random gauss 0.3 K=16, 2 rounds    3.00 dB: FER 2.10e-04 (300 / 1425408) it 5.26 | B=1 0.261 ms p99 0.453\n"}
+,{"stream_name":"stdout","time":223.421951528,"data":"\n"}
+,{"stream_name":"stdout","time":223.421983188,"data":"=== 5G_BG2_k128_n256: n=304 m=176 | Eb/N0 [2.5, 3.0] | RegBP warps 16 ===\n"}
+,{"stream_name":"stdout","time":223.426849947,"data":"  SGT checkpoint: None\n"}
+,{"stream_name":"stdout","time":225.193156332,"data":"    Layered BP(200)                    2.50 dB: FER 3.51e-03 (302 / 86016) it 5.04 | B=1 0.064 ms p99 0.198\n"}
+,{"stream_name":"stdout","time":227.006969774,"data":"    Layered BP(200)                    3.00 dB: FER 2.90e-04 (304 / 1048576) it 3.44 | B=1 0.051 ms p99 0.084\n"}
+,{"stream_name":"stdout","time":233.566029092,"data":"    Random tilt K=4, 2 rounds          2.50 dB: FER 3.35e-03 (316 / 94208) it 4.58 | B=1 0.103 ms p99 0.790\n"}
+,{"stream_name":"stdout","time":236.308889806,"data":"    Random tilt K=4, 2 rounds          3.00 dB: FER 2.53e-04 (300 / 1183744) it 3.40 | B=1 0.084 ms p99 0.117\n"}
+,{"stream_name":"stdout","time":237.266550183,"data":"    Random gauss 0.3 K=4, 2 rounds     2.50 dB: FER 3.33e-03 (314 / 94208) it 4.57 | B=1 0.102 ms p99 0.658\n"}
+,{"stream_name":"stdout","time":239.862608558,"data":"    Random gauss 0.3 K=4, 2 rounds     3.00 dB: FER 2.76e-04 (300 / 1085440) it 3.40 | B=1 0.085 ms p99 0.139\n"}
+,{"stream_name":"stdout","time":240.838576442,"data":"    Random gauss 0.6 K=4, 2 rounds     2.50 dB: FER 3.31e-03 (312 / 94208) it 4.58 | B=1 0.101 ms p99 0.671\n"}
+,{"stream_name":"stdout","time":243.497836006,"data":"    Random gauss 0.6 K=4, 2 rounds     3.00 dB: FER 2.69e-04 (300 / 1114112) it 3.40 | B=1 0.086 ms p99 0.152\n"}
+,{"stream_name":"stdout","time":248.507635553,"data":"    Random tilt K=16, 2 rounds         2.50 dB: FER 3.27e-03 (301 / 92160) it 4.55 | B=1 0.104 ms p99 0.774\n"}
+,{"stream_name":"stdout","time":254.531300716,"data":"    Random tilt K=16, 2 rounds         3.00 dB: FER 2.46e-04 (301 / 1223680) it 3.39 | B=1 0.086 ms p99 0.141\n"}
+,{"stream_name":"stdout","time":255.819701087,"data":"    Random gauss 0.3 K=16, 2 rounds    2.50 dB: FER 3.13e-03 (304 / 97280) it 4.53 | B=1 0.100 ms p99 0.621\n"}
+,{"stream_name":"stdout","time":262.077216534,"data":"    Random gauss 0.3 K=16, 2 rounds    3.00 dB: FER 2.31e-04 (300 / 1300480) it 3.39 | B=1 0.106 ms p99 0.200\n"}
+,{"stream_name":"stdout","time":262.588719519,"data":"\n"}
+,{"stream_name":"stdout","time":262.588750609,"data":"# Experiment 18: FER curves and B = 1 latency vs Eb/N0 (T4, one session per code)\n"}
+,{"stream_name":"stdout","time":262.588757713,"data":"\n"}
+,{"stream_name":"stdout","time":262.588763317,"data":"\n"}
+,{"stream_name":"stdout","time":262.588767937,"data":"\n"}
+,{"stream_name":"stdout","time":262.588772285,"data":"FER: frames until \u003e= 300 frame errors or 4194304 frames (1048576 for the SGT rows); latency: B = 1 mean / p99 over 1000 frames at every point.\n"}
+,{"stream_name":"stdout","time":262.588777537,"data":"\n"}
+,{"stream_name":"stdout","time":262.588781606,"data":"\n"}
+,{"stream_name":"stdout","time":262.588785769,"data":"\n"}
+,{"stream_name":"stdout","time":262.58879172,"data":"## 5G_BG1_k528_n704\n"}
+,{"stream_name":"stdout","time":262.588812581,"data":"\n"}
+,{"stream_name":"stdout","time":262.588815354,"data":"FER (frame errors / frames):\n"}
+,{"stream_name":"stdout","time":262.588817674,"data":"\n"}
+,{"stream_name":"stdout","time":262.588819884,"data":"| decoder | 3.25 dB | 3.5 dB |\n"}
+,{"stream_name":"stdout","time":262.588822353,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":262.588824758,"data":"| Layered BP(200) | 1.35e-03 (305/225280) | 2.14e-04 (300/1400832) |\n"}
+,{"stream_name":"stdout","time":262.588827227,"data":"| Random tilt K=4, 2 rounds | 1.07e-03 (301/282624) | 1.42e-04 (301/2121728) |\n"}
+,{"stream_name":"stdout","time":262.588830167,"data":"| Random gauss 0.3 K=4, 2 rounds | 9.36e-04 (303/323584) | 1.31e-04 (300/2297856) |\n"}
+,{"stream_name":"stdout","time":262.588848621,"data":"| Random gauss 0.6 K=4, 2 rounds | 1.02e-03 (301/294912) | 1.26e-04 (300/2387968) |\n"}
+,{"stream_name":"stdout","time":262.58885294,"data":"| Random tilt K=16, 2 rounds | 1.16e-03 (301/259072) | 1.55e-04 (300/1934336) |\n"}
+,{"stream_name":"stdout","time":262.588857192,"data":"| Random gauss 0.3 K=16, 2 rounds | 1.06e-03 (300/282624) | 1.41e-04 (300/2129920) |\n"}
+,{"stream_name":"stdout","time":262.588861565,"data":"\n"}
+,{"stream_name":"stdout","time":262.588865492,"data":"B = 1 mean / p99 ms:\n"}
+,{"stream_name":"stdout","time":262.58886983,"data":"\n"}
+,{"stream_name":"stdout","time":262.588873268,"data":"| decoder | 3.25 dB | 3.5 dB |\n"}
+,{"stream_name":"stdout","time":262.588876647,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":262.588879996,"data":"| Layered BP(200) | 0.096 / 0.161 | 0.087 / 0.152 |\n"}
+,{"stream_name":"stdout","time":262.588883487,"data":"| Random tilt K=4, 2 rounds | 0.133 / 0.239 | 0.122 / 0.199 |\n"}
+,{"stream_name":"stdout","time":262.588887049,"data":"| Random gauss 0.3 K=4, 2 rounds | 0.131 / 0.217 | 0.123 / 0.197 |\n"}
+,{"stream_name":"stdout","time":262.588890587,"data":"| Random gauss 0.6 K=4, 2 rounds | 0.131 / 0.207 | 0.123 / 0.198 |\n"}
+,{"stream_name":"stdout","time":262.58889413,"data":"| Random tilt K=16, 2 rounds | 0.131 / 0.212 | 0.122 / 0.202 |\n"}
+,{"stream_name":"stdout","time":262.588897561,"data":"| Random gauss 0.3 K=16, 2 rounds | 0.130 / 0.192 | 0.121 / 0.200 |\n"}
+,{"stream_name":"stdout","time":262.588901149,"data":"\n"}
+,{"stream_name":"stdout","time":262.588904386,"data":"## 5G_BG1_k1056_n1408\n"}
+,{"stream_name":"stdout","time":262.588907751,"data":"\n"}
+,{"stream_name":"stdout","time":262.588910907,"data":"FER (frame errors / frames):\n"}
+,{"stream_name":"stdout","time":262.588916048,"data":"\n"}
+,{"stream_name":"stdout","time":262.588923173,"data":"| decoder | 2.75 dB | 3.0 dB |\n"}
+,{"stream_name":"stdout","time":262.588925606,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":262.588927899,"data":"| Layered BP(200) | 4.20e-03 (310/73728) | 2.35e-04 (300/1277952) |\n"}
+,{"stream_name":"stdout","time":262.588930318,"data":"| Random tilt K=4, 2 rounds | 4.10e-03 (302/73728) | 2.28e-04 (300/1314816) |\n"}
+,{"stream_name":"stdout","time":262.588932687,"data":"| Random gauss 0.3 K=4, 2 rounds | 4.00e-03 (311/77824) | 2.09e-04 (300/1433600) |\n"}
+,{"stream_name":"stdout","time":262.588935973,"data":"| Random gauss 0.6 K=4, 2 rounds | 4.07e-03 (300/73728) | 2.15e-04 (302/1404928) |\n"}
+,{"stream_name":"stdout","time":262.588951075,"data":"| Random tilt K=16, 2 rounds | 3.77e-03 (301/79872) | 2.20e-04 (300/1364992) |\n"}
+,{"stream_name":"stdout","time":262.588955261,"data":"| Random gauss 0.3 K=16, 2 rounds | 3.85e-03 (300/77824) | 2.10e-04 (300/1425408) |\n"}
+,{"stream_name":"stdout","time":262.588959515,"data":"\n"}
+,{"stream_name":"stdout","time":262.588967774,"data":"B = 1 mean / p99 ms:\n"}
+,{"stream_name":"stdout","time":262.588971347,"data":"\n"}
+,{"stream_name":"stdout","time":262.588974629,"data":"| decoder | 2.75 dB | 3.0 dB |\n"}
+,{"stream_name":"stdout","time":262.58898612,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":262.588989474,"data":"| Layered BP(200) | 0.313 / 0.955 | 0.227 / 0.416 |\n"}
+,{"stream_name":"stdout","time":262.588992888,"data":"| Random tilt K=4, 2 rounds | 0.336 / 1.597 | 0.262 / 0.453 |\n"}
+,{"stream_name":"stdout","time":262.588998341,"data":"| Random gauss 0.3 K=4, 2 rounds | 0.335 / 1.548 | 0.262 / 0.449 |\n"}
+,{"stream_name":"stdout","time":262.589001964,"data":"| Random gauss 0.6 K=4, 2 rounds | 0.350 / 1.617 | 0.260 / 0.453 |\n"}
+,{"stream_name":"stdout","time":262.589005449,"data":"| Random tilt K=16, 2 rounds | 0.336 / 1.749 | 0.264 / 0.455 |\n"}
+,{"stream_name":"stdout","time":262.589008884,"data":"| Random gauss 0.3 K=16, 2 rounds | 0.334 / 1.697 | 0.261 / 0.453 |\n"}
+,{"stream_name":"stdout","time":262.58901238,"data":"\n"}
+,{"stream_name":"stdout","time":262.589015634,"data":"## 5G_BG2_k128_n256\n"}
+,{"stream_name":"stdout","time":262.589018981,"data":"\n"}
+,{"stream_name":"stdout","time":262.589023983,"data":"FER (frame errors / frames):\n"}
+,{"stream_name":"stdout","time":262.589044777,"data":"\n"}
+,{"stream_name":"stdout","time":262.589048879,"data":"| decoder | 2.5 dB | 3.0 dB |\n"}
+,{"stream_name":"stdout","time":262.589052999,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":262.589056857,"data":"| Layered BP(200) | 3.51e-03 (302/86016) | 2.90e-04 (304/1048576) |\n"}
+,{"stream_name":"stdout","time":262.589061216,"data":"| Random tilt K=4, 2 rounds | 3.35e-03 (316/94208) | 2.53e-04 (300/1183744) |\n"}
+,{"stream_name":"stdout","time":262.589064979,"data":"| Random gauss 0.3 K=4, 2 rounds | 3.33e-03 (314/94208) | 2.76e-04 (300/1085440) |\n"}
+,{"stream_name":"stdout","time":262.589068599,"data":"| Random gauss 0.6 K=4, 2 rounds | 3.31e-03 (312/94208) | 2.69e-04 (300/1114112) |\n"}
+,{"stream_name":"stdout","time":262.589072103,"data":"| Random tilt K=16, 2 rounds | 3.27e-03 (301/92160) | 2.46e-04 (301/1223680) |\n"}
+,{"stream_name":"stdout","time":262.589075621,"data":"| Random gauss 0.3 K=16, 2 rounds | 3.13e-03 (304/97280) | 2.31e-04 (300/1300480) |\n"}
+,{"stream_name":"stdout","time":262.589079226,"data":"\n"}
+,{"stream_name":"stdout","time":262.589082436,"data":"B = 1 mean / p99 ms:\n"}
+,{"stream_name":"stdout","time":262.589085783,"data":"\n"}
+,{"stream_name":"stdout","time":262.589089003,"data":"| decoder | 2.5 dB | 3.0 dB |\n"}
+,{"stream_name":"stdout","time":262.58909239,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":262.589095791,"data":"| Layered BP(200) | 0.064 / 0.198 | 0.051 / 0.084 |\n"}
+,{"stream_name":"stdout","time":262.589099207,"data":"| Random tilt K=4, 2 rounds | 0.103 / 0.790 | 0.084 / 0.117 |\n"}
+,{"stream_name":"stdout","time":262.589102639,"data":"| Random gauss 0.3 K=4, 2 rounds | 0.102 / 0.658 | 0.085 / 0.139 |\n"}
+,{"stream_name":"stdout","time":262.589106093,"data":"| Random gauss 0.6 K=4, 2 rounds | 0.101 / 0.671 | 0.086 / 0.152 |\n"}
+,{"stream_name":"stdout","time":262.589109693,"data":"| Random tilt K=16, 2 rounds | 0.104 / 0.774 | 0.086 / 0.141 |\n"}
+,{"stream_name":"stdout","time":262.589113158,"data":"| Random gauss 0.3 K=16, 2 rounds | 0.100 / 0.621 | 0.106 / 0.200 |\n"}
+,{"stream_name":"stdout","time":262.589116818,"data":"done\n"}
+,{"stream_name":"stdout","time":268.367044489,"data":"exit code 0\n"}
+,{"stream_name":"stderr","time":271.04684658,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":271.046925045,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":271.453313004,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":271.453342025,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":272.412471909,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":273.83011222,"data":"[NbConvertApp] Writing 414471 bytes to __results__.html\n"}
+]

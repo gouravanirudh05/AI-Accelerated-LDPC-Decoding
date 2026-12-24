@@ -1,0 +1,116 @@
+device cuda | torch 2.11.0+cu130 | Tesla T4
+args {'codes': '5G_BG1_k528_n704,5G_BG1_k1056_n1408,5G_BG2_k128_n256', 'minutes_v1': 20.0, 'minutes_v2': 25.0, 'T0': 10, 'R': 4, 'Tr': 3, 'K': 4, 'emulate': False, 'select': 'ml', 'pert_rounds': 4, 'chunk': 512, 'load_dir': '/kaggle/input', 'front': 'persistent-layered', 'layered_front_iters': 7, 'no_sgt': True, 'layered_lh': True, 'caps_rounds': '5,30', 'warps': '16', 'front_warps': 16, 'fused_tail': True, 'ref_tail_row': True, 'validate': True, 'check_every': 5, 'fer_frames': 1048576, 'fer_frames_lo': 262144, 'b1_frames': 1000, 'batches': '64,1024,4096', 'skip_orig': False, 'quick': False, 'out': None}
+
+=== 5G_BG1_k528_n704: n=768 m=240 E=2928 | eval 3.5, 3.75 dB (COMPARISON.md points) ===
+  SGT checkpoint: None
+  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k528_n704_lh_v1.pt
+  LH v2: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k528_n704_lh_v2.pt
+  validation LH fast path vs exp12 path: {'frames': 16384, 'frames_with_other_bits': 3, 'frame_errors': [11, 11], 'frames_with_other_iters': 0}
+    Fused BP(50)                   FER 8.58e-04 / 1.59e-04 (167 err) it 6.28 | B=1 0.341 ms p95 0.411 p99 0.482 | B=64 45,223  B=1024 51,707  B=4096 51,479
+    Fused BP(200)                  FER 4.88e-04 / 7.92e-05 (83 err) it 6.29 | B=1 0.338 ms p95 0.385 p99 0.524 | B=64 44,828  B=1024 48,995  B=4096 49,034
+    Persistent layered BP(25) warps=16 FER 7.82e-04 / 1.57e-04 (165 err) it 3.35 | B=1 0.210 ms p95 0.261 p99 0.326 | B=64 170,031  B=1024 406,004  B=4096 329,566
+    Persistent layered BP(100) warps=16 FER 2.94e-04 / 5.63e-05 (59 err) it 3.36 | B=1 0.214 ms p95 0.283 p99 0.372 | B=64 169,711  B=1024 408,067  B=4096 332,242
+    LH v1 K=4 + persistent layered front (7+3+5x3) FER 5.23e-04 / 9.92e-05 (104 err) it 3.35 | B=1 0.313 ms p95 0.357 p99 0.417 | B=64 136,969  B=1024 397,002  B=4096 241,770
+    LH v1 exp12 path (4-warp front, PyTorch tail) (7+3+5x3) FER 5.26e-04 / 1.00e-04 (105 err) it 3.35 | B=1 0.496 ms p95 0.601 p99 0.682 | B=64 114,862  B=1024 446,112  B=4096 135,900
+    LH v1 K=4 + persistent layered front (7+3+30x3) FER 1.64e-04 / 3.91e-05 (41 err) it 3.36 | B=1 0.323 ms p95 0.365 p99 0.415 | B=64 131,990  B=1024 380,585  B=4096 214,817
+    LH v2 K=4 + persistent layered front (7+3+5x3) FER 5.23e-04 / 1.04e-04 (109 err) it 3.35 | B=1 0.316 ms p95 0.357 p99 0.441 | B=64 133,516  B=1024 393,868  B=4096 160,030
+    LH v2 K=4 + persistent layered front (7+3+30x3) FER 1.72e-04 / 3.91e-05 (41 err) it 3.36 | B=1 0.322 ms p95 0.362 p99 0.449 | B=64 131,250  B=1024 372,205  B=4096 147,925
+
+=== 5G_BG1_k1056_n1408: n=1536 m=480 E=5856 | eval 2.75, 3.0 dB (COMPARISON.md points) ===
+  SGT checkpoint: None
+  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k1056_n1408_lh_v1.pt
+  LH v2: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k1056_n1408_lh_v2.pt
+  validation LH fast path vs exp12 path: {'frames': 16384, 'frames_with_other_bits': 8, 'frame_errors': [98, 98], 'frames_with_other_iters': 0}
+    Fused BP(50)                   FER 9.92e-03 / 8.91e-04 (934 err) it 9.80 | B=1 0.384 ms p95 0.473 p99 0.552 | B=64 18,433  B=1024 16,574  B=4096 16,883
+    Fused BP(200)                  FER 6.30e-03 / 4.11e-04 (431 err) it 9.88 | B=1 0.387 ms p95 0.486 p99 0.566 | B=64 18,307  B=1024 15,856  B=4096 16,548
+    Persistent layered BP(25) warps=16 FER 9.26e-03 / 8.41e-04 (882 err) it 5.24 | B=1 0.398 ms p95 0.535 p99 0.677 | B=64 50,612  B=1024 121,785  B=4096 129,591
+    Persistent layered BP(100) warps=16 FER 5.01e-03 / 3.07e-04 (322 err) it 5.27 | B=1 0.397 ms p95 0.536 p99 0.682 | B=64 50,347  B=1024 91,192  B=4096 117,429
+    LH v1 K=4 + persistent layered front (7+3+5x3) FER 6.23e-03 / 4.31e-04 (452 err) it 5.23 | B=1 0.575 ms p95 0.723 p99 1.565 | B=64 11,615  B=1024 44,261  B=4096 49,073
+    LH v1 exp12 path (4-warp front, PyTorch tail) (7+3+5x3) FER 6.25e-03 / 4.30e-04 (451 err) it 5.23 | B=1 1.156 ms p95 1.318 p99 4.460 | B=64 3,958  B=1024 23,873  B=4096 32,444
+    LH v1 K=4 + persistent layered front (7+3+30x3) FER 3.69e-03 / 1.72e-04 (180 err) it 5.25 | B=1 0.588 ms p95 0.740 p99 1.665 | B=64 11,342  B=1024 33,242  B=4096 43,574
+    LH v2 K=4 + persistent layered front (7+3+5x3) FER 6.58e-03 / 4.85e-04 (509 err) it 5.23 | B=1 0.610 ms p95 0.722 p99 1.948 | B=64 5,357  B=1024 11,265  B=4096 11,419
+    LH v2 K=4 + persistent layered front (7+3+30x3) FER 3.64e-03 / 1.88e-04 (197 err) it 5.25 | B=1 0.614 ms p95 0.721 p99 1.548 | B=64 5,377  B=1024 11,112  B=4096 11,211
+
+=== 5G_BG2_k128_n256: n=304 m=176 E=926 | eval 3.0, 3.5 dB (COMPARISON.md points) ===
+  SGT checkpoint: None
+  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG2_k128_n256_lh_v1.pt
+  LH v2: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG2_k128_n256_lh_v2.pt
+  validation LH fast path vs exp12 path: {'frames': 16384, 'frames_with_other_bits': 0, 'frame_errors': [12, 12], 'frames_with_other_iters': 0}
+    Fused BP(50)                   FER 1.27e-03 / 1.07e-04 (112 err) it 4.90 | B=1 0.350 ms p95 0.406 p99 0.607 | B=64 80,729  B=1024 92,367  B=4096 90,795
+    Fused BP(200)                  FER 6.18e-04 / 4.29e-05 (45 err) it 4.91 | B=1 0.326 ms p95 0.373 p99 0.448 | B=64 81,757  B=1024 92,040  B=4096 87,890
+    Persistent layered BP(25) warps=16 FER 1.10e-03 / 9.73e-05 (102 err) it 2.86 | B=1 0.142 ms p95 0.173 p99 0.195 | B=64 410,047  B=1024 1,450,951  B=4096 1,493,379
+    Persistent layered BP(100) warps=16 FER 4.35e-04 / 2.77e-05 (29 err) it 2.86 | B=1 0.146 ms p95 0.176 p99 0.204 | B=64 391,966  B=1024 1,357,098  B=4096 1,574,596
+    LH v1 K=4 + persistent layered front (7+3+5x3) FER 5.23e-04 / 4.20e-05 (44 err) it 2.86 | B=1 0.253 ms p95 0.287 p99 0.343 | B=64 259,562  B=1024 1,291,371  B=4096 608,490
+    LH v1 exp12 path (4-warp front, PyTorch tail) (7+3+5x3) FER 5.26e-04 / 4.10e-05 (43 err) it 2.86 | B=1 0.263 ms p95 0.299 p99 0.333 | B=64 252,376  B=1024 1,868,066  B=4096 251,068
+    LH v1 K=4 + persistent layered front (7+3+30x3) FER 2.52e-04 / 1.72e-05 (18 err) it 2.86 | B=1 0.268 ms p95 0.299 p99 0.347 | B=64 238,827  B=1024 1,269,136  B=4096 604,411
+    LH v2 K=4 + persistent layered front (7+3+5x3) FER 6.37e-04 / 5.25e-05 (55 err) it 2.86 | B=1 0.262 ms p95 0.303 p99 0.516 | B=64 248,911  B=1024 1,278,213  B=4096 468,037
+    LH v2 K=4 + persistent layered front (7+3+30x3) FER 2.63e-04 / 1.72e-05 (18 err) it 2.86 | B=1 0.273 ms p95 0.315 p99 0.408 | B=64 224,574  B=1024 1,236,767  B=4096 460,782
+
+# Experiment 8: ours vs trained BP-SGT, all on the fused Triton BP, one T4 session, same frames
+
+
+
+SGT rows use the final BP-SGT checkpoints (k = 0.5 n, restart every 10 or 40 iterations). Ours: fused SPA for 15 iterations, unsolved frames continue: 5 plain iterations + rounds of 5 with messages kept, K = 4 copies (copy 0 plain BP). All BP is the fused Triton kernel. Equal total BP iterations: cap 50 vs SGT 5x10 / BP(50), cap 200 vs SGT 5x40 / BP(200).
+
+
+
+## 5G_BG1_k528_n704
+
+Eval Eb/N0 3.5 and 3.75 dB; B=1 latency and throughput at 3.75 dB. Learned models: LH v1: 8513 params, trained 20.0 min (3876 steps); LH v2: 32819 params, trained 25.0 min (1898 steps)
+
+![pareto](pareto_5G_BG1_k528_n704.png)
+
+| decoder | FER @3.5 | FER @3.75 | frame errors @3.75 | mean iters @3.75 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fused BP(50) | 8.58e-04 | 1.59e-04 | 167 | 6.28 | 0.341 | 0.329 | 0.411 | 0.482 | 45,223 | 51,707 | 51,479 |
+| Fused BP(200) | 4.88e-04 | 7.92e-05 | 83 | 6.29 | 0.338 | 0.326 | 0.385 | 0.524 | 44,828 | 48,995 | 49,034 |
+| Persistent layered BP(25) warps=16 | 7.82e-04 | 1.57e-04 | 165 | 3.35 | 0.210 | 0.203 | 0.261 | 0.326 | 170,031 | 406,004 | 329,566 |
+| Persistent layered BP(100) warps=16 | 2.94e-04 | 5.63e-05 | 59 | 3.36 | 0.214 | 0.205 | 0.283 | 0.372 | 169,711 | 408,067 | 332,242 |
+| LH v1 K=4 + persistent layered front (7+3+5x3) | 5.23e-04 | 9.92e-05 | 104 | 3.35 | 0.313 | 0.300 | 0.357 | 0.417 | 136,969 | 397,002 | 241,770 |
+| LH v1 exp12 path (4-warp front, PyTorch tail) (7+3+5x3) | 5.26e-04 | 1.00e-04 | 105 | 3.35 | 0.496 | 0.412 | 0.601 | 0.682 | 114,862 | 446,112 | 135,900 |
+| LH v1 K=4 + persistent layered front (7+3+30x3) | 1.64e-04 | 3.91e-05 | 41 | 3.36 | 0.323 | 0.309 | 0.365 | 0.415 | 131,990 | 380,585 | 214,817 |
+| LH v2 K=4 + persistent layered front (7+3+5x3) | 5.23e-04 | 1.04e-04 | 109 | 3.35 | 0.316 | 0.302 | 0.357 | 0.441 | 133,516 | 393,868 | 160,030 |
+| LH v2 K=4 + persistent layered front (7+3+30x3) | 1.72e-04 | 3.91e-05 | 41 | 3.36 | 0.322 | 0.306 | 0.362 | 0.449 | 131,250 | 372,205 | 147,925 |
+
+Published (COMPARISON.md) FER at 3.5 / 3.75 dB: BP(50): 8.46e-04 / 1.68e-04; SGT 5x10: 1.80e-03 / 3.14e-04; SGT 5x40: 6.55e-04 / 8.10e-05
+
+## 5G_BG1_k1056_n1408
+
+Eval Eb/N0 2.75 and 3.0 dB; B=1 latency and throughput at 3.0 dB. Learned models: LH v1: 8513 params, trained 20.0 min (3584 steps); LH v2: 32819 params, trained 25.0 min (1821 steps)
+
+![pareto](pareto_5G_BG1_k1056_n1408.png)
+
+| decoder | FER @2.75 | FER @3.0 | frame errors @3.0 | mean iters @3.0 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fused BP(50) | 9.92e-03 | 8.91e-04 | 934 | 9.80 | 0.384 | 0.352 | 0.473 | 0.552 | 18,433 | 16,574 | 16,883 |
+| Fused BP(200) | 6.30e-03 | 4.11e-04 | 431 | 9.88 | 0.387 | 0.360 | 0.486 | 0.566 | 18,307 | 15,856 | 16,548 |
+| Persistent layered BP(25) warps=16 | 9.26e-03 | 8.41e-04 | 882 | 5.24 | 0.398 | 0.377 | 0.535 | 0.677 | 50,612 | 121,785 | 129,591 |
+| Persistent layered BP(100) warps=16 | 5.01e-03 | 3.07e-04 | 322 | 5.27 | 0.397 | 0.375 | 0.536 | 0.682 | 50,347 | 91,192 | 117,429 |
+| LH v1 K=4 + persistent layered front (7+3+5x3) | 6.23e-03 | 4.31e-04 | 452 | 5.23 | 0.575 | 0.478 | 0.723 | 1.565 | 11,615 | 44,261 | 49,073 |
+| LH v1 exp12 path (4-warp front, PyTorch tail) (7+3+5x3) | 6.25e-03 | 4.30e-04 | 451 | 5.23 | 1.156 | 0.821 | 1.318 | 4.460 | 3,958 | 23,873 | 32,444 |
+| LH v1 K=4 + persistent layered front (7+3+30x3) | 3.69e-03 | 1.72e-04 | 180 | 5.25 | 0.588 | 0.489 | 0.740 | 1.665 | 11,342 | 33,242 | 43,574 |
+| LH v2 K=4 + persistent layered front (7+3+5x3) | 6.58e-03 | 4.85e-04 | 509 | 5.23 | 0.610 | 0.481 | 0.722 | 1.948 | 5,357 | 11,265 | 11,419 |
+| LH v2 K=4 + persistent layered front (7+3+30x3) | 3.64e-03 | 1.88e-04 | 197 | 5.25 | 0.614 | 0.484 | 0.721 | 1.548 | 5,377 | 11,112 | 11,211 |
+
+Published (COMPARISON.md) FER at 2.75 / 3.0 dB: BP(50): 1.02e-02 / 1.04e-03; SGT 5x10: 2.24e-02 / 2.26e-03; SGT 5x40: 6.10e-03 / 4.24e-04
+
+## 5G_BG2_k128_n256
+
+Eval Eb/N0 3.0 and 3.5 dB; B=1 latency and throughput at 3.5 dB. Learned models: LH v1: 8401 params, trained 20.0 min (7188 steps); LH v2: 32707 params, trained 25.0 min (5776 steps)
+
+![pareto](pareto_5G_BG2_k128_n256.png)
+
+| decoder | FER @3.0 | FER @3.5 | frame errors @3.5 | mean iters @3.5 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fused BP(50) | 1.27e-03 | 1.07e-04 | 112 | 4.90 | 0.350 | 0.338 | 0.406 | 0.607 | 80,729 | 92,367 | 90,795 |
+| Fused BP(200) | 6.18e-04 | 4.29e-05 | 45 | 4.91 | 0.326 | 0.316 | 0.373 | 0.448 | 81,757 | 92,040 | 87,890 |
+| Persistent layered BP(25) warps=16 | 1.10e-03 | 9.73e-05 | 102 | 2.86 | 0.142 | 0.134 | 0.173 | 0.195 | 410,047 | 1,450,951 | 1,493,379 |
+| Persistent layered BP(100) warps=16 | 4.35e-04 | 2.77e-05 | 29 | 2.86 | 0.146 | 0.139 | 0.176 | 0.204 | 391,966 | 1,357,098 | 1,574,596 |
+| LH v1 K=4 + persistent layered front (7+3+5x3) | 5.23e-04 | 4.20e-05 | 44 | 2.86 | 0.253 | 0.243 | 0.287 | 0.343 | 259,562 | 1,291,371 | 608,490 |
+| LH v1 exp12 path (4-warp front, PyTorch tail) (7+3+5x3) | 5.26e-04 | 4.10e-05 | 43 | 2.86 | 0.263 | 0.255 | 0.299 | 0.333 | 252,376 | 1,868,066 | 251,068 |
+| LH v1 K=4 + persistent layered front (7+3+30x3) | 2.52e-04 | 1.72e-05 | 18 | 2.86 | 0.268 | 0.263 | 0.299 | 0.347 | 238,827 | 1,269,136 | 604,411 |
+| LH v2 K=4 + persistent layered front (7+3+5x3) | 6.37e-04 | 5.25e-05 | 55 | 2.86 | 0.262 | 0.253 | 0.303 | 0.516 | 248,911 | 1,278,213 | 468,037 |
+| LH v2 K=4 + persistent layered front (7+3+30x3) | 2.63e-04 | 1.72e-05 | 18 | 2.86 | 0.273 | 0.266 | 0.315 | 0.408 | 224,574 | 1,236,767 | 460,782 |
+
+Published (COMPARISON.md) FER at 3.0 / 3.5 dB: BP(50): 1.20e-03 / 1.08e-04; SGT 5x10: 1.51e-03 / 1.30e-04; SGT 5x40: 4.17e-04 / 3.55e-05
+done

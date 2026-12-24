@@ -1,0 +1,196 @@
+[{"stream_name":"stdout","time":1.588051586,"data":"Thu Dec 24 05:51:16 2026       \n"}
+,{"stream_name":"stdout","time":1.5880800449999999,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.5880838769999999,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.588086595,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.58810267,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.588106802,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.588111008,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.588114858,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.6552568189999999,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.655276279,"data":"| N/A   44C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.655282159,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.6552873049999999,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.655292327,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.655297544,"data":"| N/A   44C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.6553028950000002,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.655307948,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.656052275,"data":"\n"}
+,{"stream_name":"stdout","time":1.6560667169999999,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.656071294,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.6560763349999998,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.656081685,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.6560867529999999,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.657415361,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.657429697,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.980154516,"data":"$ LatencyHybrid_BP/exp18_curves.py --load-dir /kaggle/input --pert-list 4,3,2,1\n"}
+,{"stream_name":"stdout","time":12.52411036,"data":"device cuda | torch 2.11.0+cu130 | triton True | Tesla T4\n"}
+,{"stream_name":"stdout","time":12.855180927,"data":"\n"}
+,{"stream_name":"stdout","time":12.855207709,"data":"=== 5G_BG1_k528_n704: n=768 m=240 | Eb/N0 [3.0, 3.25, 3.5, 3.75, 4.0] | RegBP warps 8 ===\n"}
+,{"stream_name":"stdout","time":14.027385658,"data":"  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k528_n704_lh_v1.pt\n"}
+,{"stream_name":"stdout","time":14.76537063,"data":"  SGT checkpoint: None\n"}
+,{"stream_name":"stdout","time":20.828164686,"data":"    Layered BP(200)                    3.00 dB: FER 7.87e-03 (129 / 16384) it 7.16 | B=1 0.201 ms p99 1.954\n"}
+,{"stream_name":"stdout","time":21.593050684,"data":"    Layered BP(200)                    3.25 dB: FER 1.38e-03 (102 / 73728) it 4.78 | B=1 0.095 ms p99 0.188\n"}
+,{"stream_name":"stdout","time":23.054146935,"data":"    Layered BP(200)                    3.50 dB: FER 2.20e-04 (100 / 454656) it 3.85 | B=1 0.085 ms p99 0.154\n"}
+,{"stream_name":"stdout","time":27.500801775,"data":"    Layered BP(200)                    3.75 dB: FER 4.50e-05 (102 / 2269184) it 3.36 | B=1 0.080 ms p99 0.116\n"}
+,{"stream_name":"stdout","time":34.677791538,"data":"    Layered BP(200)                    4.00 dB: FER 1.17e-05 (49 / 4194304) it 3.02 | B=1 0.074 ms p99 0.104\n"}
+,{"stream_name":"stdout","time":47.233813002,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 3.00 dB: FER 6.53e-03 (107 / 16384) it 6.06 | B=1 0.198 ms p99 2.796\n"}
+,{"stream_name":"stdout","time":48.651826325,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 3.25 dB: FER 1.15e-03 (104 / 90112) it 4.55 | B=1 0.126 ms p99 0.179\n"}
+,{"stream_name":"stdout","time":51.38788757,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 3.50 dB: FER 1.91e-04 (100 / 524288) it 3.82 | B=1 0.123 ms p99 0.213\n"}
+,{"stream_name":"stdout","time":58.052738862,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 3.75 dB: FER 4.04e-05 (100 / 2473984) it 3.36 | B=1 0.112 ms p99 0.151\n"}
+,{"stream_name":"stdout","time":66.421732531,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 4.00 dB: FER 9.30e-06 (39 / 4194304) it 3.01 | B=1 0.106 ms p99 0.157\n"}
+,{"stream_name":"stdout","time":67.739387655,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 3.00 dB: FER 6.71e-03 (110 / 16384) it 6.06 | B=1 0.195 ms p99 2.441\n"}
+,{"stream_name":"stdout","time":69.008040053,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 3.25 dB: FER 1.19e-03 (102 / 86016) it 4.55 | B=1 0.128 ms p99 0.203\n"}
+,{"stream_name":"stdout","time":71.557112066,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 3.50 dB: FER 1.94e-04 (100 / 516096) it 3.82 | B=1 0.121 ms p99 0.211\n"}
+,{"stream_name":"stdout","time":78.706480959,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 3.75 dB: FER 3.72e-05 (100 / 2686976) it 3.36 | B=1 0.115 ms p99 0.168\n"}
+,{"stream_name":"stdout","time":87.195072439,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 4.00 dB: FER 1.03e-05 (43 / 4194304) it 3.01 | B=1 0.107 ms p99 0.189\n"}
+,{"stream_name":"stdout","time":88.364848743,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 3.00 dB: FER 6.65e-03 (109 / 16384) it 6.07 | B=1 0.190 ms p99 1.948\n"}
+,{"stream_name":"stdout","time":89.480312149,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 3.25 dB: FER 1.28e-03 (105 / 81920) it 4.56 | B=1 0.125 ms p99 0.183\n"}
+,{"stream_name":"stdout","time":91.853350134,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 3.50 dB: FER 1.91e-04 (100 / 524288) it 3.81 | B=1 0.118 ms p99 0.194\n"}
+,{"stream_name":"stdout","time":98.514532001,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 3.75 dB: FER 3.96e-05 (100 / 2527232) it 3.36 | B=1 0.113 ms p99 0.151\n"}
+,{"stream_name":"stdout","time":107.253267339,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 4.00 dB: FER 1.05e-05 (44 / 4194304) it 3.01 | B=1 0.107 ms p99 0.180\n"}
+,{"stream_name":"stdout","time":108.271533534,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 3.00 dB: FER 6.84e-03 (112 / 16384) it 6.10 | B=1 0.172 ms p99 1.320\n"}
+,{"stream_name":"stdout","time":109.241735116,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 3.25 dB: FER 1.36e-03 (100 / 73728) it 4.57 | B=1 0.130 ms p99 0.230\n"}
+,{"stream_name":"stdout","time":111.382859943,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 3.50 dB: FER 2.02e-04 (100 / 495616) it 3.82 | B=1 0.124 ms p99 0.218\n"}
+,{"stream_name":"stdout","time":117.925578293,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 3.75 dB: FER 4.07e-05 (102 / 2506752) it 3.36 | B=1 0.114 ms p99 0.168\n"}
+,{"stream_name":"stdout","time":126.76133253,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 4.00 dB: FER 1.05e-05 (44 / 4194304) it 3.01 | B=1 0.106 ms p99 0.151\n"}
+,{"stream_name":"stdout","time":127.458343262,"data":"\n"}
+,{"stream_name":"stdout","time":127.458375178,"data":"=== 5G_BG1_k1056_n1408: n=1536 m=480 | Eb/N0 [2.5, 2.75, 3.0, 3.25, 3.5] | RegBP warps 32 ===\n"}
+,{"stream_name":"stdout","time":127.587975833,"data":"  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k1056_n1408_lh_v1.pt\n"}
+,{"stream_name":"stdout","time":127.590409875,"data":"  SGT checkpoint: None\n"}
+,{"stream_name":"stdout","time":130.454210217,"data":"    Layered BP(200)                    2.50 dB: FER 4.83e-02 (198 / 4096) it 18.30 | B=1 0.629 ms p99 7.038\n"}
+,{"stream_name":"stdout","time":131.624276145,"data":"    Layered BP(200)                    2.75 dB: FER 4.35e-03 (107 / 24576) it 7.50 | B=1 0.311 ms p99 0.942\n"}
+,{"stream_name":"stdout","time":136.706058418,"data":"    Layered BP(200)                    3.00 dB: FER 2.18e-04 (101 / 462848) it 5.29 | B=1 0.231 ms p99 0.420\n"}
+,{"stream_name":"stdout","time":171.509891801,"data":"    Layered BP(200)                    3.25 dB: FER 1.17e-05 (49 / 4194304) it 4.47 | B=1 0.193 ms p99 0.297\n"}
+,{"stream_name":"stdout","time":201.901832006,"data":"    Layered BP(200)                    3.50 dB: FER 1.43e-06 (6 / 4194304) it 3.92 | B=1 0.172 ms p99 0.245\n"}
+,{"stream_name":"stdout","time":214.046355205,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 2.50 dB: FER 4.03e-02 (165 / 4096) it 12.51 | B=1 0.710 ms p99 6.478\n"}
+,{"stream_name":"stdout","time":216.02882993,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 2.75 dB: FER 4.07e-03 (100 / 24576) it 6.89 | B=1 0.360 ms p99 3.709\n"}
+,{"stream_name":"stdout","time":224.668497782,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 3.00 dB: FER 1.73e-04 (100 / 577536) it 5.25 | B=1 0.262 ms p99 0.451\n"}
+,{"stream_name":"stdout","time":261.893897936,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 3.25 dB: FER 9.30e-06 (39 / 4194304) it 4.47 | B=1 0.224 ms p99 0.335\n"}
+,{"stream_name":"stdout","time":292.732614977,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 3.50 dB: FER 1.43e-06 (6 / 4194304) it 3.92 | B=1 0.207 ms p99 0.284\n"}
+,{"stream_name":"stdout","time":295.635547688,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 2.50 dB: FER 4.22e-02 (173 / 4096) it 12.55 | B=1 0.669 ms p99 5.852\n"}
+,{"stream_name":"stdout","time":297.433573608,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 2.75 dB: FER 4.11e-03 (101 / 24576) it 6.90 | B=1 0.355 ms p99 3.024\n"}
+,{"stream_name":"stdout","time":305.540533395,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 3.00 dB: FER 1.73e-04 (100 / 577536) it 5.25 | B=1 0.263 ms p99 0.448\n"}
+,{"stream_name":"stdout","time":341.716582845,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 3.25 dB: FER 8.11e-06 (34 / 4194304) it 4.47 | B=1 0.224 ms p99 0.333\n"}
+,{"stream_name":"stdout","time":372.867232143,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 3.50 dB: FER 1.43e-06 (6 / 4194304) it 3.92 | B=1 0.203 ms p99 0.280\n"}
+,{"stream_name":"stdout","time":375.244993656,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 2.50 dB: FER 4.27e-02 (175 / 4096) it 12.62 | B=1 0.627 ms p99 5.208\n"}
+,{"stream_name":"stdout","time":376.836217105,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 2.75 dB: FER 4.23e-03 (104 / 24576) it 6.91 | B=1 0.347 ms p99 2.402\n"}
+,{"stream_name":"stdout","time":384.256012798,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 3.00 dB: FER 1.76e-04 (100 / 569344) it 5.25 | B=1 0.259 ms p99 0.447\n"}
+,{"stream_name":"stdout","time":420.014958176,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 3.25 dB: FER 9.30e-06 (39 / 4194304) it 4.47 | B=1 0.223 ms p99 0.345\n"}
+,{"stream_name":"stdout","time":451.134824038,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 3.50 dB: FER 1.43e-06 (6 / 4194304) it 3.92 | B=1 0.204 ms p99 0.282\n"}
+,{"stream_name":"stdout","time":453.012358204,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 2.50 dB: FER 4.61e-02 (189 / 4096) it 12.83 | B=1 0.583 ms p99 4.577\n"}
+,{"stream_name":"stdout","time":454.396812359,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 2.75 dB: FER 4.31e-03 (106 / 24576) it 6.93 | B=1 0.335 ms p99 1.829\n"}
+,{"stream_name":"stdout","time":460.378098076,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 3.00 dB: FER 2.07e-04 (100 / 483328) it 5.25 | B=1 0.258 ms p99 0.446\n"}
+,{"stream_name":"stdout","time":495.905634492,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 3.25 dB: FER 9.30e-06 (39 / 4194304) it 4.47 | B=1 0.222 ms p99 0.325\n"}
+,{"stream_name":"stdout","time":527.088763175,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 3.50 dB: FER 1.43e-06 (6 / 4194304) it 3.92 | B=1 0.203 ms p99 0.289\n"}
+,{"stream_name":"stdout","time":527.702513391,"data":"\n"}
+,{"stream_name":"stdout","time":527.702549903,"data":"=== 5G_BG2_k128_n256: n=304 m=176 | Eb/N0 [2.5, 3.0, 3.5, 4.0, 4.5] | RegBP warps 16 ===\n"}
+,{"stream_name":"stdout","time":527.926151738,"data":"  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG2_k128_n256_lh_v1.pt\n"}
+,{"stream_name":"stdout","time":527.928998805,"data":"  SGT checkpoint: None\n"}
+,{"stream_name":"stdout","time":529.589303354,"data":"    Layered BP(200)                    2.50 dB: FER 3.36e-03 (110 / 32768) it 5.07 | B=1 0.085 ms p99 0.299\n"}
+,{"stream_name":"stdout","time":530.538780064,"data":"    Layered BP(200)                    3.00 dB: FER 3.15e-04 (102 / 323584) it 3.44 | B=1 0.051 ms p99 0.087\n"}
+,{"stream_name":"stdout","time":535.356063984,"data":"    Layered BP(200)                    3.50 dB: FER 2.05e-05 (86 / 4194304) it 2.86 | B=1 0.047 ms p99 0.067\n"}
+,{"stream_name":"stdout","time":539.788134889,"data":"    Layered BP(200)                    4.00 dB: FER 1.91e-06 (8 / 4194304) it 2.49 | B=1 0.045 ms p99 0.072\n"}
+,{"stream_name":"stdout","time":543.949071625,"data":"    Layered BP(200)                    4.50 dB: FER 4.77e-07 (2 / 4194304) it 2.24 | B=1 0.043 ms p99 0.066\n"}
+,{"stream_name":"stdout","time":550.202151411,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 2.50 dB: FER 2.71e-03 (100 / 36864) it 4.49 | B=1 0.111 ms p99 1.601\n"}
+,{"stream_name":"stdout","time":552.082612159,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 3.00 dB: FER 2.16e-04 (100 / 462848) it 3.39 | B=1 0.081 ms p99 0.122\n"}
+,{"stream_name":"stdout","time":558.870288351,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 3.50 dB: FER 1.62e-05 (68 / 4194304) it 2.86 | B=1 0.077 ms p99 0.107\n"}
+,{"stream_name":"stdout","time":563.611546095,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 4.00 dB: FER 1.67e-06 (7 / 4194304) it 2.49 | B=1 0.074 ms p99 0.097\n"}
+,{"stream_name":"stdout","time":567.853932016,"data":"    LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail 4.50 dB: FER 4.77e-07 (2 / 4194304) it 2.24 | B=1 0.071 ms p99 0.095\n"}
+,{"stream_name":"stdout","time":568.805953545,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 2.50 dB: FER 3.11e-03 (102 / 32768) it 4.53 | B=1 0.113 ms p99 1.631\n"}
+,{"stream_name":"stdout","time":570.516665695,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 3.00 dB: FER 2.28e-04 (101 / 442368) it 3.39 | B=1 0.084 ms p99 0.154\n"}
+,{"stream_name":"stdout","time":577.296329437,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 3.50 dB: FER 1.67e-05 (70 / 4194304) it 2.86 | B=1 0.078 ms p99 0.129\n"}
+,{"stream_name":"stdout","time":582.117673308,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 4.00 dB: FER 1.43e-06 (6 / 4194304) it 2.49 | B=1 0.075 ms p99 0.100\n"}
+,{"stream_name":"stdout","time":586.389200629,"data":"    LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail 4.50 dB: FER 4.77e-07 (2 / 4194304) it 2.24 | B=1 0.072 ms p99 0.100\n"}
+,{"stream_name":"stdout","time":587.285416498,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 2.50 dB: FER 2.79e-03 (103 / 36864) it 4.50 | B=1 0.103 ms p99 1.167\n"}
+,{"stream_name":"stdout","time":588.762112285,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 3.00 dB: FER 2.49e-04 (100 / 401408) it 3.39 | B=1 0.082 ms p99 0.117\n"}
+,{"stream_name":"stdout","time":595.341766286,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 3.50 dB: FER 1.72e-05 (72 / 4194304) it 2.86 | B=1 0.076 ms p99 0.103\n"}
+,{"stream_name":"stdout","time":600.11180176,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 4.00 dB: FER 1.19e-06 (5 / 4194304) it 2.49 | B=1 0.077 ms p99 0.129\n"}
+,{"stream_name":"stdout","time":604.408285573,"data":"    LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail 4.50 dB: FER 4.77e-07 (2 / 4194304) it 2.24 | B=1 0.073 ms p99 0.106\n"}
+,{"stream_name":"stdout","time":605.265742871,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 2.50 dB: FER 2.96e-03 (109 / 36864) it 4.53 | B=1 0.102 ms p99 0.735\n"}
+,{"stream_name":"stdout","time":606.584814753,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 3.00 dB: FER 2.71e-04 (101 / 372736) it 3.39 | B=1 0.081 ms p99 0.120\n"}
+,{"stream_name":"stdout","time":612.982707303,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 3.50 dB: FER 1.84e-05 (77 / 4194304) it 2.86 | B=1 0.078 ms p99 0.108\n"}
+,{"stream_name":"stdout","time":617.665487921,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 4.00 dB: FER 1.43e-06 (6 / 4194304) it 2.49 | B=1 0.075 ms p99 0.147\n"}
+,{"stream_name":"stdout","time":621.893998562,"data":"    LatencyHybrid cap 100, 1 learned round, B=1 graphed tail 4.50 dB: FER 4.77e-07 (2 / 4194304) it 2.24 | B=1 0.071 ms p99 0.094\n"}
+,{"stream_name":"stdout","time":622.462002622,"data":"\n"}
+,{"stream_name":"stdout","time":622.462046975,"data":"# Experiment 18: FER curves and B = 1 latency vs Eb/N0 (T4, one session per code)\n"}
+,{"stream_name":"stdout","time":622.462155668,"data":"\n"}
+,{"stream_name":"stdout","time":622.462170401,"data":"\n"}
+,{"stream_name":"stdout","time":622.462174405,"data":"\n"}
+,{"stream_name":"stdout","time":622.462178485,"data":"FER: frames until \u003e= 100 frame errors or 4194304 frames (1048576 for the SGT rows); latency: B = 1 mean / p99 over 1000 frames at every point.\n"}
+,{"stream_name":"stdout","time":622.462183101,"data":"\n"}
+,{"stream_name":"stdout","time":622.462186636,"data":"\n"}
+,{"stream_name":"stdout","time":622.462189726,"data":"\n"}
+,{"stream_name":"stdout","time":622.462192857,"data":"## 5G_BG1_k528_n704\n"}
+,{"stream_name":"stdout","time":622.462196167,"data":"\n"}
+,{"stream_name":"stdout","time":622.462199729,"data":"FER (frame errors / frames):\n"}
+,{"stream_name":"stdout","time":622.462203028,"data":"\n"}
+,{"stream_name":"stdout","time":622.462206201,"data":"| decoder | 3.0 dB | 3.25 dB | 3.5 dB | 3.75 dB | 4.0 dB |\n"}
+,{"stream_name":"stdout","time":622.462209575,"data":"|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":622.462212833,"data":"| Layered BP(200) | 7.87e-03 (129/16384) | 1.38e-03 (102/73728) | 2.20e-04 (100/454656) | 4.50e-05 (102/2269184) | 1.17e-05 (49/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462216673,"data":"| LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail | 6.53e-03 (107/16384) | 1.15e-03 (104/90112) | 1.91e-04 (100/524288) | 4.04e-05 (100/2473984) | 9.30e-06 (39/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462220351,"data":"| LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail | 6.71e-03 (110/16384) | 1.19e-03 (102/86016) | 1.94e-04 (100/516096) | 3.72e-05 (100/2686976) | 1.03e-05 (43/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462224214,"data":"| LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail | 6.65e-03 (109/16384) | 1.28e-03 (105/81920) | 1.91e-04 (100/524288) | 3.96e-05 (100/2527232) | 1.05e-05 (44/4194304) |\n"}
+,{"stream_name":"stdout","time":622.46222822,"data":"| LatencyHybrid cap 100, 1 learned round, B=1 graphed tail | 6.84e-03 (112/16384) | 1.36e-03 (100/73728) | 2.02e-04 (100/495616) | 4.07e-05 (102/2506752) | 1.05e-05 (44/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462231958,"data":"\n"}
+,{"stream_name":"stdout","time":622.462236606,"data":"B = 1 mean / p99 ms:\n"}
+,{"stream_name":"stdout","time":622.462243453,"data":"\n"}
+,{"stream_name":"stdout","time":622.462245607,"data":"| decoder | 3.0 dB | 3.25 dB | 3.5 dB | 3.75 dB | 4.0 dB |\n"}
+,{"stream_name":"stdout","time":622.462248696,"data":"|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":622.462266654,"data":"| Layered BP(200) | 0.201 / 1.954 | 0.095 / 0.188 | 0.085 / 0.154 | 0.080 / 0.116 | 0.074 / 0.104 |\n"}
+,{"stream_name":"stdout","time":622.462271173,"data":"| LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail | 0.198 / 2.796 | 0.126 / 0.179 | 0.123 / 0.213 | 0.112 / 0.151 | 0.106 / 0.157 |\n"}
+,{"stream_name":"stdout","time":622.462275276,"data":"| LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail | 0.195 / 2.441 | 0.128 / 0.203 | 0.121 / 0.211 | 0.115 / 0.168 | 0.107 / 0.189 |\n"}
+,{"stream_name":"stdout","time":622.462279656,"data":"| LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail | 0.190 / 1.948 | 0.125 / 0.183 | 0.118 / 0.194 | 0.113 / 0.151 | 0.107 / 0.180 |\n"}
+,{"stream_name":"stdout","time":622.462283891,"data":"| LatencyHybrid cap 100, 1 learned round, B=1 graphed tail | 0.172 / 1.320 | 0.130 / 0.230 | 0.124 / 0.218 | 0.114 / 0.168 | 0.106 / 0.151 |\n"}
+,{"stream_name":"stdout","time":622.462287615,"data":"\n"}
+,{"stream_name":"stdout","time":622.46229084,"data":"## 5G_BG1_k1056_n1408\n"}
+,{"stream_name":"stdout","time":622.462294068,"data":"\n"}
+,{"stream_name":"stdout","time":622.462306741,"data":"FER (frame errors / frames):\n"}
+,{"stream_name":"stdout","time":622.462310241,"data":"\n"}
+,{"stream_name":"stdout","time":622.462313399,"data":"| decoder | 2.5 dB | 2.75 dB | 3.0 dB | 3.25 dB | 3.5 dB |\n"}
+,{"stream_name":"stdout","time":622.462316705,"data":"|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":622.46231986,"data":"| Layered BP(200) | 4.83e-02 (198/4096) | 4.35e-03 (107/24576) | 2.18e-04 (101/462848) | 1.17e-05 (49/4194304) | 1.43e-06 (6/4194304) |\n"}
+,{"stream_name":"stdout","time":622.46232336,"data":"| LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail | 4.03e-02 (165/4096) | 4.07e-03 (100/24576) | 1.73e-04 (100/577536) | 9.30e-06 (39/4194304) | 1.43e-06 (6/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462327045,"data":"| LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail | 4.22e-02 (173/4096) | 4.11e-03 (101/24576) | 1.73e-04 (100/577536) | 8.11e-06 (34/4194304) | 1.43e-06 (6/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462330751,"data":"| LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail | 4.27e-02 (175/4096) | 4.23e-03 (104/24576) | 1.76e-04 (100/569344) | 9.30e-06 (39/4194304) | 1.43e-06 (6/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462334431,"data":"| LatencyHybrid cap 100, 1 learned round, B=1 graphed tail | 4.61e-02 (189/4096) | 4.31e-03 (106/24576) | 2.07e-04 (100/483328) | 9.30e-06 (39/4194304) | 1.43e-06 (6/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462338266,"data":"\n"}
+,{"stream_name":"stdout","time":622.462347516,"data":"B = 1 mean / p99 ms:\n"}
+,{"stream_name":"stdout","time":622.462350802,"data":"\n"}
+,{"stream_name":"stdout","time":622.462365548,"data":"| decoder | 2.5 dB | 2.75 dB | 3.0 dB | 3.25 dB | 3.5 dB |\n"}
+,{"stream_name":"stdout","time":622.462369569,"data":"|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":622.462373351,"data":"| Layered BP(200) | 0.629 / 7.038 | 0.311 / 0.942 | 0.231 / 0.420 | 0.193 / 0.297 | 0.172 / 0.245 |\n"}
+,{"stream_name":"stdout","time":622.462377483,"data":"| LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail | 0.710 / 6.478 | 0.360 / 3.709 | 0.262 / 0.451 | 0.224 / 0.335 | 0.207 / 0.284 |\n"}
+,{"stream_name":"stdout","time":622.462381617,"data":"| LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail | 0.669 / 5.852 | 0.355 / 3.024 | 0.263 / 0.448 | 0.224 / 0.333 | 0.203 / 0.280 |\n"}
+,{"stream_name":"stdout","time":622.462384808,"data":"| LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail | 0.627 / 5.208 | 0.347 / 2.402 | 0.259 / 0.447 | 0.223 / 0.345 | 0.204 / 0.282 |\n"}
+,{"stream_name":"stdout","time":622.46238829,"data":"| LatencyHybrid cap 100, 1 learned round, B=1 graphed tail | 0.583 / 4.577 | 0.335 / 1.829 | 0.258 / 0.446 | 0.222 / 0.325 | 0.203 / 0.289 |\n"}
+,{"stream_name":"stdout","time":622.462391846,"data":"\n"}
+,{"stream_name":"stdout","time":622.462394907,"data":"## 5G_BG2_k128_n256\n"}
+,{"stream_name":"stdout","time":622.462398135,"data":"\n"}
+,{"stream_name":"stdout","time":622.462401155,"data":"FER (frame errors / frames):\n"}
+,{"stream_name":"stdout","time":622.462404373,"data":"\n"}
+,{"stream_name":"stdout","time":622.462407398,"data":"| decoder | 2.5 dB | 3.0 dB | 3.5 dB | 4.0 dB | 4.5 dB |\n"}
+,{"stream_name":"stdout","time":622.462410671,"data":"|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":622.462413916,"data":"| Layered BP(200) | 3.36e-03 (110/32768) | 3.15e-04 (102/323584) | 2.05e-05 (86/4194304) | 1.91e-06 (8/4194304) | 4.77e-07 (2/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462418141,"data":"| LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail | 2.71e-03 (100/36864) | 2.16e-04 (100/462848) | 1.62e-05 (68/4194304) | 1.67e-06 (7/4194304) | 4.77e-07 (2/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462425595,"data":"| LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail | 3.11e-03 (102/32768) | 2.28e-04 (101/442368) | 1.67e-05 (70/4194304) | 1.43e-06 (6/4194304) | 4.77e-07 (2/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462429375,"data":"| LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail | 2.79e-03 (103/36864) | 2.49e-04 (100/401408) | 1.72e-05 (72/4194304) | 1.19e-06 (5/4194304) | 4.77e-07 (2/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462433037,"data":"| LatencyHybrid cap 100, 1 learned round, B=1 graphed tail | 2.96e-03 (109/36864) | 2.71e-04 (101/372736) | 1.84e-05 (77/4194304) | 1.43e-06 (6/4194304) | 4.77e-07 (2/4194304) |\n"}
+,{"stream_name":"stdout","time":622.462438563,"data":"\n"}
+,{"stream_name":"stdout","time":622.462441718,"data":"B = 1 mean / p99 ms:\n"}
+,{"stream_name":"stdout","time":622.462448339,"data":"\n"}
+,{"stream_name":"stdout","time":622.462463184,"data":"| decoder | 2.5 dB | 3.0 dB | 3.5 dB | 4.0 dB | 4.5 dB |\n"}
+,{"stream_name":"stdout","time":622.462467033,"data":"|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":622.462470903,"data":"| Layered BP(200) | 0.085 / 0.299 | 0.051 / 0.087 | 0.047 / 0.067 | 0.045 / 0.072 | 0.043 / 0.066 |\n"}
+,{"stream_name":"stdout","time":622.462474453,"data":"| LatencyHybrid cap 100, 4 learned rounds, B=1 graphed tail | 0.111 / 1.601 | 0.081 / 0.122 | 0.077 / 0.107 | 0.074 / 0.097 | 0.071 / 0.095 |\n"}
+,{"stream_name":"stdout","time":622.462478863,"data":"| LatencyHybrid cap 100, 3 learned rounds, B=1 graphed tail | 0.113 / 1.631 | 0.084 / 0.154 | 0.078 / 0.129 | 0.075 / 0.100 | 0.072 / 0.100 |\n"}
+,{"stream_name":"stdout","time":622.462482654,"data":"| LatencyHybrid cap 100, 2 learned rounds, B=1 graphed tail | 0.103 / 1.167 | 0.082 / 0.117 | 0.076 / 0.103 | 0.077 / 0.129 | 0.073 / 0.106 |\n"}
+,{"stream_name":"stdout","time":622.462486243,"data":"| LatencyHybrid cap 100, 1 learned round, B=1 graphed tail | 0.102 / 0.735 | 0.081 / 0.120 | 0.078 / 0.108 | 0.075 / 0.147 | 0.071 / 0.094 |\n"}
+,{"stream_name":"stdout","time":622.462489725,"data":"done\n"}
+,{"stream_name":"stdout","time":625.80489432,"data":"exit code 0\n"}
+,{"stream_name":"stderr","time":628.092828909,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":628.092862592,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":628.396673807,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":628.396709786,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":629.326450416,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":630.443072943,"data":"[NbConvertApp] Writing 413749 bytes to __results__.html\n"}
+]

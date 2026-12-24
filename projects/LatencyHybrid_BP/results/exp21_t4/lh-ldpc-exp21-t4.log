@@ -1,0 +1,49 @@
+[{"stream_name":"stdout","time":1.337203271,"data":"Thu Dec 24 05:07:04 2026       \n"}
+,{"stream_name":"stdout","time":1.337270206,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.3372781919999999,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.337282122,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.337287108,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.337294515,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.337297001,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.3372993819999999,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.397315256,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.397334738,"data":"| N/A   53C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.397340588,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.397345918,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.39737526,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.397380345,"data":"| N/A   55C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.397385547,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.397407385,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.398041583,"data":"\n"}
+,{"stream_name":"stdout","time":1.398052718,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.398057437,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.398062902,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.3980770310000001,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.398082342,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.3997536130000001,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.39976915,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.717789724,"data":"$ LatencyHybrid_BP/exp21_profile.py --load-dir /kaggle/input\n"}
+,{"stream_name":"stdout","time":42.532987034,"data":"5G_BG1_k528_n704 3.00 dB: 300 tail frames of 9228 (3.25 %), decode 44.736 ms (p99 11.725), it 40.3 | front 0.403 | tail 43.848 = blocks 29.482 + warm 11.881 (0.36 calls) + other 2.484 | outside 0.485\n"}
+,{"stream_name":"stdout","time":42.533095692,"data":"   blocks: block 0-3: 13.522 ms (1.00); block 3-6: 14.295 ms (0.75); block 6-9: 0.604 ms (0.64); block 9-12: 0.548 ms (0.57); block 12-15: 0.513 ms (0.52)\n"}
+,{"stream_name":"stdout","time":95.600278574,"data":"5G_BG1_k528_n704 3.75 dB: 23 tail frames of 60000 (0.04 %), decode 4.757 ms (p99 11.699), it 27.3 | front 0.537 | tail 3.770 = blocks 1.808 + warm 0.410 (0.17 calls) + other 1.551 | outside 0.451\n"}
+,{"stream_name":"stdout","time":95.600322909,"data":"   blocks: block 0-3: 0.238 ms (1.00); block 3-6: 0.473 ms (0.43); block 6-9: 0.423 ms (0.39); block 9-12: 0.334 ms (0.30); block 12-15: 0.340 ms (0.30)\n"}
+,{"stream_name":"stdout","time":95.731124903,"data":"   module alone (eager, 4 rows): 2.353 ms\n"}
+,{"stream_name":"stdout","time":110.45212039,"data":"5G_BG1_k1056_n1408 2.50 dB: 300 tail frames of 2165 (13.86 %), decode 5.685 ms (p99 13.070), it 42.4 | front 0.500 | tail 4.782 = blocks 1.972 + warm 0.932 (0.39 calls) + other 1.878 | outside 0.403\n"}
+,{"stream_name":"stdout","time":110.452153211,"data":"   blocks: block 0-3: 0.195 ms (1.00); block 3-6: 0.532 ms (0.70); block 6-9: 0.449 ms (0.59); block 9-12: 0.413 ms (0.54); block 12-15: 0.382 ms (0.50)\n"}
+,{"stream_name":"stdout","time":170.506228166,"data":"5G_BG1_k1056_n1408 3.00 dB: 214 tail frames of 60000 (0.36 %), decode 4.609 ms (p99 11.689), it 21.9 | front 0.633 | tail 3.541 = blocks 1.670 + warm 0.221 (0.13 calls) + other 1.650 | outside 0.434\n"}
+,{"stream_name":"stdout","time":170.506299498,"data":"   blocks: block 0-3: 0.230 ms (1.00); block 3-6: 0.500 ms (0.53); block 6-9: 0.373 ms (0.40); block 9-12: 0.306 ms (0.32); block 12-15: 0.261 ms (0.28)\n"}
+,{"stream_name":"stdout","time":170.629432912,"data":"   module alone (eager, 4 rows): 2.215 ms\n"}
+,{"stream_name":"stdout","time":192.786183838,"data":"5G_BG2_k128_n256 2.50 dB: 300 tail frames of 17151 (1.75 %), decode 10.750 ms (p99 9.163), it 35.9 | front 0.298 | tail 10.052 = blocks 2.429 + warm 5.584 (0.31 calls) + other 2.039 | outside 0.400\n"}
+,{"stream_name":"stdout","time":192.78621751,"data":"   blocks: block 0-3: 0.183 ms (1.00); block 3-6: 0.668 ms (0.81); block 6-9: 0.595 ms (0.68); block 9-12: 0.520 ms (0.60); block 12-15: 0.462 ms (0.52)\n"}
+,{"stream_name":"stdout","time":239.878785847,"data":"5G_BG2_k128_n256 3.50 dB: 19 tail frames of 60000 (0.03 %), decode 3.829 ms (p99 8.086), it 22.7 | front 0.296 | tail 3.087 = blocks 1.407 + warm 0.135 (0.11 calls) + other 1.546 | outside 0.445\n"}
+,{"stream_name":"stdout","time":239.878847061,"data":"   blocks: block 0-3: 0.177 ms (1.00); block 3-6: 0.351 ms (0.42); block 6-9: 0.309 ms (0.37); block 9-12: 0.304 ms (0.37); block 12-15: 0.267 ms (0.32)\n"}
+,{"stream_name":"stdout","time":240.006682927,"data":"   module alone (eager, 4 rows): 2.304 ms\n"}
+,{"stream_name":"stdout","time":240.007430079,"data":"done\n"}
+,{"stream_name":"stdout","time":243.700481966,"data":"exit code 0\n"}
+,{"stream_name":"stderr","time":246.081630374,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":246.081658286,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":246.418019901,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":246.418050117,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":247.295303043,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":248.403743796,"data":"[NbConvertApp] Writing 410862 bytes to __results__.html\n"}
+]

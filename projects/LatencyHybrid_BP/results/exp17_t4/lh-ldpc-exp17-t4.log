@@ -1,0 +1,133 @@
+[{"stream_name":"stdout","time":0.819581738,"data":"Wed Dec 23 15:52:22 2026       \n"}
+,{"stream_name":"stdout","time":0.819636212,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":0.819641206,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":0.819644823,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":0.81964974,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":0.819664728,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":0.819681026,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":0.819685278,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":0.870409963,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":0.870448053,"data":"| N/A   59C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":0.870453396,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":0.870457463,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":0.870461475,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":0.870464985,"data":"| N/A   55C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":0.870468317,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":0.870471789,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":0.870990637,"data":"\n"}
+,{"stream_name":"stdout","time":0.871001865,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":0.871005717,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":0.871009256,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":0.871017984,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":0.871020915,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":0.872516342,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":0.872537197,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.207976073,"data":"$ LatencyHybrid_BP/exp16_kernels.py --load-dir /kaggle/input --only-lh --lh-fronts 7,12,17,27\n"}
+,{"stream_name":"stdout","time":8.984208742,"data":"device cuda | torch 2.11.0+cu130 | triton True | Tesla T4\n"}
+,{"stream_name":"stdout","time":9.282142489,"data":"\n"}
+,{"stream_name":"stdout","time":9.282169281,"data":"=== 5G_BG1_k528_n704: n=768 m=240 E=2928 | eval 3.5, 3.75 dB ===\n"}
+,{"stream_name":"stdout","time":11.348574996,"data":"  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k528_n704_lh_v1.pt\n"}
+,{"stream_name":"stdout","time":18.837728458,"data":"    RegBP(100) w8 pass + graph                           FER 2.71e-04 / 5.82e-05 (61 err) it 3.36 | B=1 0.083 ms med 0.078 p95 0.105 p99 0.133 | B=64 382,546  B=1024 954,492  B=4096 868,764\n"}
+,{"stream_name":"stdout","time":21.512680323,"data":"    RegBP(25) w8 pass + graph                            FER 7.86e-04 / 1.58e-04 (166 err) it 3.35 | B=1 0.087 ms med 0.080 p95 0.121 p99 0.147 | B=64 324,734  B=1024 906,495  B=4096 876,701\n"}
+,{"stream_name":"stdout","time":29.015180375,"data":"    LH v1 front 7 + graphed RegBP, cap 100 (7+3+30x3)    FER 1.64e-04 / 4.01e-05 (42 err) it 3.36 | B=1 0.131 ms med 0.115 p95 0.149 p99 0.184 | B=64 306,478  B=1024 496,315  B=4096 347,527\n"}
+,{"stream_name":"stdout","time":34.540061857,"data":"    LH v1 front 12 + graphed RegBP, cap 99 (12+3+28x3)   FER 1.72e-04 / 4.39e-05 (46 err) it 3.36 | B=1 0.124 ms med 0.118 p95 0.163 p99 0.206 | B=64 301,728  B=1024 904,897  B=4096 426,911\n"}
+,{"stream_name":"stdout","time":39.522865387,"data":"    LH v1 front 17 + graphed RegBP, cap 101 (17+3+27x3)  FER 1.91e-04 / 3.81e-05 (40 err) it 3.36 | B=1 0.119 ms med 0.115 p95 0.151 p99 0.180 | B=64 311,385  B=1024 915,640  B=4096 435,878\n"}
+,{"stream_name":"stdout","time":44.06777607,"data":"    LH v1 front 27 + graphed RegBP, cap 99 (27+3+23x3)   FER 1.95e-04 / 4.39e-05 (46 err) it 3.36 | B=1 0.118 ms med 0.115 p95 0.146 p99 0.183 | B=64 319,842  B=1024 916,917  B=4096 554,595\n"}
+,{"stream_name":"stdout","time":45.369859692,"data":"\n"}
+,{"stream_name":"stdout","time":45.369889419,"data":"=== 5G_BG1_k1056_n1408: n=1536 m=480 E=5856 | eval 2.75, 3.0 dB ===\n"}
+,{"stream_name":"stdout","time":46.541321411,"data":"  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG1_k1056_n1408_lh_v1.pt\n"}
+,{"stream_name":"stdout","time":61.259744232,"data":"    RegBP(100) w32 pass + graph                          FER 5.01e-03 / 3.07e-04 (322 err) it 5.27 | B=1 0.225 ms med 0.212 p95 0.314 p99 0.389 | B=64 93,807  B=1024 127,673  B=4096 127,576\n"}
+,{"stream_name":"stdout","time":74.478372566,"data":"    RegBP(25) w32 pass + graph                           FER 9.26e-03 / 8.41e-04 (882 err) it 5.24 | B=1 0.224 ms med 0.212 p95 0.312 p99 0.388 | B=64 94,794  B=1024 123,659  B=4096 130,283\n"}
+,{"stream_name":"stdout","time":132.294532881,"data":"    LH v1 front 7 + graphed RegBP, cap 100 (7+3+30x3)    FER 3.66e-03 / 1.81e-04 (190 err) it 5.25 | B=1 0.363 ms med 0.252 p95 0.412 p99 1.510 | B=64 15,982  B=1024 62,776  B=4096 43,184\n"}
+,{"stream_name":"stdout","time":160.076872832,"data":"    LH v1 front 12 + graphed RegBP, cap 99 (12+3+28x3)   FER 3.67e-03 / 1.79e-04 (188 err) it 5.25 | B=1 0.281 ms med 0.252 p95 0.351 p99 0.441 | B=64 86,271  B=1024 117,125  B=4096 77,065\n"}
+,{"stream_name":"stdout","time":185.223829562,"data":"    LH v1 front 17 + graphed RegBP, cap 101 (17+3+27x3)  FER 3.69e-03 / 1.87e-04 (196 err) it 5.26 | B=1 0.265 ms med 0.251 p95 0.351 p99 0.439 | B=64 85,641  B=1024 132,268  B=4096 88,556\n"}
+,{"stream_name":"stdout","time":206.784107465,"data":"    LH v1 front 27 + graphed RegBP, cap 99 (27+3+23x3)   FER 3.80e-03 / 1.94e-04 (203 err) it 5.26 | B=1 0.267 ms med 0.251 p95 0.349 p99 0.431 | B=64 87,301  B=1024 130,873  B=4096 96,079\n"}
+,{"stream_name":"stdout","time":207.372548767,"data":"\n"}
+,{"stream_name":"stdout","time":207.372594601,"data":"=== 5G_BG2_k128_n256: n=304 m=176 E=926 | eval 3.0, 3.5 dB ===\n"}
+,{"stream_name":"stdout","time":208.566102147,"data":"  LH v1: loaded /kaggle/input/notebooks/gouravanirudh/lh-ldpc-exp12-t4/results/exp8/models/5G_BG2_k128_n256_lh_v1.pt\n"}
+,{"stream_name":"stdout","time":211.134032945,"data":"    RegBP(100) w16 pass + graph                          FER 4.35e-04 / 2.77e-05 (29 err) it 2.86 | B=1 0.049 ms med 0.049 p95 0.061 p99 0.068 | B=64 610,911  B=1024 1,483,534  B=4096 1,593,800\n"}
+,{"stream_name":"stdout","time":212.745390609,"data":"    RegBP(25) w16 pass + graph                           FER 1.10e-03 / 9.73e-05 (102 err) it 2.86 | B=1 0.050 ms med 0.049 p95 0.063 p99 0.075 | B=64 620,886  B=1024 1,486,909  B=4096 1,616,641\n"}
+,{"stream_name":"stdout","time":217.250111933,"data":"    LH v1 front 7 + graphed RegBP, cap 100 (7+3+30x3)    FER 2.40e-04 / 1.53e-05 (16 err) it 2.86 | B=1 0.087 ms med 0.084 p95 0.105 p99 0.129 | B=64 420,513  B=1024 298,658  B=4096 543,080\n"}
+,{"stream_name":"stdout","time":220.908310442,"data":"    LH v1 front 12 + graphed RegBP, cap 99 (12+3+28x3)   FER 2.29e-04 / 1.43e-05 (15 err) it 2.86 | B=1 0.086 ms med 0.083 p95 0.105 p99 0.123 | B=64 427,261  B=1024 1,395,158  B=4096 524,462\n"}
+,{"stream_name":"stdout","time":224.233432018,"data":"    LH v1 front 17 + graphed RegBP, cap 101 (17+3+27x3)  FER 2.48e-04 / 1.62e-05 (17 err) it 2.86 | B=1 0.083 ms med 0.081 p95 0.099 p99 0.111 | B=64 451,421  B=1024 1,405,641  B=4096 391,287\n"}
+,{"stream_name":"stdout","time":227.250389706,"data":"    LH v1 front 27 + graphed RegBP, cap 99 (27+3+23x3)   FER 2.67e-04 / 1.72e-05 (18 err) it 2.86 | B=1 0.084 ms med 0.081 p95 0.102 p99 0.115 | B=64 440,214  B=1024 1,394,968  B=4096 503,798\n"}
+,{"stream_name":"stdout","time":227.841443096,"data":"\n"}
+,{"stream_name":"stdout","time":227.8414822,"data":"# Experiment 16: fixed overhead, register-resident persistent kernel, CUDA-graph launch (T4, B = 1)\n"}
+,{"stream_name":"stdout","time":227.841489045,"data":"\n"}
+,{"stream_name":"stdout","time":227.841493809,"data":"\n"}
+,{"stream_name":"stdout","time":227.841498284,"data":"\n"}
+,{"stream_name":"stdout","time":227.841503031,"data":"All rows: layered SPA. RegBP = lh/regkernel.py (bit indices and check messages in registers, LLR copy inside the kernel); 'inline' = syndrome taken inside the layered pass (stop after an iteration with all checks satisfied and no hard-decision flip); 'graph' = B = 1 decode replayed through a CUDA graph. LH = exp12 layered LH v1 model (no retraining).\n"}
+,{"stream_name":"stdout","time":227.841508647,"data":"\n"}
+,{"stream_name":"stdout","time":227.841513097,"data":"\n"}
+,{"stream_name":"stdout","time":227.841517507,"data":"\n"}
+,{"stream_name":"stdout","time":227.84152175,"data":"## 5G_BG1_k528_n704\n"}
+,{"stream_name":"stdout","time":227.841526181,"data":"\n"}
+,{"stream_name":"stdout","time":227.841530411,"data":"Eval Eb/N0 3.5 and 3.75 dB; B=1 latency and throughput at 3.75 dB. Learned models: \n"}
+,{"stream_name":"stdout","time":227.841539292,"data":"\n"}
+,{"stream_name":"stdout","time":227.841543229,"data":"![pareto](pareto_5G_BG1_k528_n704.png)\n"}
+,{"stream_name":"stdout","time":227.841546361,"data":"\n"}
+,{"stream_name":"stdout","time":227.841549574,"data":"| decoder | FER @3.5 | FER @3.75 | frame errors @3.75 | mean iters @3.75 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |\n"}
+,{"stream_name":"stdout","time":227.841552997,"data":"|---|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":227.84155621,"data":"| RegBP(100) w8 pass + graph | 2.71e-04 | 5.82e-05 | 61 | 3.36 | 0.083 | 0.078 | 0.105 | 0.133 | 382,546 | 954,492 | 868,764 |\n"}
+,{"stream_name":"stdout","time":227.841559563,"data":"| RegBP(25) w8 pass + graph | 7.86e-04 | 1.58e-04 | 166 | 3.35 | 0.087 | 0.080 | 0.121 | 0.147 | 324,734 | 906,495 | 876,701 |\n"}
+,{"stream_name":"stdout","time":227.841570263,"data":"| LH v1 front 7 + graphed RegBP, cap 100 (7+3+30x3) | 1.64e-04 | 4.01e-05 | 42 | 3.36 | 0.131 | 0.115 | 0.149 | 0.184 | 306,478 | 496,315 | 347,527 |\n"}
+,{"stream_name":"stdout","time":227.841573304,"data":"| LH v1 front 12 + graphed RegBP, cap 99 (12+3+28x3) | 1.72e-04 | 4.39e-05 | 46 | 3.36 | 0.124 | 0.118 | 0.163 | 0.206 | 301,728 | 904,897 | 426,911 |\n"}
+,{"stream_name":"stdout","time":227.841576133,"data":"| LH v1 front 17 + graphed RegBP, cap 101 (17+3+27x3) | 1.91e-04 | 3.81e-05 | 40 | 3.36 | 0.119 | 0.115 | 0.151 | 0.180 | 311,385 | 915,640 | 435,878 |\n"}
+,{"stream_name":"stdout","time":227.841578675,"data":"| LH v1 front 27 + graphed RegBP, cap 99 (27+3+23x3) | 1.95e-04 | 4.39e-05 | 46 | 3.36 | 0.118 | 0.115 | 0.146 | 0.183 | 319,842 | 916,917 | 554,595 |\n"}
+,{"stream_name":"stdout","time":227.841581321,"data":"\n"}
+,{"stream_name":"stdout","time":227.841583635,"data":"Fixed overhead (median): \n"}
+,{"stream_name":"stdout","time":227.841586091,"data":"\n"}
+,{"stream_name":"stdout","time":227.841588343,"data":"Per-iteration cost at B=1:  (RegBP rows use 8 warps)\n"}
+,{"stream_name":"stdout","time":227.841590762,"data":"\n"}
+,{"stream_name":"stdout","time":227.841593017,"data":"Validation: \n"}
+,{"stream_name":"stdout","time":227.841595431,"data":"\n"}
+,{"stream_name":"stdout","time":227.841597676,"data":"## 5G_BG1_k1056_n1408\n"}
+,{"stream_name":"stdout","time":227.841600041,"data":"\n"}
+,{"stream_name":"stdout","time":227.841602319,"data":"Eval Eb/N0 2.75 and 3.0 dB; B=1 latency and throughput at 3.0 dB. Learned models: \n"}
+,{"stream_name":"stdout","time":227.841604856,"data":"\n"}
+,{"stream_name":"stdout","time":227.841607126,"data":"![pareto](pareto_5G_BG1_k1056_n1408.png)\n"}
+,{"stream_name":"stdout","time":227.841609492,"data":"\n"}
+,{"stream_name":"stdout","time":227.841612991,"data":"| decoder | FER @2.75 | FER @3.0 | frame errors @3.0 | mean iters @3.0 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |\n"}
+,{"stream_name":"stdout","time":227.841615705,"data":"|---|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":227.841618109,"data":"| RegBP(100) w32 pass + graph | 5.01e-03 | 3.07e-04 | 322 | 5.27 | 0.225 | 0.212 | 0.314 | 0.389 | 93,807 | 127,673 | 127,576 |\n"}
+,{"stream_name":"stdout","time":227.841620645,"data":"| RegBP(25) w32 pass + graph | 9.26e-03 | 8.41e-04 | 882 | 5.24 | 0.224 | 0.212 | 0.312 | 0.388 | 94,794 | 123,659 | 130,283 |\n"}
+,{"stream_name":"stdout","time":227.841623141,"data":"| LH v1 front 7 + graphed RegBP, cap 100 (7+3+30x3) | 3.66e-03 | 1.81e-04 | 190 | 5.25 | 0.363 | 0.252 | 0.412 | 1.510 | 15,982 | 62,776 | 43,184 |\n"}
+,{"stream_name":"stdout","time":227.841625679,"data":"| LH v1 front 12 + graphed RegBP, cap 99 (12+3+28x3) | 3.67e-03 | 1.79e-04 | 188 | 5.25 | 0.281 | 0.252 | 0.351 | 0.441 | 86,271 | 117,125 | 77,065 |\n"}
+,{"stream_name":"stdout","time":227.841628211,"data":"| LH v1 front 17 + graphed RegBP, cap 101 (17+3+27x3) | 3.69e-03 | 1.87e-04 | 196 | 5.26 | 0.265 | 0.251 | 0.351 | 0.439 | 85,641 | 132,268 | 88,556 |\n"}
+,{"stream_name":"stdout","time":227.841630761,"data":"| LH v1 front 27 + graphed RegBP, cap 99 (27+3+23x3) | 3.80e-03 | 1.94e-04 | 203 | 5.26 | 0.267 | 0.251 | 0.349 | 0.431 | 87,301 | 130,873 | 96,079 |\n"}
+,{"stream_name":"stdout","time":227.841633301,"data":"\n"}
+,{"stream_name":"stdout","time":227.841635569,"data":"Fixed overhead (median): \n"}
+,{"stream_name":"stdout","time":227.841637909,"data":"\n"}
+,{"stream_name":"stdout","time":227.841640186,"data":"Per-iteration cost at B=1:  (RegBP rows use 32 warps)\n"}
+,{"stream_name":"stdout","time":227.841642577,"data":"\n"}
+,{"stream_name":"stdout","time":227.841644891,"data":"Validation: \n"}
+,{"stream_name":"stdout","time":227.841649436,"data":"\n"}
+,{"stream_name":"stdout","time":227.841651852,"data":"## 5G_BG2_k128_n256\n"}
+,{"stream_name":"stdout","time":227.841654191,"data":"\n"}
+,{"stream_name":"stdout","time":227.841656461,"data":"Eval Eb/N0 3.0 and 3.5 dB; B=1 latency and throughput at 3.5 dB. Learned models: \n"}
+,{"stream_name":"stdout","time":227.841658887,"data":"\n"}
+,{"stream_name":"stdout","time":227.841661158,"data":"![pareto](pareto_5G_BG2_k128_n256.png)\n"}
+,{"stream_name":"stdout","time":227.841663488,"data":"\n"}
+,{"stream_name":"stdout","time":227.841665743,"data":"| decoder | FER @3.0 | FER @3.5 | frame errors @3.5 | mean iters @3.5 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |\n"}
+,{"stream_name":"stdout","time":227.841668328,"data":"|---|---|---|---|---|---|---|---|---|---|---|---|\n"}
+,{"stream_name":"stdout","time":227.841670752,"data":"| RegBP(100) w16 pass + graph | 4.35e-04 | 2.77e-05 | 29 | 2.86 | 0.049 | 0.049 | 0.061 | 0.068 | 610,911 | 1,483,534 | 1,593,800 |\n"}
+,{"stream_name":"stdout","time":227.841673282,"data":"| RegBP(25) w16 pass + graph | 1.10e-03 | 9.73e-05 | 102 | 2.86 | 0.050 | 0.049 | 0.063 | 0.075 | 620,886 | 1,486,909 | 1,616,641 |\n"}
+,{"stream_name":"stdout","time":227.841675791,"data":"| LH v1 front 7 + graphed RegBP, cap 100 (7+3+30x3) | 2.40e-04 | 1.53e-05 | 16 | 2.86 | 0.087 | 0.084 | 0.105 | 0.129 | 420,513 | 298,658 | 543,080 |\n"}
+,{"stream_name":"stdout","time":227.841706003,"data":"| LH v1 front 12 + graphed RegBP, cap 99 (12+3+28x3) | 2.29e-04 | 1.43e-05 | 15 | 2.86 | 0.086 | 0.083 | 0.105 | 0.123 | 427,261 | 1,395,158 | 524,462 |\n"}
+,{"stream_name":"stdout","time":227.841714349,"data":"| LH v1 front 17 + graphed RegBP, cap 101 (17+3+27x3) | 2.48e-04 | 1.62e-05 | 17 | 2.86 | 0.083 | 0.081 | 0.099 | 0.111 | 451,421 | 1,405,641 | 391,287 |\n"}
+,{"stream_name":"stdout","time":227.841718464,"data":"| LH v1 front 27 + graphed RegBP, cap 99 (27+3+23x3) | 2.67e-04 | 1.72e-05 | 18 | 2.86 | 0.084 | 0.081 | 0.102 | 0.115 | 440,214 | 1,394,968 | 503,798 |\n"}
+,{"stream_name":"stdout","time":227.841722303,"data":"\n"}
+,{"stream_name":"stdout","time":227.841725625,"data":"Fixed overhead (median): \n"}
+,{"stream_name":"stdout","time":227.841728989,"data":"\n"}
+,{"stream_name":"stdout","time":227.841732273,"data":"Per-iteration cost at B=1:  (RegBP rows use 16 warps)\n"}
+,{"stream_name":"stdout","time":227.841735843,"data":"\n"}
+,{"stream_name":"stdout","time":227.841739123,"data":"Validation: \n"}
+,{"stream_name":"stdout","time":227.841742493,"data":"done\n"}
+,{"stream_name":"stdout","time":230.295014089,"data":"exit code 0\n"}
+,{"stream_name":"stderr","time":232.388462323,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":232.38849608,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":232.622161082,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":232.622186939,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":233.396232929,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":234.300564105,"data":"[NbConvertApp] Writing 403073 bytes to __results__.html\n"}
+]

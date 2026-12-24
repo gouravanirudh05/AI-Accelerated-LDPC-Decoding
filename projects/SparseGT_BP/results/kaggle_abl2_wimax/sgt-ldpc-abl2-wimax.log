@@ -1,0 +1,89 @@
+[{"stream_name":"stdout","time":1.109773737,"data":"Thu Nov  5 06:43:56 2026       \n"}
+,{"stream_name":"stdout","time":1.110679053,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.110697804,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.110702303,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.110711331,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.110715163,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.1107178,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.110720327,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.17962353,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.179649933,"data":"| N/A   44C    P8             11W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.179655801,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.179661152,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.179666423,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.179671713,"data":"| N/A   47C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.179677107,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.179682538,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.179859376,"data":"\n"}
+,{"stream_name":"stdout","time":1.1798679810000001,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.179872398,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.179876819,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.179881615,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.179886206,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.182030785,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.182080546,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":10.678927899,"data":"[queue 0] SparseGT_BP/tuning/run_tuning.py ['--code', 'wimax_576_288', '--configs', 'ab_vn_k100,ab_vn_s1', '--minutes', '30', '--tag', 'abl2a', '--grid', 'ablation_eec2.json'][queue 1] SparseGT_BP/tuning/run_tuning.py ['--code', 'wimax_576_288', '--configs', 'ab_x_k100_s1', '--minutes', '30', '--tag', 'abl2b', '--grid', 'ablation_eec2.json']\n"}
+,{"stream_name":"stdout","time":10.678974217,"data":"\n"}
+,{"stream_name":"stdout","time":13.554300579,"data":"device: cuda | torch 2.11.0+cu130 | Tesla T4\n"}
+,{"stream_name":"stdout","time":13.60712401,"data":"device: cuda | torch 2.11.0+cu130 | Tesla T4\n"}
+,{"stream_name":"stdout","time":13.975178722,"data":"wimax_576_288: {'name': 'wimax_576_288', 'n': 576, 'k': 288, 'rate': 0.5, 'H_shape': [288, 576], 'edges': 1824, 'rank': 288}\n"}
+,{"stream_name":"stdout","time":13.975201087,"data":"wimax_576_288: {'name': 'wimax_576_288', 'n': 576, 'k': 288, 'rate': 0.5, 'H_shape': [288, 576], 'edges': 1824, 'rank': 288}\n"}
+,{"stream_name":"stdout","time":13.97520652,"data":"config ab_x_k100_s1: {'attn': 'eec_cross', 'k_frac': 1.0, 'seed': 1} -\u003e kwargs {'d': 64, 'heads': 4, 'hidden': 128, 'gt_layers': 2, 'k_frac': 1.0, 'k_min': 8, 'stages': 4, 'bp_iters': 10, 'attn': 'eec_cross', 'select': 'llr', 'fix': 'residual', 'base': 'prior', 'struct_bias': True, 'warm': False, 'eec_gate': 'n', 'seed': 1, 'num_vn_types': 7, 'num_cn_types': 8, 'num_edge_types': 1}\n"}
+,{"stream_name":"stdout","time":13.975212633,"data":"config ab_vn_k100: {'attn': 'eec', 'k_frac': 1.0} -\u003e kwargs {'d': 64, 'heads': 4, 'hidden': 128, 'gt_layers': 2, 'k_frac': 1.0, 'k_min': 8, 'stages': 4, 'bp_iters': 10, 'attn': 'eec', 'select': 'llr', 'fix': 'residual', 'base': 'prior', 'struct_bias': True, 'warm': False, 'eec_gate': 'n', 'seed': None, 'num_vn_types': 7, 'num_cn_types': 8, 'num_edge_types': 1}\n"}
+,{"stream_name":"stdout","time":13.975416901,"data":"config ab_vn_s1: {'attn': 'eec', 'k_frac': 0.5, 'seed': 1} -\u003e kwargs {'d': 64, 'heads': 4, 'hidden': 128, 'gt_layers': 2, 'k_frac': 0.5, 'k_min': 8, 'stages': 4, 'bp_iters': 10, 'attn': 'eec', 'select': 'llr', 'fix': 'residual', 'base': 'prior', 'struct_bias': True, 'warm': False, 'eec_gate': 'n', 'seed': 1, 'num_vn_types': 7, 'num_cn_types': 8, 'num_edge_types': 1}\n"}
+,{"stream_name":"stdout","time":14.024730318,"data":"\n"}
+,{"stream_name":"stdout","time":14.024756628,"data":"=== abl2a_wimax_576_288: training SGT ab_vn_k100 (59905 parameters) on ['wimax_576_288'] ===\n"}
+,{"stream_name":"stdout","time":14.024761973,"data":"\n"}
+,{"stream_name":"stdout","time":14.024766026,"data":"=== abl2b_wimax_576_288: training SGT ab_x_k100_s1 (60673 parameters) on ['wimax_576_288'] ===\n"}
+,{"stream_name":"stdout","time":23.045160767,"data":"  hard pools (per band): [[1024, 1024, 1024, 1024]]\n"}
+,{"stream_name":"stdout","time":23.045190264,"data":"  hard pools (per band): [[1024, 1024, 1024, 1024]]\n"}
+,{"stream_name":"stdout","time":112.509707849,"data":"  hard validation set: 3.00-3.33 dB: 1000, 3.33-3.67 dB: 1000, 3.67-4.00 dB: 354\n"}
+,{"stream_name":"stdout","time":113.086232734,"data":"  hard validation set: 3.00-3.33 dB: 1000, 3.33-3.67 dB: 1000, 3.67-4.00 dB: 354\n"}
+,{"stream_name":"stdout","time":466.738569487,"data":"  step    500 |    7.4 min | lr 1.0e-03 | loss 0.0835 (bce 0.0729, syn 0.1067) | val BER 1.32e-05 BLER 3.06e-04 | hard-set FER 0.040 0.048 0.079\n"}
+,{"stream_name":"stdout","time":561.699893157,"data":"  step    500 |    9.0 min | lr 1.0e-03 | loss 0.0861 (bce 0.0761, syn 0.1002) | val BER 1.60e-05 BLER 2.45e-04 | hard-set FER 0.032 0.046 0.071\n"}
+,{"stream_name":"stdout","time":819.577966447,"data":"  step   1000 |   13.3 min | lr 1.0e-03 | loss 0.0799 (bce 0.0685, syn 0.1137) | val BER 1.04e-05 BLER 1.84e-04 | hard-set FER 0.021 0.022 0.048\n"}
+,{"stream_name":"stdout","time":1010.065247249,"data":"  step   1000 |   16.5 min | lr 1.0e-03 | loss 0.0798 (bce 0.0700, syn 0.0979) | val BER 1.55e-05 BLER 2.45e-04 | hard-set FER 0.034 0.053 0.099\n"}
+,{"stream_name":"stdout","time":1172.542542346,"data":"  step   1500 |   19.2 min | lr 1.0e-03 | loss 0.0757 (bce 0.0664, syn 0.0936) | val BER 7.02e-06 BLER 1.23e-04 | hard-set FER 0.020 0.024 0.042\n"}
+,{"stream_name":"stdout","time":1458.414702459,"data":"  step   1500 |   23.9 min | lr 1.0e-03 | loss 0.0846 (bce 0.0733, syn 0.1125) | val BER 1.66e-05 BLER 2.45e-04 | hard-set FER 0.031 0.038 0.068\n"}
+,{"stream_name":"stdout","time":1525.337214813,"data":"  step   2000 |   25.1 min | lr 1.0e-03 | loss 0.0713 (bce 0.0621, syn 0.0919) | val BER 7.02e-06 BLER 1.23e-04 | hard-set FER 0.020 0.019 0.037\n"}
+,{"stream_name":"stdout","time":1822.040689869,"data":"  step   2420 |   30.0 min | lr 1.0e-03 | loss 0.0774 (bce 0.0691, syn 0.0831) | val BER 7.87e-06 BLER 1.23e-04 | hard-set FER 0.019 0.018 0.034\n"}
+,{"stream_name":"stdout","time":1822.076260314,"data":"\n"}
+,{"stream_name":"stdout","time":1822.076284334,"data":"=== abl2a_wimax_576_288: training SGT ab_vn_s1 (59905 parameters) on ['wimax_576_288'] ===\n"}
+,{"stream_name":"stdout","time":1822.362216967,"data":"  step   1907 |   30.0 min | lr 1.0e-03 | loss 0.0745 (bce 0.0648, syn 0.0975) | val BER 1.17e-05 BLER 2.45e-04 | hard-set FER 0.023 0.033 0.059\n"}
+,{"stream_name":"stdout","time":1822.383240657,"data":"GPU: Tesla T4 | NVML: True | energy counter: True\n"}
+,{"stream_name":"stdout","time":1822.38328888,"data":"\n"}
+,{"stream_name":"stdout","time":1822.383294645,"data":"--- abl2b_wimax_576_288: evaluating on wimax_576_288 {'name': 'wimax_576_288', 'n': 576, 'k': 288, 'rate': 0.5, 'H_shape': [288, 576], 'edges': 1824, 'rank': 288} ---\n"}
+,{"stream_name":"stdout","time":1824.546026156,"data":"  hard pools (per band): [[1024, 1024, 1024, 1024]]\n"}
+,{"stream_name":"stdout","time":1864.714185068,"data":"  SGT ab_x_k100_s1                   2.50dB:2.2e-03 2.75dB:5.9e-04 3.00dB:1.2e-04\n"}
+,{"stream_name":"stdout","time":1909.569084538,"data":"  BP (50 it)                         2.50dB:1.3e-03 2.75dB:3.3e-04 3.00dB:6.7e-05\n"}
+,{"stream_name":"stdout","time":1910.511767086,"data":"\n"}
+,{"stream_name":"stdout","time":1910.511794167,"data":"ranking (mean BLER / BLER of BP(50); lower is better):\n"}
+,{"stream_name":"stdout","time":1910.511799851,"data":"   1.756  ab_x_k100_s1 hard-set FER 0.0384406779661017  {'attn': 'eec_cross', 'k_frac': 1.0, 'seed': 1}\n"}
+,{"stream_name":"stdout","time":1910.512065872,"data":"done\n"}
+,{"stream_name":"stdout","time":1915.18611272,"data":"  hard validation set: 3.00-3.33 dB: 1000, 3.33-3.67 dB: 1000, 3.67-4.00 dB: 354\n"}
+,{"stream_name":"stdout","time":2195.445642049,"data":"  step    500 |    6.2 min | lr 1.0e-03 | loss 0.0871 (bce 0.0778, syn 0.0933) | val BER 1.38e-05 BLER 1.84e-04 | hard-set FER 0.034 0.046 0.062\n"}
+,{"stream_name":"stdout","time":2475.976401537,"data":"  step   1000 |   10.9 min | lr 1.0e-03 | loss 0.0783 (bce 0.0691, syn 0.0918) | val BER 8.94e-06 BLER 1.84e-04 | hard-set FER 0.033 0.039 0.054\n"}
+,{"stream_name":"stdout","time":2756.574590372,"data":"  step   1500 |   15.5 min | lr 1.0e-03 | loss 0.0837 (bce 0.0743, syn 0.0931) | val BER 8.72e-06 BLER 1.23e-04 | hard-set FER 0.029 0.039 0.051\n"}
+,{"stream_name":"stdout","time":3037.308049282,"data":"  step   2000 |   20.2 min | lr 1.0e-03 | loss 0.0858 (bce 0.0739, syn 0.1183) | val BER 1.02e-05 BLER 1.84e-04 | hard-set FER 0.032 0.035 0.045\n"}
+,{"stream_name":"stdout","time":3317.716429949,"data":"  step   2500 |   24.9 min | lr 1.0e-03 | loss 0.0867 (bce 0.0778, syn 0.0888) | val BER 8.94e-06 BLER 1.23e-04 | hard-set FER 0.025 0.028 0.051\n"}
+,{"stream_name":"stdout","time":3598.021625282,"data":"  step   3000 |   29.6 min | lr 1.0e-03 | loss 0.0776 (bce 0.0687, syn 0.0888) | val BER 1.11e-05 BLER 1.84e-04 | hard-set FER 0.025 0.035 0.045\n"}
+,{"stream_name":"stdout","time":3623.998788637,"data":"  step   3046 |   30.0 min | lr 1.0e-03 | loss 0.0850 (bce 0.0754, syn 0.0959) | val BER 1.15e-05 BLER 1.84e-04 | hard-set FER 0.022 0.032 0.048\n"}
+,{"stream_name":"stdout","time":3624.009914209,"data":"GPU: Tesla T4 | NVML: True | energy counter: True\n"}
+,{"stream_name":"stdout","time":3624.010030821,"data":"\n"}
+,{"stream_name":"stdout","time":3624.010042974,"data":"--- abl2a_wimax_576_288: evaluating on wimax_576_288 {'name': 'wimax_576_288', 'n': 576, 'k': 288, 'rate': 0.5, 'H_shape': [288, 576], 'edges': 1824, 'rank': 288} ---\n"}
+,{"stream_name":"stdout","time":3668.660500901,"data":"  SGT ab_vn_k100                     2.50dB:1.7e-03 2.75dB:4.5e-04 3.00dB:9.1e-05\n"}
+,{"stream_name":"stdout","time":3704.830790896,"data":"  SGT ab_vn_s1                       2.50dB:2.1e-03 2.75dB:5.7e-04 3.00dB:1.2e-04\n"}
+,{"stream_name":"stdout","time":3748.015862864,"data":"  BP (50 it)                         2.50dB:1.3e-03 2.75dB:3.4e-04 3.00dB:6.7e-05\n"}
+,{"stream_name":"stdout","time":3748.791089839,"data":"\n"}
+,{"stream_name":"stdout","time":3748.791139598,"data":"ranking (mean BLER / BLER of BP(50); lower is better):\n"}
+,{"stream_name":"stdout","time":3748.791146653,"data":"   1.342  ab_vn_k100 hard-set FER 0.02363276836158192  {'attn': 'eec', 'k_frac': 1.0}\n"}
+,{"stream_name":"stdout","time":3748.79115666,"data":"   1.724  ab_vn_s1   hard-set FER 0.034007532956685495  {'attn': 'eec', 'k_frac': 0.5, 'seed': 1}\n"}
+,{"stream_name":"stdout","time":3748.791392895,"data":"done\n"}
+,{"stream_name":"stdout","time":3749.604297631,"data":"exit codes [0, 0]\n"}
+,{"stream_name":"stderr","time":3752.287457694,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3752.287497881,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3752.590161636,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3752.590188182,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3753.470704279,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3754.528229111,"data":"[NbConvertApp] Writing 385053 bytes to __results__.html\n"}
+]

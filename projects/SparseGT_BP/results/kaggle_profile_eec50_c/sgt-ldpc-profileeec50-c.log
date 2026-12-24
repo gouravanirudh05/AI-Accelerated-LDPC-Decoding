@@ -1,0 +1,69 @@
+[{"stream_name":"stdout","time":1.688184402,"data":"Thu Nov  5 11:13:26 2026       \n"}
+,{"stream_name":"stdout","time":1.68822725,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.688233716,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.68823825,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.6882427789999999,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.6882476039999998,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.688252208,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.688256683,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.7625675950000002,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.7625901929999999,"data":"| N/A   45C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.7625954689999999,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.7625994120000001,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.76260309,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.7626067239999998,"data":"| N/A   50C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.762610513,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.7626207630000001,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.7633022139999999,"data":"\n"}
+,{"stream_name":"stdout","time":1.7633142880000001,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.7633189599999999,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.763322721,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.763326357,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.763330992,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.765109703,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.765122815,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":18.725852262,"data":"[queue 0] SparseGT_BP/final/profile_sgt.py ['--codes', 'mackay_408_204,5G_BG2_k256_n512', '--config', 'sgt_eec50_config.json']\n"}
+,{"stream_name":"stdout","time":22.002138224,"data":"device: cuda | GPU Tesla T4 | NVML True | visible devices 0\n"}
+,{"stream_name":"stdout","time":22.590541757,"data":"\n"}
+,{"stream_name":"stdout","time":22.590582476,"data":"--- mackay_408_204: /kaggle/input/notebooks/gourasri/sgt-ldpc-finaleec50-c/results/final_sgt_sgt_eec50_normal_mackay_408_204/final_sgt_sgt_eec50_normal_mackay_408_204_mackay_408_204_sgt-eec50.pt | profiling at Eb/N0 = 2.75 dB\n"}
+,{"stream_name":"stdout","time":37.60954542,"data":"  idle GPU 26.8 W\n"}
+,{"stream_name":"stdout","time":63.374963158,"data":"    SGT-EEC50 (5x10 BP it) [fixed] | B=1  34.332 ms | B=2048       2939 cw/s |   68.3 W | 23497.53 uJ/cw\n"}
+,{"stream_name":"stdout","time":91.081091338,"data":"    SGT-EEC50 (5x10 BP it) [fixed, CUDA graph] | B=1   5.656 ms | B=2048       2858 cw/s |   67.5 W | 23888.67 uJ/cw\n"}
+,{"stream_name":"stdout","time":101.575797162,"data":"    SGT-EEC50 (5x10 BP it) [early-stop] | B=1  14.932 ms | B=2048      31863 cw/s |   45.9 W |  2479.60 uJ/cw\n"}
+,{"stream_name":"stdout","time":120.566600703,"data":"    SGT-EEC50 (5x10 BP it) + OSD-2 [early-stop] | B=1   2.701 ms | B=2048       8232 cw/s |   33.7 W |  7977.77 uJ/cw\n"}
+,{"stream_name":"stdout","time":152.584457529,"data":"    SGT-EEC50 (5x40 BP it) [fixed] | B=1 102.585 ms | B=2048       1814 cw/s |   66.2 W | 36918.84 uJ/cw\n"}
+,{"stream_name":"stdout","time":189.030306854,"data":"    SGT-EEC50 (5x40 BP it) [fixed, CUDA graph] | B=1  19.100 ms | B=2048       1763 cw/s |   66.1 W | 37122.36 uJ/cw\n"}
+,{"stream_name":"stdout","time":202.374694288,"data":"    SGT-EEC50 (5x40 BP it) [early-stop] | B=1   3.145 ms | B=2048      12743 cw/s |   33.9 W |  5247.77 uJ/cw\n"}
+,{"stream_name":"stdout","time":222.706566016,"data":"    SGT-EEC50 (5x40 BP it) + OSD-2 [early-stop] | B=1   4.618 ms | B=2048       5910 cw/s |   32.5 W | 10491.21 uJ/cw\n"}
+,{"stream_name":"stdout","time":235.673263568,"data":"    BP (50 it) [fixed]           | B=1  21.495 ms | B=2048      17234 cw/s |   68.0 W |  4011.23 uJ/cw\n"}
+,{"stream_name":"stdout","time":248.379507861,"data":"    BP (50 it) [fixed, CUDA graph] | B=1   3.255 ms | B=2048      17167 cw/s |   67.5 W |  3983.99 uJ/cw\n"}
+,{"stream_name":"stdout","time":257.347278794,"data":"    BP (50 it) [early-stop]      | B=1   2.701 ms | B=2048      42669 cw/s |   46.8 W |  1879.75 uJ/cw\n"}
+,{"stream_name":"stdout","time":263.208808717,"data":"    [cpu] SGT-EEC50 (5x10 BP it) [fixed] | B=1 27.71 ms | B=64 326.44 ms\n"}
+,{"stream_name":"stdout","time":270.542559814,"data":"    [cpu] SGT-EEC50 (5x40 BP it) [fixed] | B=1 74.33 ms | B=64 626.11 ms\n"}
+,{"stream_name":"stdout","time":272.892783318,"data":"    [cpu] BP (50 it) [fixed]     | B=1 13.23 ms | B=64 91.40 ms\n"}
+,{"stream_name":"stdout","time":273.206865542,"data":"\n"}
+,{"stream_name":"stdout","time":273.206890379,"data":"--- 5G_BG2_k256_n512: /kaggle/input/notebooks/gourasri/sgt-ldpc-finaleec50-c/results/final_sgt_sgt_eec50_5g_5G_BG2_k256_n512/final_sgt_sgt_eec50_5g_5G_BG2_k256_n512_5G_BG2_k256_n512_sgt-eec50.pt | profiling at Eb/N0 = 2.0 dB\n"}
+,{"stream_name":"stdout","time":288.230592131,"data":"  idle GPU 30.4 W\n"}
+,{"stream_name":"stdout","time":304.895815273,"data":"    SGT-EEC50 (5x10 BP it) [fixed] | B=1  34.182 ms | B=1024       1828 cw/s |   66.7 W | 36924.71 uJ/cw\n"}
+,{"stream_name":"stdout","time":325.75518486,"data":"    SGT-EEC50 (5x10 BP it) [fixed, CUDA graph] | B=1   5.917 ms | B=1024       1779 cw/s |   66.1 W | 37243.98 uJ/cw\n"}
+,{"stream_name":"stdout","time":335.904680114,"data":"    SGT-EEC50 (5x10 BP it) [early-stop] | B=1   5.659 ms | B=1024      11623 cw/s |   65.0 W |  5581.02 uJ/cw\n"}
+,{"stream_name":"stdout","time":355.068965138,"data":"    SGT-EEC50 (5x10 BP it) + OSD-2 [early-stop] | B=1   4.608 ms | B=1024       2972 cw/s |   53.9 W | 18377.41 uJ/cw\n"}
+,{"stream_name":"stdout","time":377.673162536,"data":"    SGT-EEC50 (5x40 BP it) [fixed] | B=1 102.244 ms | B=1024       1199 cw/s |   66.0 W | 55419.43 uJ/cw\n"}
+,{"stream_name":"stdout","time":402.9931997,"data":"    SGT-EEC50 (5x40 BP it) [fixed, CUDA graph] | B=1  19.627 ms | B=1024       1182 cw/s |   66.6 W | 56068.64 uJ/cw\n"}
+,{"stream_name":"stdout","time":419.533315007,"data":"    SGT-EEC50 (5x40 BP it) [early-stop] | B=1   8.969 ms | B=1024       6197 cw/s |   40.5 W |  6687.79 uJ/cw\n"}
+,{"stream_name":"stdout","time":437.472037935,"data":"    SGT-EEC50 (5x40 BP it) + OSD-2 [early-stop] | B=1   5.302 ms | B=1024       2460 cw/s |   34.9 W | 14606.28 uJ/cw\n"}
+,{"stream_name":"stdout","time":447.390917147,"data":"    BP (50 it) [fixed]           | B=1  21.157 ms | B=1024      11250 cw/s |   67.5 W |  6011.68 uJ/cw\n"}
+,{"stream_name":"stdout","time":456.906339782,"data":"    BP (50 it) [fixed, CUDA graph] | B=1   3.367 ms | B=1024      11239 cw/s |   67.2 W |  5992.64 uJ/cw\n"}
+,{"stream_name":"stdout","time":465.205203536,"data":"    BP (50 it) [early-stop]      | B=1   5.196 ms | B=1024      20408 cw/s |   63.0 W |  3161.21 uJ/cw\n"}
+,{"stream_name":"stdout","time":471.210797856,"data":"    [cpu] SGT-EEC50 (5x10 BP it) [fixed] | B=1 34.35 ms | B=64 472.50 ms\n"}
+,{"stream_name":"stdout","time":478.943950478,"data":"    [cpu] SGT-EEC50 (5x40 BP it) [fixed] | B=1 79.47 ms | B=64 855.16 ms\n"}
+,{"stream_name":"stdout","time":482.003338235,"data":"    [cpu] BP (50 it) [fixed]     | B=1 14.63 ms | B=64 122.49 ms\n"}
+,{"stream_name":"stdout","time":482.004548182,"data":"done\n"}
+,{"stream_name":"stdout","time":488.155553238,"data":"exit codes [0]\n"}
+,{"stream_name":"stderr","time":491.139894848,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":491.139920393,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":491.596099519,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":491.596124041,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":492.671423512,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":494.141184231,"data":"[NbConvertApp] Writing 386196 bytes to __results__.html\n"}
+]

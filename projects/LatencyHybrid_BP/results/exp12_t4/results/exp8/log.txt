@@ -1,0 +1,260 @@
+device cuda | torch 2.11.0+cu130 | Tesla T4
+args {'codes': '5G_BG1_k528_n704,5G_BG1_k1056_n1408,5G_BG2_k128_n256', 'minutes_v1': 20.0, 'minutes_v2': 25.0, 'T0': 10, 'R': 4, 'Tr': 3, 'K': 4, 'emulate': False, 'select': 'ml', 'pert_rounds': 4, 'chunk': 512, 'load_dir': None, 'front': 'persistent-layered', 'layered_front_iters': 7, 'no_sgt': True, 'layered_lh': True, 'caps_rounds': '5,30', 'warps': '4,8,16', 'check_every': 5, 'fer_frames': 1048576, 'fer_frames_lo': 262144, 'b1_frames': 1000, 'batches': '64,1024,4096', 'skip_orig': False, 'quick': False, 'out': None}
+
+=== 5G_BG1_k528_n704: n=768 m=240 E=2928 | eval 3.5, 3.75 dB (COMPARISON.md points) ===
+  SGT checkpoint: None
+  training LH v1: 8513 params, 20.0 min
+    failure pool: 8192 frames; BP(10) failure rate in band 3.47e-02; K = 4
+    step      1    0.2 min  loss 0.1072  best-copy histogram [128, 0, 0, 0]
+    step    200    1.2 min  loss 0.0881  best-copy histogram [39, 1, 68, 20]
+    step    400    2.2 min  loss 0.0906  best-copy histogram [37, 11, 54, 26]
+    step    600    3.2 min  loss 0.0822  best-copy histogram [32, 16, 57, 23]
+    step    800    4.3 min  loss 0.0852  best-copy histogram [19, 17, 64, 28]
+    step   1000    5.3 min  loss 0.0847  best-copy histogram [36, 16, 47, 29]
+    step   1200    6.3 min  loss 0.0693  best-copy histogram [48, 6, 48, 26]
+    step   1400    7.3 min  loss 0.0854  best-copy histogram [41, 7, 40, 40]
+    step   1600    8.4 min  loss 0.0763  best-copy histogram [40, 19, 50, 19]
+    step   1800    9.4 min  loss 0.0818  best-copy histogram [33, 15, 45, 35]
+    step   2000   10.4 min  loss 0.0930  best-copy histogram [31, 25, 42, 30]
+    step   2200   11.4 min  loss 0.0866  best-copy histogram [34, 22, 45, 27]
+    step   2400   12.5 min  loss 0.0907  best-copy histogram [41, 26, 47, 14]
+    step   2600   13.5 min  loss 0.0878  best-copy histogram [41, 32, 39, 16]
+    step   2800   14.5 min  loss 0.0637  best-copy histogram [38, 35, 33, 22]
+    step   3000   15.5 min  loss 0.0883  best-copy histogram [38, 23, 38, 29]
+    step   3200   16.5 min  loss 0.0927  best-copy histogram [30, 28, 36, 34]
+    step   3400   17.6 min  loss 0.0853  best-copy histogram [34, 30, 30, 34]
+    step   3600   18.6 min  loss 0.0840  best-copy histogram [34, 32, 35, 27]
+    step   3800   19.6 min  loss 0.0829  best-copy histogram [28, 33, 37, 30]
+  training LH v2: 32819 params, 25.0 min
+    failure pool: 8192 frames; BP(10) failure rate in band 3.39e-02; K = 4
+    step      1    0.2 min  loss 0.1092  best-copy histogram [64, 0, 0, 0]
+    step    200    2.8 min  loss 0.1246  best-copy histogram [42, 12, 4, 6]
+    step    400    5.4 min  loss 0.0679  best-copy histogram [19, 25, 11, 9]
+    step    600    8.0 min  loss 0.0830  best-copy histogram [16, 22, 13, 13]
+    step    800   10.6 min  loss 0.0898  best-copy histogram [16, 22, 14, 12]
+    step   1000   13.3 min  loss 0.0789  best-copy histogram [21, 24, 15, 4]
+    step   1200   15.9 min  loss 0.0702  best-copy histogram [34, 18, 9, 3]
+    step   1400   18.5 min  loss 0.0892  best-copy histogram [19, 22, 12, 11]
+    step   1600   21.1 min  loss 0.1049  best-copy histogram [17, 20, 16, 11]
+    step   1800   23.7 min  loss 0.0860  best-copy histogram [26, 17, 11, 10]
+    Fused BP(50)                   FER 8.58e-04 / 1.60e-04 (168 err) it 6.28 | B=1 0.331 ms p95 0.385 p99 0.553 | B=64 45,134  B=1024 49,812  B=4096 51,273
+    Fused BP(200)                  FER 4.73e-04 / 7.63e-05 (80 err) it 6.29 | B=1 0.341 ms p95 0.396 p99 0.536 | B=64 45,282  B=1024 51,216  B=4096 52,040
+    Persistent layered BP(25) warps=4 FER 7.82e-04 / 1.57e-04 (165 err) it 3.35 | B=1 0.298 ms p95 0.382 p99 0.474 | B=64 138,397  B=1024 482,859  B=4096 390,316
+    Persistent layered BP(100) warps=4 FER 2.94e-04 / 5.63e-05 (59 err) it 3.36 | B=1 0.296 ms p95 0.375 p99 0.456 | B=64 139,713  B=1024 483,529  B=4096 379,527
+    Persistent layered BP(25) warps=8 FER 7.82e-04 / 1.57e-04 (165 err) it 3.35 | B=1 0.231 ms p95 0.289 p99 0.346 | B=64 180,156  B=1024 512,587  B=4096 400,658
+    Persistent layered BP(100) warps=8 FER 2.94e-04 / 5.63e-05 (59 err) it 3.36 | B=1 0.232 ms p95 0.293 p99 0.369 | B=64 180,697  B=1024 514,540  B=4096 407,001
+    Persistent layered BP(25) warps=16 FER 7.82e-04 / 1.57e-04 (165 err) it 3.35 | B=1 0.205 ms p95 0.250 p99 0.304 | B=64 171,729  B=1024 406,049  B=4096 347,325
+    Persistent layered BP(100) warps=16 FER 2.94e-04 / 5.63e-05 (59 err) it 3.36 | B=1 0.209 ms p95 0.263 p99 0.316 | B=64 172,221  B=1024 411,928  B=4096 340,841
+    LH v1 K=4 + persistent layered front (7+3+5x3) FER 5.26e-04 / 1.00e-04 (105 err) it 3.35 | B=1 0.457 ms p95 0.537 p99 0.623 | B=64 109,576  B=1024 440,432  B=4096 138,907
+    LH v1 K=4 + persistent layered front (7+3+30x3) FER 1.56e-04 / 4.10e-05 (43 err) it 3.36 | B=1 0.460 ms p95 0.492 p99 0.574 | B=64 109,076  B=1024 462,343  B=4096 40,607
+    LH v2 K=4 + persistent layered front (7+3+5x3) FER 5.19e-04 / 1.06e-04 (111 err) it 3.35 | B=1 0.462 ms p95 0.536 p99 0.638 | B=64 108,679  B=1024 460,270  B=4096 107,780
+    LH v2 K=4 + persistent layered front (7+3+30x3) FER 1.64e-04 / 3.81e-05 (40 err) it 3.36 | B=1 0.456 ms p95 0.499 p99 0.644 | B=64 110,788  B=1024 442,282  B=4096 38,263
+
+=== 5G_BG1_k1056_n1408: n=1536 m=480 E=5856 | eval 2.75, 3.0 dB (COMPARISON.md points) ===
+  SGT checkpoint: None
+  training LH v1: 8513 params, 20.0 min
+    failure pool: 4096 frames; BP(10) failure rate in band 2.24e-02; K = 4
+    step      1    0.4 min  loss 0.0389  best-copy histogram [64, 0, 0, 0]
+    step    200    1.4 min  loss 0.0475  best-copy histogram [10, 8, 35, 11]
+    step    400    2.5 min  loss 0.0327  best-copy histogram [27, 3, 30, 4]
+    step    600    3.6 min  loss 0.0368  best-copy histogram [9, 8, 41, 6]
+    step    800    4.7 min  loss 0.0404  best-copy histogram [15, 9, 31, 9]
+    step   1000    5.8 min  loss 0.0428  best-copy histogram [11, 9, 35, 9]
+    step   1200    6.9 min  loss 0.0331  best-copy histogram [19, 9, 28, 8]
+    step   1400    8.0 min  loss 0.0308  best-copy histogram [26, 4, 23, 11]
+    step   1600    9.1 min  loss 0.0433  best-copy histogram [12, 17, 30, 5]
+    step   1800   10.2 min  loss 0.0419  best-copy histogram [16, 4, 34, 10]
+    step   2000   11.3 min  loss 0.0274  best-copy histogram [9, 11, 35, 9]
+    step   2200   12.4 min  loss 0.0325  best-copy histogram [15, 8, 31, 10]
+    step   2400   13.5 min  loss 0.0300  best-copy histogram [17, 5, 37, 5]
+    step   2600   14.6 min  loss 0.0356  best-copy histogram [17, 8, 30, 9]
+    step   2800   15.7 min  loss 0.0365  best-copy histogram [18, 6, 28, 12]
+    step   3000   16.8 min  loss 0.0378  best-copy histogram [19, 5, 28, 12]
+    step   3200   17.9 min  loss 0.0344  best-copy histogram [16, 3, 32, 13]
+    step   3400   19.0 min  loss 0.0471  best-copy histogram [17, 10, 24, 13]
+  training LH v2: 32819 params, 25.0 min
+    failure pool: 4096 frames; BP(10) failure rate in band 2.16e-02; K = 4
+    step      1    0.4 min  loss 0.0285  best-copy histogram [32, 0, 0, 0]
+    step    200    3.0 min  loss 0.0379  best-copy histogram [9, 13, 4, 6]
+    step    400    5.7 min  loss 0.0372  best-copy histogram [5, 15, 5, 7]
+    step    600    8.4 min  loss 0.0504  best-copy histogram [7, 16, 6, 3]
+    step    800   11.1 min  loss 0.0263  best-copy histogram [6, 16, 5, 5]
+    step   1000   13.8 min  loss 0.0202  best-copy histogram [9, 21, 2, 0]
+    step   1200   16.5 min  loss 0.0393  best-copy histogram [9, 16, 4, 3]
+    step   1400   19.2 min  loss 0.0483  best-copy histogram [9, 11, 6, 6]
+    step   1600   21.9 min  loss 0.0274  best-copy histogram [7, 17, 4, 4]
+    step   1800   24.6 min  loss 0.0198  best-copy histogram [11, 14, 1, 6]
+    Fused BP(50)                   FER 9.92e-03 / 8.91e-04 (934 err) it 9.80 | B=1 0.392 ms p95 0.486 p99 0.598 | B=64 17,659  B=1024 16,880  B=4096 17,295
+    Fused BP(200)                  FER 6.38e-03 / 4.06e-04 (426 err) it 9.88 | B=1 0.399 ms p95 0.495 p99 0.589 | B=64 18,641  B=1024 16,212  B=4096 16,978
+    Persistent layered BP(25) warps=4 FER 9.26e-03 / 8.41e-04 (882 err) it 5.24 | B=1 0.765 ms p95 1.066 p99 1.357 | B=64 26,326  B=1024 84,663  B=4096 93,320
+    Persistent layered BP(100) warps=4 FER 5.01e-03 / 3.07e-04 (322 err) it 5.27 | B=1 0.763 ms p95 1.073 p99 1.342 | B=64 26,325  B=1024 54,043  B=4096 80,150
+    Persistent layered BP(25) warps=8 FER 9.26e-03 / 8.41e-04 (882 err) it 5.24 | B=1 0.506 ms p95 0.689 p99 0.895 | B=64 41,367  B=1024 117,551  B=4096 126,936
+    Persistent layered BP(100) warps=8 FER 5.01e-03 / 3.07e-04 (322 err) it 5.27 | B=1 0.500 ms p95 0.684 p99 0.853 | B=64 41,366  B=1024 80,027  B=4096 111,021
+    Persistent layered BP(25) warps=16 FER 9.26e-03 / 8.41e-04 (882 err) it 5.24 | B=1 0.397 ms p95 0.536 p99 0.683 | B=64 50,707  B=1024 125,704  B=4096 132,498
+    Persistent layered BP(100) warps=16 FER 5.01e-03 / 3.07e-04 (322 err) it 5.27 | B=1 0.395 ms p95 0.525 p99 0.677 | B=64 50,770  B=1024 92,869  B=4096 121,454
+    LH v1 K=4 + persistent layered front (7+3+5x3) FER 6.25e-03 / 4.30e-04 (451 err) it 5.23 | B=1 1.165 ms p95 1.278 p99 4.518 | B=64 3,965  B=1024 24,556  B=4096 33,267
+    LH v1 K=4 + persistent layered front (7+3+30x3) FER 3.71e-03 / 1.93e-04 (202 err) it 5.25 | B=1 1.178 ms p95 1.287 p99 4.904 | B=64 3,964  B=1024 14,153  B=4096 22,355
+    LH v2 K=4 + persistent layered front (7+3+5x3) FER 6.56e-03 / 4.86e-04 (510 err) it 5.23 | B=1 1.181 ms p95 1.230 p99 4.477 | B=64 2,890  B=1024 9,517  B=4096 10,517
+    LH v2 K=4 + persistent layered front (7+3+30x3) FER 3.69e-03 / 1.93e-04 (202 err) it 5.25 | B=1 1.201 ms p95 1.250 p99 4.517 | B=64 2,876  B=1024 8,421  B=4096 8,103
+
+=== 5G_BG2_k128_n256: n=304 m=176 E=926 | eval 3.0, 3.5 dB (COMPARISON.md points) ===
+  SGT checkpoint: None
+  training LH v1: 8401 params, 20.0 min
+    failure pool: 8192 frames; BP(10) failure rate in band 3.10e-02; K = 4
+    step      1    0.1 min  loss 0.2681  best-copy histogram [128, 0, 0, 0]
+    step    200    0.6 min  loss 0.2364  best-copy histogram [63, 24, 16, 25]
+    step    400    1.2 min  loss 0.2036  best-copy histogram [23, 27, 33, 45]
+    step    600    1.7 min  loss 0.1939  best-copy histogram [20, 23, 35, 50]
+    step    800    2.3 min  loss 0.1730  best-copy histogram [16, 29, 28, 55]
+    step   1000    2.8 min  loss 0.1788  best-copy histogram [32, 36, 19, 41]
+    step   1200    3.4 min  loss 0.1992  best-copy histogram [26, 33, 26, 43]
+    step   1400    3.9 min  loss 0.2106  best-copy histogram [22, 50, 27, 29]
+    step   1600    4.5 min  loss 0.1755  best-copy histogram [40, 25, 31, 32]
+    step   1800    5.0 min  loss 0.1672  best-copy histogram [23, 31, 42, 32]
+    step   2000    5.6 min  loss 0.2008  best-copy histogram [25, 42, 31, 30]
+    step   2200    6.2 min  loss 0.1897  best-copy histogram [24, 44, 30, 30]
+    step   2400    6.7 min  loss 0.1744  best-copy histogram [27, 36, 35, 30]
+    step   2600    7.3 min  loss 0.1797  best-copy histogram [29, 39, 36, 24]
+    step   2800    7.8 min  loss 0.1879  best-copy histogram [20, 29, 44, 35]
+    step   3000    8.4 min  loss 0.1590  best-copy histogram [24, 35, 34, 35]
+    step   3200    8.9 min  loss 0.1769  best-copy histogram [30, 31, 26, 41]
+    step   3400    9.5 min  loss 0.1784  best-copy histogram [39, 30, 24, 35]
+    step   3600   10.1 min  loss 0.1602  best-copy histogram [47, 32, 20, 29]
+    step   3800   10.6 min  loss 0.1499  best-copy histogram [45, 31, 26, 26]
+    step   4000   11.2 min  loss 0.1663  best-copy histogram [31, 35, 34, 28]
+    step   4200   11.7 min  loss 0.1906  best-copy histogram [27, 35, 29, 37]
+    step   4400   12.3 min  loss 0.1805  best-copy histogram [33, 32, 31, 32]
+    step   4600   12.8 min  loss 0.1975  best-copy histogram [26, 40, 33, 29]
+    step   4800   13.4 min  loss 0.1753  best-copy histogram [34, 24, 41, 29]
+    step   5000   13.9 min  loss 0.1861  best-copy histogram [23, 33, 35, 37]
+    step   5200   14.5 min  loss 0.1932  best-copy histogram [34, 38, 33, 23]
+    step   5400   15.1 min  loss 0.1905  best-copy histogram [21, 42, 41, 24]
+    step   5600   15.6 min  loss 0.1764  best-copy histogram [22, 31, 43, 32]
+    step   5800   16.2 min  loss 0.2011  best-copy histogram [27, 45, 28, 28]
+    step   6000   16.7 min  loss 0.1839  best-copy histogram [20, 46, 41, 21]
+    step   6200   17.3 min  loss 0.2084  best-copy histogram [27, 41, 32, 28]
+    step   6400   17.8 min  loss 0.1861  best-copy histogram [30, 34, 31, 33]
+    step   6600   18.4 min  loss 0.1820  best-copy histogram [25, 42, 29, 32]
+    step   6800   18.9 min  loss 0.1802  best-copy histogram [24, 35, 28, 41]
+    step   7000   19.5 min  loss 0.1737  best-copy histogram [38, 32, 28, 30]
+  training LH v2: 32707 params, 25.0 min
+    failure pool: 8192 frames; BP(10) failure rate in band 3.03e-02; K = 4
+    step      1    0.1 min  loss 0.2354  best-copy histogram [64, 0, 0, 0]
+    step    200    0.9 min  loss 0.2213  best-copy histogram [18, 17, 20, 9]
+    step    400    1.8 min  loss 0.1905  best-copy histogram [9, 11, 30, 14]
+    step    600    2.6 min  loss 0.2196  best-copy histogram [18, 13, 21, 12]
+    step    800    3.5 min  loss 0.2165  best-copy histogram [11, 24, 20, 9]
+    step   1000    4.4 min  loss 0.1947  best-copy histogram [10, 9, 27, 18]
+    step   1200    5.2 min  loss 0.1737  best-copy histogram [15, 9, 27, 13]
+    step   1400    6.1 min  loss 0.1603  best-copy histogram [11, 13, 31, 9]
+    step   1600    7.0 min  loss 0.1941  best-copy histogram [8, 17, 26, 13]
+    step   1800    7.8 min  loss 0.1709  best-copy histogram [9, 10, 26, 19]
+    step   2000    8.7 min  loss 0.1843  best-copy histogram [11, 8, 28, 17]
+    step   2200    9.5 min  loss 0.1992  best-copy histogram [16, 13, 21, 14]
+    step   2400   10.4 min  loss 0.2127  best-copy histogram [10, 17, 23, 14]
+    step   2600   11.3 min  loss 0.2054  best-copy histogram [15, 17, 14, 18]
+    step   2800   12.1 min  loss 0.1520  best-copy histogram [9, 8, 32, 15]
+    step   3000   13.0 min  loss 0.1866  best-copy histogram [12, 11, 25, 16]
+    step   3200   13.9 min  loss 0.2172  best-copy histogram [6, 14, 25, 19]
+    step   3400   14.7 min  loss 0.1862  best-copy histogram [9, 10, 26, 19]
+    step   3600   15.6 min  loss 0.1925  best-copy histogram [8, 11, 28, 17]
+    step   3800   16.5 min  loss 0.2278  best-copy histogram [13, 11, 14, 26]
+    step   4000   17.3 min  loss 0.1791  best-copy histogram [6, 18, 25, 15]
+    step   4200   18.2 min  loss 0.2034  best-copy histogram [9, 16, 22, 17]
+    step   4400   19.0 min  loss 0.1639  best-copy histogram [17, 10, 26, 11]
+    step   4600   19.9 min  loss 0.2209  best-copy histogram [9, 17, 18, 20]
+    step   4800   20.8 min  loss 0.1846  best-copy histogram [11, 13, 23, 17]
+    step   5000   21.6 min  loss 0.1813  best-copy histogram [17, 18, 19, 10]
+    step   5200   22.5 min  loss 0.1762  best-copy histogram [15, 8, 24, 17]
+    step   5400   23.4 min  loss 0.1751  best-copy histogram [16, 13, 21, 14]
+    step   5600   24.2 min  loss 0.1838  best-copy histogram [14, 11, 23, 16]
+    Fused BP(50)                   FER 1.27e-03 / 1.07e-04 (112 err) it 4.90 | B=1 0.325 ms p95 0.366 p99 0.420 | B=64 81,172  B=1024 94,331  B=4096 92,621
+    Fused BP(200)                  FER 5.95e-04 / 4.20e-05 (44 err) it 4.91 | B=1 0.325 ms p95 0.359 p99 0.433 | B=64 82,337  B=1024 93,697  B=4096 90,169
+    Persistent layered BP(25) warps=4 FER 1.10e-03 / 9.73e-05 (102 err) it 2.86 | B=1 0.149 ms p95 0.172 p99 0.245 | B=64 408,658  B=1024 2,247,378  B=4096 2,959,198
+    Persistent layered BP(100) warps=4 FER 4.35e-04 / 2.77e-05 (29 err) it 2.86 | B=1 0.146 ms p95 0.168 p99 0.187 | B=64 401,498  B=1024 2,243,081  B=4096 2,902,777
+    Persistent layered BP(25) warps=8 FER 1.10e-03 / 9.73e-05 (102 err) it 2.86 | B=1 0.146 ms p95 0.172 p99 0.256 | B=64 406,322  B=1024 1,784,595  B=4096 2,171,355
+    Persistent layered BP(100) warps=8 FER 4.35e-04 / 2.77e-05 (29 err) it 2.86 | B=1 0.144 ms p95 0.171 p99 0.194 | B=64 404,174  B=1024 1,771,983  B=4096 2,157,710
+    Persistent layered BP(25) warps=16 FER 1.10e-03 / 9.73e-05 (102 err) it 2.86 | B=1 0.143 ms p95 0.170 p99 0.198 | B=64 411,595  B=1024 1,453,838  B=4096 1,620,567
+    Persistent layered BP(100) warps=16 FER 4.35e-04 / 2.77e-05 (29 err) it 2.86 | B=1 0.143 ms p95 0.165 p99 0.214 | B=64 401,943  B=1024 1,445,224  B=4096 1,485,619
+    LH v1 K=4 + persistent layered front (7+3+5x3) FER 5.26e-04 / 4.10e-05 (43 err) it 2.86 | B=1 0.258 ms p95 0.283 p99 0.405 | B=64 231,970  B=1024 1,876,437  B=4096 253,773
+    LH v1 K=4 + persistent layered front (7+3+30x3) FER 2.59e-04 / 1.53e-05 (16 err) it 2.86 | B=1 0.280 ms p95 0.341 p99 0.473 | B=64 241,946  B=1024 1,837,968  B=4096 242,604
+    LH v2 K=4 + persistent layered front (7+3+5x3) FER 6.45e-04 / 5.25e-05 (55 err) it 2.86 | B=1 0.269 ms p95 0.315 p99 0.445 | B=64 243,890  B=1024 1,826,751  B=4096 225,906
+    LH v2 K=4 + persistent layered front (7+3+30x3) FER 2.71e-04 / 1.53e-05 (16 err) it 2.86 | B=1 0.275 ms p95 0.328 p99 0.398 | B=64 236,642  B=1024 1,809,817  B=4096 224,954
+
+# Experiment 8: ours vs trained BP-SGT, all on the fused Triton BP, one T4 session, same frames
+
+
+
+SGT rows use the final BP-SGT checkpoints (k = 0.5 n, restart every 10 or 40 iterations). Ours: fused SPA for 15 iterations, unsolved frames continue: 5 plain iterations + rounds of 5 with messages kept, K = 4 copies (copy 0 plain BP). All BP is the fused Triton kernel. Equal total BP iterations: cap 50 vs SGT 5x10 / BP(50), cap 200 vs SGT 5x40 / BP(200).
+
+
+
+## 5G_BG1_k528_n704
+
+Eval Eb/N0 3.5 and 3.75 dB; B=1 latency and throughput at 3.75 dB. Learned models: LH v1: 8513 params, trained 20.0 min (3876 steps); LH v2: 32819 params, trained 25.0 min (1898 steps)
+
+![pareto](pareto_5G_BG1_k528_n704.png)
+
+| decoder | FER @3.5 | FER @3.75 | frame errors @3.75 | mean iters @3.75 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fused BP(50) | 8.58e-04 | 1.60e-04 | 168 | 6.28 | 0.331 | 0.321 | 0.385 | 0.553 | 45,134 | 49,812 | 51,273 |
+| Fused BP(200) | 4.73e-04 | 7.63e-05 | 80 | 6.29 | 0.341 | 0.330 | 0.396 | 0.536 | 45,282 | 51,216 | 52,040 |
+| Persistent layered BP(25) warps=4 | 7.82e-04 | 1.57e-04 | 165 | 3.35 | 0.298 | 0.283 | 0.382 | 0.474 | 138,397 | 482,859 | 390,316 |
+| Persistent layered BP(100) warps=4 | 2.94e-04 | 5.63e-05 | 59 | 3.36 | 0.296 | 0.282 | 0.375 | 0.456 | 139,713 | 483,529 | 379,527 |
+| Persistent layered BP(25) warps=8 | 7.82e-04 | 1.57e-04 | 165 | 3.35 | 0.231 | 0.223 | 0.289 | 0.346 | 180,156 | 512,587 | 400,658 |
+| Persistent layered BP(100) warps=8 | 2.94e-04 | 5.63e-05 | 59 | 3.36 | 0.232 | 0.221 | 0.293 | 0.369 | 180,697 | 514,540 | 407,001 |
+| Persistent layered BP(25) warps=16 | 7.82e-04 | 1.57e-04 | 165 | 3.35 | 0.205 | 0.198 | 0.250 | 0.304 | 171,729 | 406,049 | 347,325 |
+| Persistent layered BP(100) warps=16 | 2.94e-04 | 5.63e-05 | 59 | 3.36 | 0.209 | 0.201 | 0.263 | 0.316 | 172,221 | 411,928 | 340,841 |
+| LH v1 K=4 + persistent layered front (7+3+5x3) | 5.26e-04 | 1.00e-04 | 105 | 3.35 | 0.457 | 0.390 | 0.537 | 0.623 | 109,576 | 440,432 | 138,907 |
+| LH v1 K=4 + persistent layered front (7+3+30x3) | 1.56e-04 | 4.10e-05 | 43 | 3.36 | 0.460 | 0.399 | 0.492 | 0.574 | 109,076 | 462,343 | 40,607 |
+| LH v2 K=4 + persistent layered front (7+3+5x3) | 5.19e-04 | 1.06e-04 | 111 | 3.35 | 0.462 | 0.402 | 0.536 | 0.638 | 108,679 | 460,270 | 107,780 |
+| LH v2 K=4 + persistent layered front (7+3+30x3) | 1.64e-04 | 3.81e-05 | 40 | 3.36 | 0.456 | 0.391 | 0.499 | 0.644 | 110,788 | 442,282 | 38,263 |
+
+Published (COMPARISON.md) FER at 3.5 / 3.75 dB: BP(50): 8.46e-04 / 1.68e-04; SGT 5x10: 1.80e-03 / 3.14e-04; SGT 5x40: 6.55e-04 / 8.10e-05
+
+## 5G_BG1_k1056_n1408
+
+Eval Eb/N0 2.75 and 3.0 dB; B=1 latency and throughput at 3.0 dB. Learned models: LH v1: 8513 params, trained 20.0 min (3584 steps); LH v2: 32819 params, trained 25.0 min (1821 steps)
+
+![pareto](pareto_5G_BG1_k1056_n1408.png)
+
+| decoder | FER @2.75 | FER @3.0 | frame errors @3.0 | mean iters @3.0 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fused BP(50) | 9.92e-03 | 8.91e-04 | 934 | 9.80 | 0.392 | 0.359 | 0.486 | 0.598 | 17,659 | 16,880 | 17,295 |
+| Fused BP(200) | 6.38e-03 | 4.06e-04 | 426 | 9.88 | 0.399 | 0.367 | 0.495 | 0.589 | 18,641 | 16,212 | 16,978 |
+| Persistent layered BP(25) warps=4 | 9.26e-03 | 8.41e-04 | 882 | 5.24 | 0.765 | 0.726 | 1.066 | 1.357 | 26,326 | 84,663 | 93,320 |
+| Persistent layered BP(100) warps=4 | 5.01e-03 | 3.07e-04 | 322 | 5.27 | 0.763 | 0.725 | 1.073 | 1.342 | 26,325 | 54,043 | 80,150 |
+| Persistent layered BP(25) warps=8 | 9.26e-03 | 8.41e-04 | 882 | 5.24 | 0.506 | 0.479 | 0.689 | 0.895 | 41,367 | 117,551 | 126,936 |
+| Persistent layered BP(100) warps=8 | 5.01e-03 | 3.07e-04 | 322 | 5.27 | 0.500 | 0.475 | 0.684 | 0.853 | 41,366 | 80,027 | 111,021 |
+| Persistent layered BP(25) warps=16 | 9.26e-03 | 8.41e-04 | 882 | 5.24 | 0.397 | 0.375 | 0.536 | 0.683 | 50,707 | 125,704 | 132,498 |
+| Persistent layered BP(100) warps=16 | 5.01e-03 | 3.07e-04 | 322 | 5.27 | 0.395 | 0.376 | 0.525 | 0.677 | 50,770 | 92,869 | 121,454 |
+| LH v1 K=4 + persistent layered front (7+3+5x3) | 6.25e-03 | 4.30e-04 | 451 | 5.23 | 1.165 | 0.829 | 1.278 | 4.518 | 3,965 | 24,556 | 33,267 |
+| LH v1 K=4 + persistent layered front (7+3+30x3) | 3.71e-03 | 1.93e-04 | 202 | 5.25 | 1.178 | 0.839 | 1.287 | 4.904 | 3,964 | 14,153 | 22,355 |
+| LH v2 K=4 + persistent layered front (7+3+5x3) | 6.56e-03 | 4.86e-04 | 510 | 5.23 | 1.181 | 0.826 | 1.230 | 4.477 | 2,890 | 9,517 | 10,517 |
+| LH v2 K=4 + persistent layered front (7+3+30x3) | 3.69e-03 | 1.93e-04 | 202 | 5.25 | 1.201 | 0.838 | 1.250 | 4.517 | 2,876 | 8,421 | 8,103 |
+
+Published (COMPARISON.md) FER at 2.75 / 3.0 dB: BP(50): 1.02e-02 / 1.04e-03; SGT 5x10: 2.24e-02 / 2.26e-03; SGT 5x40: 6.10e-03 / 4.24e-04
+
+## 5G_BG2_k128_n256
+
+Eval Eb/N0 3.0 and 3.5 dB; B=1 latency and throughput at 3.5 dB. Learned models: LH v1: 8401 params, trained 20.0 min (7188 steps); LH v2: 32707 params, trained 25.0 min (5776 steps)
+
+![pareto](pareto_5G_BG2_k128_n256.png)
+
+| decoder | FER @3.0 | FER @3.5 | frame errors @3.5 | mean iters @3.5 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Fused BP(50) | 1.27e-03 | 1.07e-04 | 112 | 4.90 | 0.325 | 0.315 | 0.366 | 0.420 | 81,172 | 94,331 | 92,621 |
+| Fused BP(200) | 5.95e-04 | 4.20e-05 | 44 | 4.91 | 0.325 | 0.319 | 0.359 | 0.433 | 82,337 | 93,697 | 90,169 |
+| Persistent layered BP(25) warps=4 | 1.10e-03 | 9.73e-05 | 102 | 2.86 | 0.149 | 0.144 | 0.172 | 0.245 | 408,658 | 2,247,378 | 2,959,198 |
+| Persistent layered BP(100) warps=4 | 4.35e-04 | 2.77e-05 | 29 | 2.86 | 0.146 | 0.143 | 0.168 | 0.187 | 401,498 | 2,243,081 | 2,902,777 |
+| Persistent layered BP(25) warps=8 | 1.10e-03 | 9.73e-05 | 102 | 2.86 | 0.146 | 0.140 | 0.172 | 0.256 | 406,322 | 1,784,595 | 2,171,355 |
+| Persistent layered BP(100) warps=8 | 4.35e-04 | 2.77e-05 | 29 | 2.86 | 0.144 | 0.139 | 0.171 | 0.194 | 404,174 | 1,771,983 | 2,157,710 |
+| Persistent layered BP(25) warps=16 | 1.10e-03 | 9.73e-05 | 102 | 2.86 | 0.143 | 0.138 | 0.170 | 0.198 | 411,595 | 1,453,838 | 1,620,567 |
+| Persistent layered BP(100) warps=16 | 4.35e-04 | 2.77e-05 | 29 | 2.86 | 0.143 | 0.138 | 0.165 | 0.214 | 401,943 | 1,445,224 | 1,485,619 |
+| LH v1 K=4 + persistent layered front (7+3+5x3) | 5.26e-04 | 4.10e-05 | 43 | 2.86 | 0.258 | 0.249 | 0.283 | 0.405 | 231,970 | 1,876,437 | 253,773 |
+| LH v1 K=4 + persistent layered front (7+3+30x3) | 2.59e-04 | 1.53e-05 | 16 | 2.86 | 0.280 | 0.271 | 0.341 | 0.473 | 241,946 | 1,837,968 | 242,604 |
+| LH v2 K=4 + persistent layered front (7+3+5x3) | 6.45e-04 | 5.25e-05 | 55 | 2.86 | 0.269 | 0.258 | 0.315 | 0.445 | 243,890 | 1,826,751 | 225,906 |
+| LH v2 K=4 + persistent layered front (7+3+30x3) | 2.71e-04 | 1.53e-05 | 16 | 2.86 | 0.275 | 0.265 | 0.328 | 0.398 | 236,642 | 1,809,817 | 224,954 |
+
+Published (COMPARISON.md) FER at 3.0 / 3.5 dB: BP(50): 1.20e-03 / 1.08e-04; SGT 5x10: 1.51e-03 / 1.30e-04; SGT 5x40: 4.17e-04 / 3.55e-05
+done

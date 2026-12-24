@@ -1,0 +1,441 @@
+device cuda | torch 2.11.0+cu130 | Tesla T4
+args {'codes': '5G_BG1_k528_n704,5G_BG1_k1056_n1408,5G_BG2_k128_n256', 'rule': 'spa', 'groups': '1', 'base_dir': '/kaggle/input', 'base_minutes': 12.0, 'minutes': 15.0, 'T0': 20, 'R': 4, 'Tr': 5, 'd': 24, 'variants': 'pooled,local,restart', 'check_every': 5, 'fer_frames': 204800, 'fer_frames_lo': 40960, 'tune_frames': 40960, 'b1_frames': 300, 'batches': '64,1024,4096', 'quick': False, 'out': None}
+
+=== 5G_BG1_k528_n704: n=768 m=240 E=2928 | eval 3.5, 3.75 dB ===
+  training PT-learned pooled: 8417 params, 15.0 min
+    failure pool: 8192 frames; BP(20) failure rate in band 3.33e-02
+    step      1    0.5 min  loss 0.1171
+    step    200    0.9 min  loss 0.1094
+    step    400    1.4 min  loss 0.0895
+    step    600    1.9 min  loss 0.0896
+    step    800    2.5 min  loss 0.0881
+    step   1000    3.0 min  loss 0.0959
+    step   1200    3.5 min  loss 0.0866
+    step   1400    4.1 min  loss 0.0869
+    step   1600    4.6 min  loss 0.1055
+    step   1800    5.1 min  loss 0.0969
+    step   2000    5.7 min  loss 0.0978
+    step   2200    6.2 min  loss 0.0979
+    step   2400    6.7 min  loss 0.0832
+    step   2600    7.2 min  loss 0.1064
+    step   2800    7.7 min  loss 0.0847
+    step   3000    8.3 min  loss 0.0821
+    step   3200    8.8 min  loss 0.0969
+    step   3400    9.3 min  loss 0.0914
+    step   3600    9.9 min  loss 0.0994
+    step   3800   10.4 min  loss 0.0810
+    step   4000   10.9 min  loss 0.0923
+    step   4200   11.4 min  loss 0.0815
+    step   4400   12.0 min  loss 0.0930
+    step   4600   12.5 min  loss 0.0985
+    step   4800   13.0 min  loss 0.0743
+    step   5000   13.5 min  loss 0.0781
+    step   5200   14.1 min  loss 0.0944
+    step   5400   14.6 min  loss 0.0970
+  training PT-learned local: 3665 params, 15.0 min
+    failure pool: 8192 frames; BP(20) failure rate in band 3.36e-02
+    step      1    0.5 min  loss 0.1029
+    step    200    0.8 min  loss 0.1024
+    step    400    1.3 min  loss 0.0914
+    step    600    1.8 min  loss 0.0883
+    step    800    2.3 min  loss 0.1027
+    step   1000    2.8 min  loss 0.0897
+    step   1200    3.3 min  loss 0.1117
+    step   1400    3.9 min  loss 0.0896
+    step   1600    4.4 min  loss 0.0957
+    step   1800    4.9 min  loss 0.0931
+    step   2000    5.3 min  loss 0.0930
+    step   2200    5.8 min  loss 0.0792
+    step   2400    6.3 min  loss 0.0937
+    step   2600    6.8 min  loss 0.0975
+    step   2800    7.4 min  loss 0.0901
+    step   3000    7.8 min  loss 0.0927
+    step   3200    8.3 min  loss 0.0978
+    step   3400    8.8 min  loss 0.0903
+    step   3600    9.3 min  loss 0.0977
+    step   3800    9.8 min  loss 0.0877
+    step   4000   10.3 min  loss 0.0827
+    step   4200   10.8 min  loss 0.0777
+    step   4400   11.3 min  loss 0.0869
+    step   4600   11.8 min  loss 0.1009
+    step   4800   12.4 min  loss 0.0911
+    step   5000   12.9 min  loss 0.0914
+    step   5200   13.4 min  loss 0.0819
+    step   5400   13.9 min  loss 0.0959
+    step   5600   14.4 min  loss 0.0912
+    step   5800   14.9 min  loss 0.0889
+  training PT-learned restart: 8417 params, 15.0 min
+    failure pool: 8192 frames; BP(20) failure rate in band 3.44e-02
+    step      1    0.5 min  loss 0.1714
+    step    200    0.9 min  loss 0.1263
+    step    400    1.4 min  loss 0.1145
+    step    600    1.9 min  loss 0.1112
+    step    800    2.4 min  loss 0.1116
+    step   1000    3.0 min  loss 0.1034
+    step   1200    3.5 min  loss 0.1001
+    step   1400    4.0 min  loss 0.1074
+    step   1600    4.5 min  loss 0.1167
+    step   1800    5.1 min  loss 0.1026
+    step   2000    5.6 min  loss 0.1103
+    step   2200    6.1 min  loss 0.0999
+    step   2400    6.7 min  loss 0.1006
+    step   2600    7.2 min  loss 0.1098
+    step   2800    7.7 min  loss 0.1146
+    step   3000    8.2 min  loss 0.1181
+    step   3200    8.8 min  loss 0.1044
+    step   3400    9.3 min  loss 0.1107
+    step   3600    9.8 min  loss 0.0944
+    step   3800   10.4 min  loss 0.0963
+    step   4000   10.9 min  loss 0.1037
+    step   4200   11.4 min  loss 0.1131
+    step   4400   11.9 min  loss 0.1028
+    step   4600   12.5 min  loss 0.1170
+    step   4800   13.0 min  loss 0.1130
+    step   5000   13.5 min  loss 0.0931
+    step   5200   14.0 min  loss 0.0972
+    step   5400   14.6 min  loss 0.1052
+  hand PriorTilt tuned on 40960 frames at 3.5 dB: {'theta': 1.0, 'pi': 0.4, 'c1': 0.5, 'c2': 0.5} (FER 2.71e-03)
+    BP spa (20)                        FER 2.93e-03 / 5.32e-04 (109 err) it 6.27 | B=1 1.362 ms p95 1.586 | B=64 16,356  B=1024 16,753  B=4096 17,462
+    BP spa (40)                        FER 1.15e-03 / 1.56e-04 (32 err) it 6.27 | B=1 1.373 ms p95 1.559 | B=64 16,345  B=1024 16,740  B=4096 17,174
+    BP spa (50)                        FER 8.54e-04 / 1.07e-04 (22 err) it 6.27 | B=1 1.358 ms p95 1.536 | B=64 16,146  B=1024 16,726  B=4096 17,081
+    PriorTilt hand (20+4x5)            FER 2.73e-03 / 4.98e-04 (102 err) it 6.28 | B=1 1.581 ms p95 1.803 | B=64 14,481  B=1024 16,068  B=4096 16,423
+    PT-learned pooled (20+4x5)         FER 1.10e-03 / 1.12e-04 (23 err) it 6.27 | B=1 1.592 ms p95 1.791 | B=64 14,313  B=1024 16,048  B=4096 16,356
+    PT-learned local (20+4x5)          FER 1.15e-03 / 1.17e-04 (24 err) it 6.27 | B=1 1.591 ms p95 1.769 | B=64 14,348  B=1024 16,059  B=4096 16,359
+    PT-learned restart (20+4x5)        FER 1.44e-03 / 1.95e-04 (40 err) it 6.27 | B=1 1.606 ms p95 1.808 | B=64 14,355  B=1024 16,041  B=4096 16,340
+    PT-learned pooled (20+6x5)         FER 9.03e-04 / 7.81e-05 (16 err) it 6.27 | B=1 1.573 ms p95 1.763 | B=64 14,497  B=1024 16,065  B=4096 16,346
+
+=== 5G_BG1_k1056_n1408: n=1536 m=480 E=5856 | eval 3.0, 3.25 dB ===
+  training PT-learned pooled: 8417 params, 15.0 min
+    failure pool: 4096 frames; BP(20) failure rate in band 2.17e-02
+    step      1    0.7 min  loss 0.0583
+    step    200    1.2 min  loss 0.0437
+    step    400    2.0 min  loss 0.0504
+    step    600    2.7 min  loss 0.0370
+    step    800    3.4 min  loss 0.0500
+    step   1000    4.1 min  loss 0.0536
+    step   1200    4.8 min  loss 0.0537
+    step   1400    5.5 min  loss 0.0426
+    step   1600    6.2 min  loss 0.0346
+    step   1800    6.9 min  loss 0.0429
+    step   2000    7.6 min  loss 0.0473
+    step   2200    8.2 min  loss 0.0403
+    step   2400    8.9 min  loss 0.0405
+    step   2600    9.7 min  loss 0.0435
+    step   2800   10.3 min  loss 0.0282
+    step   3000   11.0 min  loss 0.0529
+    step   3200   11.7 min  loss 0.0409
+    step   3400   12.4 min  loss 0.0387
+    step   3600   13.1 min  loss 0.0361
+    step   3800   13.8 min  loss 0.0577
+    step   4000   14.5 min  loss 0.0450
+  training PT-learned local: 3665 params, 15.0 min
+    failure pool: 4096 frames; BP(20) failure rate in band 2.09e-02
+    step      1    0.8 min  loss 0.0447
+    step    200    1.2 min  loss 0.0553
+    step    400    1.9 min  loss 0.0313
+    step    600    2.6 min  loss 0.0410
+    step    800    3.2 min  loss 0.0376
+    step   1000    3.9 min  loss 0.0361
+    step   1200    4.6 min  loss 0.0451
+    step   1400    5.2 min  loss 0.0397
+    step   1600    5.9 min  loss 0.0311
+    step   1800    6.6 min  loss 0.0264
+    step   2000    7.2 min  loss 0.0381
+    step   2200    7.9 min  loss 0.0421
+    step   2400    8.6 min  loss 0.0483
+    step   2600    9.2 min  loss 0.0479
+    step   2800    9.9 min  loss 0.0433
+    step   3000   10.5 min  loss 0.0388
+    step   3200   11.2 min  loss 0.0375
+    step   3400   11.9 min  loss 0.0309
+    step   3600   12.5 min  loss 0.0465
+    step   3800   13.2 min  loss 0.0369
+    step   4000   13.9 min  loss 0.0322
+    step   4200   14.5 min  loss 0.0386
+  training PT-learned restart: 8417 params, 15.0 min
+    failure pool: 4096 frames; BP(20) failure rate in band 2.09e-02
+    step      1    0.8 min  loss 0.1684
+    step    200    1.3 min  loss 0.0681
+    step    400    2.0 min  loss 0.0658
+    step    600    2.7 min  loss 0.0773
+    step    800    3.3 min  loss 0.0644
+    step   1000    4.0 min  loss 0.0748
+    step   1200    4.7 min  loss 0.0435
+    step   1400    5.4 min  loss 0.0480
+    step   1600    6.1 min  loss 0.0680
+    step   1800    6.8 min  loss 0.0422
+    step   2000    7.5 min  loss 0.0502
+    step   2200    8.2 min  loss 0.0610
+    step   2400    8.9 min  loss 0.0738
+    step   2600    9.6 min  loss 0.0450
+    step   2800   10.3 min  loss 0.0522
+    step   3000   11.0 min  loss 0.0637
+    step   3200   11.7 min  loss 0.0488
+    step   3400   12.4 min  loss 0.0560
+    step   3600   13.1 min  loss 0.0609
+    step   3800   13.8 min  loss 0.0431
+    step   4000   14.5 min  loss 0.0499
+  hand PriorTilt tuned on 40960 frames at 3.0 dB: {'theta': 1.0, 'pi': 0.4, 'c1': 1.0, 'c2': 0.5} (FER 5.40e-03)
+    BP spa (20)                        FER 6.10e-03 / 4.83e-04 (99 err) it 8.33 | B=1 1.584 ms p95 2.100 | B=64 8,411  B=1024 8,079  B=4096 8,137
+    BP spa (40)                        FER 1.10e-03 / 4.88e-05 (10 err) it 8.33 | B=1 1.589 ms p95 2.124 | B=64 8,315  B=1024 8,006  B=4096 8,082
+    BP spa (50)                        FER 7.81e-04 / 4.39e-05 (9 err) it 8.34 | B=1 1.585 ms p95 2.117 | B=64 8,222  B=1024 8,008  B=4096 8,079
+    PriorTilt hand (20+4x5)            FER 5.88e-03 / 4.54e-04 (93 err) it 8.34 | B=1 1.831 ms p95 2.428 | B=64 7,576  B=1024 7,489  B=4096 7,754
+    PT-learned pooled (20+4x5)         FER 1.15e-03 / 5.37e-05 (11 err) it 8.33 | B=1 1.822 ms p95 2.405 | B=64 7,675  B=1024 7,634  B=4096 7,733
+    PT-learned local (20+4x5)          FER 1.15e-03 / 5.37e-05 (11 err) it 8.33 | B=1 1.839 ms p95 2.421 | B=64 7,658  B=1024 7,649  B=4096 7,747
+    PT-learned restart (20+4x5)        FER 1.66e-03 / 1.12e-04 (23 err) it 8.34 | B=1 1.835 ms p95 2.418 | B=64 7,690  B=1024 7,552  B=4096 7,769
+    PT-learned pooled (20+6x5)         FER 9.77e-04 / 4.39e-05 (9 err) it 8.34 | B=1 1.840 ms p95 2.432 | B=64 7,684  B=1024 7,628  B=4096 7,701
+
+=== 5G_BG2_k128_n256: n=304 m=176 E=926 | eval 3.0, 3.5 dB ===
+  training PT-learned pooled: 8305 params, 15.0 min
+    failure pool: 8192 frames; BP(20) failure rate in band 3.05e-02
+    step      1    0.1 min  loss 0.2367
+    step    200    0.4 min  loss 0.2303
+    step    400    0.6 min  loss 0.2189
+    step    600    0.9 min  loss 0.2054
+    step    800    1.2 min  loss 0.2239
+    step   1000    1.4 min  loss 0.2138
+    step   1200    1.7 min  loss 0.2129
+    step   1400    2.0 min  loss 0.1871
+    step   1600    2.2 min  loss 0.2192
+    step   1800    2.5 min  loss 0.1925
+    step   2000    2.8 min  loss 0.2033
+    step   2200    3.0 min  loss 0.2216
+    step   2400    3.3 min  loss 0.2057
+    step   2600    3.6 min  loss 0.1999
+    step   2800    3.8 min  loss 0.2162
+    step   3000    4.1 min  loss 0.2052
+    step   3200    4.4 min  loss 0.1723
+    step   3400    4.6 min  loss 0.2153
+    step   3600    4.9 min  loss 0.2388
+    step   3800    5.1 min  loss 0.1952
+    step   4000    5.4 min  loss 0.2189
+    step   4200    5.7 min  loss 0.2041
+    step   4400    5.9 min  loss 0.2115
+    step   4600    6.2 min  loss 0.2001
+    step   4800    6.5 min  loss 0.2057
+    step   5000    6.7 min  loss 0.2195
+    step   5200    7.0 min  loss 0.1974
+    step   5400    7.3 min  loss 0.1854
+    step   5600    7.5 min  loss 0.1921
+    step   5800    7.8 min  loss 0.2083
+    step   6000    8.1 min  loss 0.1866
+    step   6200    8.3 min  loss 0.2207
+    step   6400    8.6 min  loss 0.1952
+    step   6600    8.9 min  loss 0.2091
+    step   6800    9.1 min  loss 0.2205
+    step   7000    9.4 min  loss 0.2219
+    step   7200    9.6 min  loss 0.2115
+    step   7400    9.9 min  loss 0.2309
+    step   7600   10.2 min  loss 0.2048
+    step   7800   10.4 min  loss 0.2085
+    step   8000   10.7 min  loss 0.1887
+    step   8200   11.0 min  loss 0.2178
+    step   8400   11.2 min  loss 0.2261
+    step   8600   11.5 min  loss 0.1879
+    step   8800   11.8 min  loss 0.2275
+    step   9000   12.0 min  loss 0.2147
+    step   9200   12.3 min  loss 0.1997
+    step   9400   12.6 min  loss 0.2074
+    step   9600   12.8 min  loss 0.2212
+    step   9800   13.1 min  loss 0.1943
+    step  10000   13.4 min  loss 0.2227
+    step  10200   13.6 min  loss 0.2014
+    step  10400   13.9 min  loss 0.2006
+    step  10600   14.1 min  loss 0.2054
+    step  10800   14.4 min  loss 0.1987
+    step  11000   14.7 min  loss 0.2107
+    step  11200   14.9 min  loss 0.1910
+  training PT-learned local: 3553 params, 15.0 min
+    failure pool: 8192 frames; BP(20) failure rate in band 3.06e-02
+    step      1    0.1 min  loss 0.2535
+    step    200    0.3 min  loss 0.2182
+    step    400    0.6 min  loss 0.1978
+    step    600    0.8 min  loss 0.2206
+    step    800    1.0 min  loss 0.2334
+    step   1000    1.3 min  loss 0.2236
+    step   1200    1.5 min  loss 0.2039
+    step   1400    1.8 min  loss 0.2194
+    step   1600    2.0 min  loss 0.2173
+    step   1800    2.2 min  loss 0.2066
+    step   2000    2.5 min  loss 0.2028
+    step   2200    2.7 min  loss 0.1987
+    step   2400    2.9 min  loss 0.2141
+    step   2600    3.2 min  loss 0.2150
+    step   2800    3.4 min  loss 0.1938
+    step   3000    3.6 min  loss 0.2063
+    step   3200    3.9 min  loss 0.2131
+    step   3400    4.1 min  loss 0.1989
+    step   3600    4.3 min  loss 0.1923
+    step   3800    4.6 min  loss 0.2104
+    step   4000    4.8 min  loss 0.2008
+    step   4200    5.0 min  loss 0.2002
+    step   4400    5.3 min  loss 0.2172
+    step   4600    5.5 min  loss 0.2054
+    step   4800    5.8 min  loss 0.2242
+    step   5000    6.0 min  loss 0.2081
+    step   5200    6.2 min  loss 0.2082
+    step   5400    6.5 min  loss 0.2209
+    step   5600    6.7 min  loss 0.1971
+    step   5800    6.9 min  loss 0.2082
+    step   6000    7.2 min  loss 0.2173
+    step   6200    7.4 min  loss 0.2041
+    step   6400    7.6 min  loss 0.2084
+    step   6600    7.9 min  loss 0.2275
+    step   6800    8.1 min  loss 0.1889
+    step   7000    8.3 min  loss 0.1918
+    step   7200    8.6 min  loss 0.1829
+    step   7400    8.8 min  loss 0.2273
+    step   7600    9.0 min  loss 0.2156
+    step   7800    9.3 min  loss 0.2138
+    step   8000    9.5 min  loss 0.2070
+    step   8200    9.7 min  loss 0.2072
+    step   8400   10.0 min  loss 0.1994
+    step   8600   10.2 min  loss 0.2059
+    step   8800   10.5 min  loss 0.2099
+    step   9000   10.7 min  loss 0.2027
+    step   9200   10.9 min  loss 0.1906
+    step   9400   11.2 min  loss 0.2021
+    step   9600   11.4 min  loss 0.2094
+    step   9800   11.6 min  loss 0.1999
+    step  10000   11.9 min  loss 0.1899
+    step  10200   12.1 min  loss 0.2266
+    step  10400   12.3 min  loss 0.2142
+    step  10600   12.6 min  loss 0.2230
+    step  10800   12.8 min  loss 0.1912
+    step  11000   13.1 min  loss 0.2056
+    step  11200   13.3 min  loss 0.2130
+    step  11400   13.5 min  loss 0.2178
+    step  11600   13.8 min  loss 0.2258
+    step  11800   14.0 min  loss 0.2020
+    step  12000   14.2 min  loss 0.1972
+    step  12200   14.5 min  loss 0.1830
+    step  12400   14.7 min  loss 0.2233
+    step  12600   14.9 min  loss 0.1787
+  training PT-learned restart: 8305 params, 15.0 min
+    failure pool: 8192 frames; BP(20) failure rate in band 3.03e-02
+    step      1    0.1 min  loss 0.3299
+    step    200    0.4 min  loss 0.2544
+    step    400    0.6 min  loss 0.2457
+    step    600    0.9 min  loss 0.2410
+    step    800    1.2 min  loss 0.2315
+    step   1000    1.4 min  loss 0.2322
+    step   1200    1.7 min  loss 0.2134
+    step   1400    2.0 min  loss 0.2401
+    step   1600    2.2 min  loss 0.2106
+    step   1800    2.5 min  loss 0.2473
+    step   2000    2.7 min  loss 0.2432
+    step   2200    3.0 min  loss 0.2352
+    step   2400    3.3 min  loss 0.2260
+    step   2600    3.5 min  loss 0.2247
+    step   2800    3.8 min  loss 0.2191
+    step   3000    4.1 min  loss 0.2396
+    step   3200    4.3 min  loss 0.2507
+    step   3400    4.6 min  loss 0.2364
+    step   3600    4.9 min  loss 0.2268
+    step   3800    5.1 min  loss 0.2231
+    step   4000    5.4 min  loss 0.2172
+    step   4200    5.6 min  loss 0.2553
+    step   4400    5.9 min  loss 0.2019
+    step   4600    6.2 min  loss 0.2245
+    step   4800    6.4 min  loss 0.2291
+    step   5000    6.7 min  loss 0.2355
+    step   5200    7.0 min  loss 0.2182
+    step   5400    7.2 min  loss 0.2118
+    step   5600    7.5 min  loss 0.2245
+    step   5800    7.8 min  loss 0.2295
+    step   6000    8.0 min  loss 0.2188
+    step   6200    8.3 min  loss 0.2296
+    step   6400    8.6 min  loss 0.2131
+    step   6600    8.8 min  loss 0.2138
+    step   6800    9.1 min  loss 0.2351
+    step   7000    9.4 min  loss 0.2222
+    step   7200    9.6 min  loss 0.2394
+    step   7400    9.9 min  loss 0.2330
+    step   7600   10.1 min  loss 0.2460
+    step   7800   10.4 min  loss 0.2164
+    step   8000   10.7 min  loss 0.2306
+    step   8200   10.9 min  loss 0.2261
+    step   8400   11.2 min  loss 0.2389
+    step   8600   11.5 min  loss 0.2314
+    step   8800   11.7 min  loss 0.2106
+    step   9000   12.0 min  loss 0.2421
+    step   9200   12.3 min  loss 0.2289
+    step   9400   12.5 min  loss 0.2234
+    step   9600   12.8 min  loss 0.2186
+    step   9800   13.0 min  loss 0.2216
+    step  10000   13.3 min  loss 0.2223
+    step  10200   13.6 min  loss 0.2308
+    step  10400   13.8 min  loss 0.2382
+    step  10600   14.1 min  loss 0.2304
+    step  10800   14.4 min  loss 0.2055
+    step  11000   14.6 min  loss 0.2100
+    step  11200   14.9 min  loss 0.2396
+  hand PriorTilt tuned on 40960 frames at 3.0 dB: {'theta': 1.0, 'pi': 0.4, 'c1': 1.0, 'c2': 0.5} (FER 3.69e-03)
+    BP spa (20)                        FER 3.20e-03 / 3.76e-04 (77 err) it 4.90 | B=1 1.020 ms p95 1.422 | B=64 23,927  B=1024 75,334  B=4096 98,795
+    BP spa (40)                        FER 1.39e-03 / 1.37e-04 (28 err) it 4.90 | B=1 1.021 ms p95 1.419 | B=64 23,836  B=1024 62,582  B=4096 91,617
+    BP spa (50)                        FER 1.03e-03 / 1.12e-04 (23 err) it 4.90 | B=1 1.015 ms p95 1.434 | B=64 23,731  B=1024 58,057  B=4096 88,589
+    PriorTilt hand (20+4x5)            FER 3.15e-03 / 3.71e-04 (76 err) it 4.90 | B=1 1.202 ms p95 1.661 | B=64 19,722  B=1024 55,085  B=4096 83,991
+    PT-learned pooled (20+4x5)         FER 1.42e-03 / 1.22e-04 (25 err) it 4.90 | B=1 1.204 ms p95 1.656 | B=64 19,577  B=1024 52,704  B=4096 82,517
+    PT-learned local (20+4x5)          FER 1.39e-03 / 1.22e-04 (25 err) it 4.90 | B=1 1.210 ms p95 1.666 | B=64 19,747  B=1024 54,663  B=4096 84,533
+    PT-learned restart (20+4x5)        FER 1.51e-03 / 1.46e-04 (30 err) it 4.90 | B=1 1.214 ms p95 1.677 | B=64 19,839  B=1024 53,135  B=4096 83,833
+    PT-learned pooled (20+6x5)         FER 1.22e-03 / 9.28e-05 (19 err) it 4.90 | B=1 1.206 ms p95 1.658 | B=64 19,800  B=1024 49,795  B=4096 81,916
+
+# Experiment 2: BP + learned prior offsets, messages kept (base spa, groups 1, schedule 20+4x5)
+
+
+
+All rows early-stopping, lh.engine.Runner, one T4 session, same frames for every row.
+
+
+
+## 5G_BG1_k528_n704
+
+Eval Eb/N0 3.5 and 3.75 dB; B=1 latency and throughput at 3.75 dB. Hand PriorTilt {'theta': 1.0, 'pi': 0.4, 'c1': 0.5, 'c2': 0.5}. Learned models: PT pooled: 8417 params, trained 15.0 min (5514 steps); PT local: 3665 params, trained 15.0 min (5808 steps); PT restart: 8417 params, trained 15.0 min (5550 steps)
+
+![pareto](pareto_5G_BG1_k528_n704.png)
+
+| decoder | FER @3.5 | FER @3.75 | frame errors @3.75 | mean iters @3.75 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP spa (20) | 2.93e-03 | 5.32e-04 | 109 | 6.27 | 1.362 | 1.434 | 1.586 | 2.041 | 16,356 | 16,753 | 17,462 |
+| BP spa (40) | 1.15e-03 | 1.56e-04 | 32 | 6.27 | 1.373 | 1.437 | 1.559 | 2.050 | 16,345 | 16,740 | 17,174 |
+| BP spa (50) | 8.54e-04 | 1.07e-04 | 22 | 6.27 | 1.358 | 1.429 | 1.536 | 2.009 | 16,146 | 16,726 | 17,081 |
+| PriorTilt hand (20+4x5) | 2.73e-03 | 4.98e-04 | 102 | 6.28 | 1.581 | 1.662 | 1.803 | 2.348 | 14,481 | 16,068 | 16,423 |
+| PT-learned pooled (20+4x5) | 1.10e-03 | 1.12e-04 | 23 | 6.27 | 1.592 | 1.679 | 1.791 | 2.406 | 14,313 | 16,048 | 16,356 |
+| PT-learned local (20+4x5) | 1.15e-03 | 1.17e-04 | 24 | 6.27 | 1.591 | 1.683 | 1.769 | 2.367 | 14,348 | 16,059 | 16,359 |
+| PT-learned restart (20+4x5) | 1.44e-03 | 1.95e-04 | 40 | 6.27 | 1.606 | 1.692 | 1.808 | 2.424 | 14,355 | 16,041 | 16,340 |
+| PT-learned pooled (20+6x5) | 9.03e-04 | 7.81e-05 | 16 | 6.27 | 1.573 | 1.660 | 1.763 | 2.348 | 14,497 | 16,065 | 16,346 |
+
+## 5G_BG1_k1056_n1408
+
+Eval Eb/N0 3.0 and 3.25 dB; B=1 latency and throughput at 3.25 dB. Hand PriorTilt {'theta': 1.0, 'pi': 0.4, 'c1': 1.0, 'c2': 0.5}. Learned models: PT pooled: 8417 params, trained 15.1 min (4101 steps); PT local: 3665 params, trained 15.0 min (4301 steps); PT restart: 8417 params, trained 15.1 min (4101 steps)
+
+![pareto](pareto_5G_BG1_k1056_n1408.png)
+
+| decoder | FER @3.0 | FER @3.25 | frame errors @3.25 | mean iters @3.25 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP spa (20) | 6.10e-03 | 4.83e-04 | 99 | 8.33 | 1.584 | 1.493 | 2.100 | 2.364 | 8,411 | 8,079 | 8,137 |
+| BP spa (40) | 1.10e-03 | 4.88e-05 | 10 | 8.33 | 1.589 | 1.499 | 2.124 | 2.204 | 8,315 | 8,006 | 8,082 |
+| BP spa (50) | 7.81e-04 | 4.39e-05 | 9 | 8.34 | 1.585 | 1.493 | 2.117 | 2.205 | 8,222 | 8,008 | 8,079 |
+| PriorTilt hand (20+4x5) | 5.88e-03 | 4.54e-04 | 93 | 8.34 | 1.831 | 1.730 | 2.428 | 2.554 | 7,576 | 7,489 | 7,754 |
+| PT-learned pooled (20+4x5) | 1.15e-03 | 5.37e-05 | 11 | 8.33 | 1.822 | 1.724 | 2.405 | 2.526 | 7,675 | 7,634 | 7,733 |
+| PT-learned local (20+4x5) | 1.15e-03 | 5.37e-05 | 11 | 8.33 | 1.839 | 1.737 | 2.421 | 2.553 | 7,658 | 7,649 | 7,747 |
+| PT-learned restart (20+4x5) | 1.66e-03 | 1.12e-04 | 23 | 8.34 | 1.835 | 1.735 | 2.418 | 2.547 | 7,690 | 7,552 | 7,769 |
+| PT-learned pooled (20+6x5) | 9.77e-04 | 4.39e-05 | 9 | 8.34 | 1.840 | 1.737 | 2.432 | 2.561 | 7,684 | 7,628 | 7,701 |
+
+## 5G_BG2_k128_n256
+
+Eval Eb/N0 3.0 and 3.5 dB; B=1 latency and throughput at 3.5 dB. Hand PriorTilt {'theta': 1.0, 'pi': 0.4, 'c1': 1.0, 'c2': 0.5}. Learned models: PT pooled: 8305 params, trained 15.0 min (11233 steps); PT local: 3553 params, trained 15.0 min (12636 steps); PT restart: 8305 params, trained 15.0 min (11281 steps)
+
+![pareto](pareto_5G_BG2_k128_n256.png)
+
+| decoder | FER @3.0 | FER @3.5 | frame errors @3.5 | mean iters @3.5 | B=1 mean ms | B=1 median | B=1 p95 | B=1 p99 | B=64 cw/s | B=1024 cw/s | B=4096 cw/s |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| BP spa (20) | 3.20e-03 | 3.76e-04 | 77 | 4.90 | 1.020 | 0.832 | 1.422 | 1.950 | 23,927 | 75,334 | 98,795 |
+| BP spa (40) | 1.39e-03 | 1.37e-04 | 28 | 4.90 | 1.021 | 0.839 | 1.419 | 1.940 | 23,836 | 62,582 | 91,617 |
+| BP spa (50) | 1.03e-03 | 1.12e-04 | 23 | 4.90 | 1.015 | 0.837 | 1.434 | 1.927 | 23,731 | 58,057 | 88,589 |
+| PriorTilt hand (20+4x5) | 3.15e-03 | 3.71e-04 | 76 | 4.90 | 1.202 | 0.995 | 1.661 | 2.240 | 19,722 | 55,085 | 83,991 |
+| PT-learned pooled (20+4x5) | 1.42e-03 | 1.22e-04 | 25 | 4.90 | 1.204 | 0.997 | 1.656 | 2.260 | 19,577 | 52,704 | 82,517 |
+| PT-learned local (20+4x5) | 1.39e-03 | 1.22e-04 | 25 | 4.90 | 1.210 | 1.011 | 1.666 | 2.269 | 19,747 | 54,663 | 84,533 |
+| PT-learned restart (20+4x5) | 1.51e-03 | 1.46e-04 | 30 | 4.90 | 1.214 | 1.004 | 1.677 | 2.286 | 19,839 | 53,135 | 83,833 |
+| PT-learned pooled (20+6x5) | 1.22e-03 | 9.28e-05 | 19 | 4.90 | 1.206 | 0.997 | 1.658 | 2.261 | 19,800 | 49,795 | 81,916 |
+done

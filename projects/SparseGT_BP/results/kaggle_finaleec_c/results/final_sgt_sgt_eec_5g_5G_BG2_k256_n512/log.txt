@@ -1,0 +1,46 @@
+device: cuda | torch 2.11.0+cu130 | Tesla T4
+config: {'_note': 'EEC ablation, winner of the fixed rule (results/ablation_eec/SCREENING.md): ab_vn_k100, overall 0.99 vs 1.17 for the original (one seed, arm added after the first results). k_frac 1.0 means every bit is a token: no top-k selection remains.', 'name': 'SGT-EEC', 'overrides': {'attn': 'eec', 'k_frac': 1.0}}
+
+=== final_sgt_sgt_eec_5g_5G_BG2_k256_n512_5G_BG2_k256_n512: training SGT-EEC (5x10 BP it) (62785 parameters) on ['5G_BG2_k256_n512'] ===
+  hard pools (per band): [[1024, 1024, 1024, 1024]]
+  hard validation set: 3.00-3.33 dB: 1000, 3.33-3.67 dB: 1000, 3.67-4.00 dB: 355
+  step    500 |    7.7 min | lr 1.0e-03 | loss 0.0582 (bce 0.0516, syn 0.0652) | val BER 1.99e-05 BLER 3.10e-04 | hard-set FER 0.017 0.021 0.034
+  step   1000 |   13.5 min | lr 1.0e-03 | loss 0.0687 (bce 0.0598, syn 0.0886) | val BER 1.82e-05 BLER 2.48e-04 | hard-set FER 0.009 0.013 0.023
+  step   1500 |   19.3 min | lr 1.0e-03 | loss 0.0814 (bce 0.0733, syn 0.0811) | val BER 0.00e+00 BLER 0.00e+00 | hard-set FER 0.008 0.011 0.008
+  step   2000 |   25.1 min | lr 1.0e-03 | loss 0.0743 (bce 0.0663, syn 0.0793) | val BER 2.91e-06 BLER 2.48e-04 | hard-set FER 0.010 0.011 0.014
+  step   2500 |   30.9 min | lr 1.0e-03 | loss 0.0662 (bce 0.0587, syn 0.0753) | val BER 9.69e-07 BLER 6.20e-05 | hard-set FER 0.009 0.009 0.014
+  step   3000 |   36.7 min | lr 1.0e-03 | loss 0.0655 (bce 0.0591, syn 0.0635) | val BER 1.21e-06 BLER 6.20e-05 | hard-set FER 0.008 0.010 0.017
+  step   3500 |   42.5 min | lr 1.0e-03 | loss 0.0705 (bce 0.0626, syn 0.0786) | val BER 2.66e-06 BLER 1.86e-04 | hard-set FER 0.009 0.013 0.014
+  step   4000 |   48.2 min | lr 1.0e-03 | loss 0.0684 (bce 0.0601, syn 0.0838) | val BER 1.48e-05 BLER 2.48e-04 | hard-set FER 0.009 0.008 0.017
+  step   4500 |   54.0 min | lr 1.0e-03 | loss 0.0582 (bce 0.0524, syn 0.0577) | val BER 9.69e-07 BLER 1.24e-04 | hard-set FER 0.009 0.006 0.011
+  step   5000 |   59.8 min | lr 1.0e-03 | loss 0.0663 (bce 0.0587, syn 0.0754) | val BER 2.18e-06 BLER 1.86e-04 | hard-set FER 0.008 0.010 0.017
+  step   5500 |   65.6 min | lr 1.0e-03 | loss 0.0752 (bce 0.0648, syn 0.1042) | val BER 2.18e-06 BLER 1.86e-04 | hard-set FER 0.011 0.007 0.014
+  step   6000 |   71.4 min | lr 1.0e-03 | loss 0.0789 (bce 0.0710, syn 0.0790) | val BER 2.18e-06 BLER 1.86e-04 | hard-set FER 0.009 0.010 0.011
+  step   6500 |   77.2 min | lr 1.0e-03 | loss 0.0777 (bce 0.0678, syn 0.0998) | val BER 1.70e-06 BLER 1.24e-04 | hard-set FER 0.007 0.008 0.017
+  step   6741 |   80.0 min | lr 1.0e-03 | loss 0.0579 (bce 0.0519, syn 0.0604) | val BER 3.39e-06 BLER 6.20e-05 | hard-set FER 0.007 0.009 0.014
+GPU: Tesla T4 | NVML: True | energy counter: True
+  memory SGT-EEC (5x10 BP it)               train step B=256:   6187.9 MB | inference B=4096:   1927.3 MB | max train batch 512
+  memory SGT-EEC (5x40 BP it)               train step B=256:   8400.4 MB | inference B=4096:   1927.3 MB | max train batch 256
+
+--- final_sgt_sgt_eec_5g_5G_BG2_k256_n512_5G_BG2_k256_n512: evaluating on 5G_BG2_k256_n512 {'name': '5G_BG2_k256_n512', 'n': 512, 'k': 256, 'rate': 0.5, 'H_shape': [320, 576], 'edges': 1888, 'rank': 320, 'bg': 'bg2', 'Z': 32, 'i_ls': 0, 'k_ldpc': 320, 'fillers': 64, 'punctured': 64, 'base_rows_kept': 10, 'base_cols_kept': 20} ---
+  SGT-EEC (5x10 BP it)               0.50dB:7.4e-01 1.00dB:3.8e-01 1.50dB:9.8e-02 2.00dB:1.2e-02 2.50dB:7.1e-04 3.00dB:4.3e-05 3.50dB:1.0e-06 4.00dB:0.0e+00
+  SGT-EEC (5x10 BP it) + OSD-2       0.50dB:6.7e-01 1.00dB:3.2e-01 1.50dB:8.1e-02 2.00dB:9.8e-03 2.50dB:6.5e-04 3.00dB:3.1e-05 3.50dB:1.0e-06 4.00dB:0.0e+00
+  SGT-EEC (5x40 BP it)               0.50dB:6.7e-01 1.00dB:3.1e-01 1.50dB:5.9e-02 2.00dB:5.3e-03 2.50dB:3.0e-04 3.00dB:1.6e-05 3.50dB:0.0e+00
+  SGT-EEC (5x40 BP it) + OSD-2       0.50dB:6.3e-01 1.00dB:2.9e-01 1.50dB:5.4e-02 2.00dB:5.0e-03 2.50dB:2.7e-04 3.00dB:1.4e-05 3.50dB:0.0e+00
+  BP (50 it)                         0.50dB:7.0e-01 1.00dB:3.4e-01 1.50dB:7.8e-02 2.00dB:9.0e-03 2.50dB:5.1e-04 3.00dB:3.4e-05 3.50dB:0.0e+00
+  profiling at Eb/N0 = 2.0 dB (idle GPU 51.1 W)
+    SGT-EEC (5x10 BP it) [fixed] | B=1  34.535 ms | B=1024       1273 cw/s |   64.0 W | 51179.83 uJ/cw
+    SGT-EEC (5x10 BP it) [fixed, CUDA graph] | B=1   6.432 ms | B=1024       1220 cw/s |   64.1 W | 51602.91 uJ/cw
+    SGT-EEC (5x10 BP it) [early-stop] | B=1   5.718 ms | B=1024      10074 cw/s |   59.7 W |  6019.09 uJ/cw
+    SGT-EEC (5x10 BP it) + OSD-2 [early-stop] | B=1   4.693 ms | B=1024       2828 cw/s |   64.0 W | 23370.95 uJ/cw
+    SGT-EEC (5x40 BP it) [fixed] | B=1 104.538 ms | B=1024        940 cw/s |   31.9 W | 34500.20 uJ/cw
+    SGT-EEC (5x40 BP it) [fixed, CUDA graph] | B=1  20.116 ms | B=1024        898 cw/s |   65.0 W | 70580.57 uJ/cw
+    SGT-EEC (5x40 BP it) [early-stop] | B=1   7.833 ms | B=1024       5943 cw/s |   64.4 W | 11985.79 uJ/cw
+    SGT-EEC (5x40 BP it) + OSD-2 [early-stop] | B=1   5.508 ms | B=1024       2467 cw/s |   58.3 W | 27143.11 uJ/cw
+    BP (50 it) [fixed]           | B=1  21.889 ms | B=1024      11266 cw/s |   46.7 W |  4148.94 uJ/cw
+    BP (50 it) [fixed, CUDA graph] | B=1   3.441 ms | B=1024      11240 cw/s |   40.9 W |  3651.12 uJ/cw
+    BP (50 it) [early-stop]      | B=1   5.219 ms | B=1024      20163 cw/s |   36.5 W |  1918.05 uJ/cw
+    [cpu] SGT-EEC (5x10 BP it) [fixed] | B=1 42.29 ms | B=64 1106.03 ms
+    [cpu] SGT-EEC (5x40 BP it) [fixed] | B=1 102.50 ms | B=64 1822.16 ms
+    [cpu] BP (50 it) [fixed]     | B=1 15.61 ms | B=64 205.75 ms
+done
