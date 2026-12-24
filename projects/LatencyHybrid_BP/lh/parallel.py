@@ -26,7 +26,7 @@ from .hybrid import _reset_stats
 
 class KRunner(Runner):
     def __init__(self, dec, T0, R, Tr, K, offset_fn, check_every=5, dtype=torch.float32, plain_copy0=None,
-                 select="first", pert_rounds=None, warm=None):
+                 select="first", pert_rounds=None, warm=None, round_kernel=None):
         """select="first": a frame stops when any copy converges, that copy is the output (exp3-exp8).
         select="ml": during the first ``pert_rounds`` rounds (perturbation phase) a frame stops early only
         when its plain copy 0 converges; at the end of the perturbation phase and afterwards any converged
@@ -37,6 +37,9 @@ class KRunner(Runner):
         # warm (exp19): lh.regkernel.WarmTail -- with select="ml", every iteration after the perturbation phase runs
         # in one warm-started launch with a device-side "any copy converged" stop (no host syncs)
         self.warm = warm if select == "ml" else None
+        # round_kernel (exp20): lh.regkernel.RoundKernel -- each block (Tr iterations + round statistics + stopping
+        # rule) in one register-resident launch instead of one launch per iteration
+        self.round_kernel = round_kernel
         self.plain_copy0 = (K > 1) if plain_copy0 is None else plain_copy0
         assert select in ("first", "ml")
         self.select = select
@@ -81,6 +84,11 @@ class KRunner(Runner):
         dec, pg, aux = self.dec, self.pg, st["aux"]
         if a in self.hooks:
             self.hooks[a](self, st)
+        if self.round_kernel is not None and not self.round_kernel.emulate:
+            grouped = a >= self.T0
+            any_from = 0 if self.select == "first" else self.pert_end - 1
+            self.round_kernel(st, a, b, grouped, self.K, any_from, self.stats_from)
+            return
         L, c2v = st["L"], st["c2v"]
         grouped = a >= self.T0                   # copies exist only after T0
         if grouped:

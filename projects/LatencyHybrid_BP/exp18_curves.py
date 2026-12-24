@@ -64,6 +64,9 @@ def main():
     ap.add_argument("--no-sgt", action="store_true")
     ap.add_argument("--warm", action="store_true", help="exp19: add LH rows with the warm-started grouped tail")
     ap.add_argument("--skip-baselines", action="store_true", help="exp19: only layered BP(200) and the LH rows")
+    ap.add_argument("--round-kernel", action="store_true",
+                    help="exp20: add LH rows whose tail blocks run in one register-resident launch (+ warm tail); "
+                         "keeps only the warm-tail LH rows as reference")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -71,7 +74,7 @@ def main():
     em = dev.type != "cuda" or not HAVE_TRITON
     if args.quick:
         args.min_errors, args.max_frames, args.max_frames_slow, args.b1_frames = 2, 64, 64, 3
-    out = args.out or (("/kaggle/working/results/" + ("exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
+    out = args.out or (("/kaggle/working/results/" + ("exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
                        else os.path.join(HERE, "results", "exp18_local"))
     os.makedirs(out, exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a")
@@ -111,14 +114,14 @@ def main():
         sgt = None if args.no_sgt else load_sgt(name, dev)
         log(f"  SGT checkpoint: {getattr(sgt, 'trained_from', None) if sgt is not None else None}")
 
-        def lh(cap, f=12, Tr=3, warm=False):
+        def lh(cap, f=12, Tr=3, warm=False, rk=False):
             R = max(1, round((cap - f - Tr) / Tr))
             front = RegBP(g, f, num_warps=w, emulate=em)
             if not em:
                 front = GraphedFront(front, ex)
             return PersistentHybrid(g, dec, f, R, Tr, 4, learned_offsets(hyb, 512), layered_front=True, select="ml",
                                     pert_rounds=4, emulate=em, fused_tail=True, lean=True, front=front,
-                                    warm_tail=warm, warm_warps=w)
+                                    warm_tail=warm, warm_warps=w, round_kernel=rk)
 
         rows = [("Fused BP(200) flooding", 4096, False, lambda: FusedBP(g, 200, 10, emulate=em)),
                 ("Layered BP(25)", 4096, False, lambda: GraphedBP(RegBP(g, 25, num_warps=w, emulate=em), ex)),
@@ -140,8 +143,23 @@ def main():
                         log(f"  validation warm tail vs host tail (batched, {grid[0]} dB): {v}")
                     except Exception as ex_:  # noqa: BLE001
                         log(f"  validation failed: {type(ex_).__name__}: {str(ex_)[:300]}")
+        if hyb is not None and args.round_kernel:
+            rows += [("LatencyHybrid front 12, cap 100, warm tail + round kernel", 4096, False,
+                      lambda: lh(100, warm=True, rk=True)),
+                     ("LatencyHybrid front 12, cap 200, warm tail + round kernel", 4096, False,
+                      lambda: lh(200, warm=True, rk=True))]
+            if dev.type == "cuda":
+                from exp7_fused import compare
+                try:
+                    v = compare(lh(100, warm=True, rk=True), lh(100, warm=True), code, grid[0], 16384, 1024)
+                    res["validation_round_kernel_vs_warm"] = v
+                    log(f"  validation round kernel vs per-iteration tail (batched, {grid[0]} dB): {v}")
+                except Exception as ex_:  # noqa: BLE001
+                    log(f"  validation failed: {type(ex_).__name__}: {str(ex_)[:300]}")
         if args.skip_baselines:
             rows = [r for r in rows if r[0] == "Layered BP(200)" or r[0].startswith("LatencyHybrid")]
+        if args.round_kernel:
+            rows = [r for r in rows if not r[0].startswith("LatencyHybrid") or "warm" in r[0]]
         for label, fb, slow, make in rows:
             r = res["rows"].setdefault(label, dict(points={}))
             fn = None

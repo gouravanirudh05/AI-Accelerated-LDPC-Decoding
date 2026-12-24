@@ -408,3 +408,132 @@ class WarmTail:
                            iters, K, DC=pg.dc, num_warps=self.num_warps)
         st["used"][:rows] += used.long()
         st["done"][:rows] |= conv.bool()
+
+
+# ----------------------------------------------------------------------------------------------------------
+# One block of the K-copy tail in ONE launch (exp20): the Tr iterations of a learned round (or of the plain run before
+# the first round), with the round statistics the module needs and the KRunner stopping rule, register-resident.
+
+def _gen_source_round(kname, tiles):
+    T = len(tiles)
+    L = []
+    w = L.append
+    w("import triton")
+    w("import triton.language as tl")
+    w("from lh.persistent import _spa")
+    w("")
+    w("")
+    w("@triton.jit")
+    w(f"def {kname}(L, C, act, flag, anyd, cpy, used_out, conv_out, lmin, lmax, flips, hard, bits, n, LS, m, iters, K, t0,")
+    w("        any_from, stats_from, DC: tl.constexpr, BN: tl.constexpr):")
+    w("    r = tl.program_id(0)")
+    w("    f = r // K")
+    w("    a = tl.load(act + r).to(tl.int32)")
+    w("    c0 = tl.load(cpy + r).to(tl.int32) == 0")
+    w("    zero = tl.sum(tl.zeros([2], dtype=tl.int32), 0)")
+    w("    it = zero")
+    w("    conv = zero")
+    w("    if a != 0:")
+    w("        bL = r * LS")
+    w("        bn = r * n")
+    for t, (s0, cnt, deg, BC, BD) in enumerate(tiles):
+        w(f"        oc{t} = tl.arange(0, {BC})[:, None]")
+        w(f"        od{t} = tl.arange(0, {BD})[None, :]")
+        w(f"        bit{t} = tl.load(bits + ({s0} + oc{t}) * DC + od{t}, mask=(oc{t} < {cnt}) & (od{t} < {deg}), other=n)")
+        w(f"        ok{t} = bit{t} < n")
+        w(f"        c{t} = tl.load(C + (r * m + {s0} + oc{t}) * DC + od{t}, mask=ok{t}, other=0.0)")
+    w("        stop = zero")
+    w("        while (it < iters) & (conv == 0) & (stop == 0):")
+    for t in range(T):
+        w(f"            Lv = tl.load(L + bL + bit{t}, mask=ok{t}, other=0.0)")
+        w(f"            v = Lv - c{t}")
+        w(f"            nw = _spa(v, ok{t})")
+        w(f"            c{t} = nw")
+        w(f"            tl.store(L + bL + bit{t}, v + nw, mask=ok{t})")
+        w("            tl.debug_barrier()")
+    w("            t = t0 + it")
+    w("            it += 1")
+    w("            if t >= stats_from:                            # round statistics (lh.hybrid features)")
+    w("                for s in range(0, n, BN):")
+    w("                    o = s + tl.arange(0, BN)")
+    w("                    mk = o < n")
+    w("                    Lx = tl.load(L + bL + o, mask=mk, other=0.0)")
+    w("                    tl.store(lmin + bn + o, tl.minimum(tl.load(lmin + bn + o, mask=mk, other=0.0), Lx), mask=mk)")
+    w("                    tl.store(lmax + bn + o, tl.maximum(tl.load(lmax + bn + o, mask=mk, other=0.0), Lx), mask=mk)")
+    w("                    h = (Lx < 0).to(tl.int8)")
+    w("                    ho = tl.load(hard + bn + o, mask=mk, other=0)")
+    w("                    fl = tl.load(flips + bn + o, mask=mk, other=0.0)")
+    w("                    tl.store(flips + bn + o, fl + (h != ho).to(tl.float32), mask=mk)")
+    w("                    tl.store(hard + bn + o, h, mask=mk)")
+    w("                tl.debug_barrier()")
+    w("            unsat = zero")
+    for t in range(T):
+        w(f"            Ls{t} = tl.load(L + bL + bit{t}, mask=ok{t}, other=0.0)")
+    for t in range(T):
+        w(f"            unsat += tl.sum(tl.sum(((Ls{t} < 0) & ok{t}).to(tl.int32), 1) % 2, 0)")
+    w("            conv = (unsat == 0).to(tl.int32)")
+    w("            if (conv != 0) & (c0 | (t >= any_from)):")
+    w("                tl.atomic_xchg(flag + f, 1)")
+    w("            stop = tl.atomic_max(flag + f, 0)")
+    w("            if t >= any_from:                              # a copy converged earlier also stops the frame")
+    w("                stop = stop | tl.load(anyd + f)")
+    for t, (s0, cnt, deg, BC, BD) in enumerate(tiles):
+        w(f"        tl.store(C + (r * m + {s0} + oc{t}) * DC + od{t}, c{t}, mask=ok{t})")
+    w("    tl.store(used_out + r, it)")
+    w("    tl.store(conv_out + r, conv)")
+    return "\n".join(L) + "\n"
+
+
+class RoundKernel:
+    """Runs a whole block [a, b) of lh.parallel.KRunner (hook already applied) in one launch: per row, layered SPA
+    iterations with messages kept, the round statistics (lmin / lmax / flips / hard) from ``stats_from`` on, and the
+    KRunner stopping rule -- grouped (K copies per frame, frame-major): a converged copy is frozen at its codeword;
+    the frame stops when copy 0 converges, or any copy at iteration >= ``any_from``; ungrouped: each row is its own
+    frame. Rows inactive at the start (done / stopped) are untouched. Graph-capturable (no host syncs)."""
+
+    def __init__(self, pg, num_warps=16, emulate=False):
+        self.pg, self.num_warps = pg, num_warps
+        self.emulate = emulate or not HAVE_TRITON or pg.bits.device.type != "cuda"
+        self.tiles = tile_shapes(pg)
+        self.bits32 = pg.bits.to(torch.int32).contiguous()
+        self.kern = None
+        if not self.emulate:
+            key = ("round", tuple(self.tiles))
+            if key not in _CACHE:
+                h = hashlib.sha1(repr(key).encode()).hexdigest()[:12]
+                _CACHE[key] = _load_generated(f"_k_round_{h}", _gen_source_round(f"_k_round_{h}", self.tiles))
+            self.kern = _CACHE[key]
+
+    def __call__(self, st, a, b, grouped, K, any_from, stats_from):
+        pg, aux = self.pg, st["aux"]
+        S = st["L"].shape[0]
+        dev = st["L"].device
+        frozen = (aux["stop"] | st["done"]) if grouped else st["done"]
+        act = (~frozen).to(torch.int8)
+        Kk = K if grouped else 1
+        grp = torch.arange(S, device=dev) // Kk
+        nf = (S + Kk - 1) // Kk
+        flag = torch.zeros(nf, dtype=torch.int32, device=dev)
+        anyd = torch.zeros(nf, dtype=torch.int32, device=dev)
+        if grouped:
+            flag.scatter_reduce_(0, grp, aux["stop"].int(), "amax")
+            anyd.scatter_reduce_(0, grp, st["done"].int(), "amax")
+        cpy = aux["copy"] if grouped else torch.zeros(S, dtype=torch.long, device=dev)
+        used = torch.empty(S, dtype=torch.int32, device=dev)
+        conv = torch.empty(S, dtype=torch.int32, device=dev)
+        stats = bool(aux) and "lmin" in aux
+        dummyf = st["L"]
+        self.kern[(S,)](st["L"], st["C"], act, flag, anyd, cpy.to(torch.int8), used, conv,
+                        aux["lmin"] if stats else dummyf, aux["lmax"] if stats else dummyf,
+                        aux["flips"] if stats else dummyf, aux["hard8"] if stats else act,
+                        self.bits32, pg.n, pg.n + 1, pg.m, b - a, Kk, a, any_from if grouped else 0,
+                        stats_from if stats else 1 << 30, DC=pg.dc, BN=256, num_warps=self.num_warps)
+        st["used"].add_(used.long())
+        st["done"].logical_or_(conv.bool())
+        if grouped:
+            fs = flag.clone()
+            if b - 1 >= any_from:                         # end of the block at/after the "any copy" iteration
+                fs.scatter_reduce_(0, grp, st["done"].int(), "amax")
+            aux["stop"].logical_or_(fs[grp].bool())
+        if stats:
+            aux["hard"].copy_(aux["hard8"].bool())
