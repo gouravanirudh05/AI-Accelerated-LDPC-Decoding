@@ -64,3 +64,8 @@ B = 1 path with every tail step in CUDA graphs (lh/fastb1.py FastHybridB1). Low-
 the module: no consistent gain. Device-side async stop -> ~5 % of tail frames decide differently run to run (same
 algorithm). Summary: EXP22_SUMMARY.md.
 
+## Exp 23 (2026-12-24, gouravanirudh/lh-ldpc-exp23-t4) -- DONE
+Learned-round sweep (4 / 3 / 2 / 1) without retraining. 2 rounds = new default: FER 0.79-0.97x of layered BP(200), low-Eb/N0
+p99 -30 to -35 % vs 4 rounds; op-point latency unchanged. Best decoder now: 0.113 / 0.259 / 0.076 ms mean at the op points.
+Summary: EXP23_SUMMARY.md.
+
