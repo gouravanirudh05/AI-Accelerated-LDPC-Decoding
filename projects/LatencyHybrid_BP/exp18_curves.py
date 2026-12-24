@@ -77,6 +77,7 @@ def main():
     ap.add_argument("--ablate", action="store_true",
                     help="exp24: learned module vs untrained random perturbations (same decoder, 2 rounds), "
                          "K = 4 / 16, and cross-code (Z) transfer of the learned model; 2 Eb/N0 points per code")
+    ap.add_argument("--only", default=None, help="comma list of row-label prefixes to keep")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -245,6 +246,10 @@ def main():
             rows = [r for r in rows if not r[0].startswith("LatencyHybrid") or "warm" in r[0] or "B=1" in r[0]]
         if args.fast_b1 and not args.pert_list:
             rows = [r for r in rows if "warm tail + round kernel" in r[0] or "B=1" in r[0] or r[0] == "Layered BP(200)"]
+        if args.only:
+            keep = [x.strip() for x in args.only.split(",")]
+            rows = [r for r in rows if any(r[0].startswith(k) for k in keep)]
+        log("  rows: " + "; ".join(r[0] for r in rows))
         for label, fb, slow, make, *lat_only in rows:
             r = res["rows"].setdefault(label, dict(points={}))
             fn = None
