@@ -45,3 +45,8 @@ FER curves (5 points per code, >= 100 errors) + latency vs Eb/N0. LH has the low
 row-layered BP(200), 0.34-0.70x of BP-SGT 5x40. At/above the operating points +0.04-0.05 ms over layered BP(200);
 at low Eb/N0 (FER >= 1e-2) its mean / p99 are 2-6x layered BP (host-driven tail runs to the cap). Summary: EXP18_SUMMARY.md.
 
+## Exp 19 (2026-12-24, gouravanirudh/lh-ldpc-exp19-t4) -- DONE
+Warm-started grouped tail (lh/regkernel.WarmTail): plain continuation of the K-copy tail in one launch, device-side stop.
+Same FER; low-Eb/N0 mean -22 to -40 % (cap 100), cap 200 now about as fast as cap 100; op-point mean -3 to -9 %. p99 at
+low Eb/N0 still dominated by the host-driven perturbation phase. Summary: EXP19_SUMMARY.md.
+
