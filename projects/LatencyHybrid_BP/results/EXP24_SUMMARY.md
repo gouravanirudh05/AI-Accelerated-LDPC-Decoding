@@ -3,7 +3,7 @@
 Question: does the learned GNN matter, or does any perturbation of the copies give the gain? Same decoder for all rows:
 RegBP layered front 12 iterations, then K copies (copy 0 plain), 2 perturbation rounds of 3 iterations, plain
 continuation to ~100 iterations, ML (correlation) selection, B = 1 graphed tail. No training. >= 300 frame errors per point
-(about +/-12 % per FER). Frames are seeded per Eb/N0 point, so every row sees the same frames.
+(about +/-12 % per FER). Frames are seeded per Eb/N0 point and batch, so all K = 4 rows see the same frames (the K = 16 rows used batch 1024, i.e. other frames; exp25 uses batch 4096 everywhere).
 
 The learned rows were missing from the first run (model directory not passed: my mistake) and were re-run on the
 same frames in exp24b (`gouravanirudh/lh-ldpc-exp24b-t4`); its layered BP(200) row reproduced the exp24 error counts
