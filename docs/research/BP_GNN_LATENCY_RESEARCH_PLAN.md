@@ -479,3 +479,23 @@ GPU systems and general GNN efficiency
 - Zhang, Liu, Sun, Shah. Graph-less Neural Networks (GLNN). arXiv 2110.08727
 - Popescu, Sáez de Ocáriz Borde, Liò. Adaptive Depth in Looped Transformers. arXiv 2607.20519
 - Cardini et al. Integer Quantization of GNNs for Real-Time FPGA Track Finding. arXiv 2609.28144
+
+## 4c. Novelty check for a paper (2026-12-24)
+
+Our learned part = plain-BP anchor copy + K-1 copies with learned prior offsets from a GNN on the BP state, trained
+with a best-of-K (winner-take-all) loss, ML (correlation) selection, run only on frames BP has not solved.
+Closest prior work found (abstracts read; arXiv):
+
+| paper | what it does | overlap with ours |
+|---|---|---|
+| Krieg, Bezner, ten Brink, "Joint End-to-End Training of Weighted BP Decoder Ensembles", arXiv 2610.33559 | learns ensemble diversity via per-member Tanner-graph edge weights; compares 4 ensemble losses, **best-member training wins**; (64,32) PEG and CCSDS (128,64), 10 members ~0.66 dB at FER 1e-4 | **same training objective (best-of-K / MCL)**; theirs is input-independent weights, short codes, no latency study |
+| Bezner, Krieg, ten Brink, "Row-Boosted Ensemble BP" (RBE), arXiv 2608.09560 | untrained: members boost outgoing messages of a few check rows; 5G BG1 (144,96), 32 members: FER 1.6e-2 -> 1.6e-3 vs BP-20 | strong untrained 5G ensemble baseline we must beat |
+| Krieg et al., "Comparative Study of Ensemble Decoding for Short LDPC", arXiv 2410.23980 | MBBP, AED, scheduling, noise-aided (NED), saturated BP, ML selection | NED = our random-gauss baseline |
+| Ismail, Le Bidan, Dupraz, "Learning Variable Node Selection for Multi-Round BP", arXiv 2507.03461 | syndrome-based NN predicts which VNs multi-round BP should perturb | learned, state-dependent perturbation choice (sequential rounds, not parallel) |
+| Raviv et al., "CRC-Aided Learned Ensembles of BP Polar Decoders" | learned ensemble with gating, polar codes | learned ensembles |
+| Krieg et al., "SECS", arXiv 2608.09563 | combine shallow members' messages + OSD re-encoding -> near-ML, low latency | low-latency ensembles + OSD |
+
+Consequences: best-of-K training of BP ensembles is not new on its own. What is not covered by these papers:
+state-dependent (GNN) perturbations conditioned on the stalled BP state; compute spent only on unsolved frames
+(adaptive test-time compute); long 5G codes (704-1408); measured B = 1 GPU latency. Any paper must include an untrained
+ensemble baseline (noise-aided, RBE) at equal K in the same session (exp24 covers noise-aided and PriorTilt).
