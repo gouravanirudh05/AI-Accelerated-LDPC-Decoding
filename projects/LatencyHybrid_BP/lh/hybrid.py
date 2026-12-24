@@ -85,6 +85,11 @@ class OffsetNet(nn.Module):
         nn.init.zeros_(self.head.bias)
 
     def forward(self, ctx, L, llr, lmin, lmax, flips, offset, rounds_len, copy=None, c2v=None):
+        s, x = self.embed(ctx, L, llr, lmin, lmax, flips, offset, rounds_len, copy=copy)
+        return s * self.head(x).squeeze(-1).to(s.dtype)
+
+    def embed(self, ctx, L, llr, lmin, lmax, flips, offset, rounds_len, copy=None):
+        """-> (decision signs s [B, n], per-bit hidden features x [B, n, d])."""
         n = ctx.n
         Ln = L[:, :n]
         s = torch.where(Ln < 0, -torch.ones_like(Ln), torch.ones_like(Ln))
@@ -111,7 +116,7 @@ class OffsetNet(nn.Module):
             cc = cp + self.coarse(col_in)                                           # [B, ncol, d]
             gl = self.glob(torch.cat([cc.mean(1), cc.amax(1)], -1))                 # [B, d]
             x = x + self.bcast(torch.cat([cc[:, ctx.col], gl[:, None].expand(-1, n, -1)], -1))
-        return s * self.head(x).squeeze(-1).to(Ln.dtype)
+        return s, x
 
 
 class OffsetNetV2(nn.Module):

@@ -500,6 +500,24 @@ def test_regkernel():
         L, used = kr(llr)
         ok &= check(f"KRunner keeps K = {K} copies (block size {kr.blk})", kr.K == K and kr.blk == 3,
                     f"K {kr.K}, tail frames {kr.diag.get('tail_frames')}")
+    # exp27: untrained NoiseNet == gauss sigma0 offsets (same RNG draws); NoiseNet trains
+    from lh.hybrid import FailurePool, GraphCtx
+    from lh.noisenet import NoiseNet, noise_offsets, train_noise
+    net = NoiseNet(GraphCtx(dec.pg), d=8, sigma0=0.3)
+    torch.manual_seed(3)
+    _, llr = code.sample(8, 1.0)
+    st = dict(L=torch.nn.functional.pad(llr, (0, 1)), prior=llr,
+              aux=dict(lmin=llr, lmax=llr, flips=torch.zeros_like(llr)))
+    torch.manual_seed(7)
+    o1 = noise_offsets(net, 4, 3)(None, st)
+    torch.manual_seed(7)
+    o2 = gauss_offsets(0.3)(None, st)
+    ok &= check("untrained NoiseNet offsets == gauss 0.3 offsets", torch.allclose(o1, o2, atol=1e-6),
+                f"max diff {float((o1 - o2).abs().max()):.2e}")
+    pool = FailurePool(dec, code, (0.5, 1.5), 6, 3, size=32, batch=64)
+    info = train_noise(net, dec, pool, 4, 6, 3, R=2, Tc=2, minutes=0.05, batch=4, log=lambda *a: None, quick=True)
+    w = net.ha.weight.abs().sum() + net.hb.weight.abs().sum()
+    ok &= check("NoiseNet trains (heads leave zero)", info["steps"] > 0 and float(w) > 0, f"{info['steps']} steps")
     return ok
 
 

@@ -31,7 +31,7 @@ from lh.parallel import diag_offsets, gauss_offsets, hand_offsets, learned_offse
 from lh.persistent import HAVE_TRITON, PersistentHybrid  # noqa: E402
 from lh.regkernel import GraphedBP, GraphedFront, RegBP  # noqa: E402
 from lh.sgt_port import load_sgt  # noqa: E402
-from exp1_pareto import time_b1  # noqa: E402
+from exp1_pareto import time_b1, time_batch  # noqa: E402
 
 GRID = {"5G_BG1_k528_n704": [3.0, 3.25, 3.5, 3.75, 4.0],
         "5G_BG1_k1056_n1408": [2.5, 2.75, 3.0, 3.25, 3.5],
@@ -42,6 +42,8 @@ WARPS = {"5G_BG1_k528_n704": 8, "5G_BG1_k1056_n1408": 32, "5G_BG2_k128_n256": 16
 
 def fer_until(fn, code, ebno, min_err, max_frames, batch, seed):
     errs, frames, iters, i, idx = 0, 0, 0.0, 0, []
+    cls = dict(ml_certified=0, wrong_cw_lower_corr=0, no_codeword=0)
+    gph = code.graph
     while errs < min_err and frames < max_frames:
         b = min(batch, max_frames - frames)
         torch.manual_seed(seed + i)
@@ -50,10 +52,21 @@ def fer_until(fn, code, ebno, min_err, max_frames, batch, seed):
         e = ((L < 0).float() != c).any(1)
         errs += int(e.sum())
         idx += (torch.nonzero(e).squeeze(1) + frames).tolist()    # frame indices in error (paired tests)
+        if e.any():   # classify each frame error: (a) ML-certified, (b) wrong codeword below the truth, (c) no codeword
+            Le, ce, xe = L[e], c[e], llr[e].float()
+            hard = (Le < 0).float()
+            syn = torch.zeros(hard.shape[0], gph.m, device=hard.device).index_add_(
+                1, gph.e_c, hard[:, gph.e_v]).remainder_(2).sum(1)
+            cw = syn == 0
+            corr_out = (xe * (1 - 2 * hard)).sum(1)
+            corr_true = (xe * (1 - 2 * ce.float())).sum(1)
+            cls["ml_certified"] += int((cw & (corr_out >= corr_true)).sum())
+            cls["wrong_cw_lower_corr"] += int((cw & (corr_out < corr_true)).sum())
+            cls["no_codeword"] += int((~cw).sum())
         iters += float(used.float().sum())
         frames += b
         i += 1
-    return dict(fer=errs / frames, frame_errors=errs, frames=frames, mean_iters=iters / frames, err_idx=idx)
+    return dict(fer=errs / frames, frame_errors=errs, frames=frames, mean_iters=iters / frames, err_idx=idx, err_class=cls)
 
 
 def main():
@@ -86,6 +99,10 @@ def main():
     ap.add_argument("--ksweep", action="store_true",
                     help="exp26: noise-aided ensemble scaling, K = 16 / 32 / 64, sigma .3 / .45, 2 cleared rounds; "
                          "plus K = 16 with 1 and 3 perturbation rounds")
+    ap.add_argument("--noise-train", type=float, default=0.0,
+                    help="exp27: train NoiseNet (learned per-bit noise scale/mean, one call per frame, init = gauss "
+                         "sigma 0.3) for this many minutes per code at K = 16 and compare with gauss K = 16")
+    ap.add_argument("--tput", action="store_true", help="also measure B = 4096 throughput at the last Eb/N0 point")
     ap.add_argument("--only", default=None, help="comma list of row-label prefixes to keep")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--out", default=None)
@@ -94,7 +111,7 @@ def main():
     em = dev.type != "cuda" or not HAVE_TRITON
     if args.quick:
         args.min_errors, args.max_frames, args.max_frames_slow, args.b1_frames = 2, 64, 64, 3
-    out = args.out or (("/kaggle/working/results/" + ("exp26" if args.ksweep else "exp25" if args.ablate2 else "exp24" if args.ablate else "exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
+    out = args.out or (("/kaggle/working/results/" + ("exp27" if args.noise_train else "exp26" if args.ksweep else "exp25" if args.ablate2 else "exp24" if args.ablate else "exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
                        else os.path.join(HERE, "results", "exp18_local"))
     os.makedirs(out, exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a")
@@ -114,7 +131,7 @@ def main():
     for name in args.codes.split(","):
         code = load(name, dev)
         g = code.graph
-        grid = ABL_GRID[name] if (args.ablate or args.ablate2 or args.ksweep) else GRID[name]
+        grid = ABL_GRID[name] if (args.ablate or args.ablate2 or args.ksweep or args.noise_train) else GRID[name]
         w = WARPS[name]
         log(f"\n=== {name}: n={g.n} m={g.m} | Eb/N0 {grid} | RegBP warps {w} ===")
         res = dict(grid=grid, rows={})
@@ -277,6 +294,46 @@ def main():
                                            ("re-drawn every round", 28, False)):
                         lab = f"Gauss {sg} K={K}, {mode}"
                         rows.append((lab, 4096, False, mk(lab, lambda sg=sg: gauss_offsets(sg), K, pr, keep)))
+        if args.noise_train:
+            import copy as _copy
+            from lh.codes import CODES
+            from lh.fastb1 import FastHybridB1
+            from lh.hybrid import FailurePool, GraphCtx
+            from lh.noisenet import NoiseNet, noise_offsets, train_noise
+            rows = [r for r in rows if r[0] == "Layered BP(200)"]
+            spec = CODES[name]
+            net = NoiseNet(GraphCtx(dec.pg), d=24, pool=True, sigma0=0.3).to(dev)
+            net0 = _copy.deepcopy(net).eval()
+            for p_ in net0.parameters():
+                p_.requires_grad_(False)
+            npar = sum(p_.numel() for p_ in net.parameters())
+            log(f"  NoiseNet: {npar} params; training {args.noise_train} min at K = 16 (T0 15 = front 12 + 3, "
+                f"2 rounds of 3, continuation 6)")
+            pool = FailurePool(dec, code, (spec["band"][0] - 0.5, spec["band"][1]), 15, 3,
+                               size=8192 if g.n <= 800 else 4096, batch=4096 if dev.type == "cuda" else 64)
+            info = train_noise(net, dec, pool, 16, 15, 3, R=2, Tc=6, minutes=args.noise_train,
+                               batch=32 if g.n <= 800 else 16, log=log, quick=args.quick)
+            for p_ in net.parameters():
+                p_.requires_grad_(False)
+            os.makedirs(os.path.join(out, "models"), exist_ok=True)
+            torch.save(dict(state_dict=net.state_dict(), code=name, train=info),
+                       os.path.join(out, "models", f"{name}_noisenet.pt"))
+            res["train"] = info
+
+            def mk3(label, offf, K):
+                def f():
+                    o = diag_offsets(offf(), K, dev)
+                    h = FastHybridB1(g, dec, 12, 28, 3, K, o, ex, pert_rounds=2, warps=w)
+                    h.ref.tail.diag = {}
+                    diags[label] = (h, o)
+                    return h
+                return f
+            for lab, offf, K in [("Gauss 0.3 K=16 (baseline)", lambda: gauss_offsets(0.3), 16),
+                                 ("NoiseNet untrained K=16 (= baseline)", lambda: noise_offsets(net0, 16, 3), 16),
+                                 ("NoiseNet trained K=16", lambda: noise_offsets(net, 16, 3), 16),
+                                 ("Gauss 0.3 K=4", lambda: gauss_offsets(0.3), 4),
+                                 ("NoiseNet trained K=4", lambda: noise_offsets(net, 4, 3), 4)]:
+                rows.append((lab, 4096, False, mk3(lab, offf, K)))
         if args.ksweep:
             from lh.fastb1 import FastHybridB1
             rows = [r for r in rows if r[0] == "Layered BP(200)"]
@@ -330,7 +387,14 @@ def main():
                         h.ref.tail.diag = {}
                         o.acc.zero_()
                     pt["b1"] = time_b1(fn, xs, dev)
+                    if args.tput and e == grid[-1] and dev.type == "cuda":
+                        torch.manual_seed(99)
+                        xb = code.sample(4096, e)[1]
+                        pt["tput_cw_s_B4096"] = time_batch(fn, xb, dev)
+                        log(f"    {label} throughput B=4096 @ {e:.2f} dB: {pt['tput_cw_s_B4096']:.0f} cw/s")
                     r["points"][f"{e:.2f}"] = pt
+                    if "err_class" in pt:
+                        log(f"    errors {label} {e:.2f} dB: {pt['err_class']}")
                     log(f"    {label:34s} {e:.2f} dB: FER {pt['fer']:.2e} ({pt['frame_errors']} / {pt['frames']}) "
                         f"it {pt['mean_iters']:.2f} | B=1 {pt['b1']['mean_ms']:.3f} ms p99 {pt['b1']['p99_ms']:.3f}")
                     allres[name] = res
