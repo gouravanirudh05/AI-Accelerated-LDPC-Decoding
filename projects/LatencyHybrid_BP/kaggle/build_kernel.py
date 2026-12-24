@@ -53,6 +53,7 @@ EXPS = {
     "exp27": dict(script="exp18_curves.py", title="LH LDPC Exp27"),
     "exp28": dict(script="exp18_curves.py", title="LH LDPC Exp28"),
     "exp29": dict(script="exp18_curves.py", title="LH LDPC Exp29"),
+    "exp30": dict(script="exp18_curves.py", title="LH LDPC Exp30"),
     "exp25dbg": dict(script="exp25_debug.py", title="LH LDPC Exp25dbg"),
 }
 

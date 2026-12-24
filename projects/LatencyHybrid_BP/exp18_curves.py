@@ -109,6 +109,12 @@ def main():
                     help="exp29: the trained sparse GT (BP-SGT checkpoint) as copy proposals in the K-copy ensemble: "
                          "1 SGT copy + 15 Gauss vs 16 Gauss; copy 0 + SGT vs copy 0 + Gauss (K = 2); sparse Gauss "
                          "(noise only on the 10% least confident bits); no training")
+    ap.add_argument("--sgt-train", type=float, default=0.0,
+                    help="exp30: fine-tune the BP-SGT checkpoint as the single learned copy (K = 2) inside this decoder "
+                         "for this many minutes per code, on frames copy 0 fails at the cap; compare with Gauss K = 2 "
+                         "(equal compute) and Gauss K = 16 / 64 (equal B = 1 latency)")
+    ap.add_argument("--sgt-kfrac", type=float, default=0.1, help="exp30: fraction of bits the SGT selects")
+    ap.add_argument("--tput-all", action="store_true", help="measure B = 4096 throughput at every Eb/N0 point")
     ap.add_argument("--tput", action="store_true", help="also measure B = 4096 throughput at the last Eb/N0 point")
     ap.add_argument("--only", default=None, help="comma list of row-label prefixes to keep")
     ap.add_argument("--quick", action="store_true")
@@ -118,7 +124,7 @@ def main():
     em = dev.type != "cuda" or not HAVE_TRITON
     if args.quick:
         args.min_errors, args.max_frames, args.max_frames_slow, args.b1_frames = 2, 64, 64, 3
-    out = args.out or (("/kaggle/working/results/" + ("exp29" if args.sgtmix else "exp28" if args.sigsweep else "exp27" if args.noise_train else "exp26" if args.ksweep else "exp25" if args.ablate2 else "exp24" if args.ablate else "exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
+    out = args.out or (("/kaggle/working/results/" + ("exp30" if args.sgt_train else "exp29" if args.sgtmix else "exp28" if args.sigsweep else "exp27" if args.noise_train else "exp26" if args.ksweep else "exp25" if args.ablate2 else "exp24" if args.ablate else "exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
                        else os.path.join(HERE, "results", "exp18_local"))
     os.makedirs(out, exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a")
@@ -138,7 +144,7 @@ def main():
     for name in args.codes.split(","):
         code = load(name, dev)
         g = code.graph
-        grid = ABL_GRID[name] if (args.ablate or args.ablate2 or args.ksweep or args.noise_train or args.sigsweep or args.sgtmix) else GRID[name]
+        grid = ABL_GRID[name] if (args.ablate or args.ablate2 or args.ksweep or args.noise_train or args.sigsweep or args.sgtmix or args.sgt_train) else GRID[name]
         w = WARPS[name]
         log(f"\n=== {name}: n={g.n} m={g.m} | Eb/N0 {grid} | RegBP warps {w} ===")
         res = dict(grid=grid, rows={})
@@ -341,6 +347,56 @@ def main():
                                  ("Gauss 0.3 K=4", lambda: gauss_offsets(0.3), 4),
                                  ("NoiseNet trained K=4", lambda: noise_offsets(net, 4, 3), 4)]:
                 rows.append((lab, 4096, False, mk3(lab, offf, K)))
+        if args.sgt_train:
+            import copy as _copy
+            from lh.codes import CODES
+            from lh.fastb1 import FastHybridB1
+            from lh.sgt_offsets import sgt_mixed_offsets
+            from lh.sgt_train import Copy0FailPool, train_sgt_k2
+            rows = [r for r in rows if r[0] == "Layered BP(200)"]
+            spec = CODES[name]
+
+            def mk6(label, offf, K):
+                def f():
+                    o = diag_offsets(offf(), K, dev)
+                    h = FastHybridB1(g, dec, 12, 28, 3, K, o, ex, pert_rounds=2, warps=w)
+                    h.ref.tail.diag = {}
+                    diags[label] = (h, o)
+                    return h
+                return f
+            rows.append(("K=1 (plain, same cap)", 4096, False, mk6("K=1 (plain, same cap)", lambda: gauss_offsets(0.0), 1)))
+            rows.append(("Gauss 0.3 K=2 [equal compute]", 4096, False,
+                         mk6("Gauss 0.3 K=2 [equal compute]", lambda: gauss_offsets(0.3), 2)))
+            if sgt is not None:
+                log(f"  SGT checkpoint k_frac {sgt.k_frac} -> {args.sgt_kfrac}; {sum(p_.numel() for p_ in sgt.parameters())} params")
+                sgt.k_frac = args.sgt_kfrac
+                for p_ in sgt.parameters():
+                    p_.requires_grad_(False)
+                sgt0 = _copy.deepcopy(sgt).eval()
+                sgt1 = _copy.deepcopy(sgt)
+                for p_ in sgt1.parameters():
+                    p_.requires_grad_(True)
+                pool = Copy0FailPool(dec, code, (spec["band"][0] - 0.5, spec["band"][1]), 15, 3, 99,
+                                     size=4096 if g.n <= 800 else 2048, batch=4096 if dev.type == "cuda" else 64)
+                info = train_sgt_k2(sgt1, dec, pool, 15, 3, R=2, Tc=6, minutes=args.sgt_train,
+                                    batch=32 if g.n <= 800 else 16, log=log, quick=args.quick)
+                for p_ in sgt1.parameters():
+                    p_.requires_grad_(False)
+                sgt1.eval()
+                os.makedirs(os.path.join(out, "models"), exist_ok=True)
+                torch.save(dict(state_dict=sgt1.state_dict(), kwargs_k_frac=args.sgt_kfrac, code=name, train=info),
+                           os.path.join(out, "models", f"{name}_sgt_k2.pt"))
+                res["train"] = info
+                rows.append(("SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned)", 4096, False,
+                             mk6("SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned)",
+                                 lambda: sgt_mixed_offsets(sgt0, dec, 2, 1, 0.3), 2)))
+                rows.append(("SGT fine-tuned K=2 (copy 0 + SGT) [gate]", 4096, False,
+                             mk6("SGT fine-tuned K=2 (copy 0 + SGT) [gate]",
+                                 lambda: sgt_mixed_offsets(sgt1, dec, 2, 1, 0.3), 2)))
+            rows.append(("Gauss 0.3 K=16 [equal latency]", 4096, False,
+                         mk6("Gauss 0.3 K=16 [equal latency]", lambda: gauss_offsets(0.3), 16)))
+            rows.append(("Gauss 0.3 K=64 [equal latency]", 4096, False,
+                         mk6("Gauss 0.3 K=64 [equal latency]", lambda: gauss_offsets(0.3), 64)))
         if args.ksweep:
             from lh.fastb1 import FastHybridB1
             rows = [r for r in rows if r[0] == "Layered BP(200)"]
@@ -437,7 +493,7 @@ def main():
                         h.ref.tail.diag = {}
                         o.acc.zero_()
                     pt["b1"] = time_b1(fn, xs, dev)
-                    if args.tput and e == grid[-1] and dev.type == "cuda":
+                    if (args.tput_all or (args.tput and e == grid[-1])) and dev.type == "cuda":
                         torch.manual_seed(99)
                         xb = code.sample(4096, e)[1]
                         pt["tput_cw_s_B4096"] = time_batch(fn, xb, dev)

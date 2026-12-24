@@ -116,3 +116,13 @@ copy 0 + SGT vs copy 0 + Gauss (K = 2); sparse Gauss on the 10% least confident 
 Result: 1 SGT copy + 14 Gauss == 16 Gauss; K = 2 SGT copy worse than a random copy on 704 (p < 0.01), slightly better
 on 1408 / 256 (p 0.07-0.35); sparse noise == dense; SGT call: 1408 low-SNR p99 1.8 -> 7.4 ms, throughput halved.
 Summary: EXP29_SUMMARY.md.
+
+## Exp 30 (2026-12-24, gourasri/lh-ldpc-exp30-t4) -- PUSHED
+Fine-tune the user's BP-SGT checkpoint as the single learned copy (K = 2: copy 0 plain + SGT copy) inside the exact
+inference decoder (layered, state at 15 iterations, messages kept, 2 rounds of 3, offset cleared, cap ~100, ML
+selection), 30 min per code, only on frames copy 0 fails at the cap; SGT selects 10% of bits (checkpoint parameters do
+not depend on k). Rows: BP(200), K = 1, Gauss K = 2 [equal compute], SGT checkpoint K = 2, SGT fine-tuned K = 2,
+Gauss K = 16 / 64 [equal B = 1 latency]; B = 4096 throughput at every Eb/N0 point.
+Gate (fixed before the run): fine-tuned SGT K = 2 beats Gauss K = 2 on the same frames, exact McNemar p < 0.05, on at
+least two codes, with B = 1 p99 no worse than Gauss K = 16. If it fails: no more per-bit proposal variants; the SGT's
+remaining role is a per-frame decision (which frames need copies / early give-up).

@@ -540,6 +540,16 @@ def test_regkernel():
     _, llr = code.sample(32, 1.0)
     L4, u4 = kr(llr)
     ok &= check("KRunner decode with an SGT copy runs", L4.shape[0] == 32, f"mean it {float(u4.float().mean()):.2f}")
+    # exp30: SGT fine-tuning inside the K = 2 decoder runs and changes the SGT head
+    from lh.sgt_train import Copy0FailPool, train_sgt_k2
+    sm.k_frac = 0.1
+    for p_ in sm.parameters():
+        p_.requires_grad_(True)
+    h0 = sm.head.weight.detach().clone()
+    cp = Copy0FailPool(dec, code, (0.0, 0.5), 6, 3, 14, size=16, batch=64)
+    info = train_sgt_k2(sm, dec, cp, 6, 3, R=2, Tc=2, minutes=0.05, batch=4, lr=1e-2, log=lambda *a: None, quick=True)
+    ok &= check("SGT K = 2 fine-tuning runs and moves the head", info["steps"] > 0 and not torch.equal(h0, sm.head.weight),
+                f"{info['steps']} steps, pool rate {info.get('pool_rate', 0):.2f}")
     # exp27: untrained NoiseNet == gauss sigma0 offsets (same RNG draws); NoiseNet trains
     from lh.hybrid import FailurePool, GraphCtx
     from lh.noisenet import NoiseNet, noise_offsets, train_noise
