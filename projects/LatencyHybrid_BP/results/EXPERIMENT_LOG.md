@@ -91,5 +91,16 @@ Claims that rest on 3- or 5-copy runs (re-read them in that light):
 * exp24: "K = 16 no better than K = 4" -- both ran 3 copies; void.
 * exp6-exp9 comparisons against BP-SGT used 5 / 3 copies; the BP-SGT rows themselves are unaffected.
 
-## Exp 26 (2026-12-24, gourasri/lh-ldpc-exp26-t4) -- RUNNING
+## Exp 26 (2026-12-24, gourasri/lh-ldpc-exp26-t4) -- DONE
 Noise-ensemble scaling: K = 16 / 32 / 64, sigma 0.3 / 0.45, plus K = 16 with 1 / 3 perturbation rounds.
+
+K32 / K64: 0.33 / 0.30x (704 @ 3.25), 0.20 / 0.17x (704 @ 3.5), 0.65 / 0.60x and 0.46 / 0.39x (1408), 0.51 / 0.46x and
+0.48 / 0.40x (256) of BP(200); B = 1 mean ~unchanged from K16; 1408 @ 2.75 dB p99 1.8 -> 2.9 ms at K64. sigma 0.45 ==
+0.3; 1 / 3 rounds == 2. Summary: EXP26_SUMMARY.md.
+
+## Exp 27 (2026-12-24, gouravanirudh/lh-ldpc-exp27-t4) -- DONE, negative
+NoiseNet (learned per-bit noise scale / mean, one call per hard frame) vs Gaussian K16 / K4: equal FER and latency on
+all codes; gate failed. Training unstable (704 scale to upper clamp, 1408 to lower clamp + bias, 256 ~0.4 sigma0), yet
+all give the Gaussian FER: FER is insensitive to the perturbation (25x range of offset rms). Error classes: "no codeword"
+is 78% / 96% / 72% of K16 errors, ML-certified 5% / 0.3% / 15%. B = 4096 throughput of K16: 0.51 / 0.87 / 0.52x of
+BP(200). Summary: EXP27_SUMMARY.md.
