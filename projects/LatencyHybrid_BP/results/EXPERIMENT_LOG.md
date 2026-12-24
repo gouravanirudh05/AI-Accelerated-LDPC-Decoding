@@ -58,6 +58,9 @@ Correct (same frame errors), but only -3 to -12 % mean / -3 to -9 % p99 at low E
 A tail frame costs ~3.5-4.8 ms: ~2 ms host-side PyTorch work (hand-off, expansion, checks, selection), ~0.55 ms per
 module call in its graph, < 1.5 ms of BP iterations. Summary: EXP21_SUMMARY.md.
 
-## Exp 22 (2026-12-24, gouravanirudh/lh-ldpc-exp22-t4) -- pushed
-B = 1 path with every tail step in CUDA graphs (lh/fastb1.py FastHybridB1), with and without torch.compile on the module.
+## Exp 22 (2026-12-24, gouravanirudh/lh-ldpc-exp22-t4) -- DONE
+B = 1 path with every tail step in CUDA graphs (lh/fastb1.py FastHybridB1). Low-Eb/N0 p99 -23 to -51 % (704 3.0 dB:
+5.0 -> 2.8 ms; 1408 2.5 dB now below layered BP(200)); op points unchanged (256: +0.015 ms, unresolved). torch.compile on
+the module: no consistent gain. Device-side async stop -> ~5 % of tail frames decide differently run to run (same
+algorithm). Summary: EXP22_SUMMARY.md.
 
