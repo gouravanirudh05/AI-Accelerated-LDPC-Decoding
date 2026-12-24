@@ -27,12 +27,13 @@ from .regkernel import GraphedFront, RegBP
 
 class FastHybridB1:
     def __init__(self, g, dec, front_iters, R, Tr, K, offset_fn, example, pert_rounds=4, warps=16,
-                 compile_module=None, log=None):
+                 compile_module=None, log=None, keep_offsets=False):
         self.ref = PersistentHybrid(g, dec, front_iters, R, Tr, K, offset_fn, layered_front=True, select="ml",
                                     pert_rounds=pert_rounds, fused_tail=True, lean=True,
                                     front=RegBP(g, front_iters, num_warps=warps), warm_tail=True, warm_warps=warps,
                                     round_kernel=True)
         self.tail = self.ref.tail                      # KRunner (T0 = Tr, R rounds) with round kernel + warm tail
+        self.tail.keep_offsets = keep_offsets
         self.K, self.Tr, self.R = K, Tr, R
         self.pg = self.tail.pg
         self.stats = dict(calls=0, tail_frames=0)

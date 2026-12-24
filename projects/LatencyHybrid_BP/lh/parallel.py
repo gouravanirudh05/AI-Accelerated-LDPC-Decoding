@@ -63,8 +63,13 @@ class KRunner(Runner):
         super().release()
         self._bufsB.clear()
 
+    keep_offsets = False      # exp25: keep the last offsets for the rest of the tail (no clearing)
+    diag = None               # exp25: dict of host-side counters filled by the batched path (ml select)
+
     def _clear_hook(self, st):
         """After the perturbation phase: remove the offsets (rows still running only)."""
+        if self.keep_offsets:
+            return
         aux, n = st["aux"], self.pg.n
         keep = (~(aux["stop"] | st["done"])).to(st["L"].dtype)[:, None]
         st["L"][:, :n].sub_(aux["offset"] * keep)
@@ -201,6 +206,23 @@ class KRunner(Runner):
             key = torch.where(done, -corr, 1e9 + unsat)
         else:
             key = torch.where(done, torch.arange(K, device=dev, dtype=torch.float32).expand(F, K), K + unsat)
+        if self.diag is not None and self.select == "ml":
+            hard = (st2["L"][:FK, :n] < 0).view(F, K, n)
+            same0 = (hard == hard[:, :1]).all(2)                                  # [F, K] same codeword as copy 0
+            pert_conv = done[:, 1:]
+            d = self.diag
+            d["tail_frames"] = d.get("tail_frames", 0) + F
+            d["copy0_conv"] = d.get("copy0_conv", 0) + int(done[:, 0].sum())
+            d["any_pert_conv"] = d.get("any_pert_conv", 0) + int(pert_conv.any(1).sum())
+            d["pert_conv_new_cw"] = d.get("pert_conv_new_cw", 0) + int(
+                (pert_conv & ~(same0[:, 1:] & done[:, :1])).any(1).sum())          # converged to a cw copy 0 lacks
+            d["chosen_not0"] = d.get("chosen_not0", 0) + int((key.argmin(1) != 0).sum())
+            cw = torch.where(done[..., None], hard, torch.zeros_like(hard))
+            nd = torch.zeros(F, device=dev)
+            for k in range(K):     # distinct converged codewords per frame
+                newk = done[:, k] & ~((cw[:, :k] == cw[:, k:k + 1]).all(2) & done[:, :k]).any(1)
+                nd += newk.float()
+            d["distinct_cw_sum"] = d.get("distinct_cw_sum", 0) + float(nd.sum())
         rows = torch.arange(F, device=dev) * K + key.argmin(1)
         full_L.index_copy_(0, fids, st2["L"][rows].float())
         full_used.index_copy_(0, fids, st2["used"][rows])
@@ -213,6 +235,25 @@ def hand_offsets(pt):
         aux = st["aux"]
         return pt.offsets(st["L"], aux["lmin"], aux["lmax"], aux["flips"])
     return fn
+
+
+def diag_offsets(fn, K, dev):
+    """Wrap an offset_fn: device-side (CUDA-graph safe) sums per copy of mean(o^2), mean(prior^2), live rows."""
+    acc = torch.zeros(3, K, device=dev)
+
+    def g(runner, st):
+        o = fn(runner, st)
+        aux = st["aux"]
+        S = o.shape[0]
+        real = aux["grp"] == torch.arange(S, device=o.device) // K        # padding rows have grp = row index
+        live = ((~(aux["stop"] | st["done"])) & real).float()
+        c = aux["copy"] % K
+        acc[0].index_add_(0, c, o.float().pow(2).mean(1) * live)
+        acc[1].index_add_(0, c, st["prior"].float().pow(2).mean(1) * live)
+        acc[2].index_add_(0, c, live)
+        return o
+    g.acc = acc
+    return g
 
 
 def gauss_offsets(sigma):

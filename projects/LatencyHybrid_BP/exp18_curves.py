@@ -27,7 +27,7 @@ from lh.codes import load  # noqa: E402
 from lh.fused import FusedBP, FusedSGT  # noqa: E402
 from lh.hybrid import Hybrid  # noqa: E402
 from lh.mp import MPDecoder  # noqa: E402
-from lh.parallel import gauss_offsets, hand_offsets, learned_offsets  # noqa: E402
+from lh.parallel import diag_offsets, gauss_offsets, hand_offsets, learned_offsets  # noqa: E402
 from lh.persistent import HAVE_TRITON, PersistentHybrid  # noqa: E402
 from lh.regkernel import GraphedBP, GraphedFront, RegBP  # noqa: E402
 from lh.sgt_port import load_sgt  # noqa: E402
@@ -41,17 +41,19 @@ WARPS = {"5G_BG1_k528_n704": 8, "5G_BG1_k1056_n1408": 32, "5G_BG2_k128_n256": 16
 
 
 def fer_until(fn, code, ebno, min_err, max_frames, batch, seed):
-    errs, frames, iters, i = 0, 0, 0.0, 0
+    errs, frames, iters, i, idx = 0, 0, 0.0, 0, []
     while errs < min_err and frames < max_frames:
         b = min(batch, max_frames - frames)
         torch.manual_seed(seed + i)
         c, llr = code.sample(b, ebno)
         L, used = fn(llr)
-        errs += int(((L < 0).float() != c).any(1).sum())
+        e = ((L < 0).float() != c).any(1)
+        errs += int(e.sum())
+        idx += (torch.nonzero(e).squeeze(1) + frames).tolist()    # frame indices in error (paired tests)
         iters += float(used.float().sum())
         frames += b
         i += 1
-    return dict(fer=errs / frames, frame_errors=errs, frames=frames, mean_iters=iters / frames)
+    return dict(fer=errs / frames, frame_errors=errs, frames=frames, mean_iters=iters / frames, err_idx=idx)
 
 
 def main():
@@ -77,6 +79,10 @@ def main():
     ap.add_argument("--ablate", action="store_true",
                     help="exp24: learned module vs untrained random perturbations (same decoder, 2 rounds), "
                          "K = 4 / 16, and cross-code (Z) transfer of the learned model; 2 Eb/N0 points per code")
+    ap.add_argument("--ablate2", action="store_true",
+                    help="exp25: noise-aided ensembles at their own best settings (offsets kept for the whole tail, "
+                         "fixed or re-drawn every round; sigma .3/.6; K 4/16) + decoder diagnostics; batch 4096 for "
+                         "every row so all rows see the same frames")
     ap.add_argument("--only", default=None, help="comma list of row-label prefixes to keep")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--out", default=None)
@@ -85,7 +91,7 @@ def main():
     em = dev.type != "cuda" or not HAVE_TRITON
     if args.quick:
         args.min_errors, args.max_frames, args.max_frames_slow, args.b1_frames = 2, 64, 64, 3
-    out = args.out or (("/kaggle/working/results/" + ("exp24" if args.ablate else "exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
+    out = args.out or (("/kaggle/working/results/" + ("exp25" if args.ablate2 else "exp24" if args.ablate else "exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
                        else os.path.join(HERE, "results", "exp18_local"))
     os.makedirs(out, exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a")
@@ -105,7 +111,7 @@ def main():
     for name in args.codes.split(","):
         code = load(name, dev)
         g = code.graph
-        grid = ABL_GRID[name] if args.ablate else GRID[name]
+        grid = ABL_GRID[name] if (args.ablate or args.ablate2) else GRID[name]
         w = WARPS[name]
         log(f"\n=== {name}: n={g.n} m={g.m} | Eb/N0 {grid} | RegBP warps {w} ===")
         res = dict(grid=grid, rows={})
@@ -246,6 +252,29 @@ def main():
             rows = [r for r in rows if not r[0].startswith("LatencyHybrid") or "warm" in r[0] or "B=1" in r[0]]
         if args.fast_b1 and not args.pert_list:
             rows = [r for r in rows if "warm tail + round kernel" in r[0] or "B=1" in r[0] or r[0] == "Layered BP(200)"]
+        diags = {}
+        if args.ablate2:
+            from lh.fastb1 import FastHybridB1
+            rows = [r for r in rows if r[0] == "Layered BP(200)"]
+
+            def mk(label, off, K, pr, keep):
+                def f():
+                    o = diag_offsets(off(), K, dev)
+                    h = FastHybridB1(g, dec, 12, 28, 3, K, o, ex, pert_rounds=pr, warps=w, keep_offsets=keep)
+                    h.ref.tail.diag = {}
+                    diags[label] = (h, o)
+                    return h
+                return f
+            if hyb is not None:
+                rows.append(("Learned (GNN) K=4, 2 rounds, cleared", 4096, False,
+                             mk("Learned (GNN) K=4, 2 rounds, cleared", lambda: learned_offsets(hyb, 512), 4, 2, False)))
+            lab = "Gauss .3 K=4, 2 rounds, cleared (exp24)"
+            rows.append((lab, 4096, False, mk(lab, lambda: gauss_offsets(0.3), 4, 2, False)))
+            for sg in (0.3, 0.6):
+                for K in (4, 16):
+                    for mode, pr, keep in (("fixed draw kept", 1, True), ("re-drawn every round", 28, False)):
+                        lab = f"Gauss {sg} K={K}, {mode}"
+                        rows.append((lab, 4096, False, mk(lab, lambda sg=sg: gauss_offsets(sg), K, pr, keep)))
         if args.only:
             keep = [x.strip() for x in args.only.split(",")]
             rows = [r for r in rows if any(r[0].startswith(k) for k in keep)]
@@ -256,6 +285,9 @@ def main():
             try:
                 fn = make()
                 for e in grid:
+                    if label in diags:     # start the diagnostics of this point from zero (B=1 replays also add)
+                        diags[label][0].ref.tail.diag = {}
+                        diags[label][1].acc.zero_()
                     if lat_only:   # FER = that of the batched fallback (another row); latency only
                         pt = dict(fer=float("nan"), frame_errors=0, frames=0, mean_iters=float("nan"))
                     else:
@@ -265,6 +297,17 @@ def main():
                     xs = [code.sample(1, e)[1] for _ in range(args.b1_frames)]
                     for x in xs[:50]:              # warm-up incl. tail frames (graphs, compilation)
                         fn(x)
+                    if label in diags:     # decoder diagnostics from the batched FER run of this point
+                        h, o = diags[label]
+                        d = dict(h.ref.tail.diag)
+                        a = o.acc.cpu()
+                        d["offset_rms_over_llr_rms_per_copy"] = [float((a[0, k] / a[1, k].clamp_min(1e-9)).sqrt())
+                                                                 for k in range(a.shape[1])]
+                        pt["diag"] = d
+                        log(f"    diag {label} {e:.2f} dB: {json.dumps({k: (round(v, 3) if isinstance(v, float) else v) for k, v in d.items() if k != 'offset_rms_over_llr_rms_per_copy'})} "
+                            f"| offset rms/llr rms per copy {[round(x, 3) for x in d['offset_rms_over_llr_rms_per_copy']][:6]}")
+                        h.ref.tail.diag = {}
+                        o.acc.zero_()
                     pt["b1"] = time_b1(fn, xs, dev)
                     r["points"][f"{e:.2f}"] = pt
                     log(f"    {label:34s} {e:.2f} dB: FER {pt['fer']:.2e} ({pt['frame_errors']} / {pt['frames']}) "
