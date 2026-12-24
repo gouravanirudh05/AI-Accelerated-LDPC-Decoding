@@ -126,3 +126,8 @@ Gauss K = 16 / 64 [equal B = 1 latency]; B = 4096 throughput at every Eb/N0 poin
 Gate (fixed before the run): fine-tuned SGT K = 2 beats Gauss K = 2 on the same frames, exact McNemar p < 0.05, on at
 least two codes, with B = 1 p99 no worse than Gauss K = 16. If it fails: no more per-bit proposal variants; the SGT's
 remaining role is a per-frame decision (which frames need copies / early give-up).
+
+* **Exp 30 DONE (gate FAILED).** Fine-tuned sparse GT as the K = 2 copy: never better than one Gauss copy (704
+  significantly worse, p .006 / < .001; 1408, 256 tie). Training signal flat (copy-correct 0-6 %). Mean latency equal
+  with k = 10 %, low-SNR p99 still worse than Gauss K16 on 1408 / 256. Per the pre-registered rule: no more per-bit
+  proposal variants; next is a per-frame decision role. See EXP30_SUMMARY.md.

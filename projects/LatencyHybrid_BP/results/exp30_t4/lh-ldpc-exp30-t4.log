@@ -1,0 +1,425 @@
+[{"stream_name":"stdout","time":1.003897778,"data":"Thu Dec 24 10:36:19 2026       \n"}
+,{"stream_name":"stdout","time":1.003930267,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.003935987,"data":"| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |\n"}
+,{"stream_name":"stdout","time":1.003941218,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.003946779,"data":"| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |\n"}
+,{"stream_name":"stdout","time":1.003952163,"data":"| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |\n"}
+,{"stream_name":"stdout","time":1.003957574,"data":"|                                         |                        |               MIG M. |\n"}
+,{"stream_name":"stdout","time":1.003962867,"data":"|=========================================+========================+======================|\n"}
+,{"stream_name":"stdout","time":1.06717978,"data":"|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.06720247,"data":"| N/A   56C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.067211173,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.067226157,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.0672305500000001,"data":"|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |\n"}
+,{"stream_name":"stdout","time":1.067234579,"data":"| N/A   55C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |\n"}
+,{"stream_name":"stdout","time":1.067238536,"data":"|                                         |                        |                  N/A |\n"}
+,{"stream_name":"stdout","time":1.067242543,"data":"+-----------------------------------------+------------------------+----------------------+\n"}
+,{"stream_name":"stdout","time":1.068508828,"data":"\n"}
+,{"stream_name":"stdout","time":1.068524188,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.068528837,"data":"| Processes:                                                                              |\n"}
+,{"stream_name":"stdout","time":1.0685332889999999,"data":"|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |\n"}
+,{"stream_name":"stdout","time":1.068537617,"data":"|        ID   ID                                                               Usage      |\n"}
+,{"stream_name":"stdout","time":1.068548114,"data":"|=========================================================================================|\n"}
+,{"stream_name":"stdout","time":1.070140973,"data":"|  No running processes found                                                             |\n"}
+,{"stream_name":"stdout","time":1.070151983,"data":"+-----------------------------------------------------------------------------------------+\n"}
+,{"stream_name":"stdout","time":1.393722616,"data":"$ LatencyHybrid_BP/exp18_curves.py --sgt-train 30 --sgt-kfrac 0.1 --tput-all --min-errors 300\n"}
+,{"stream_name":"stdout","time":8.538155364,"data":"device cuda | torch 2.11.0+cu130 | triton True | Tesla T4\n"}
+,{"stream_name":"stdout","time":8.840728375,"data":"\n"}
+,{"stream_name":"stdout","time":8.840768915,"data":"=== 5G_BG1_k528_n704: n=768 m=240 | Eb/N0 [3.25, 3.5] | RegBP warps 8 ===\n"}
+,{"stream_name":"stdout","time":10.290881196,"data":"  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG1_k528_n704_5G_BG1_k528_n704_sgt.pt\n"}
+,{"stream_name":"stdout","time":10.295965545,"data":"  SGT checkpoint k_frac 0.5 -\u003e 0.1; 72193 params\n"}
+,{"stream_name":"stdout","time":74.688761563,"data":"    copy-0 failure pool: 4096 frames; rate 1.34e-02 (wrong after 99 plain iterations); R = 2, Tr = 3, Tc = 6, k = 77\n"}
+,{"stream_name":"stderr","time":76.080009587,"data":"/kaggle/working/src/LatencyHybrid_BP/lh/sgt_train.py:127: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\n"}
+,{"stream_name":"stderr","time":76.080043468,"data":"Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)\n"}
+,{"stream_name":"stderr","time":76.080047905,"data":"  hist.append(dict(step=step, sec=round(el, 1), loss=float(loss), copy_correct=okf, offset_rel=om))\n"}
+,{"stream_name":"stdout","time":76.080075728,"data":"    step      1    1.0 min  loss 0.2030  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.003\n"}
+,{"stream_name":"stdout","time":109.823961344,"data":"    step    200    1.6 min  loss 0.1628  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.008\n"}
+,{"stream_name":"stdout","time":158.075995371,"data":"    step    400    2.4 min  loss 0.1644  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.022\n"}
+,{"stream_name":"stdout","time":191.711760955,"data":"    step    600    2.9 min  loss 0.1652  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.027\n"}
+,{"stream_name":"stdout","time":241.677959289,"data":"    step    800    3.8 min  loss 0.1882  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.018\n"}
+,{"stream_name":"stdout","time":290.43654456,"data":"    step   1000    4.6 min  loss 0.1765  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.016\n"}
+,{"stream_name":"stdout","time":324.11631466,"data":"    step   1200    5.2 min  loss 0.1790  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.016\n"}
+,{"stream_name":"stdout","time":374.083151475,"data":"    step   1400    6.0 min  loss 0.1613  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.015\n"}
+,{"stream_name":"stdout","time":424.759224946,"data":"    step   1600    6.8 min  loss 0.1593  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.009\n"}
+,{"stream_name":"stdout","time":458.39843004,"data":"    step   1800    7.4 min  loss 0.1630  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":507.349281842,"data":"    step   2000    8.2 min  loss 0.1667  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.009\n"}
+,{"stream_name":"stdout","time":556.275457118,"data":"    step   2200    9.0 min  loss 0.1984  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.008\n"}
+,{"stream_name":"stdout","time":589.997558916,"data":"    step   2400    9.6 min  loss 0.1684  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.011\n"}
+,{"stream_name":"stdout","time":639.803611255,"data":"    step   2600   10.4 min  loss 0.1815  SGT copy correct after 12 it 0.062  |offset|/|llr| 0.015\n"}
+,{"stream_name":"stdout","time":689.34755378,"data":"    step   2800   11.2 min  loss 0.2000  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.012\n"}
+,{"stream_name":"stdout","time":722.862077139,"data":"    step   3000   11.8 min  loss 0.1712  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.012\n"}
+,{"stream_name":"stdout","time":773.263637503,"data":"    step   3200   12.6 min  loss 0.1409  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.013\n"}
+,{"stream_name":"stdout","time":823.004011995,"data":"    step   3400   13.5 min  loss 0.1834  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.014\n"}
+,{"stream_name":"stdout","time":856.551620549,"data":"    step   3600   14.0 min  loss 0.1856  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":905.490444,"data":"    step   3800   14.8 min  loss 0.1862  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.014\n"}
+,{"stream_name":"stdout","time":955.996386563,"data":"    step   4000   15.7 min  loss 0.1873  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.013\n"}
+,{"stream_name":"stdout","time":989.587098653,"data":"    step   4200   16.2 min  loss 0.1474  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.013\n"}
+,{"stream_name":"stdout","time":1038.31432141,"data":"    step   4400   17.1 min  loss 0.1738  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":1087.148518524,"data":"    step   4600   17.9 min  loss 0.1624  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":1120.755352361,"data":"    step   4800   18.4 min  loss 0.1673  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.009\n"}
+,{"stream_name":"stdout","time":1169.810525097,"data":"    step   5000   19.3 min  loss 0.1729  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":1218.89139183,"data":"    step   5200   20.1 min  loss 0.1572  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.009\n"}
+,{"stream_name":"stdout","time":1252.639443366,"data":"    step   5400   20.6 min  loss 0.2293  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":1302.449128035,"data":"    step   5600   21.5 min  loss 0.1685  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.009\n"}
+,{"stream_name":"stdout","time":1352.34892101,"data":"    step   5800   22.3 min  loss 0.1874  SGT copy correct after 12 it 0.062  |offset|/|llr| 0.009\n"}
+,{"stream_name":"stdout","time":1386.028540863,"data":"    step   6000   22.9 min  loss 0.1814  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":1436.004882212,"data":"    step   6200   23.7 min  loss 0.1780  SGT copy correct after 12 it 0.062  |offset|/|llr| 0.011\n"}
+,{"stream_name":"stdout","time":1485.933800679,"data":"    step   6400   24.5 min  loss 0.1886  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.011\n"}
+,{"stream_name":"stdout","time":1519.592461881,"data":"    step   6600   25.1 min  loss 0.1614  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.011\n"}
+,{"stream_name":"stdout","time":1568.66759125,"data":"    step   6800   25.9 min  loss 0.1778  SGT copy correct after 12 it 0.062  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":1618.334565481,"data":"    step   7000   26.7 min  loss 0.1574  SGT copy correct after 12 it 0.062  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":1651.990340673,"data":"    step   7200   27.3 min  loss 0.1789  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":1701.74631759,"data":"    step   7400   28.1 min  loss 0.1819  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":1750.612758162,"data":"    step   7600   28.9 min  loss 0.1824  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":1784.360562692,"data":"    step   7800   29.5 min  loss 0.1718  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":1814.675956982,"data":"  rows: Layered BP(200); K=1 (plain, same cap); Gauss 0.3 K=2 [equal compute]; SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned); SGT fine-tuned K=2 (copy 0 + SGT) [gate]; Gauss 0.3 K=16 [equal latency]; Gauss 0.3 K=64 [equal latency]\n"}
+,{"stream_name":"stdout","time":1820.775959788,"data":"    Layered BP(200) throughput B=4096 @ 3.25 dB: 527569 cw/s\n"}
+,{"stream_name":"stdout","time":1820.775982567,"data":"    errors Layered BP(200) 3.25 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 5, 'no_codeword': 297}\n"}
+,{"stream_name":"stdout","time":1820.776018108,"data":"    Layered BP(200)                    3.25 dB: FER 1.35e-03 (305 / 225280) it 4.76 | B=1 0.096 ms p99 0.154\n"}
+,{"stream_name":"stdout","time":1824.578877739,"data":"    Layered BP(200) throughput B=4096 @ 3.50 dB: 828745 cw/s\n"}
+,{"stream_name":"stdout","time":1824.578925523,"data":"    errors Layered BP(200) 3.50 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 10, 'no_codeword': 287}\n"}
+,{"stream_name":"stdout","time":1824.57893231,"data":"    Layered BP(200)                    3.50 dB: FER 2.14e-04 (300 / 1400832) it 3.85 | B=1 0.087 ms p99 0.150\n"}
+,{"stream_name":"stdout","time":1836.194681743,"data":"    diag K=1 (plain, same cap) 3.25 dB: {\"tail_frames\": 1080, \"copy0_conv\": 787, \"any_pert_conv\": 0, \"pert_conv_new_cw\": 0, \"chosen_not0\": 0, \"distinct_cw_sum\": 787.0} | offset rms/llr rms per copy [0.0]\n"}
+,{"stream_name":"stdout","time":1836.456461961,"data":"    K=1 (plain, same cap) throughput B=4096 @ 3.25 dB: 409939 cw/s\n"}
+,{"stream_name":"stdout","time":1836.456484028,"data":"    errors K=1 (plain, same cap) 3.25 dB: {'ml_certified': 2, 'wrong_cw_lower_corr': 5, 'no_codeword': 293}\n"}
+,{"stream_name":"stdout","time":1836.456489052,"data":"    K=1 (plain, same cap)              3.25 dB: FER 1.74e-03 (300 / 172032) it 4.61 | B=1 0.130 ms p99 0.213\n"}
+,{"stream_name":"stdout","time":1839.944335717,"data":"    diag K=1 (plain, same cap) 3.50 dB: {\"tail_frames\": 1445, \"copy0_conv\": 1153, \"any_pert_conv\": 0, \"pert_conv_new_cw\": 0, \"chosen_not0\": 0, \"distinct_cw_sum\": 1153.0} | offset rms/llr rms per copy [0.0]\n"}
+,{"stream_name":"stdout","time":1840.191064811,"data":"    K=1 (plain, same cap) throughput B=4096 @ 3.50 dB: 447583 cw/s\n"}
+,{"stream_name":"stdout","time":1840.191088759,"data":"    errors K=1 (plain, same cap) 3.50 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 8, 'no_codeword': 292}\n"}
+,{"stream_name":"stdout","time":1840.191094144,"data":"    K=1 (plain, same cap)              3.50 dB: FER 3.01e-04 (303 / 1007616) it 3.83 | B=1 0.123 ms p99 0.209\n"}
+,{"stream_name":"stdout","time":1848.825633113,"data":"    diag Gauss 0.3 K=2 [equal compute] 3.25 dB: {\"tail_frames\": 1529, \"copy0_conv\": 930, \"any_pert_conv\": 405, \"pert_conv_new_cw\": 304, \"chosen_not0\": 324, \"distinct_cw_sum\": 1234.0} | offset rms/llr rms per copy [0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":1849.096141254,"data":"    Gauss 0.3 K=2 [equal compute] throughput B=4096 @ 3.25 dB: 380934 cw/s\n"}
+,{"stream_name":"stdout","time":1849.096161836,"data":"    errors Gauss 0.3 K=2 [equal compute] 3.25 dB: {'ml_certified': 2, 'wrong_cw_lower_corr': 5, 'no_codeword': 295}\n"}
+,{"stream_name":"stdout","time":1849.096304348,"data":"    Gauss 0.3 K=2 [equal compute]      3.25 dB: FER 1.25e-03 (302 / 241664) it 4.57 | B=1 0.130 ms p99 0.202\n"}
+,{"stream_name":"stdout","time":1854.888744118,"data":"    diag Gauss 0.3 K=2 [equal compute] 3.50 dB: {\"tail_frames\": 2561, \"copy0_conv\": 1646, \"any_pert_conv\": 813, \"pert_conv_new_cw\": 633, \"chosen_not0\": 652, \"distinct_cw_sum\": 2279.0} | offset rms/llr rms per copy [0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":1855.132153244,"data":"    Gauss 0.3 K=2 [equal compute] throughput B=4096 @ 3.50 dB: 451927 cw/s\n"}
+,{"stream_name":"stdout","time":1855.132181385,"data":"    errors Gauss 0.3 K=2 [equal compute] 3.50 dB: {'ml_certified': 4, 'wrong_cw_lower_corr': 14, 'no_codeword': 282}\n"}
+,{"stream_name":"stdout","time":1855.13218584,"data":"    Gauss 0.3 K=2 [equal compute]      3.50 dB: FER 1.68e-04 (300 / 1781760) it 3.82 | B=1 0.122 ms p99 0.228\n"}
+,{"stream_name":"stdout","time":1856.785354294,"data":"    diag SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 3.25 dB: {\"tail_frames\": 1356, \"copy0_conv\": 793, \"any_pert_conv\": 753, \"pert_conv_new_cw\": 264, \"chosen_not0\": 284, \"distinct_cw_sum\": 1057.0} | offset rms/llr rms per copy [0.3, 0.019]\n"}
+,{"stream_name":"stdout","time":1857.094318102,"data":"    SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) throughput B=4096 @ 3.25 dB: 289196 cw/s\n"}
+,{"stream_name":"stdout","time":1857.094356373,"data":"    errors SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 3.25 dB: {'ml_certified': 2, 'wrong_cw_lower_corr': 4, 'no_codeword': 299}\n"}
+,{"stream_name":"stdout","time":1857.094389153,"data":"    SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 3.25 dB: FER 1.40e-03 (305 / 217088) it 4.58 | B=1 0.129 ms p99 0.201\n"}
+,{"stream_name":"stdout","time":1862.109789914,"data":"    diag SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 3.50 dB: {\"tail_frames\": 1873, \"copy0_conv\": 1203, \"any_pert_conv\": 1136, \"pert_conv_new_cw\": 382, \"chosen_not0\": 405, \"distinct_cw_sum\": 1585.0} | offset rms/llr rms per copy [0.3, 0.022]\n"}
+,{"stream_name":"stdout","time":1862.374384224,"data":"    SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) throughput B=4096 @ 3.50 dB: 379815 cw/s\n"}
+,{"stream_name":"stdout","time":1862.374407821,"data":"    errors SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 3.50 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 9, 'no_codeword': 288}\n"}
+,{"stream_name":"stdout","time":1862.374414074,"data":"    SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 3.50 dB: FER 2.27e-04 (300 / 1318912) it 3.82 | B=1 0.123 ms p99 0.208\n"}
+,{"stream_name":"stdout","time":1864.069205786,"data":"    diag SGT fine-tuned K=2 (copy 0 + SGT) [gate] 3.25 dB: {\"tail_frames\": 1411, \"copy0_conv\": 791, \"any_pert_conv\": 674, \"pert_conv_new_cw\": 322, \"chosen_not0\": 347, \"distinct_cw_sum\": 1113.0} | offset rms/llr rms per copy [0.3, 0.024]\n"}
+,{"stream_name":"stdout","time":1864.385026778,"data":"    SGT fine-tuned K=2 (copy 0 + SGT) [gate] throughput B=4096 @ 3.25 dB: 286266 cw/s\n"}
+,{"stream_name":"stdout","time":1864.385059925,"data":"    errors SGT fine-tuned K=2 (copy 0 + SGT) [gate] 3.25 dB: {'ml_certified': 2, 'wrong_cw_lower_corr': 5, 'no_codeword': 298}\n"}
+,{"stream_name":"stdout","time":1864.385064814,"data":"    SGT fine-tuned K=2 (copy 0 + SGT) [gate] 3.25 dB: FER 1.35e-03 (305 / 225280) it 4.57 | B=1 0.133 ms p99 0.199\n"}
+,{"stream_name":"stdout","time":1869.723590634,"data":"    diag SGT fine-tuned K=2 (copy 0 + SGT) [gate] 3.50 dB: {\"tail_frames\": 2035, \"copy0_conv\": 1228, \"any_pert_conv\": 1111, \"pert_conv_new_cw\": 520, \"chosen_not0\": 538, \"distinct_cw_sum\": 1748.0} | offset rms/llr rms per copy [0.3, 0.024]\n"}
+,{"stream_name":"stdout","time":1869.988700244,"data":"    SGT fine-tuned K=2 (copy 0 + SGT) [gate] throughput B=4096 @ 3.50 dB: 380326 cw/s\n"}
+,{"stream_name":"stdout","time":1869.988724438,"data":"    errors SGT fine-tuned K=2 (copy 0 + SGT) [gate] 3.50 dB: {'ml_certified': 3, 'wrong_cw_lower_corr': 11, 'no_codeword': 287}\n"}
+,{"stream_name":"stdout","time":1869.988728644,"data":"    SGT fine-tuned K=2 (copy 0 + SGT) [gate] 3.50 dB: FER 2.11e-04 (301 / 1429504) it 3.82 | B=1 0.122 ms p99 0.205\n"}
+,{"stream_name":"stdout","time":1879.784195913,"data":"    diag Gauss 0.3 K=16 [equal latency] 3.25 dB: {\"tail_frames\": 3678, \"copy0_conv\": 1796, \"any_pert_conv\": 2042, \"pert_conv_new_cw\": 1602, \"chosen_not0\": 1673, \"distinct_cw_sum\": 3399.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":1880.090016222,"data":"    Gauss 0.3 K=16 [equal latency] throughput B=4096 @ 3.25 dB: 303387 cw/s\n"}
+,{"stream_name":"stdout","time":1880.090052634,"data":"    errors Gauss 0.3 K=16 [equal latency] 3.25 dB: {'ml_certified': 6, 'wrong_cw_lower_corr': 15, 'no_codeword': 281}\n"}
+,{"stream_name":"stdout","time":1880.09005906,"data":"    Gauss 0.3 K=16 [equal latency]     3.25 dB: FER 5.23e-04 (302 / 577536) it 4.50 | B=1 0.131 ms p99 0.201\n"}
+,{"stream_name":"stdout","time":1894.058199246,"data":"    diag Gauss 0.3 K=16 [equal latency] 3.50 dB: {\"tail_frames\": 5999, \"copy0_conv\": 3073, \"any_pert_conv\": 3673, \"pert_conv_new_cw\": 2747, \"chosen_not0\": 2795, \"distinct_cw_sum\": 5821.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":1894.316702291,"data":"    Gauss 0.3 K=16 [equal latency] throughput B=4096 @ 3.50 dB: 409918 cw/s\n"}
+,{"stream_name":"stdout","time":1894.316731512,"data":"    errors Gauss 0.3 K=16 [equal latency] 3.50 dB: {'ml_certified': 12, 'wrong_cw_lower_corr': 39, 'no_codeword': 182}\n"}
+,{"stream_name":"stdout","time":1894.316742029,"data":"    Gauss 0.3 K=16 [equal latency]     3.50 dB: FER 5.56e-05 (233 / 4194304) it 3.80 | B=1 0.124 ms p99 0.227\n"}
+,{"stream_name":"stdout","time":1901.052866494,"data":"    diag Gauss 0.3 K=64 [equal latency] 3.25 dB: {\"tail_frames\": 4819, \"copy0_conv\": 2217, \"any_pert_conv\": 2998, \"pert_conv_new_cw\": 2334, \"chosen_not0\": 2435, \"distinct_cw_sum\": 4553.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":1901.522067571,"data":"    Gauss 0.3 K=64 [equal latency] throughput B=4096 @ 3.25 dB: 161303 cw/s\n"}
+,{"stream_name":"stdout","time":1901.52210033,"data":"    errors Gauss 0.3 K=64 [equal latency] 3.25 dB: {'ml_certified': 10, 'wrong_cw_lower_corr': 22, 'no_codeword': 268}\n"}
+,{"stream_name":"stdout","time":1901.522119532,"data":"    Gauss 0.3 K=64 [equal latency]     3.25 dB: FER 4.00e-04 (300 / 749568) it 4.49 | B=1 0.148 ms p99 0.270\n"}
+,{"stream_name":"stdout","time":1921.895737652,"data":"    diag Gauss 0.3 K=64 [equal latency] 3.50 dB: {\"tail_frames\": 5999, \"copy0_conv\": 2944, \"any_pert_conv\": 3997, \"pert_conv_new_cw\": 2953, \"chosen_not0\": 2995, \"distinct_cw_sum\": 5900.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":1922.234333264,"data":"    Gauss 0.3 K=64 [equal latency] throughput B=4096 @ 3.50 dB: 248326 cw/s\n"}
+,{"stream_name":"stdout","time":1922.234355671,"data":"    errors Gauss 0.3 K=64 [equal latency] 3.50 dB: {'ml_certified': 12, 'wrong_cw_lower_corr': 38, 'no_codeword': 107}\n"}
+,{"stream_name":"stdout","time":1922.234359634,"data":"    Gauss 0.3 K=64 [equal latency]     3.50 dB: FER 3.74e-05 (157 / 4194304) it 3.80 | B=1 0.124 ms p99 0.205\n"}
+,{"stream_name":"stdout","time":1923.015561589,"data":"\n"}
+,{"stream_name":"stdout","time":1923.015597304,"data":"=== 5G_BG1_k1056_n1408: n=1536 m=480 | Eb/N0 [2.75, 3.0] | RegBP warps 32 ===\n"}
+,{"stream_name":"stdout","time":1923.227517323,"data":"  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408_sgt.pt\n"}
+,{"stream_name":"stdout","time":1923.232619986,"data":"  SGT checkpoint k_frac 0.5 -\u003e 0.1; 72193 params\n"}
+,{"stream_name":"stdout","time":2086.806560888,"data":"    copy-0 failure pool: 2048 frames; rate 3.60e-03 (wrong after 99 plain iterations); R = 2, Tr = 3, Tc = 6, k = 154\n"}
+,{"stream_name":"stdout","time":2086.979246638,"data":"    step      1    2.7 min  loss 0.1675  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.002\n"}
+,{"stream_name":"stdout","time":2121.501157506,"data":"    step    200    3.3 min  loss 0.1407  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.004\n"}
+,{"stream_name":"stdout","time":2194.818941888,"data":"    step    400    4.5 min  loss 0.1348  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.008\n"}
+,{"stream_name":"stdout","time":2229.302743583,"data":"    step    600    5.1 min  loss 0.1520  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":2308.455457735,"data":"    step    800    6.4 min  loss 0.1377  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.008\n"}
+,{"stream_name":"stdout","time":2383.151145935,"data":"    step   1000    7.7 min  loss 0.1542  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.010\n"}
+,{"stream_name":"stdout","time":2417.635136846,"data":"    step   1200    8.2 min  loss 0.1489  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.008\n"}
+,{"stream_name":"stdout","time":2493.412548081,"data":"    step   1400    9.5 min  loss 0.1367  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":2571.293732124,"data":"    step   1600   10.8 min  loss 0.1375  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.008\n"}
+,{"stream_name":"stdout","time":2605.482324963,"data":"    step   1800   11.4 min  loss 0.1267  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":2680.924647234,"data":"    step   2000   12.6 min  loss 0.1524  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":2752.745585362,"data":"    step   2200   13.8 min  loss 0.1366  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":2786.84289462,"data":"    step   2400   14.4 min  loss 0.1480  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.006\n"}
+,{"stream_name":"stdout","time":2862.213396012,"data":"    step   2600   15.6 min  loss 0.1275  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":2935.421509548,"data":"    step   2800   16.9 min  loss 0.1370  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.008\n"}
+,{"stream_name":"stdout","time":2969.505144309,"data":"    step   3000   17.4 min  loss 0.1262  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.008\n"}
+,{"stream_name":"stdout","time":3045.019785895,"data":"    step   3200   18.7 min  loss 0.1185  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":3122.799441837,"data":"    step   3400   20.0 min  loss 0.1413  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":3156.854029043,"data":"    step   3600   20.6 min  loss 0.1366  SGT copy correct after 12 it 0.062  |offset|/|llr| 0.006\n"}
+,{"stream_name":"stdout","time":3233.418682713,"data":"    step   3800   21.8 min  loss 0.1360  SGT copy correct after 12 it 0.062  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":3309.107419014,"data":"    step   4000   23.1 min  loss 0.1285  SGT copy correct after 12 it 0.062  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":3343.293241636,"data":"    step   4200   23.7 min  loss 0.1682  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":3418.636057403,"data":"    step   4400   24.9 min  loss 0.1243  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.006\n"}
+,{"stream_name":"stdout","time":3495.312923987,"data":"    step   4600   26.2 min  loss 0.1381  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":3529.449890191,"data":"    step   4800   26.8 min  loss 0.1378  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":3608.61137627,"data":"    step   5000   28.1 min  loss 0.1332  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":3681.890952341,"data":"    step   5200   29.3 min  loss 0.1530  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":3715.869887203,"data":"    step   5400   29.9 min  loss 0.1446  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.007\n"}
+,{"stream_name":"stdout","time":3757.30135769,"data":"  rows: Layered BP(200); K=1 (plain, same cap); Gauss 0.3 K=2 [equal compute]; SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned); SGT fine-tuned K=2 (copy 0 + SGT) [gate]; Gauss 0.3 K=16 [equal latency]; Gauss 0.3 K=64 [equal latency]\n"}
+,{"stream_name":"stdout","time":3761.285751067,"data":"    Layered BP(200) throughput B=4096 @ 2.75 dB: 88580 cw/s\n"}
+,{"stream_name":"stdout","time":3761.28577721,"data":"    errors Layered BP(200) 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 310}\n"}
+,{"stream_name":"stdout","time":3761.285784038,"data":"    Layered BP(200)                    2.75 dB: FER 4.20e-03 (310 / 73728) it 7.47 | B=1 0.310 ms p99 0.940\n"}
+,{"stream_name":"stdout","time":3773.801164505,"data":"    Layered BP(200) throughput B=4096 @ 3.00 dB: 129609 cw/s\n"}
+,{"stream_name":"stdout","time":3773.801196335,"data":"    errors Layered BP(200) 3.00 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 6, 'no_codeword': 294}\n"}
+,{"stream_name":"stdout","time":3773.801214767,"data":"    Layered BP(200)                    3.00 dB: FER 2.35e-04 (300 / 1277952) it 5.30 | B=1 0.229 ms p99 0.420\n"}
+,{"stream_name":"stdout","time":3784.27812111,"data":"    diag K=1 (plain, same cap) 2.75 dB: {\"tail_frames\": 1070, \"copy0_conv\": 748, \"any_pert_conv\": 0, \"pert_conv_new_cw\": 0, \"chosen_not0\": 0, \"distinct_cw_sum\": 748.0} | offset rms/llr rms per copy [0.0]\n"}
+,{"stream_name":"stdout","time":3785.152283857,"data":"    K=1 (plain, same cap) throughput B=4096 @ 2.75 dB: 93186 cw/s\n"}
+,{"stream_name":"stdout","time":3785.152309494,"data":"    errors K=1 (plain, same cap) 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 322}\n"}
+,{"stream_name":"stdout","time":3785.152314638,"data":"    K=1 (plain, same cap)              2.75 dB: FER 5.24e-03 (322 / 61440) it 7.03 | B=1 0.333 ms p99 1.517\n"}
+,{"stream_name":"stdout","time":3794.890538987,"data":"    diag K=1 (plain, same cap) 3.00 dB: {\"tail_frames\": 1793, \"copy0_conv\": 1499, \"any_pert_conv\": 0, \"pert_conv_new_cw\": 0, \"chosen_not0\": 0, \"distinct_cw_sum\": 1499.0} | offset rms/llr rms per copy [0.0]\n"}
+,{"stream_name":"stdout","time":3795.585120838,"data":"    K=1 (plain, same cap) throughput B=4096 @ 3.00 dB: 115853 cw/s\n"}
+,{"stream_name":"stdout","time":3795.585165713,"data":"    errors K=1 (plain, same cap) 3.00 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 6, 'no_codeword': 294}\n"}
+,{"stream_name":"stdout","time":3795.585172801,"data":"    K=1 (plain, same cap)              3.00 dB: FER 3.18e-04 (300 / 942080) it 5.27 | B=1 0.256 ms p99 0.453\n"}
+,{"stream_name":"stdout","time":3803.196020828,"data":"    diag Gauss 0.3 K=2 [equal compute] 2.75 dB: {\"tail_frames\": 1194, \"copy0_conv\": 747, \"any_pert_conv\": 207, \"pert_conv_new_cw\": 132, \"chosen_not0\": 169, \"distinct_cw_sum\": 879.0} | offset rms/llr rms per copy [0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":3804.134015216,"data":"    Gauss 0.3 K=2 [equal compute] throughput B=4096 @ 2.75 dB: 83603 cw/s\n"}
+,{"stream_name":"stdout","time":3804.134043939,"data":"    errors Gauss 0.3 K=2 [equal compute] 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 315}\n"}
+,{"stream_name":"stdout","time":3804.134050124,"data":"    Gauss 0.3 K=2 [equal compute]      2.75 dB: FER 4.52e-03 (315 / 69632) it 6.98 | B=1 0.335 ms p99 1.613\n"}
+,{"stream_name":"stdout","time":3816.628315755,"data":"    diag Gauss 0.3 K=2 [equal compute] 3.00 dB: {\"tail_frames\": 2253, \"copy0_conv\": 1714, \"any_pert_conv\": 477, \"pert_conv_new_cw\": 245, \"chosen_not0\": 290, \"distinct_cw_sum\": 1959.0} | offset rms/llr rms per copy [0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":3817.345513217,"data":"    Gauss 0.3 K=2 [equal compute] throughput B=4096 @ 3.00 dB: 109717 cw/s\n"}
+,{"stream_name":"stdout","time":3817.34553244,"data":"    errors Gauss 0.3 K=2 [equal compute] 3.00 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 6, 'no_codeword': 294}\n"}
+,{"stream_name":"stdout","time":3817.345535687,"data":"    Gauss 0.3 K=2 [equal compute]      3.00 dB: FER 2.50e-04 (300 / 1200128) it 5.26 | B=1 0.259 ms p99 0.452\n"}
+,{"stream_name":"stdout","time":3819.711637194,"data":"    diag SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 2.75 dB: {\"tail_frames\": 1194, \"copy0_conv\": 673, \"any_pert_conv\": 699, \"pert_conv_new_cw\": 209, \"chosen_not0\": 250, \"distinct_cw_sum\": 882.0} | offset rms/llr rms per copy [0.3, 0.015]\n"}
+,{"stream_name":"stdout","time":3821.178645606,"data":"    SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) throughput B=4096 @ 2.75 dB: 44841 cw/s\n"}
+,{"stream_name":"stdout","time":3821.178667447,"data":"    errors SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 312}\n"}
+,{"stream_name":"stdout","time":3821.178672497,"data":"    SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 2.75 dB: FER 4.48e-03 (312 / 69632) it 6.97 | B=1 0.358 ms p99 2.689\n"}
+,{"stream_name":"stdout","time":3834.848900268,"data":"    diag SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 3.00 dB: {\"tail_frames\": 2219, \"copy0_conv\": 1494, \"any_pert_conv\": 1535, \"pert_conv_new_cw\": 431, \"chosen_not0\": 466, \"distinct_cw_sum\": 1925.0} | offset rms/llr rms per copy [0.3, 0.021]\n"}
+,{"stream_name":"stdout","time":3835.596487054,"data":"    SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) throughput B=4096 @ 3.00 dB: 104438 cw/s\n"}
+,{"stream_name":"stdout","time":3835.596520222,"data":"    errors SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 3.00 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 7, 'no_codeword': 294}\n"}
+,{"stream_name":"stdout","time":3835.596527174,"data":"    SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 3.00 dB: FER 2.55e-04 (301 / 1179648) it 5.26 | B=1 0.264 ms p99 0.456\n"}
+,{"stream_name":"stdout","time":3837.844059537,"data":"    diag SGT fine-tuned K=2 (copy 0 + SGT) [gate] 2.75 dB: {\"tail_frames\": 1138, \"copy0_conv\": 663, \"any_pert_conv\": 492, \"pert_conv_new_cw\": 175, \"chosen_not0\": 215, \"distinct_cw_sum\": 838.0} | offset rms/llr rms per copy [0.3, 0.02]\n"}
+,{"stream_name":"stdout","time":3839.263787485,"data":"    SGT fine-tuned K=2 (copy 0 + SGT) [gate] throughput B=4096 @ 2.75 dB: 46397 cw/s\n"}
+,{"stream_name":"stdout","time":3839.263809941,"data":"    errors SGT fine-tuned K=2 (copy 0 + SGT) [gate] 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 300}\n"}
+,{"stream_name":"stdout","time":3839.263815246,"data":"    SGT fine-tuned K=2 (copy 0 + SGT) [gate] 2.75 dB: FER 4.58e-03 (300 / 65536) it 6.97 | B=1 0.354 ms p99 2.725\n"}
+,{"stream_name":"stdout","time":3852.361866872,"data":"    diag SGT fine-tuned K=2 (copy 0 + SGT) [gate] 3.00 dB: {\"tail_frames\": 2186, \"copy0_conv\": 1509, \"any_pert_conv\": 1183, \"pert_conv_new_cw\": 383, \"chosen_not0\": 418, \"distinct_cw_sum\": 1892.0} | offset rms/llr rms per copy [0.3, 0.021]\n"}
+,{"stream_name":"stdout","time":3853.101300262,"data":"    SGT fine-tuned K=2 (copy 0 + SGT) [gate] throughput B=4096 @ 3.00 dB: 106255 cw/s\n"}
+,{"stream_name":"stdout","time":3853.101333529,"data":"    errors SGT fine-tuned K=2 (copy 0 + SGT) [gate] 3.00 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 6, 'no_codeword': 294}\n"}
+,{"stream_name":"stdout","time":3853.101338396,"data":"    SGT fine-tuned K=2 (copy 0 + SGT) [gate] 3.00 dB: FER 2.58e-04 (300 / 1163264) it 5.26 | B=1 0.262 ms p99 0.449\n"}
+,{"stream_name":"stdout","time":3862.017435834,"data":"    diag Gauss 0.3 K=16 [equal latency] 2.75 dB: {\"tail_frames\": 1725, \"copy0_conv\": 971, \"any_pert_conv\": 650, \"pert_conv_new_cw\": 443, \"chosen_not0\": 550, \"distinct_cw_sum\": 1414.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":3863.509279746,"data":"    Gauss 0.3 K=16 [equal latency] throughput B=4096 @ 2.75 dB: 42565 cw/s\n"}
+,{"stream_name":"stdout","time":3863.509332068,"data":"    errors Gauss 0.3 K=16 [equal latency] 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 0, 'no_codeword': 311}\n"}
+,{"stream_name":"stdout","time":3863.509338026,"data":"    Gauss 0.3 K=16 [equal latency]     2.75 dB: FER 3.04e-03 (311 / 102400) it 6.85 | B=1 0.333 ms p99 1.805\n"}
+,{"stream_name":"stdout","time":3888.208920742,"data":"    diag Gauss 0.3 K=16 [equal latency] 3.00 dB: {\"tail_frames\": 4312, \"copy0_conv\": 2885, \"any_pert_conv\": 1931, \"pert_conv_new_cw\": 1138, \"chosen_not0\": 1230, \"distinct_cw_sum\": 4023.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":3888.929089438,"data":"    Gauss 0.3 K=16 [equal latency] throughput B=4096 @ 3.00 dB: 110154 cw/s\n"}
+,{"stream_name":"stdout","time":3888.92911116,"data":"    errors Gauss 0.3 K=16 [equal latency] 3.00 dB: {'ml_certified': 1, 'wrong_cw_lower_corr': 10, 'no_codeword': 289}\n"}
+,{"stream_name":"stdout","time":3888.929116803,"data":"    Gauss 0.3 K=16 [equal latency]     3.00 dB: FER 1.31e-04 (300 / 2293760) it 5.25 | B=1 0.260 ms p99 0.453\n"}
+,{"stream_name":"stdout","time":3896.747263702,"data":"    diag Gauss 0.3 K=64 [equal latency] 2.75 dB: {\"tail_frames\": 2066, \"copy0_conv\": 1138, \"any_pert_conv\": 885, \"pert_conv_new_cw\": 621, \"chosen_not0\": 759, \"distinct_cw_sum\": 1759.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":3900.247385501,"data":"    Gauss 0.3 K=64 [equal latency] throughput B=4096 @ 2.75 dB: 15752 cw/s\n"}
+,{"stream_name":"stdout","time":3900.247427559,"data":"    errors Gauss 0.3 K=64 [equal latency] 2.75 dB: {'ml_certified': 0, 'wrong_cw_lower_corr': 1, 'no_codeword': 307}\n"}
+,{"stream_name":"stdout","time":3900.247434421,"data":"    Gauss 0.3 K=64 [equal latency]     2.75 dB: FER 2.51e-03 (308 / 122880) it 6.82 | B=1 0.384 ms p99 2.941\n"}
+,{"stream_name":"stdout","time":3945.364567289,"data":"    diag Gauss 0.3 K=64 [equal latency] 3.00 dB: {\"tail_frames\": 6150, \"copy0_conv\": 4061, \"any_pert_conv\": 3056, \"pert_conv_new_cw\": 1805, \"chosen_not0\": 1925, \"distinct_cw_sum\": 5867.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":3946.18294278,"data":"    Gauss 0.3 K=64 [equal latency] throughput B=4096 @ 3.00 dB: 91949 cw/s\n"}
+,{"stream_name":"stdout","time":3946.18297213,"data":"    errors Gauss 0.3 K=64 [equal latency] 3.00 dB: {'ml_certified': 1, 'wrong_cw_lower_corr': 15, 'no_codeword': 284}\n"}
+,{"stream_name":"stdout","time":3946.182976532,"data":"    Gauss 0.3 K=64 [equal latency]     3.00 dB: FER 9.17e-05 (300 / 3272704) it 5.25 | B=1 0.269 ms p99 0.454\n"}
+,{"stream_name":"stdout","time":3946.796718172,"data":"\n"}
+,{"stream_name":"stdout","time":3946.796747426,"data":"=== 5G_BG2_k128_n256: n=304 m=176 | Eb/N0 [2.5, 3.0] | RegBP warps 16 ===\n"}
+,{"stream_name":"stdout","time":3947.002077874,"data":"  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG2_k128_n256_5G_BG2_k128_n256_sgt.pt\n"}
+,{"stream_name":"stdout","time":3947.00733704,"data":"  SGT checkpoint k_frac 0.5 -\u003e 0.1; 71169 params\n"}
+,{"stream_name":"stdout","time":3979.037343162,"data":"    copy-0 failure pool: 4096 frames; rate 1.36e-02 (wrong after 99 plain iterations); R = 2, Tr = 3, Tc = 6, k = 31\n"}
+,{"stream_name":"stdout","time":3979.182023166,"data":"    step      1    0.5 min  loss 0.3406  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.012\n"}
+,{"stream_name":"stdout","time":4006.893983531,"data":"    step    200    1.0 min  loss 0.3659  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.021\n"}
+,{"stream_name":"stdout","time":4042.906276626,"data":"    step    400    1.6 min  loss 0.3689  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.017\n"}
+,{"stream_name":"stdout","time":4070.637300066,"data":"    step    600    2.1 min  loss 0.3181  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.026\n"}
+,{"stream_name":"stdout","time":4106.245143773,"data":"    step    800    2.7 min  loss 0.3319  SGT copy correct after 12 it 0.062  |offset|/|llr| 0.044\n"}
+,{"stream_name":"stdout","time":4142.204938182,"data":"    step   1000    3.3 min  loss 0.3104  SGT copy correct after 12 it 0.125  |offset|/|llr| 0.042\n"}
+,{"stream_name":"stdout","time":4169.927898299,"data":"    step   1200    3.7 min  loss 0.3790  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.022\n"}
+,{"stream_name":"stdout","time":4205.146357847,"data":"    step   1400    4.3 min  loss 0.3353  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.027\n"}
+,{"stream_name":"stdout","time":4240.597363793,"data":"    step   1600    4.9 min  loss 0.3626  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.020\n"}
+,{"stream_name":"stdout","time":4268.49985034,"data":"    step   1800    5.4 min  loss 0.3566  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.035\n"}
+,{"stream_name":"stdout","time":4305.09345336,"data":"    step   2000    6.0 min  loss 0.4028  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.031\n"}
+,{"stream_name":"stdout","time":4341.304007853,"data":"    step   2200    6.6 min  loss 0.3849  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.046\n"}
+,{"stream_name":"stdout","time":4369.692795756,"data":"    step   2400    7.0 min  loss 0.4176  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.028\n"}
+,{"stream_name":"stdout","time":4405.622360638,"data":"    step   2600    7.6 min  loss 0.3574  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.028\n"}
+,{"stream_name":"stdout","time":4441.909220626,"data":"    step   2800    8.2 min  loss 0.3785  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.046\n"}
+,{"stream_name":"stdout","time":4471.461467893,"data":"    step   3000    8.7 min  loss 0.3446  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.024\n"}
+,{"stream_name":"stdout","time":4508.391052347,"data":"    step   3200    9.4 min  loss 0.3545  SGT copy correct after 12 it 0.062  |offset|/|llr| 0.020\n"}
+,{"stream_name":"stdout","time":4544.963405956,"data":"    step   3400   10.0 min  loss 0.3342  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.024\n"}
+,{"stream_name":"stdout","time":4573.735782374,"data":"    step   3600   10.4 min  loss 0.3402  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.032\n"}
+,{"stream_name":"stdout","time":4610.522549794,"data":"    step   3800   11.1 min  loss 0.3347  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.028\n"}
+,{"stream_name":"stdout","time":4647.190642322,"data":"    step   4000   11.7 min  loss 0.3517  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.036\n"}
+,{"stream_name":"stdout","time":4675.675426678,"data":"    step   4200   12.1 min  loss 0.3758  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.030\n"}
+,{"stream_name":"stdout","time":4712.09359692,"data":"    step   4400   12.7 min  loss 0.3397  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.035\n"}
+,{"stream_name":"stdout","time":4749.083031647,"data":"    step   4600   13.4 min  loss 0.2910  SGT copy correct after 12 it 0.062  |offset|/|llr| 0.031\n"}
+,{"stream_name":"stdout","time":4777.745642283,"data":"    step   4800   13.8 min  loss 0.3313  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.032\n"}
+,{"stream_name":"stdout","time":4814.969426687,"data":"    step   5000   14.5 min  loss 0.3357  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.041\n"}
+,{"stream_name":"stdout","time":4852.145866666,"data":"    step   5200   15.1 min  loss 0.3532  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.045\n"}
+,{"stream_name":"stdout","time":4880.629556451,"data":"    step   5400   15.6 min  loss 0.3599  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.031\n"}
+,{"stream_name":"stdout","time":4917.775646987,"data":"    step   5600   16.2 min  loss 0.3470  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.034\n"}
+,{"stream_name":"stdout","time":4954.205181754,"data":"    step   5800   16.8 min  loss 0.3619  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.049\n"}
+,{"stream_name":"stdout","time":4982.631050899,"data":"    step   6000   17.3 min  loss 0.3527  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.035\n"}
+,{"stream_name":"stdout","time":5019.173873673,"data":"    step   6200   17.9 min  loss 0.3579  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.028\n"}
+,{"stream_name":"stdout","time":5055.482696486,"data":"    step   6400   18.5 min  loss 0.3484  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.025\n"}
+,{"stream_name":"stdout","time":5083.589958879,"data":"    step   6600   18.9 min  loss 0.3281  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.031\n"}
+,{"stream_name":"stdout","time":5120.246355547,"data":"    step   6800   19.6 min  loss 0.3633  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.031\n"}
+,{"stream_name":"stdout","time":5156.308551914,"data":"    step   7000   20.2 min  loss 0.3349  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.028\n"}
+,{"stream_name":"stdout","time":5184.47221003,"data":"    step   7200   20.6 min  loss 0.3311  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.031\n"}
+,{"stream_name":"stdout","time":5220.511338313,"data":"    step   7400   21.2 min  loss 0.3408  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.022\n"}
+,{"stream_name":"stdout","time":5256.506288809,"data":"    step   7600   21.8 min  loss 0.3087  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.025\n"}
+,{"stream_name":"stdout","time":5284.64619628,"data":"    step   7800   22.3 min  loss 0.3953  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.021\n"}
+,{"stream_name":"stdout","time":5320.621199048,"data":"    step   8000   22.9 min  loss 0.3438  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.023\n"}
+,{"stream_name":"stdout","time":5356.371971825,"data":"    step   8200   23.5 min  loss 0.3996  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.021\n"}
+,{"stream_name":"stdout","time":5384.130462443,"data":"    step   8400   23.9 min  loss 0.3790  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.022\n"}
+,{"stream_name":"stdout","time":5419.127443253,"data":"    step   8600   24.5 min  loss 0.3639  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.019\n"}
+,{"stream_name":"stdout","time":5454.866415179,"data":"    step   8800   25.1 min  loss 0.3412  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.020\n"}
+,{"stream_name":"stdout","time":5482.852854339,"data":"    step   9000   25.6 min  loss 0.3378  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.023\n"}
+,{"stream_name":"stdout","time":5518.474299494,"data":"    step   9200   26.2 min  loss 0.3431  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.022\n"}
+,{"stream_name":"stdout","time":5553.666434047,"data":"    step   9400   26.8 min  loss 0.3110  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.020\n"}
+,{"stream_name":"stdout","time":5581.343049761,"data":"    step   9600   27.2 min  loss 0.3529  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.022\n"}
+,{"stream_name":"stdout","time":5616.812361522,"data":"    step   9800   27.8 min  loss 0.3747  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.025\n"}
+,{"stream_name":"stdout","time":5652.762801822,"data":"    step  10000   28.4 min  loss 0.3559  SGT copy correct after 12 it 0.031  |offset|/|llr| 0.025\n"}
+,{"stream_name":"stdout","time":5680.369850784,"data":"    step  10200   28.9 min  loss 0.3496  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.023\n"}
+,{"stream_name":"stdout","time":5716.082071222,"data":"    step  10400   29.5 min  loss 0.3674  SGT copy correct after 12 it 0.000  |offset|/|llr| 0.020\n"}
+,{"stream_name":"stdout","time":5747.053309344,"data":"  rows: Layered BP(200); K=1 (plain, same cap); Gauss 0.3 K=2 [equal compute]; SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned); SGT fine-tuned K=2 (copy 0 + SGT) [gate]; Gauss 0.3 K=16 [equal latency]; Gauss 0.3 K=64 [equal latency]\n"}
+,{"stream_name":"stdout","time":5749.011530133,"data":"    Layered BP(200) throughput B=4096 @ 2.50 dB: 686626 cw/s\n"}
+,{"stream_name":"stdout","time":5749.011551602,"data":"    errors Layered BP(200) 2.50 dB: {'ml_certified': 6, 'wrong_cw_lower_corr': 7, 'no_codeword': 289}\n"}
+,{"stream_name":"stdout","time":5749.011557207,"data":"    Layered BP(200)                    2.50 dB: FER 3.51e-03 (302 / 86016) it 5.04 | B=1 0.065 ms p99 0.196\n"}
+,{"stream_name":"stdout","time":5751.024041073,"data":"    Layered BP(200) throughput B=4096 @ 3.00 dB: 950419 cw/s\n"}
+,{"stream_name":"stdout","time":5751.024062054,"data":"    errors Layered BP(200) 3.00 dB: {'ml_certified': 25, 'wrong_cw_lower_corr': 18, 'no_codeword': 261}\n"}
+,{"stream_name":"stdout","time":5751.024067536,"data":"    Layered BP(200)                    3.00 dB: FER 2.90e-04 (304 / 1048576) it 3.44 | B=1 0.051 ms p99 0.078\n"}
+,{"stream_name":"stdout","time":5757.572654205,"data":"    diag K=1 (plain, same cap) 2.50 dB: {\"tail_frames\": 932, \"copy0_conv\": 631, \"any_pert_conv\": 0, \"pert_conv_new_cw\": 0, \"chosen_not0\": 0, \"distinct_cw_sum\": 631.0} | offset rms/llr rms per copy [0.0]\n"}
+,{"stream_name":"stdout","time":5757.841958659,"data":"    K=1 (plain, same cap) throughput B=4096 @ 2.50 dB: 430109 cw/s\n"}
+,{"stream_name":"stdout","time":5757.842030904,"data":"    errors K=1 (plain, same cap) 2.50 dB: {'ml_certified': 4, 'wrong_cw_lower_corr': 5, 'no_codeword': 301}\n"}
+,{"stream_name":"stdout","time":5757.842097482,"data":"    K=1 (plain, same cap)              2.50 dB: FER 4.45e-03 (310 / 69632) it 4.68 | B=1 0.140 ms p99 1.152\n"}
+,{"stream_name":"stdout","time":5760.073061485,"data":"    diag K=1 (plain, same cap) 3.00 dB: {\"tail_frames\": 1439, \"copy0_conv\": 1171, \"any_pert_conv\": 0, \"pert_conv_new_cw\": 0, \"chosen_not0\": 0, \"distinct_cw_sum\": 1171.0} | offset rms/llr rms per copy [0.0]\n"}
+,{"stream_name":"stdout","time":5760.254020914,"data":"    K=1 (plain, same cap) throughput B=4096 @ 3.00 dB: 609316 cw/s\n"}
+,{"stream_name":"stdout","time":5760.254046652,"data":"    errors K=1 (plain, same cap) 3.00 dB: {'ml_certified': 18, 'wrong_cw_lower_corr': 15, 'no_codeword': 268}\n"}
+,{"stream_name":"stdout","time":5760.254050802,"data":"    K=1 (plain, same cap)              3.00 dB: FER 3.83e-04 (301 / 786432) it 3.41 | B=1 0.087 ms p99 0.138\n"}
+,{"stream_name":"stdout","time":5764.719457974,"data":"    diag Gauss 0.3 K=2 [equal compute] 2.50 dB: {\"tail_frames\": 1116, \"copy0_conv\": 609, \"any_pert_conv\": 305, \"pert_conv_new_cw\": 209, \"chosen_not0\": 247, \"distinct_cw_sum\": 818.0} | offset rms/llr rms per copy [0.301, 0.3]\n"}
+,{"stream_name":"stdout","time":5764.965329038,"data":"    Gauss 0.3 K=2 [equal compute] throughput B=4096 @ 2.50 dB: 426590 cw/s\n"}
+,{"stream_name":"stdout","time":5764.96535712,"data":"    errors Gauss 0.3 K=2 [equal compute] 2.50 dB: {'ml_certified': 5, 'wrong_cw_lower_corr': 7, 'no_codeword': 299}\n"}
+,{"stream_name":"stdout","time":5764.965363018,"data":"    Gauss 0.3 K=2 [equal compute]      2.50 dB: FER 3.62e-03 (311 / 86016) it 4.60 | B=1 0.116 ms p99 0.868\n"}
+,{"stream_name":"stdout","time":5767.62404177,"data":"    diag Gauss 0.3 K=2 [equal compute] 3.00 dB: {\"tail_frames\": 1784, \"copy0_conv\": 1184, \"any_pert_conv\": 570, \"pert_conv_new_cw\": 339, \"chosen_not0\": 364, \"distinct_cw_sum\": 1523.0} | offset rms/llr rms per copy [0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":5767.817343445,"data":"    Gauss 0.3 K=2 [equal compute] throughput B=4096 @ 3.00 dB: 579674 cw/s\n"}
+,{"stream_name":"stdout","time":5767.817374131,"data":"    errors Gauss 0.3 K=2 [equal compute] 3.00 dB: {'ml_certified': 24, 'wrong_cw_lower_corr': 16, 'no_codeword': 261}\n"}
+,{"stream_name":"stdout","time":5767.817379405,"data":"    Gauss 0.3 K=2 [equal compute]      3.00 dB: FER 3.10e-04 (301 / 970752) it 3.40 | B=1 0.093 ms p99 0.134\n"}
+,{"stream_name":"stdout","time":5768.840708391,"data":"    diag SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 2.50 dB: {\"tail_frames\": 1116, \"copy0_conv\": 569, \"any_pert_conv\": 562, \"pert_conv_new_cw\": 255, \"chosen_not0\": 293, \"distinct_cw_sum\": 824.0} | offset rms/llr rms per copy [0.301, 0.043]\n"}
+,{"stream_name":"stdout","time":5769.094332383,"data":"    SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) throughput B=4096 @ 2.50 dB: 396395 cw/s\n"}
+,{"stream_name":"stdout","time":5769.094359005,"data":"    errors SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 2.50 dB: {'ml_certified': 5, 'wrong_cw_lower_corr': 7, 'no_codeword': 292}\n"}
+,{"stream_name":"stdout","time":5769.094393436,"data":"    SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 2.50 dB: FER 3.53e-03 (304 / 86016) it 4.58 | B=1 0.116 ms p99 1.378\n"}
+,{"stream_name":"stdout","time":5772.254447018,"data":"    diag SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 3.00 dB: {\"tail_frames\": 1923, \"copy0_conv\": 1187, \"any_pert_conv\": 1133, \"pert_conv_new_cw\": 477, \"chosen_not0\": 506, \"distinct_cw_sum\": 1664.0} | offset rms/llr rms per copy [0.3, 0.057]\n"}
+,{"stream_name":"stdout","time":5772.46110722,"data":"    SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) throughput B=4096 @ 3.00 dB: 504658 cw/s\n"}
+,{"stream_name":"stdout","time":5772.461163451,"data":"    errors SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 3.00 dB: {'ml_certified': 25, 'wrong_cw_lower_corr': 17, 'no_codeword': 259}\n"}
+,{"stream_name":"stdout","time":5772.461170004,"data":"    SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) 3.00 dB: FER 2.87e-04 (301 / 1048576) it 3.40 | B=1 0.093 ms p99 0.144\n"}
+,{"stream_name":"stdout","time":5773.439203637,"data":"    diag SGT fine-tuned K=2 (copy 0 + SGT) [gate] 2.50 dB: {\"tail_frames\": 1116, \"copy0_conv\": 582, \"any_pert_conv\": 417, \"pert_conv_new_cw\": 234, \"chosen_not0\": 265, \"distinct_cw_sum\": 816.0} | offset rms/llr rms per copy [0.301, 0.053]\n"}
+,{"stream_name":"stdout","time":5773.688022946,"data":"    SGT fine-tuned K=2 (copy 0 + SGT) [gate] throughput B=4096 @ 2.50 dB: 397556 cw/s\n"}
+,{"stream_name":"stdout","time":5773.688054527,"data":"    errors SGT fine-tuned K=2 (copy 0 + SGT) [gate] 2.50 dB: {'ml_certified': 5, 'wrong_cw_lower_corr': 8, 'no_codeword': 300}\n"}
+,{"stream_name":"stdout","time":5773.68806491,"data":"    SGT fine-tuned K=2 (copy 0 + SGT) [gate] 2.50 dB: FER 3.64e-03 (313 / 86016) it 4.59 | B=1 0.113 ms p99 1.358\n"}
+,{"stream_name":"stdout","time":5776.626273564,"data":"    diag SGT fine-tuned K=2 (copy 0 + SGT) [gate] 3.00 dB: {\"tail_frames\": 1784, \"copy0_conv\": 1121, \"any_pert_conv\": 861, \"pert_conv_new_cw\": 405, \"chosen_not0\": 428, \"distinct_cw_sum\": 1526.0} | offset rms/llr rms per copy [0.3, 0.055]\n"}
+,{"stream_name":"stdout","time":5776.834368087,"data":"    SGT fine-tuned K=2 (copy 0 + SGT) [gate] throughput B=4096 @ 3.00 dB: 500009 cw/s\n"}
+,{"stream_name":"stdout","time":5776.834417595,"data":"    errors SGT fine-tuned K=2 (copy 0 + SGT) [gate] 3.00 dB: {'ml_certified': 25, 'wrong_cw_lower_corr': 17, 'no_codeword': 259}\n"}
+,{"stream_name":"stdout","time":5776.834426463,"data":"    SGT fine-tuned K=2 (copy 0 + SGT) [gate] 3.00 dB: FER 3.10e-04 (301 / 970752) it 3.40 | B=1 0.095 ms p99 0.142\n"}
+,{"stream_name":"stdout","time":5781.824920116,"data":"    diag Gauss 0.3 K=16 [equal latency] 2.50 dB: {\"tail_frames\": 1797, \"copy0_conv\": 671, \"any_pert_conv\": 1196, \"pert_conv_new_cw\": 844, \"chosen_not0\": 952, \"distinct_cw_sum\": 1517.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":5782.116410564,"data":"    Gauss 0.3 K=16 [equal latency] throughput B=4096 @ 2.50 dB: 282037 cw/s\n"}
+,{"stream_name":"stdout","time":5782.116434172,"data":"    errors Gauss 0.3 K=16 [equal latency] 2.50 dB: {'ml_certified': 9, 'wrong_cw_lower_corr': 11, 'no_codeword': 284}\n"}
+,{"stream_name":"stdout","time":5782.116439572,"data":"    Gauss 0.3 K=16 [equal latency]     2.50 dB: FER 2.25e-03 (304 / 135168) it 4.46 | B=1 0.105 ms p99 0.739\n"}
+,{"stream_name":"stdout","time":5787.378305757,"data":"    diag Gauss 0.3 K=16 [equal latency] 3.00 dB: {\"tail_frames\": 3493, \"copy0_conv\": 1619, \"any_pert_conv\": 2658, \"pert_conv_new_cw\": 1660, \"chosen_not0\": 1719, \"distinct_cw_sum\": 3280.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":5787.596320365,"data":"    Gauss 0.3 K=16 [equal latency] throughput B=4096 @ 3.00 dB: 470682 cw/s\n"}
+,{"stream_name":"stdout","time":5787.596347318,"data":"    errors Gauss 0.3 K=16 [equal latency] 3.00 dB: {'ml_certified': 45, 'wrong_cw_lower_corr': 40, 'no_codeword': 215}\n"}
+,{"stream_name":"stdout","time":5787.596352865,"data":"    Gauss 0.3 K=16 [equal latency]     3.00 dB: FER 1.59e-04 (300 / 1884160) it 3.38 | B=1 0.097 ms p99 0.163\n"}
+,{"stream_name":"stdout","time":5790.004106667,"data":"    diag Gauss 0.3 K=64 [equal latency] 2.50 dB: {\"tail_frames\": 2505, \"copy0_conv\": 795, \"any_pert_conv\": 1981, \"pert_conv_new_cw\": 1447, \"chosen_not0\": 1568, \"distinct_cw_sum\": 2245.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":5790.521196844,"data":"    Gauss 0.3 K=64 [equal latency] throughput B=4096 @ 2.50 dB: 126351 cw/s\n"}
+,{"stream_name":"stdout","time":5790.521251046,"data":"    errors Gauss 0.3 K=64 [equal latency] 2.50 dB: {'ml_certified': 14, 'wrong_cw_lower_corr': 20, 'no_codeword': 268}\n"}
+,{"stream_name":"stdout","time":5790.521258431,"data":"    Gauss 0.3 K=64 [equal latency]     2.50 dB: FER 1.60e-03 (302 / 188416) it 4.40 | B=1 0.115 ms p99 0.814\n"}
+,{"stream_name":"stdout","time":5801.371191926,"data":"    diag Gauss 0.3 K=64 [equal latency] 3.00 dB: {\"tail_frames\": 4746, \"copy0_conv\": 1958, \"any_pert_conv\": 4128, \"pert_conv_new_cw\": 2614, \"chosen_not0\": 2672, \"distinct_cw_sum\": 4581.0} | offset rms/llr rms per copy [0.3, 0.3, 0.3, 0.3, 0.3, 0.3]\n"}
+,{"stream_name":"stdout","time":5801.649301512,"data":"    Gauss 0.3 K=64 [equal latency] throughput B=4096 @ 3.00 dB: 276647 cw/s\n"}
+,{"stream_name":"stdout","time":5801.649330319,"data":"    errors Gauss 0.3 K=64 [equal latency] 3.00 dB: {'ml_certified': 58, 'wrong_cw_lower_corr': 63, 'no_codeword': 179}\n"}
+,{"stream_name":"stdout","time":5801.649334318,"data":"    Gauss 0.3 K=64 [equal latency]     3.00 dB: FER 1.16e-04 (300 / 2580480) it 3.38 | B=1 0.089 ms p99 0.135\n"}
+,{"stream_name":"stdout","time":5802.263097182,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263129541,"data":"# Experiment 18: FER curves and B = 1 latency vs Eb/N0 (T4, one session per code)\n"}
+,{"stream_name":"stdout","time":5802.26313518,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263139705,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263160253,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263163074,"data":"FER: frames until \u003e= 300 frame errors or 4194304 frames (1048576 for the SGT rows); latency: B = 1 mean / p99 over 1000 frames at every point.\n"}
+,{"stream_name":"stdout","time":5802.26316614,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263168273,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263170468,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263172886,"data":"## 5G_BG1_k528_n704\n"}
+,{"stream_name":"stdout","time":5802.263175188,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263177333,"data":"FER (frame errors / frames):\n"}
+,{"stream_name":"stdout","time":5802.26317957,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263181771,"data":"| decoder | 3.25 dB | 3.5 dB |\n"}
+,{"stream_name":"stdout","time":5802.263184001,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":5802.263186239,"data":"| Layered BP(200) | 1.35e-03 (305/225280) | 2.14e-04 (300/1400832) |\n"}
+,{"stream_name":"stdout","time":5802.26318863,"data":"| K=1 (plain, same cap) | 1.74e-03 (300/172032) | 3.01e-04 (303/1007616) |\n"}
+,{"stream_name":"stdout","time":5802.263190908,"data":"| Gauss 0.3 K=2 [equal compute] | 1.25e-03 (302/241664) | 1.68e-04 (300/1781760) |\n"}
+,{"stream_name":"stdout","time":5802.26319324,"data":"| SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) | 1.40e-03 (305/217088) | 2.27e-04 (300/1318912) |\n"}
+,{"stream_name":"stdout","time":5802.263195578,"data":"| SGT fine-tuned K=2 (copy 0 + SGT) [gate] | 1.35e-03 (305/225280) | 2.11e-04 (301/1429504) |\n"}
+,{"stream_name":"stdout","time":5802.263197891,"data":"| Gauss 0.3 K=16 [equal latency] | 5.23e-04 (302/577536) | 5.56e-05 (233/4194304) |\n"}
+,{"stream_name":"stdout","time":5802.263200179,"data":"| Gauss 0.3 K=64 [equal latency] | 4.00e-04 (300/749568) | 3.74e-05 (157/4194304) |\n"}
+,{"stream_name":"stdout","time":5802.263202491,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263204615,"data":"B = 1 mean / p99 ms:\n"}
+,{"stream_name":"stdout","time":5802.263206857,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263208997,"data":"| decoder | 3.25 dB | 3.5 dB |\n"}
+,{"stream_name":"stdout","time":5802.263211222,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":5802.263213427,"data":"| Layered BP(200) | 0.096 / 0.154 | 0.087 / 0.150 |\n"}
+,{"stream_name":"stdout","time":5802.263215702,"data":"| K=1 (plain, same cap) | 0.130 / 0.213 | 0.123 / 0.209 |\n"}
+,{"stream_name":"stdout","time":5802.263218403,"data":"| Gauss 0.3 K=2 [equal compute] | 0.130 / 0.202 | 0.122 / 0.228 |\n"}
+,{"stream_name":"stdout","time":5802.263220848,"data":"| SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) | 0.129 / 0.201 | 0.123 / 0.208 |\n"}
+,{"stream_name":"stdout","time":5802.263223235,"data":"| SGT fine-tuned K=2 (copy 0 + SGT) [gate] | 0.133 / 0.199 | 0.122 / 0.205 |\n"}
+,{"stream_name":"stdout","time":5802.263225523,"data":"| Gauss 0.3 K=16 [equal latency] | 0.131 / 0.201 | 0.124 / 0.227 |\n"}
+,{"stream_name":"stdout","time":5802.263227794,"data":"| Gauss 0.3 K=64 [equal latency] | 0.148 / 0.270 | 0.124 / 0.205 |\n"}
+,{"stream_name":"stdout","time":5802.263230148,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263232291,"data":"## 5G_BG1_k1056_n1408\n"}
+,{"stream_name":"stdout","time":5802.26323459,"data":"\n"}
+,{"stream_name":"stdout","time":5802.26323672,"data":"FER (frame errors / frames):\n"}
+,{"stream_name":"stdout","time":5802.263239298,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263241426,"data":"| decoder | 2.75 dB | 3.0 dB |\n"}
+,{"stream_name":"stdout","time":5802.263243643,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":5802.263248823,"data":"| Layered BP(200) | 4.20e-03 (310/73728) | 2.35e-04 (300/1277952) |\n"}
+,{"stream_name":"stdout","time":5802.263251231,"data":"| K=1 (plain, same cap) | 5.24e-03 (322/61440) | 3.18e-04 (300/942080) |\n"}
+,{"stream_name":"stdout","time":5802.26325357,"data":"| Gauss 0.3 K=2 [equal compute] | 4.52e-03 (315/69632) | 2.50e-04 (300/1200128) |\n"}
+,{"stream_name":"stdout","time":5802.263255947,"data":"| SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) | 4.48e-03 (312/69632) | 2.55e-04 (301/1179648) |\n"}
+,{"stream_name":"stdout","time":5802.263258328,"data":"| SGT fine-tuned K=2 (copy 0 + SGT) [gate] | 4.58e-03 (300/65536) | 2.58e-04 (300/1163264) |\n"}
+,{"stream_name":"stdout","time":5802.26326312,"data":"| Gauss 0.3 K=16 [equal latency] | 3.04e-03 (311/102400) | 1.31e-04 (300/2293760) |\n"}
+,{"stream_name":"stdout","time":5802.263265691,"data":"| Gauss 0.3 K=64 [equal latency] | 2.51e-03 (308/122880) | 9.17e-05 (300/3272704) |\n"}
+,{"stream_name":"stdout","time":5802.263268167,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263270308,"data":"B = 1 mean / p99 ms:\n"}
+,{"stream_name":"stdout","time":5802.2632725,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263274618,"data":"| decoder | 2.75 dB | 3.0 dB |\n"}
+,{"stream_name":"stdout","time":5802.26327686,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":5802.263279086,"data":"| Layered BP(200) | 0.310 / 0.940 | 0.229 / 0.420 |\n"}
+,{"stream_name":"stdout","time":5802.263281335,"data":"| K=1 (plain, same cap) | 0.333 / 1.517 | 0.256 / 0.453 |\n"}
+,{"stream_name":"stdout","time":5802.263283588,"data":"| Gauss 0.3 K=2 [equal compute] | 0.335 / 1.613 | 0.259 / 0.452 |\n"}
+,{"stream_name":"stdout","time":5802.263285933,"data":"| SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) | 0.358 / 2.689 | 0.264 / 0.456 |\n"}
+,{"stream_name":"stdout","time":5802.263288208,"data":"| SGT fine-tuned K=2 (copy 0 + SGT) [gate] | 0.354 / 2.725 | 0.262 / 0.449 |\n"}
+,{"stream_name":"stdout","time":5802.26329047,"data":"| Gauss 0.3 K=16 [equal latency] | 0.333 / 1.805 | 0.260 / 0.453 |\n"}
+,{"stream_name":"stdout","time":5802.263292725,"data":"| Gauss 0.3 K=64 [equal latency] | 0.384 / 2.941 | 0.269 / 0.454 |\n"}
+,{"stream_name":"stdout","time":5802.263294991,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263297127,"data":"## 5G_BG2_k128_n256\n"}
+,{"stream_name":"stdout","time":5802.263299311,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263301415,"data":"FER (frame errors / frames):\n"}
+,{"stream_name":"stdout","time":5802.2633037,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263305836,"data":"| decoder | 2.5 dB | 3.0 dB |\n"}
+,{"stream_name":"stdout","time":5802.263308043,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":5802.263310213,"data":"| Layered BP(200) | 3.51e-03 (302/86016) | 2.90e-04 (304/1048576) |\n"}
+,{"stream_name":"stdout","time":5802.263312486,"data":"| K=1 (plain, same cap) | 4.45e-03 (310/69632) | 3.83e-04 (301/786432) |\n"}
+,{"stream_name":"stdout","time":5802.263314764,"data":"| Gauss 0.3 K=2 [equal compute] | 3.62e-03 (311/86016) | 3.10e-04 (301/970752) |\n"}
+,{"stream_name":"stdout","time":5802.26331707,"data":"| SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) | 3.53e-03 (304/86016) | 2.87e-04 (301/1048576) |\n"}
+,{"stream_name":"stdout","time":5802.263319396,"data":"| SGT fine-tuned K=2 (copy 0 + SGT) [gate] | 3.64e-03 (313/86016) | 3.10e-04 (301/970752) |\n"}
+,{"stream_name":"stdout","time":5802.263321685,"data":"| Gauss 0.3 K=16 [equal latency] | 2.25e-03 (304/135168) | 1.59e-04 (300/1884160) |\n"}
+,{"stream_name":"stdout","time":5802.26332397,"data":"| Gauss 0.3 K=64 [equal latency] | 1.60e-03 (302/188416) | 1.16e-04 (300/2580480) |\n"}
+,{"stream_name":"stdout","time":5802.263328129,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263330346,"data":"B = 1 mean / p99 ms:\n"}
+,{"stream_name":"stdout","time":5802.263332541,"data":"\n"}
+,{"stream_name":"stdout","time":5802.263334664,"data":"| decoder | 2.5 dB | 3.0 dB |\n"}
+,{"stream_name":"stdout","time":5802.26333685,"data":"|---|---|---|\n"}
+,{"stream_name":"stdout","time":5802.263339021,"data":"| Layered BP(200) | 0.065 / 0.196 | 0.051 / 0.078 |\n"}
+,{"stream_name":"stdout","time":5802.263341277,"data":"| K=1 (plain, same cap) | 0.140 / 1.152 | 0.087 / 0.138 |\n"}
+,{"stream_name":"stdout","time":5802.263343525,"data":"| Gauss 0.3 K=2 [equal compute] | 0.116 / 0.868 | 0.093 / 0.134 |\n"}
+,{"stream_name":"stdout","time":5802.263345775,"data":"| SGT checkpoint K=2 (copy 0 + SGT, not fine-tuned) | 0.116 / 1.378 | 0.093 / 0.144 |\n"}
+,{"stream_name":"stdout","time":5802.263348091,"data":"| SGT fine-tuned K=2 (copy 0 + SGT) [gate] | 0.113 / 1.358 | 0.095 / 0.142 |\n"}
+,{"stream_name":"stdout","time":5802.263350369,"data":"| Gauss 0.3 K=16 [equal latency] | 0.105 / 0.739 | 0.097 / 0.163 |\n"}
+,{"stream_name":"stdout","time":5802.263352653,"data":"| Gauss 0.3 K=64 [equal latency] | 0.115 / 0.814 | 0.089 / 0.135 |\n"}
+,{"stream_name":"stdout","time":5802.263354928,"data":"done\n"}
+,{"stream_name":"stdout","time":5804.886674766,"data":"exit code 0\n"}
+,{"stream_name":"stderr","time":5806.943773803,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5806.943801449,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5807.160942835,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5807.160965676,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5807.926557008,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5808.894260566,"data":"[NbConvertApp] Writing 425385 bytes to __results__.html\n"}
+]
