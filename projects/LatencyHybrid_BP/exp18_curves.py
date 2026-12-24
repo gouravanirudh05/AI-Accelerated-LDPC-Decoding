@@ -27,7 +27,7 @@ from lh.codes import load  # noqa: E402
 from lh.fused import FusedBP, FusedSGT  # noqa: E402
 from lh.hybrid import Hybrid  # noqa: E402
 from lh.mp import MPDecoder  # noqa: E402
-from lh.parallel import learned_offsets  # noqa: E402
+from lh.parallel import gauss_offsets, hand_offsets, learned_offsets  # noqa: E402
 from lh.persistent import HAVE_TRITON, PersistentHybrid  # noqa: E402
 from lh.regkernel import GraphedBP, GraphedFront, RegBP  # noqa: E402
 from lh.sgt_port import load_sgt  # noqa: E402
@@ -36,6 +36,7 @@ from exp1_pareto import time_b1  # noqa: E402
 GRID = {"5G_BG1_k528_n704": [3.0, 3.25, 3.5, 3.75, 4.0],
         "5G_BG1_k1056_n1408": [2.5, 2.75, 3.0, 3.25, 3.5],
         "5G_BG2_k128_n256": [2.5, 3.0, 3.5, 4.0, 4.5]}
+ABL_GRID = {"5G_BG1_k528_n704": [3.25, 3.5], "5G_BG1_k1056_n1408": [2.75, 3.0], "5G_BG2_k128_n256": [2.5, 3.0]}
 WARPS = {"5G_BG1_k528_n704": 8, "5G_BG1_k1056_n1408": 32, "5G_BG2_k128_n256": 16}
 
 
@@ -73,6 +74,9 @@ def main():
     ap.add_argument("--pert-list", default=None,
                     help="exp23: learned-round counts to compare (e.g. 4,3,2,1), cap 100, graphed B = 1 tail; FER from "
                          "the batched path with the same round count")
+    ap.add_argument("--ablate", action="store_true",
+                    help="exp24: learned module vs untrained random perturbations (same decoder, 2 rounds), "
+                         "K = 4 / 16, and cross-code (Z) transfer of the learned model; 2 Eb/N0 points per code")
     ap.add_argument("--quick", action="store_true")
     ap.add_argument("--out", default=None)
     args = ap.parse_args()
@@ -80,7 +84,7 @@ def main():
     em = dev.type != "cuda" or not HAVE_TRITON
     if args.quick:
         args.min_errors, args.max_frames, args.max_frames_slow, args.b1_frames = 2, 64, 64, 3
-    out = args.out or (("/kaggle/working/results/" + ("exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
+    out = args.out or (("/kaggle/working/results/" + ("exp24" if args.ablate else "exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
                        else os.path.join(HERE, "results", "exp18_local"))
     os.makedirs(out, exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a")
@@ -100,7 +104,7 @@ def main():
     for name in args.codes.split(","):
         code = load(name, dev)
         g = code.graph
-        grid = GRID[name]
+        grid = ABL_GRID[name] if args.ablate else GRID[name]
         w = WARPS[name]
         log(f"\n=== {name}: n={g.n} m={g.m} | Eb/N0 {grid} | RegBP warps {w} ===")
         res = dict(grid=grid, rows={})
@@ -201,7 +205,41 @@ def main():
                              4096, False,
                              lambda pr=pr: FastHybridB1(g, dec, 12, 28, 3, 4, learned_offsets(hyb, 512), ex,
                                                         pert_rounds=pr, warps=w)))
-        if args.skip_baselines and not args.pert_list:
+        if args.ablate:
+            from lh.fastb1 import FastHybridB1
+            from lh.hybrid import PriorTiltHand
+            rows = [r for r in rows if r[0] == "Layered BP(200)"]
+
+            if hyb is not None:
+                rows.append(("Learned (GNN) K=4, 2 rounds", 4096, False,
+                             lambda: FastHybridB1(g, dec, 12, 28, 3, 4, learned_offsets(hyb, 512), ex,
+                                                  pert_rounds=2, warps=w)))
+            tilt = lambda: hand_offsets(PriorTiltHand(dec, 12, 2, 3))   # noqa: E731  (theta 2, pi .3, c1 .5, c2 1)
+            for lab, mk, K in [("Random tilt K=4, 2 rounds", tilt, 4),
+                               ("Random gauss 0.3 K=4, 2 rounds", lambda: gauss_offsets(0.3), 4),
+                               ("Random gauss 0.6 K=4, 2 rounds", lambda: gauss_offsets(0.6), 4),
+                               ("Random tilt K=16, 2 rounds", tilt, 16),
+                               ("Random gauss 0.3 K=16, 2 rounds", lambda: gauss_offsets(0.3), 16)]:
+                rows.append((lab, 4096 if K == 4 else 1024, False,
+                             lambda mk=mk, K=K: FastHybridB1(g, dec, 12, 28, 3, K, mk(), ex, pert_rounds=2,
+                                                             warps=w)))
+            other = {"5G_BG1_k528_n704": "5G_BG1_k1056_n1408", "5G_BG1_k1056_n1408": "5G_BG1_k528_n704"}.get(name)
+            hit2 = sorted(glob.glob(os.path.join(args.load_dir, "**", f"{other}_lh_v1.pt"), recursive=True)) \
+                if (other and args.load_dir) else []
+            if hit2:
+                try:
+                    hx = Hybrid(dec, 10, 4, 3, d=24, pool=True, keep_msgs=True, n_copies=4, version=1).to(dev)
+                    hx.net.load_state_dict(torch.load(hit2[0], map_location=dev)["state_dict"])
+                    hx.net.eval()
+                    for p_ in hx.net.parameters():
+                        p_.requires_grad_(False)
+                    log(f"  Z-transfer: loaded {other} model on {name}")
+                    rows.append((f"Learned K=4, 2 rounds, model trained on {other.split('_')[-1]}", 4096, False,
+                                 lambda hx=hx: FastHybridB1(g, dec, 12, 28, 3, 4, learned_offsets(hx, 512), ex,
+                                                            pert_rounds=2, warps=w)))
+                except Exception as e_:  # noqa: BLE001
+                    log(f"  Z-transfer {other} -> {name} failed to load: {type(e_).__name__}: {str(e_)[:200]}")
+        if args.skip_baselines and not args.pert_list and not args.ablate:
             rows = [r for r in rows if r[0] == "Layered BP(200)" or r[0].startswith("LatencyHybrid")]
         if args.round_kernel:
             rows = [r for r in rows if not r[0].startswith("LatencyHybrid") or "warm" in r[0] or "B=1" in r[0]]

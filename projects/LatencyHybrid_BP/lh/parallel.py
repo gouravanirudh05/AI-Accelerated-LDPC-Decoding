@@ -215,6 +215,16 @@ def hand_offsets(pt):
     return fn
 
 
+def gauss_offsets(sigma):
+    """offset_fn: untrained noisy-prior ensemble. Every row gets sigma * rms(llr) * N(0, 1) on every bit
+    (copy 0 stays plain through plain_copy0). Baseline for the learned module (exp24)."""
+    def fn(runner, st):
+        pr = st["prior"]
+        rms = pr.float().pow(2).mean(1, keepdim=True).sqrt()
+        return (sigma * rms * torch.randn_like(pr.float())).to(pr.dtype)
+    return fn
+
+
 def learned_offsets(hyb, chunk=None):
     """offset_fn from a lh.hybrid.Hybrid whose OffsetNet has n_copies > 0. chunk: rows per module call
     (bounds the memory of OffsetNetV2's [rows, m, dc, d] tensors on long codes)."""
