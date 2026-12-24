@@ -148,3 +148,8 @@ remaining role is a per-frame decision (which frames need copies / early give-up
   **Interpretation fixed in advance:** SGT > MLP and > rule -> a GNN-specific result. MLP ~ SGT (no significant
   difference), both > rule -> "a learned per-frame scheduler helps", not a GNN result. Rule ~ learned -> no value
   from learning; the give-up hook is a systems result only.
+
+* **Exp 31 DONE (gate FAILED).** Matched (5 % false give-ups): MLP > SGT > rule on all codes (SGT vs MLP pooled
+  153/366, 932/2404, 104/351, p < 1e-20; SGT vs rule SGT better, p <= 0.004). Give-up at a 2-10 % FER budget does not
+  lower B = 1 latency (hook ~0.15 ms per tail frame; p99 up for every scorer). Exactness checks OK at all points.
+  Outputs lost (written inside the deleted source folder; fixed). See EXP31_SUMMARY.md.

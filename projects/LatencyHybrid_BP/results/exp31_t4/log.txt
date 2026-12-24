@@ -1,0 +1,1472 @@
+Thu Dec 24 14:40:14 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 580.178.04             Driver Version: 580.178.04     CUDA Version: 13.0     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla T4                       Off |   00000000:00:04.0 Off |                    0 |
+| N/A   44C    P8             10W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+|   1  Tesla T4                       Off |   00000000:00:05.0 Off |                    0 |
+| N/A   39C    P8              9W /   70W |       0MiB /  15360MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+$ LatencyHybrid_BP/exp31_giveup.py
+device cuda | torch 2.11.0+cu130 | triton True | Tesla T4
+
+=== 5G_BG1_k528_n704: n=768 m=240 | Eb/N0 [2.75, 3.0] | warps 8 ===
+  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG1_k528_n704_5G_BG1_k528_n704_sgt.pt
+  scorer params: MLP 4929, SGT readout 81154 (k = 0.1)
+  training data: 315392 frames, 30494 tail frames (unsolved after the front), fail rate in the tail 0.389 | 11 s
+  training MLP
+      step      1    0.0 min  loss 0.6849  val AUC 0.7066
+/kaggle/working/src/LatencyHybrid_BP/lh/giveup.py:344: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:836.)
+  hist.append(dict(step=step, sec=round(time.time() - t0, 1), loss=float(loss), val_auc=a))
+      step    300    0.0 min  loss 0.5433  val AUC 0.7641
+      step    600    0.0 min  loss 0.5719  val AUC 0.7647
+      step    900    0.1 min  loss 0.5258  val AUC 0.7651
+      step   1200    0.1 min  loss 0.5650  val AUC 0.7663
+      step   1500    0.1 min  loss 0.5312  val AUC 0.7657
+      step   1800    0.1 min  loss 0.5810  val AUC 0.7670
+      step   2100    0.1 min  loss 0.5326  val AUC 0.7664
+      step   2400    0.1 min  loss 0.5742  val AUC 0.7673
+      step   2700    0.1 min  loss 0.5684  val AUC 0.7670
+      step   3000    0.2 min  loss 0.5560  val AUC 0.7668
+      step   3300    0.2 min  loss 0.5280  val AUC 0.7679
+      step   3600    0.2 min  loss 0.5462  val AUC 0.7678
+      step   3900    0.2 min  loss 0.5110  val AUC 0.7671
+      step   4200    0.2 min  loss 0.5282  val AUC 0.7673
+      step   4500    0.2 min  loss 0.5380  val AUC 0.7664
+      step   4800    0.3 min  loss 0.5510  val AUC 0.7677
+      step   5100    0.3 min  loss 0.5703  val AUC 0.7660
+      step   5400    0.3 min  loss 0.5768  val AUC 0.7676
+      step   5700    0.3 min  loss 0.5768  val AUC 0.7669
+      step   6000    0.3 min  loss 0.5288  val AUC 0.7673
+      step   6300    0.3 min  loss 0.5743  val AUC 0.7665
+      step   6600    0.3 min  loss 0.5327  val AUC 0.7673
+      step   6900    0.4 min  loss 0.5195  val AUC 0.7674
+      step   7200    0.4 min  loss 0.5308  val AUC 0.7671
+      step   7500    0.4 min  loss 0.5557  val AUC 0.7668
+      step   7800    0.4 min  loss 0.5139  val AUC 0.7666
+      step   8100    0.4 min  loss 0.5718  val AUC 0.7670
+      step   8400    0.4 min  loss 0.5346  val AUC 0.7661
+      step   8700    0.5 min  loss 0.5458  val AUC 0.7666
+      step   9000    0.5 min  loss 0.4979  val AUC 0.7668
+      step   9300    0.5 min  loss 0.5370  val AUC 0.7659
+      step   9600    0.5 min  loss 0.5112  val AUC 0.7663
+      step   9900    0.5 min  loss 0.5366  val AUC 0.7657
+      step  10200    0.5 min  loss 0.5427  val AUC 0.7665
+      step  10500    0.6 min  loss 0.5327  val AUC 0.7670
+      step  10800    0.6 min  loss 0.5317  val AUC 0.7669
+      step  11100    0.6 min  loss 0.5218  val AUC 0.7661
+      step  11400    0.6 min  loss 0.5594  val AUC 0.7672
+      step  11700    0.6 min  loss 0.5589  val AUC 0.7662
+      step  12000    0.6 min  loss 0.5354  val AUC 0.7667
+      step  12300    0.6 min  loss 0.5070  val AUC 0.7667
+      step  12600    0.7 min  loss 0.5648  val AUC 0.7672
+      step  12900    0.7 min  loss 0.5513  val AUC 0.7663
+      step  13200    0.7 min  loss 0.5765  val AUC 0.7662
+      step  13500    0.7 min  loss 0.5740  val AUC 0.7664
+      step  13800    0.7 min  loss 0.5651  val AUC 0.7658
+      step  14100    0.7 min  loss 0.5611  val AUC 0.7665
+      step  14400    0.8 min  loss 0.5147  val AUC 0.7669
+      step  14700    0.8 min  loss 0.5334  val AUC 0.7666
+      step  15000    0.8 min  loss 0.5525  val AUC 0.7670
+      step  15300    0.8 min  loss 0.5169  val AUC 0.7669
+      step  15600    0.8 min  loss 0.5525  val AUC 0.7671
+      step  15900    0.8 min  loss 0.5350  val AUC 0.7669
+      step  16200    0.8 min  loss 0.5589  val AUC 0.7667
+      step  16500    0.9 min  loss 0.5447  val AUC 0.7671
+      step  16800    0.9 min  loss 0.5330  val AUC 0.7662
+      step  17100    0.9 min  loss 0.5433  val AUC 0.7668
+      step  17400    0.9 min  loss 0.5198  val AUC 0.7671
+      step  17700    0.9 min  loss 0.5639  val AUC 0.7658
+      step  18000    0.9 min  loss 0.5438  val AUC 0.7673
+      step  18300    1.0 min  loss 0.5446  val AUC 0.7674
+      step  18600    1.0 min  loss 0.5269  val AUC 0.7665
+      step  18900    1.0 min  loss 0.5755  val AUC 0.7661
+      step  19200    1.0 min  loss 0.5552  val AUC 0.7663
+      step  19500    1.0 min  loss 0.5491  val AUC 0.7677
+      step  19800    1.0 min  loss 0.5590  val AUC 0.7665
+      step  20100    1.0 min  loss 0.5191  val AUC 0.7663
+      step  20400    1.1 min  loss 0.5407  val AUC 0.7664
+      step  20700    1.1 min  loss 0.5240  val AUC 0.7663
+      step  21000    1.1 min  loss 0.5146  val AUC 0.7665
+      step  21300    1.1 min  loss 0.5527  val AUC 0.7662
+      step  21600    1.1 min  loss 0.5309  val AUC 0.7667
+      step  21900    1.1 min  loss 0.5608  val AUC 0.7669
+      step  22200    1.2 min  loss 0.5414  val AUC 0.7663
+      step  22500    1.2 min  loss 0.5804  val AUC 0.7661
+      step  22800    1.2 min  loss 0.5632  val AUC 0.7653
+      step  23100    1.2 min  loss 0.5528  val AUC 0.7664
+      step  23400    1.2 min  loss 0.5911  val AUC 0.7662
+      step  23700    1.2 min  loss 0.5340  val AUC 0.7663
+      step  24000    1.3 min  loss 0.5155  val AUC 0.7663
+      step  24300    1.3 min  loss 0.5493  val AUC 0.7663
+      step  24600    1.3 min  loss 0.5439  val AUC 0.7660
+      step  24900    1.3 min  loss 0.5625  val AUC 0.7662
+      step  25200    1.3 min  loss 0.5573  val AUC 0.7662
+      step  25500    1.3 min  loss 0.4971  val AUC 0.7656
+      step  25800    1.3 min  loss 0.5144  val AUC 0.7657
+      step  26100    1.4 min  loss 0.5039  val AUC 0.7659
+      step  26400    1.4 min  loss 0.5269  val AUC 0.7655
+      step  26700    1.4 min  loss 0.5239  val AUC 0.7659
+      step  27000    1.4 min  loss 0.5271  val AUC 0.7663
+      step  27300    1.4 min  loss 0.5303  val AUC 0.7655
+      step  27600    1.4 min  loss 0.5524  val AUC 0.7657
+      step  27900    1.5 min  loss 0.5468  val AUC 0.7653
+      step  28200    1.5 min  loss 0.5295  val AUC 0.7655
+      step  28500    1.5 min  loss 0.5182  val AUC 0.7656
+      step  28800    1.5 min  loss 0.5632  val AUC 0.7654
+      step  29100    1.5 min  loss 0.5681  val AUC 0.7654
+      step  29400    1.5 min  loss 0.5349  val AUC 0.7651
+      step  29700    1.5 min  loss 0.5547  val AUC 0.7656
+      step  30000    1.6 min  loss 0.5326  val AUC 0.7655
+      step  30300    1.6 min  loss 0.5527  val AUC 0.7652
+      step  30600    1.6 min  loss 0.5600  val AUC 0.7656
+      step  30900    1.6 min  loss 0.5218  val AUC 0.7657
+      step  31200    1.6 min  loss 0.5253  val AUC 0.7655
+      step  31500    1.6 min  loss 0.5424  val AUC 0.7658
+      step  31800    1.7 min  loss 0.5424  val AUC 0.7653
+      step  32100    1.7 min  loss 0.5427  val AUC 0.7655
+      step  32400    1.7 min  loss 0.5522  val AUC 0.7656
+      step  32700    1.7 min  loss 0.5322  val AUC 0.7652
+      step  33000    1.7 min  loss 0.5323  val AUC 0.7652
+      step  33300    1.7 min  loss 0.5132  val AUC 0.7653
+      step  33600    1.8 min  loss 0.5192  val AUC 0.7653
+      step  33900    1.8 min  loss 0.5699  val AUC 0.7653
+      step  34200    1.8 min  loss 0.5415  val AUC 0.7653
+      step  34500    1.8 min  loss 0.5450  val AUC 0.7653
+      step  34800    1.8 min  loss 0.5368  val AUC 0.7654
+      step  35100    1.8 min  loss 0.5343  val AUC 0.7653
+      step  35400    1.8 min  loss 0.5694  val AUC 0.7654
+      step  35700    1.9 min  loss 0.5203  val AUC 0.7654
+      step  36000    1.9 min  loss 0.5474  val AUC 0.7653
+      step  36300    1.9 min  loss 0.5245  val AUC 0.7653
+      step  36600    1.9 min  loss 0.5234  val AUC 0.7652
+      step  36900    1.9 min  loss 0.5502  val AUC 0.7652
+      step  37200    1.9 min  loss 0.5912  val AUC 0.7653
+      step  37500    2.0 min  loss 0.5121  val AUC 0.7653
+      step  37800    2.0 min  loss 0.5601  val AUC 0.7653
+      step  38100    2.0 min  loss 0.5330  val AUC 0.7653
+      step  38400    2.0 min  loss 0.5486  val AUC 0.7653
+  training SGT readout (warm start, encoder trainable)
+      step      1    0.0 min  loss 0.6703  val AUC 0.6388
+      step    300    0.1 min  loss 0.5889  val AUC 0.7584
+      step    600    0.2 min  loss 0.5510  val AUC 0.7646
+      step    900    0.3 min  loss 0.5720  val AUC 0.7653
+      step   1200    0.3 min  loss 0.5351  val AUC 0.7688
+      step   1500    0.4 min  loss 0.5582  val AUC 0.7680
+      step   1800    0.5 min  loss 0.5521  val AUC 0.7673
+      step   2100    0.6 min  loss 0.4750  val AUC 0.7645
+      step   2400    0.7 min  loss 0.4989  val AUC 0.7667
+      step   2700    0.8 min  loss 0.5401  val AUC 0.7652
+      step   3000    0.8 min  loss 0.5791  val AUC 0.7664
+      step   3300    0.9 min  loss 0.5057  val AUC 0.7618
+      step   3600    1.0 min  loss 0.6307  val AUC 0.7650
+      step   3900    1.1 min  loss 0.5848  val AUC 0.7627
+      step   4200    1.2 min  loss 0.4972  val AUC 0.7591
+      step   4500    1.2 min  loss 0.5395  val AUC 0.7591
+      step   4800    1.3 min  loss 0.5024  val AUC 0.7595
+      step   5100    1.4 min  loss 0.5555  val AUC 0.7527
+      step   5400    1.5 min  loss 0.4540  val AUC 0.7518
+      step   5700    1.6 min  loss 0.5531  val AUC 0.7506
+      step   6000    1.6 min  loss 0.5207  val AUC 0.7448
+      step   6300    1.7 min  loss 0.4927  val AUC 0.7370
+      step   6600    1.8 min  loss 0.4715  val AUC 0.7342
+      step   6900    1.9 min  loss 0.4095  val AUC 0.7258
+      step   7200    2.0 min  loss 0.4303  val AUC 0.7302
+      step   7500    2.0 min  loss 0.4649  val AUC 0.7248
+      step   7800    2.1 min  loss 0.3727  val AUC 0.7176
+      step   8100    2.2 min  loss 0.3923  val AUC 0.7072
+      step   8400    2.3 min  loss 0.4325  val AUC 0.7128
+      step   8700    2.4 min  loss 0.4049  val AUC 0.7126
+      step   9000    2.5 min  loss 0.3643  val AUC 0.7143
+      step   9300    2.5 min  loss 0.3706  val AUC 0.7028
+      step   9600    2.6 min  loss 0.4639  val AUC 0.7050
+      step   9900    2.7 min  loss 0.4425  val AUC 0.7042
+      step  10200    2.8 min  loss 0.3261  val AUC 0.7018
+      step  10500    2.9 min  loss 0.3740  val AUC 0.6954
+      step  10800    2.9 min  loss 0.3182  val AUC 0.7036
+      step  11100    3.0 min  loss 0.3092  val AUC 0.6987
+      step  11400    3.1 min  loss 0.2905  val AUC 0.6945
+      step  11700    3.2 min  loss 0.2511  val AUC 0.7002
+      step  12000    3.3 min  loss 0.2877  val AUC 0.6817
+      step  12300    3.3 min  loss 0.2560  val AUC 0.6836
+      step  12600    3.4 min  loss 0.2265  val AUC 0.6920
+      step  12900    3.5 min  loss 0.2179  val AUC 0.6933
+      step  13200    3.6 min  loss 0.2085  val AUC 0.6774
+      step  13500    3.7 min  loss 0.1421  val AUC 0.6942
+      step  13800    3.7 min  loss 0.2076  val AUC 0.6861
+      step  14100    3.8 min  loss 0.1631  val AUC 0.6837
+      step  14400    3.9 min  loss 0.1752  val AUC 0.6873
+      step  14700    4.0 min  loss 0.1547  val AUC 0.6691
+      step  15000    4.1 min  loss 0.1676  val AUC 0.6741
+      step  15300    4.1 min  loss 0.2041  val AUC 0.6829
+      step  15600    4.2 min  loss 0.1821  val AUC 0.6741
+      step  15900    4.3 min  loss 0.1276  val AUC 0.6703
+      step  16200    4.4 min  loss 0.1415  val AUC 0.6772
+      step  16500    4.5 min  loss 0.1142  val AUC 0.6741
+      step  16800    4.6 min  loss 0.1103  val AUC 0.6746
+      step  17100    4.6 min  loss 0.0482  val AUC 0.6824
+      step  17400    4.7 min  loss 0.0977  val AUC 0.6752
+      step  17700    4.8 min  loss 0.0944  val AUC 0.6686
+      step  18000    4.9 min  loss 0.0971  val AUC 0.6710
+      step  18300    5.0 min  loss 0.0753  val AUC 0.6697
+      step  18600    5.0 min  loss 0.0558  val AUC 0.6761
+      step  18900    5.1 min  loss 0.1331  val AUC 0.6751
+      step  19200    5.2 min  loss 0.0628  val AUC 0.6697
+      step  19500    5.3 min  loss 0.0506  val AUC 0.6728
+      step  19800    5.4 min  loss 0.0628  val AUC 0.6789
+      step  20100    5.4 min  loss 0.0370  val AUC 0.6742
+      step  20400    5.5 min  loss 0.0641  val AUC 0.6734
+      step  20700    5.6 min  loss 0.0350  val AUC 0.6789
+      step  21000    5.7 min  loss 0.0549  val AUC 0.6709
+      step  21300    5.8 min  loss 0.0376  val AUC 0.6714
+      step  21600    5.8 min  loss 0.0263  val AUC 0.6747
+      step  21900    5.9 min  loss 0.0413  val AUC 0.6701
+      step  22200    6.0 min  loss 0.0190  val AUC 0.6763
+      step  22500    6.1 min  loss 0.0378  val AUC 0.6749
+      step  22800    6.2 min  loss 0.0900  val AUC 0.6650
+      step  23100    6.3 min  loss 0.0301  val AUC 0.6683
+      step  23400    6.3 min  loss 0.0193  val AUC 0.6711
+      step  23700    6.4 min  loss 0.0367  val AUC 0.6753
+      step  24000    6.5 min  loss 0.0135  val AUC 0.6724
+      step  24300    6.6 min  loss 0.0274  val AUC 0.6740
+      step  24600    6.7 min  loss 0.0525  val AUC 0.6730
+      step  24900    6.7 min  loss 0.0269  val AUC 0.6687
+      step  25200    6.8 min  loss 0.0106  val AUC 0.6694
+      step  25500    6.9 min  loss 0.0362  val AUC 0.6766
+      step  25800    7.0 min  loss 0.0042  val AUC 0.6704
+      step  26100    7.1 min  loss 0.0113  val AUC 0.6695
+      step  26400    7.1 min  loss 0.0278  val AUC 0.6712
+      step  26700    7.2 min  loss 0.0318  val AUC 0.6749
+      step  27000    7.3 min  loss 0.0718  val AUC 0.6809
+      step  27300    7.4 min  loss 0.0099  val AUC 0.6747
+      step  27600    7.5 min  loss 0.0159  val AUC 0.6746
+      step  27900    7.5 min  loss 0.0241  val AUC 0.6659
+      step  28200    7.6 min  loss 0.0160  val AUC 0.6707
+      step  28500    7.7 min  loss 0.0232  val AUC 0.6682
+      step  28800    7.8 min  loss 0.0088  val AUC 0.6726
+      step  29100    7.9 min  loss 0.0182  val AUC 0.6746
+      step  29400    8.0 min  loss 0.0024  val AUC 0.6695
+      step  29700    8.0 min  loss 0.0726  val AUC 0.6684
+      step  30000    8.1 min  loss 0.0226  val AUC 0.6688
+      step  30300    8.2 min  loss 0.0096  val AUC 0.6761
+      step  30600    8.3 min  loss 0.0045  val AUC 0.6727
+      step  30900    8.4 min  loss 0.0190  val AUC 0.6745
+      step  31200    8.4 min  loss 0.0036  val AUC 0.6726
+      step  31500    8.5 min  loss 0.0053  val AUC 0.6755
+      step  31800    8.6 min  loss 0.0162  val AUC 0.6735
+      step  32100    8.7 min  loss 0.0059  val AUC 0.6650
+      step  32400    8.8 min  loss 0.0322  val AUC 0.6723
+      step  32700    8.8 min  loss 0.0015  val AUC 0.6743
+      step  33000    8.9 min  loss 0.0028  val AUC 0.6744
+      step  33300    9.0 min  loss 0.0017  val AUC 0.6702
+      step  33600    9.1 min  loss 0.0054  val AUC 0.6628
+      step  33900    9.2 min  loss 0.0169  val AUC 0.6667
+      step  34200    9.3 min  loss 0.0019  val AUC 0.6740
+      step  34500    9.3 min  loss 0.0031  val AUC 0.6742
+      step  34800    9.4 min  loss 0.0019  val AUC 0.6743
+      step  35100    9.5 min  loss 0.0017  val AUC 0.6663
+      step  35400    9.6 min  loss 0.0048  val AUC 0.6708
+      step  35700    9.7 min  loss 0.0127  val AUC 0.6667
+      step  36000    9.7 min  loss 0.0193  val AUC 0.6683
+      step  36300    9.8 min  loss 0.0027  val AUC 0.6688
+      step  36600    9.9 min  loss 0.0009  val AUC 0.6705
+      step  36900   10.0 min  loss 0.0014  val AUC 0.6720
+      step  37200   10.1 min  loss 0.0006  val AUC 0.6745
+      step  37500   10.1 min  loss 0.0024  val AUC 0.6742
+      step  37800   10.2 min  loss 0.0015  val AUC 0.6703
+      step  38100   10.3 min  loss 0.0029  val AUC 0.6700
+      step  38400   10.4 min  loss 0.0123  val AUC 0.6725
+      step  38700   10.5 min  loss 0.0049  val AUC 0.6719
+      step  39000   10.6 min  loss 0.0012  val AUC 0.6719
+      step  39300   10.6 min  loss 0.0014  val AUC 0.6713
+      step  39600   10.7 min  loss 0.0020  val AUC 0.6697
+      step  39900   10.8 min  loss 0.0005  val AUC 0.6711
+      step  40200   10.9 min  loss 0.0252  val AUC 0.6711
+      step  40500   11.0 min  loss 0.0004  val AUC 0.6628
+      step  40800   11.0 min  loss 0.0017  val AUC 0.6687
+      step  41100   11.1 min  loss 0.0196  val AUC 0.6647
+      step  41400   11.2 min  loss 0.0002  val AUC 0.6689
+      step  41700   11.3 min  loss 0.0002  val AUC 0.6729
+      step  42000   11.4 min  loss 0.0001  val AUC 0.6705
+      step  42300   11.4 min  loss 0.0001  val AUC 0.6698
+      step  42600   11.5 min  loss 0.0000  val AUC 0.6696
+      step  42900   11.6 min  loss 0.0000  val AUC 0.6703
+      step  43200   11.7 min  loss 0.0000  val AUC 0.6699
+      step  43500   11.8 min  loss 0.0000  val AUC 0.6704
+      step  43800   11.8 min  loss 0.0000  val AUC 0.6699
+      step  44100   11.9 min  loss 0.0000  val AUC 0.6702
+      step  44400   12.0 min  loss 0.0000  val AUC 0.6705
+      step  44700   12.1 min  loss 0.0000  val AUC 0.6706
+      step  45000   12.2 min  loss 0.0000  val AUC 0.6709
+      step  45300   12.3 min  loss 0.0000  val AUC 0.6706
+      step  45600   12.3 min  loss 0.0000  val AUC 0.6707
+      step  45900   12.4 min  loss 0.0000  val AUC 0.6706
+      step  46200   12.5 min  loss 0.0000  val AUC 0.6706
+      step  46500   12.6 min  loss 0.0000  val AUC 0.6713
+      step  46800   12.7 min  loss 0.0000  val AUC 0.6709
+      step  47100   12.7 min  loss 0.0000  val AUC 0.6714
+      step  47400   12.8 min  loss 0.0000  val AUC 0.6717
+      step  47700   12.9 min  loss 0.0000  val AUC 0.6714
+      step  48000   13.0 min  loss 0.0000  val AUC 0.6720
+      step  48300   13.1 min  loss 0.0000  val AUC 0.6717
+      step  48600   13.1 min  loss 0.0000  val AUC 0.6715
+      step  48900   13.2 min  loss 0.0000  val AUC 0.6720
+      step  49200   13.3 min  loss 0.0000  val AUC 0.6715
+      step  49500   13.4 min  loss 0.0000  val AUC 0.6716
+      step  49800   13.5 min  loss 0.0000  val AUC 0.6723
+      step  50100   13.5 min  loss 0.0000  val AUC 0.6720
+      step  50400   13.6 min  loss 0.0000  val AUC 0.6716
+      step  50700   13.7 min  loss 0.0000  val AUC 0.6721
+      step  51000   13.8 min  loss 0.0000  val AUC 0.6720
+      step  51300   13.9 min  loss 0.0000  val AUC 0.6717
+      step  51600   13.9 min  loss 0.0000  val AUC 0.6713
+      step  51900   14.0 min  loss 0.0000  val AUC 0.6714
+      step  52200   14.1 min  loss 0.0000  val AUC 0.6719
+      step  52500   14.2 min  loss 0.0000  val AUC 0.6723
+      step  52800   14.3 min  loss 0.0000  val AUC 0.6716
+      step  53100   14.4 min  loss 0.0000  val AUC 0.6722
+      step  53400   14.4 min  loss 0.0000  val AUC 0.6720
+      step  53700   14.5 min  loss 0.0000  val AUC 0.6722
+      step  54000   14.6 min  loss 0.0000  val AUC 0.6725
+      step  54300   14.7 min  loss 0.0000  val AUC 0.6725
+      step  54600   14.8 min  loss 0.0000  val AUC 0.6719
+      step  54900   14.8 min  loss 0.0000  val AUC 0.6721
+      step  55200   14.9 min  loss 0.0000  val AUC 0.6722
+      step  55500   15.0 min  loss 0.0000  val AUC 0.6728
+      step  55800   15.1 min  loss 0.0000  val AUC 0.6724
+      step  56100   15.2 min  loss 0.0000  val AUC 0.6729
+      step  56400   15.2 min  loss 0.0000  val AUC 0.6725
+      step  56700   15.3 min  loss 0.0000  val AUC 0.6722
+      step  57000   15.4 min  loss 0.0000  val AUC 0.6727
+      step  57300   15.5 min  loss 0.0000  val AUC 0.6721
+      step  57600   15.6 min  loss 0.0000  val AUC 0.6716
+      step  57900   15.6 min  loss 0.0000  val AUC 0.6726
+      step  58200   15.7 min  loss 0.0000  val AUC 0.6728
+      step  58500   15.8 min  loss 0.0000  val AUC 0.6719
+      step  58800   15.9 min  loss 0.0000  val AUC 0.6725
+      step  59100   16.0 min  loss 0.0000  val AUC 0.6721
+      step  59400   16.1 min  loss 0.0000  val AUC 0.6728
+      step  59700   16.1 min  loss 0.0000  val AUC 0.6730
+      step  60000   16.2 min  loss 0.0000  val AUC 0.6714
+      step  60300   16.3 min  loss 0.0000  val AUC 0.6724
+      step  60600   16.4 min  loss 0.0000  val AUC 0.6721
+      step  60900   16.5 min  loss 0.0000  val AUC 0.6721
+      step  61200   16.5 min  loss 0.0000  val AUC 0.6721
+      step  61500   16.6 min  loss 0.0000  val AUC 0.6730
+      step  61800   16.7 min  loss 0.0000  val AUC 0.6724
+      step  62100   16.8 min  loss 0.0000  val AUC 0.6727
+      step  62400   16.9 min  loss 0.0000  val AUC 0.6723
+      step  62700   16.9 min  loss 0.0000  val AUC 0.6723
+      step  63000   17.0 min  loss 0.0000  val AUC 0.6723
+      step  63300   17.1 min  loss 0.0000  val AUC 0.6724
+      step  63600   17.2 min  loss 0.0000  val AUC 0.6729
+      step  63900   17.3 min  loss 0.0000  val AUC 0.6725
+      step  64200   17.3 min  loss 0.0000  val AUC 0.6721
+      step  64500   17.4 min  loss 0.0000  val AUC 0.6726
+      step  64800   17.5 min  loss 0.0000  val AUC 0.6730
+      step  65100   17.6 min  loss 0.0000  val AUC 0.6726
+      step  65400   17.7 min  loss 0.0000  val AUC 0.6723
+      step  65700   17.7 min  loss 0.0000  val AUC 0.6725
+      step  66000   17.8 min  loss 0.0000  val AUC 0.6728
+      step  66300   17.9 min  loss 0.0000  val AUC 0.6728
+      step  66600   18.0 min  loss 0.0000  val AUC 0.6730
+      step  66900   18.1 min  loss 0.0000  val AUC 0.6731
+      step  67200   18.2 min  loss 0.0000  val AUC 0.6729
+      step  67500   18.2 min  loss 0.0000  val AUC 0.6730
+      step  67800   18.3 min  loss 0.0000  val AUC 0.6726
+      step  68100   18.4 min  loss 0.0000  val AUC 0.6729
+      step  68400   18.5 min  loss 0.0000  val AUC 0.6731
+      step  68700   18.6 min  loss 0.0000  val AUC 0.6732
+      step  69000   18.6 min  loss 0.0000  val AUC 0.6729
+      step  69300   18.7 min  loss 0.0000  val AUC 0.6729
+      step  69600   18.8 min  loss 0.0000  val AUC 0.6730
+      step  69900   18.9 min  loss 0.0000  val AUC 0.6729
+      step  70200   19.0 min  loss 0.0000  val AUC 0.6729
+      step  70500   19.0 min  loss 0.0000  val AUC 0.6729
+      step  70800   19.1 min  loss 0.0000  val AUC 0.6730
+      step  71100   19.2 min  loss 0.0000  val AUC 0.6730
+      step  71400   19.3 min  loss 0.0000  val AUC 0.6729
+      step  71700   19.4 min  loss 0.0000  val AUC 0.6730
+      step  72000   19.4 min  loss 0.0000  val AUC 0.6730
+      step  72300   19.5 min  loss 0.0000  val AUC 0.6730
+      step  72600   19.6 min  loss 0.0000  val AUC 0.6729
+      step  72900   19.7 min  loss 0.0000  val AUC 0.6729
+      step  73200   19.8 min  loss 0.0000  val AUC 0.6729
+      step  73500   19.8 min  loss 0.0000  val AUC 0.6729
+      step  73800   19.9 min  loss 0.0000  val AUC 0.6729
+  2.750 dB val: 65536 frames, errors {'ens': 1878, 'k1': 2645, 'bp200': 2645}, tail 6422, AUC {"rule": 0.6329, "mlp": 0.7102, "sgt": 0.6196}
+  2.750 dB test: 131072 frames, errors {'ens': 3812, 'k1': 5356, 'bp200': 5358}, tail 12608, AUC {"rule": 0.633, "mlp": 0.7221, "sgt": 0.6303}
+    matched (191 false give-ups each): caught of 3801 tail failures {'rule': 127, 'mlp': 374, 'sgt': 184} | sgt_vs_rule 183/126 p=0.0014, sgt_vs_mlp 135/325 p=3.8e-19, mlp_vs_rule 355/108 p=8.81e-32
+    ens|rule|0.05: FER x1.042, caught 113/3801, false 159
+    ens|mlp|0.05: FER x1.050, caught 366/3801, false 189
+    ens|sgt|0.05: FER x1.049, caught 183/3801, false 188
+    k1|rule|0.05: FER x1.038, caught 256/5345, false 203
+    k1|mlp|0.05: FER x1.042, caught 777/5345, false 226
+    k1|sgt|0.05: FER x1.055, caught 420/5345, false 296
+    gate check (K1 + rule, batched, 8192 frames): offline 360 errors (33 given up), gated decoder 360 -> OK
+    B=1 BP(200)                                      mean 0.250 ms p99 2.919
+    B=1 K16 ensemble, no give-up                     mean 0.244 ms p99 2.016 | given up 0 / tail 188
+    B=1 K1 plain cap 201, no give-up                 mean 0.322 ms p99 3.505 | given up 0 / tail 188
+    B=1 ens + rule give-up @ 0.02                    mean 0.259 ms p99 2.176 | given up 1 / tail 187
+      predicted give-ups on these frames 1 (front-unsolved 188)
+    B=1 ens + rule give-up @ 0.05                    mean 0.257 ms p99 2.174 | given up 3 / tail 185
+      predicted give-ups on these frames 3 (front-unsolved 188)
+    B=1 ens + rule give-up @ 0.1                     mean 0.254 ms p99 2.173 | given up 7 / tail 181
+      predicted give-ups on these frames 7 (front-unsolved 188)
+    B=1 ens + mlp give-up @ 0.02                     mean 0.256 ms p99 2.192 | given up 5 / tail 183
+      predicted give-ups on these frames 5 (front-unsolved 188)
+    B=1 ens + mlp give-up @ 0.05                     mean 0.255 ms p99 2.186 | given up 8 / tail 180
+      predicted give-ups on these frames 8 (front-unsolved 188)
+    B=1 ens + mlp give-up @ 0.1                      mean 0.250 ms p99 2.189 | given up 16 / tail 172
+      predicted give-ups on these frames 16 (front-unsolved 188)
+    B=1 ens + sgt give-up @ 0.02                     mean 0.303 ms p99 2.658 | given up 1 / tail 187
+      predicted give-ups on these frames 1 (front-unsolved 188)
+    B=1 ens + sgt give-up @ 0.05                     mean 0.306 ms p99 2.668 | given up 4 / tail 184
+      predicted give-ups on these frames 4 (front-unsolved 188)
+    B=1 ens + sgt give-up @ 0.1                      mean 0.305 ms p99 2.662 | given up 9 / tail 179
+      predicted give-ups on these frames 9 (front-unsolved 188)
+    B=1 k1 + rule give-up @ 0.02                     mean 0.336 ms p99 3.676 | given up 2 / tail 186
+      predicted give-ups on these frames 2 (front-unsolved 188)
+    B=1 k1 + rule give-up @ 0.05                     mean 0.327 ms p99 3.663 | given up 7 / tail 181
+      predicted give-ups on these frames 7 (front-unsolved 188)
+    B=1 k1 + rule give-up @ 0.1                      mean 0.321 ms p99 3.666 | given up 17 / tail 171
+      predicted give-ups on these frames 17 (front-unsolved 188)
+  3.000 dB val: 131072 frames, errors {'ens': 602, 'k1': 1060, 'bp200': 1062}, tail 4114, AUC {"rule": 0.6007, "mlp": 0.7136, "sgt": 0.6067}
+  3.000 dB test: 311296 frames, errors {'ens': 1512, 'k1': 2668, 'bp200': 2670}, tail 9929, AUC {"rule": 0.6072, "mlp": 0.7094, "sgt": 0.6053}
+    matched (76 false give-ups each): caught of 1490 tail failures {'rule': 25, 'mlp': 46, 'sgt': 23} | sgt_vs_rule 22/24 p=0.883, sgt_vs_mlp 18/41 p=0.00379, mlp_vs_rule 43/22 p=0.0125
+    ens|rule|0.05: FER x1.049, caught 25/1490, false 74
+    ens|mlp|0.05: FER x1.054, caught 50/1490, false 82
+    ens|sgt|0.05: FER x1.048, caught 20/1490, false 72
+    k1|rule|0.05: FER x1.051, caught 82/2646, false 136
+    k1|mlp|0.05: FER x1.053, caught 183/2646, false 142
+    k1|sgt|0.05: FER x1.052, caught 85/2646, false 140
+    gate check (K1 + rule, batched, 8192 frames): offline 69 errors (7 given up), gated decoder 69 -> OK
+    B=1 BP(200)                                      mean 0.131 ms p99 1.013
+    B=1 K16 ensemble, no give-up                     mean 0.160 ms p99 1.000 | given up 0 / tail 63
+    B=1 K1 plain cap 201, no give-up                 mean 0.174 ms p99 1.510 | given up 0 / tail 63
+    B=1 ens + rule give-up @ 0.02                    mean 0.167 ms p99 1.185 | given up 0 / tail 63
+      predicted give-ups on these frames 0 (front-unsolved 63)
+    B=1 ens + rule give-up @ 0.05                    mean 0.165 ms p99 1.137 | given up 0 / tail 63
+      predicted give-ups on these frames 0 (front-unsolved 63)
+    B=1 ens + rule give-up @ 0.1                     mean 0.165 ms p99 1.127 | given up 1 / tail 62
+      predicted give-ups on these frames 1 (front-unsolved 63)
+    B=1 ens + mlp give-up @ 0.02                     mean 0.166 ms p99 1.163 | given up 1 / tail 62
+      predicted give-ups on these frames 1 (front-unsolved 63)
+    B=1 ens + mlp give-up @ 0.05                     mean 0.165 ms p99 1.168 | given up 1 / tail 62
+      predicted give-ups on these frames 1 (front-unsolved 63)
+    B=1 ens + mlp give-up @ 0.1                      mean 0.169 ms p99 1.160 | given up 1 / tail 62
+      predicted give-ups on these frames 1 (front-unsolved 63)
+    B=1 ens + sgt give-up @ 0.02                     mean 0.181 ms p99 1.648 | given up 0 / tail 63
+      predicted give-ups on these frames 0 (front-unsolved 63)
+    B=1 ens + sgt give-up @ 0.05                     mean 0.180 ms p99 1.632 | given up 0 / tail 63
+      predicted give-ups on these frames 0 (front-unsolved 63)
+    B=1 ens + sgt give-up @ 0.1                      mean 0.180 ms p99 1.620 | given up 0 / tail 63
+      predicted give-ups on these frames 0 (front-unsolved 63)
+    B=1 k1 + rule give-up @ 0.02                     mean 0.178 ms p99 1.649 | given up 1 / tail 62
+      predicted give-ups on these frames 1 (front-unsolved 63)
+    B=1 k1 + rule give-up @ 0.05                     mean 0.177 ms p99 1.658 | given up 1 / tail 62
+      predicted give-ups on these frames 1 (front-unsolved 63)
+    B=1 k1 + rule give-up @ 0.1                      mean 0.176 ms p99 1.602 | given up 2 / tail 61
+      predicted give-ups on these frames 2 (front-unsolved 63)
+  5G_BG1_k528_n704 done in 23.3 min
+
+=== 5G_BG1_k1056_n1408: n=1536 m=480 | Eb/N0 [2.375, 2.5] | warps 32 ===
+  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG1_k1056_n1408_5G_BG1_k1056_n1408_sgt.pt
+  scorer params: MLP 4929, SGT readout 81154 (k = 0.1)
+  training data: 77824 frames, 20199 tail frames (unsolved after the front), fail rate in the tail 0.490 | 27 s
+  training MLP
+      step      1    0.0 min  loss 0.6878  val AUC 0.8236
+      step    300    0.0 min  loss 0.4317  val AUC 0.8677
+      step    600    0.0 min  loss 0.4827  val AUC 0.8685
+      step    900    0.1 min  loss 0.4412  val AUC 0.8691
+      step   1200    0.1 min  loss 0.4418  val AUC 0.8695
+      step   1500    0.1 min  loss 0.4060  val AUC 0.8696
+      step   1800    0.1 min  loss 0.4564  val AUC 0.8703
+      step   2100    0.2 min  loss 0.4587  val AUC 0.8704
+      step   2400    0.2 min  loss 0.4881  val AUC 0.8708
+      step   2700    0.2 min  loss 0.4386  val AUC 0.8711
+      step   3000    0.2 min  loss 0.4336  val AUC 0.8710
+      step   3300    0.2 min  loss 0.4238  val AUC 0.8712
+      step   3600    0.3 min  loss 0.4511  val AUC 0.8716
+      step   3900    0.3 min  loss 0.4246  val AUC 0.8716
+      step   4200    0.3 min  loss 0.4649  val AUC 0.8718
+      step   4500    0.3 min  loss 0.4361  val AUC 0.8714
+      step   4800    0.4 min  loss 0.4370  val AUC 0.8712
+      step   5100    0.4 min  loss 0.4473  val AUC 0.8720
+      step   5400    0.4 min  loss 0.4789  val AUC 0.8718
+      step   5700    0.4 min  loss 0.4262  val AUC 0.8722
+      step   6000    0.4 min  loss 0.4724  val AUC 0.8716
+      step   6300    0.5 min  loss 0.4759  val AUC 0.8720
+      step   6600    0.5 min  loss 0.4630  val AUC 0.8718
+      step   6900    0.5 min  loss 0.4220  val AUC 0.8717
+      step   7200    0.5 min  loss 0.4684  val AUC 0.8717
+      step   7500    0.6 min  loss 0.4761  val AUC 0.8720
+      step   7800    0.6 min  loss 0.4176  val AUC 0.8718
+      step   8100    0.6 min  loss 0.4386  val AUC 0.8711
+      step   8400    0.6 min  loss 0.4935  val AUC 0.8720
+      step   8700    0.6 min  loss 0.4440  val AUC 0.8715
+      step   9000    0.7 min  loss 0.4221  val AUC 0.8720
+      step   9300    0.7 min  loss 0.4592  val AUC 0.8721
+      step   9600    0.7 min  loss 0.4243  val AUC 0.8717
+      step   9900    0.7 min  loss 0.4332  val AUC 0.8721
+      step  10200    0.8 min  loss 0.4712  val AUC 0.8718
+      step  10500    0.8 min  loss 0.4185  val AUC 0.8715
+      step  10800    0.8 min  loss 0.4066  val AUC 0.8714
+      step  11100    0.8 min  loss 0.4222  val AUC 0.8718
+      step  11400    0.8 min  loss 0.4334  val AUC 0.8720
+      step  11700    0.9 min  loss 0.4386  val AUC 0.8719
+      step  12000    0.9 min  loss 0.4665  val AUC 0.8722
+      step  12300    0.9 min  loss 0.4351  val AUC 0.8722
+      step  12600    0.9 min  loss 0.4815  val AUC 0.8719
+      step  12900    1.0 min  loss 0.4515  val AUC 0.8714
+      step  13200    1.0 min  loss 0.4406  val AUC 0.8717
+      step  13500    1.0 min  loss 0.4428  val AUC 0.8715
+      step  13800    1.0 min  loss 0.4145  val AUC 0.8718
+      step  14100    1.0 min  loss 0.4288  val AUC 0.8717
+      step  14400    1.1 min  loss 0.4586  val AUC 0.8713
+      step  14700    1.1 min  loss 0.4584  val AUC 0.8718
+      step  15000    1.1 min  loss 0.3997  val AUC 0.8716
+      step  15300    1.1 min  loss 0.4663  val AUC 0.8710
+      step  15600    1.2 min  loss 0.4572  val AUC 0.8715
+      step  15900    1.2 min  loss 0.4182  val AUC 0.8714
+      step  16200    1.2 min  loss 0.4495  val AUC 0.8711
+      step  16500    1.2 min  loss 0.4821  val AUC 0.8712
+      step  16800    1.2 min  loss 0.4392  val AUC 0.8711
+      step  17100    1.3 min  loss 0.4248  val AUC 0.8711
+      step  17400    1.3 min  loss 0.4227  val AUC 0.8703
+      step  17700    1.3 min  loss 0.4665  val AUC 0.8715
+      step  18000    1.3 min  loss 0.4608  val AUC 0.8711
+      step  18300    1.4 min  loss 0.4655  val AUC 0.8707
+      step  18600    1.4 min  loss 0.4662  val AUC 0.8712
+      step  18900    1.4 min  loss 0.4266  val AUC 0.8710
+      step  19200    1.4 min  loss 0.4436  val AUC 0.8710
+      step  19500    1.4 min  loss 0.4734  val AUC 0.8710
+      step  19800    1.5 min  loss 0.4278  val AUC 0.8711
+      step  20100    1.5 min  loss 0.4160  val AUC 0.8708
+      step  20400    1.5 min  loss 0.4548  val AUC 0.8707
+      step  20700    1.5 min  loss 0.4130  val AUC 0.8707
+      step  21000    1.6 min  loss 0.4327  val AUC 0.8707
+      step  21300    1.6 min  loss 0.4272  val AUC 0.8708
+      step  21600    1.6 min  loss 0.3929  val AUC 0.8709
+      step  21900    1.6 min  loss 0.4126  val AUC 0.8710
+      step  22200    1.7 min  loss 0.4017  val AUC 0.8709
+      step  22500    1.7 min  loss 0.4785  val AUC 0.8711
+      step  22800    1.7 min  loss 0.4649  val AUC 0.8709
+      step  23100    1.7 min  loss 0.4820  val AUC 0.8708
+      step  23400    1.7 min  loss 0.4427  val AUC 0.8708
+      step  23700    1.8 min  loss 0.4249  val AUC 0.8709
+      step  24000    1.8 min  loss 0.3860  val AUC 0.8708
+      step  24300    1.8 min  loss 0.4341  val AUC 0.8708
+      step  24600    1.8 min  loss 0.4764  val AUC 0.8709
+      step  24900    1.9 min  loss 0.4361  val AUC 0.8708
+      step  25200    1.9 min  loss 0.4558  val AUC 0.8708
+      step  25500    1.9 min  loss 0.4105  val AUC 0.8708
+      step  25800    1.9 min  loss 0.4580  val AUC 0.8708
+      step  26100    1.9 min  loss 0.4337  val AUC 0.8707
+      step  26400    2.0 min  loss 0.4207  val AUC 0.8707
+      step  26700    2.0 min  loss 0.4528  val AUC 0.8707
+  training SGT readout (warm start, encoder trainable)
+      step      1    0.0 min  loss 0.7249  val AUC 0.6797
+      step    300    0.1 min  loss 0.4316  val AUC 0.8549
+      step    600    0.2 min  loss 0.5091  val AUC 0.8622
+      step    900    0.4 min  loss 0.6115  val AUC 0.8647
+      step   1200    0.5 min  loss 0.3703  val AUC 0.8636
+      step   1500    0.6 min  loss 0.4636  val AUC 0.8659
+      step   1800    0.7 min  loss 0.5647  val AUC 0.8673
+      step   2100    0.9 min  loss 0.5421  val AUC 0.8673
+      step   2400    1.0 min  loss 0.3800  val AUC 0.8680
+      step   2700    1.1 min  loss 0.3665  val AUC 0.8678
+      step   3000    1.2 min  loss 0.5153  val AUC 0.8681
+      step   3300    1.4 min  loss 0.4895  val AUC 0.8683
+      step   3600    1.5 min  loss 0.4762  val AUC 0.8696
+      step   3900    1.6 min  loss 0.5091  val AUC 0.8694
+      step   4200    1.7 min  loss 0.4162  val AUC 0.8686
+      step   4500    1.8 min  loss 0.5618  val AUC 0.8672
+      step   4800    2.0 min  loss 0.5039  val AUC 0.8665
+      step   5100    2.1 min  loss 0.4500  val AUC 0.8660
+      step   5400    2.2 min  loss 0.5386  val AUC 0.8654
+      step   5700    2.3 min  loss 0.5393  val AUC 0.8651
+      step   6000    2.5 min  loss 0.4157  val AUC 0.8668
+      step   6300    2.6 min  loss 0.3178  val AUC 0.8660
+      step   6600    2.7 min  loss 0.3802  val AUC 0.8646
+      step   6900    2.8 min  loss 0.5292  val AUC 0.8640
+      step   7200    2.9 min  loss 0.4589  val AUC 0.8631
+      step   7500    3.1 min  loss 0.3897  val AUC 0.8614
+      step   7800    3.2 min  loss 0.4434  val AUC 0.8597
+      step   8100    3.3 min  loss 0.3811  val AUC 0.8585
+      step   8400    3.4 min  loss 0.3864  val AUC 0.8543
+      step   8700    3.6 min  loss 0.4653  val AUC 0.8556
+      step   9000    3.7 min  loss 0.3668  val AUC 0.8560
+      step   9300    3.8 min  loss 0.4526  val AUC 0.8537
+      step   9600    3.9 min  loss 0.3822  val AUC 0.8467
+      step   9900    4.0 min  loss 0.3888  val AUC 0.8482
+      step  10200    4.2 min  loss 0.4121  val AUC 0.8454
+      step  10500    4.3 min  loss 0.3767  val AUC 0.8432
+      step  10800    4.4 min  loss 0.2895  val AUC 0.8407
+      step  11100    4.5 min  loss 0.3146  val AUC 0.8402
+      step  11400    4.7 min  loss 0.3544  val AUC 0.8427
+      step  11700    4.8 min  loss 0.3248  val AUC 0.8417
+      step  12000    4.9 min  loss 0.3010  val AUC 0.8385
+      step  12300    5.0 min  loss 0.2134  val AUC 0.8360
+      step  12600    5.1 min  loss 0.3384  val AUC 0.8411
+      step  12900    5.3 min  loss 0.3463  val AUC 0.8334
+      step  13200    5.4 min  loss 0.4097  val AUC 0.8320
+      step  13500    5.5 min  loss 0.3740  val AUC 0.8268
+      step  13800    5.6 min  loss 0.4433  val AUC 0.8211
+      step  14100    5.8 min  loss 0.2502  val AUC 0.8310
+      step  14400    5.9 min  loss 0.2144  val AUC 0.8199
+      step  14700    6.0 min  loss 0.2068  val AUC 0.8200
+      step  15000    6.1 min  loss 0.4032  val AUC 0.8249
+      step  15300    6.2 min  loss 0.2528  val AUC 0.8230
+      step  15600    6.4 min  loss 0.2954  val AUC 0.8137
+      step  15900    6.5 min  loss 0.3736  val AUC 0.8230
+      step  16200    6.6 min  loss 0.2770  val AUC 0.8242
+      step  16500    6.7 min  loss 0.2529  val AUC 0.8161
+      step  16800    6.9 min  loss 0.2192  val AUC 0.8236
+      step  17100    7.0 min  loss 0.2000  val AUC 0.8081
+      step  17400    7.1 min  loss 0.2241  val AUC 0.8201
+      step  17700    7.2 min  loss 0.1633  val AUC 0.8107
+      step  18000    7.3 min  loss 0.2580  val AUC 0.8164
+      step  18300    7.5 min  loss 0.1980  val AUC 0.8195
+      step  18600    7.6 min  loss 0.2414  val AUC 0.8196
+      step  18900    7.7 min  loss 0.1693  val AUC 0.8134
+      step  19200    7.8 min  loss 0.1646  val AUC 0.8124
+      step  19500    8.0 min  loss 0.1535  val AUC 0.8172
+      step  19800    8.1 min  loss 0.1278  val AUC 0.8118
+      step  20100    8.2 min  loss 0.1032  val AUC 0.8077
+      step  20400    8.3 min  loss 0.1749  val AUC 0.8114
+      step  20700    8.4 min  loss 0.1224  val AUC 0.8166
+      step  21000    8.6 min  loss 0.1625  val AUC 0.8123
+      step  21300    8.7 min  loss 0.0469  val AUC 0.8070
+      step  21600    8.8 min  loss 0.0993  val AUC 0.8125
+      step  21900    8.9 min  loss 0.1154  val AUC 0.8056
+      step  22200    9.1 min  loss 0.0706  val AUC 0.8092
+      step  22500    9.2 min  loss 0.0532  val AUC 0.8055
+      step  22800    9.3 min  loss 0.0552  val AUC 0.8152
+      step  23100    9.4 min  loss 0.0547  val AUC 0.8013
+      step  23400    9.6 min  loss 0.0953  val AUC 0.8092
+      step  23700    9.7 min  loss 0.1005  val AUC 0.8098
+      step  24000    9.8 min  loss 0.0775  val AUC 0.8085
+      step  24300    9.9 min  loss 0.0374  val AUC 0.8063
+      step  24600   10.0 min  loss 0.0478  val AUC 0.8058
+      step  24900   10.2 min  loss 0.0263  val AUC 0.8066
+      step  25200   10.3 min  loss 0.0106  val AUC 0.8049
+      step  25500   10.4 min  loss 0.0103  val AUC 0.8065
+      step  25800   10.5 min  loss 0.1384  val AUC 0.8073
+      step  26100   10.7 min  loss 0.0213  val AUC 0.8062
+      step  26400   10.8 min  loss 0.0201  val AUC 0.8051
+      step  26700   10.9 min  loss 0.0176  val AUC 0.8087
+      step  27000   11.0 min  loss 0.0120  val AUC 0.8050
+      step  27300   11.1 min  loss 0.0137  val AUC 0.8048
+      step  27600   11.3 min  loss 0.0070  val AUC 0.8064
+      step  27900   11.4 min  loss 0.0124  val AUC 0.8079
+      step  28200   11.5 min  loss 0.0076  val AUC 0.8047
+      step  28500   11.6 min  loss 0.0027  val AUC 0.8066
+      step  28800   11.8 min  loss 0.0119  val AUC 0.8039
+      step  29100   11.9 min  loss 0.0061  val AUC 0.8021
+      step  29400   12.0 min  loss 0.0042  val AUC 0.8046
+      step  29700   12.1 min  loss 0.0177  val AUC 0.8049
+      step  30000   12.2 min  loss 0.0055  val AUC 0.8063
+      step  30300   12.4 min  loss 0.0054  val AUC 0.8041
+      step  30600   12.5 min  loss 0.0054  val AUC 0.8033
+      step  30900   12.6 min  loss 0.0020  val AUC 0.8043
+      step  31200   12.7 min  loss 0.0009  val AUC 0.8024
+      step  31500   12.9 min  loss 0.0021  val AUC 0.8059
+      step  31800   13.0 min  loss 0.0012  val AUC 0.8050
+      step  32100   13.1 min  loss 0.0013  val AUC 0.8053
+      step  32400   13.2 min  loss 0.0018  val AUC 0.8065
+      step  32700   13.4 min  loss 0.0007  val AUC 0.8053
+      step  33000   13.5 min  loss 0.0014  val AUC 0.8030
+      step  33300   13.6 min  loss 0.0017  val AUC 0.8063
+      step  33600   13.7 min  loss 0.0009  val AUC 0.8068
+      step  33900   13.8 min  loss 0.0029  val AUC 0.8049
+      step  34200   14.0 min  loss 0.0007  val AUC 0.8045
+      step  34500   14.1 min  loss 0.0007  val AUC 0.8060
+      step  34800   14.2 min  loss 0.0006  val AUC 0.8070
+      step  35100   14.3 min  loss 0.0005  val AUC 0.8068
+      step  35400   14.5 min  loss 0.0005  val AUC 0.8043
+      step  35700   14.6 min  loss 0.0005  val AUC 0.8040
+      step  36000   14.7 min  loss 0.0004  val AUC 0.8065
+      step  36300   14.8 min  loss 0.0006  val AUC 0.8044
+      step  36600   14.9 min  loss 0.0004  val AUC 0.8060
+      step  36900   15.1 min  loss 0.0003  val AUC 0.8055
+      step  37200   15.2 min  loss 0.0001  val AUC 0.8072
+      step  37500   15.3 min  loss 0.0002  val AUC 0.8067
+      step  37800   15.4 min  loss 0.0002  val AUC 0.8056
+      step  38100   15.6 min  loss 0.0002  val AUC 0.8055
+      step  38400   15.7 min  loss 0.0001  val AUC 0.8055
+      step  38700   15.8 min  loss 0.0003  val AUC 0.8075
+      step  39000   15.9 min  loss 0.0002  val AUC 0.8057
+      step  39300   16.0 min  loss 0.0001  val AUC 0.8056
+      step  39600   16.2 min  loss 0.0001  val AUC 0.8042
+      step  39900   16.3 min  loss 0.0001  val AUC 0.8053
+      step  40200   16.4 min  loss 0.0002  val AUC 0.8048
+      step  40500   16.5 min  loss 0.0002  val AUC 0.8052
+      step  40800   16.7 min  loss 0.0002  val AUC 0.8050
+      step  41100   16.8 min  loss 0.0001  val AUC 0.8057
+      step  41400   16.9 min  loss 0.0001  val AUC 0.8055
+      step  41700   17.0 min  loss 0.0001  val AUC 0.8054
+      step  42000   17.1 min  loss 0.0001  val AUC 0.8060
+      step  42300   17.3 min  loss 0.0001  val AUC 0.8048
+      step  42600   17.4 min  loss 0.0001  val AUC 0.8059
+      step  42900   17.5 min  loss 0.0001  val AUC 0.8050
+      step  43200   17.6 min  loss 0.0001  val AUC 0.8058
+      step  43500   17.8 min  loss 0.0001  val AUC 0.8056
+      step  43800   17.9 min  loss 0.0001  val AUC 0.8052
+      step  44100   18.0 min  loss 0.0001  val AUC 0.8061
+      step  44400   18.1 min  loss 0.0001  val AUC 0.8051
+      step  44700   18.2 min  loss 0.0001  val AUC 0.8057
+      step  45000   18.4 min  loss 0.0001  val AUC 0.8052
+      step  45300   18.5 min  loss 0.0001  val AUC 0.8050
+      step  45600   18.6 min  loss 0.0001  val AUC 0.8056
+      step  45900   18.7 min  loss 0.0001  val AUC 0.8051
+      step  46200   18.9 min  loss 0.0001  val AUC 0.8056
+      step  46500   19.0 min  loss 0.0001  val AUC 0.8055
+      step  46800   19.1 min  loss 0.0001  val AUC 0.8058
+      step  47100   19.2 min  loss 0.0000  val AUC 0.8056
+      step  47400   19.3 min  loss 0.0001  val AUC 0.8053
+      step  47700   19.5 min  loss 0.0001  val AUC 0.8053
+      step  48000   19.6 min  loss 0.0001  val AUC 0.8054
+      step  48300   19.7 min  loss 0.0000  val AUC 0.8054
+      step  48600   19.8 min  loss 0.0001  val AUC 0.8054
+      step  48900   20.0 min  loss 0.0001  val AUC 0.8054
+  2.375 dB val: 65536 frames, errors {'ens': 5986, 'k1': 6894, 'bp200': 6897}, tail 16277, AUC {"rule": 0.7891, "mlp": 0.8352, "sgt": 0.7548}
+  2.375 dB test: 131072 frames, errors {'ens': 11860, 'k1': 13709, 'bp200': 13717}, tail 32709, AUC {"rule": 0.7911, "mlp": 0.8346, "sgt": 0.7588}
+    matched (593 false give-ups each): caught of 11858 tail failures {'rule': 1049, 'mlp': 2411, 'sgt': 1268} | sgt_vs_rule 1109/890 p=1.06e-06, sgt_vs_mlp 728/1871 p=6.01e-115, mlp_vs_rule 2106/744 p=2.75e-149
+    ens|rule|0.05: FER x1.058, caught 1268/11858, false 682
+    ens|mlp|0.05: FER x1.050, caught 2412/11858, false 595
+    ens|sgt|0.05: FER x1.047, caught 1181/11858, false 556
+    k1|rule|0.05: FER x1.052, caught 2259/13707, false 715
+    k1|mlp|0.05: FER x1.051, caught 3869/13707, false 703
+    k1|sgt|0.05: FER x1.049, caught 1952/13707, false 669
+    gate check (K1 + rule, batched, 8192 frames): offline 930 errors (163 given up), gated decoder 930 -> OK
+    B=1 BP(200)                                      mean 1.106 ms p99 7.033
+    B=1 K16 ensemble, no give-up                     mean 0.879 ms p99 4.384 | given up 0 / tail 513
+    B=1 K1 plain cap 201, no give-up                 mean 1.262 ms p99 7.756 | given up 0 / tail 513
+    B=1 ens + rule give-up @ 0.02                    mean 0.924 ms p99 4.592 | given up 6 / tail 507
+      predicted give-ups on these frames 6 (front-unsolved 513)
+    B=1 ens + rule give-up @ 0.05                    mean 0.887 ms p99 4.579 | given up 25 / tail 488
+      predicted give-ups on these frames 25 (front-unsolved 513)
+    B=1 ens + rule give-up @ 0.1                     mean 0.855 ms p99 4.576 | given up 48 / tail 465
+      predicted give-ups on these frames 48 (front-unsolved 513)
+    B=1 ens + mlp give-up @ 0.02                     mean 0.886 ms p99 4.593 | given up 25 / tail 488
+      predicted give-ups on these frames 25 (front-unsolved 513)
+    B=1 ens + mlp give-up @ 0.05                     mean 0.847 ms p99 4.588 | given up 51 / tail 462
+      predicted give-ups on these frames 51 (front-unsolved 513)
+    B=1 ens + mlp give-up @ 0.1                      mean 0.816 ms p99 4.604 | given up 73 / tail 440
+      predicted give-ups on these frames 73 (front-unsolved 513)
+    B=1 ens + sgt give-up @ 0.02                     mean 1.043 ms p99 5.094 | given up 10 / tail 503
+      predicted give-ups on these frames 10 (front-unsolved 513)
+    B=1 ens + sgt give-up @ 0.05                     mean 1.025 ms p99 5.091 | given up 24 / tail 489
+      predicted give-ups on these frames 24 (front-unsolved 513)
+    B=1 ens + sgt give-up @ 0.1                      mean 0.980 ms p99 5.079 | given up 53 / tail 460
+      predicted give-ups on these frames 53 (front-unsolved 513)
+    B=1 k1 + rule give-up @ 0.02                     mean 1.270 ms p99 7.921 | given up 12 / tail 501
+      predicted give-ups on these frames 12 (front-unsolved 513)
+    B=1 k1 + rule give-up @ 0.05                     mean 1.216 ms p99 7.922 | given up 33 / tail 480
+      predicted give-ups on these frames 33 (front-unsolved 513)
+    B=1 k1 + rule give-up @ 0.1                      mean 1.108 ms p99 7.914 | given up 69 / tail 444
+      predicted give-ups on these frames 69 (front-unsolved 513)
+  2.500 dB val: 65536 frames, errors {'ens': 2288, 'k1': 2822, 'bp200': 2823}, tail 8869, AUC {"rule": 0.7774, "mlp": 0.8257, "sgt": 0.7407}
+  2.500 dB test: 131072 frames, errors {'ens': 4710, 'k1': 5768, 'bp200': 5770}, tail 17880, AUC {"rule": 0.7778, "mlp": 0.8235, "sgt": 0.7379}
+    matched (236 false give-ups each): caught of 4707 tail failures {'rule': 248, 'mlp': 642, 'sgt': 313} | sgt_vs_rule 291/226 p=0.00483, sgt_vs_mlp 204/533 p=9.54e-35, mlp_vs_rule 623/229 p=7.52e-43
+    ens|rule|0.05: FER x1.052, caught 256/4707, false 243
+    ens|mlp|0.05: FER x1.041, caught 577/4707, false 191
+    ens|sgt|0.05: FER x1.040, caught 253/4707, false 187
+    k1|rule|0.05: FER x1.050, caught 494/5765, false 287
+    k1|mlp|0.05: FER x1.050, caught 1036/5765, false 286
+    k1|sgt|0.05: FER x1.045, caught 459/5765, false 260
+    gate check (K1 + rule, batched, 8192 frames): offline 381 errors (47 given up), gated decoder 381 -> OK
+    B=1 BP(200)                                      mean 0.608 ms p99 6.993
+    B=1 K16 ensemble, no give-up                     mean 0.554 ms p99 4.366 | given up 0 / tail 263
+    B=1 K1 plain cap 201, no give-up                 mean 0.702 ms p99 7.750 | given up 0 / tail 263
+    B=1 ens + rule give-up @ 0.02                    mean 0.573 ms p99 4.560 | given up 6 / tail 257
+      predicted give-ups on these frames 6 (front-unsolved 263)
+    B=1 ens + rule give-up @ 0.05                    mean 0.572 ms p99 4.558 | given up 8 / tail 255
+      predicted give-ups on these frames 8 (front-unsolved 263)
+    B=1 ens + rule give-up @ 0.1                     mean 0.567 ms p99 4.561 | given up 13 / tail 250
+      predicted give-ups on these frames 13 (front-unsolved 263)
+    B=1 ens + mlp give-up @ 0.02                     mean 0.573 ms p99 4.587 | given up 7 / tail 256
+      predicted give-ups on these frames 7 (front-unsolved 263)
+    B=1 ens + mlp give-up @ 0.05                     mean 0.556 ms p99 4.580 | given up 16 / tail 247
+      predicted give-ups on these frames 16 (front-unsolved 263)
+    B=1 ens + mlp give-up @ 0.1                      mean 0.546 ms p99 4.581 | given up 26 / tail 237
+      predicted give-ups on these frames 26 (front-unsolved 263)
+    B=1 ens + sgt give-up @ 0.02                     mean 0.647 ms p99 5.080 | given up 2 / tail 261
+      predicted give-ups on these frames 2 (front-unsolved 263)
+    B=1 ens + sgt give-up @ 0.05                     mean 0.639 ms p99 5.069 | given up 9 / tail 254
+      predicted give-ups on these frames 9 (front-unsolved 263)
+    B=1 ens + sgt give-up @ 0.1                      mean 0.622 ms p99 5.064 | given up 17 / tail 246
+      predicted give-ups on these frames 17 (front-unsolved 263)
+    B=1 k1 + rule give-up @ 0.02                     mean 0.699 ms p99 7.898 | given up 7 / tail 256
+      predicted give-ups on these frames 7 (front-unsolved 263)
+    B=1 k1 + rule give-up @ 0.05                     mean 0.689 ms p99 7.906 | given up 12 / tail 251
+      predicted give-ups on these frames 12 (front-unsolved 263)
+    B=1 k1 + rule give-up @ 0.1                      mean 0.661 ms p99 7.901 | given up 23 / tail 240
+      predicted give-ups on these frames 23 (front-unsolved 263)
+  5G_BG1_k1056_n1408 done in 25.6 min
+
+=== 5G_BG2_k128_n256: n=304 m=176 | Eb/N0 [2.0, 2.25] | warps 16 ===
+  SGT checkpoint: /kaggle/input/datasets/gourasri/sgt-final-ckpt/final_sgt_sgt_5g_5G_BG2_k128_n256_5G_BG2_k128_n256_sgt.pt
+  scorer params: MLP 4929, SGT readout 80130 (k = 0.1)
+  training data: 479232 frames, 30238 tail frames (unsolved after the front), fail rate in the tail 0.339 | 7 s
+  training MLP
+      step      1    0.0 min  loss 0.7000  val AUC 0.6640
+      step    300    0.0 min  loss 0.5662  val AUC 0.7300
+      step    600    0.0 min  loss 0.5732  val AUC 0.7316
+      step    900    0.0 min  loss 0.5843  val AUC 0.7303
+      step   1200    0.1 min  loss 0.5504  val AUC 0.7278
+      step   1500    0.1 min  loss 0.5620  val AUC 0.7310
+      step   1800    0.1 min  loss 0.5536  val AUC 0.7315
+      step   2100    0.1 min  loss 0.5447  val AUC 0.7333
+      step   2400    0.1 min  loss 0.5560  val AUC 0.7341
+      step   2700    0.1 min  loss 0.5718  val AUC 0.7330
+      step   3000    0.1 min  loss 0.5623  val AUC 0.7336
+      step   3300    0.2 min  loss 0.5602  val AUC 0.7347
+      step   3600    0.2 min  loss 0.5605  val AUC 0.7358
+      step   3900    0.2 min  loss 0.5906  val AUC 0.7347
+      step   4200    0.2 min  loss 0.5668  val AUC 0.7335
+      step   4500    0.2 min  loss 0.5512  val AUC 0.7352
+      step   4800    0.2 min  loss 0.5702  val AUC 0.7339
+      step   5100    0.3 min  loss 0.5700  val AUC 0.7348
+      step   5400    0.3 min  loss 0.5272  val AUC 0.7363
+      step   5700    0.3 min  loss 0.5215  val AUC 0.7350
+      step   6000    0.3 min  loss 0.5543  val AUC 0.7360
+      step   6300    0.3 min  loss 0.5350  val AUC 0.7359
+      step   6600    0.3 min  loss 0.5573  val AUC 0.7360
+      step   6900    0.3 min  loss 0.5743  val AUC 0.7344
+      step   7200    0.4 min  loss 0.5380  val AUC 0.7359
+      step   7500    0.4 min  loss 0.5478  val AUC 0.7357
+      step   7800    0.4 min  loss 0.5527  val AUC 0.7350
+      step   8100    0.4 min  loss 0.5582  val AUC 0.7345
+      step   8400    0.4 min  loss 0.5621  val AUC 0.7340
+      step   8700    0.4 min  loss 0.5605  val AUC 0.7342
+      step   9000    0.4 min  loss 0.5715  val AUC 0.7350
+      step   9300    0.5 min  loss 0.5492  val AUC 0.7352
+      step   9600    0.5 min  loss 0.5539  val AUC 0.7347
+      step   9900    0.5 min  loss 0.5495  val AUC 0.7357
+      step  10200    0.5 min  loss 0.5386  val AUC 0.7352
+      step  10500    0.5 min  loss 0.5382  val AUC 0.7330
+      step  10800    0.5 min  loss 0.5221  val AUC 0.7309
+      step  11100    0.6 min  loss 0.5653  val AUC 0.7342
+      step  11400    0.6 min  loss 0.5491  val AUC 0.7346
+      step  11700    0.6 min  loss 0.5312  val AUC 0.7342
+      step  12000    0.6 min  loss 0.5067  val AUC 0.7346
+      step  12300    0.6 min  loss 0.5118  val AUC 0.7328
+      step  12600    0.6 min  loss 0.5542  val AUC 0.7345
+      step  12900    0.6 min  loss 0.5639  val AUC 0.7347
+      step  13200    0.7 min  loss 0.5294  val AUC 0.7361
+      step  13500    0.7 min  loss 0.5443  val AUC 0.7324
+      step  13800    0.7 min  loss 0.5446  val AUC 0.7351
+      step  14100    0.7 min  loss 0.5543  val AUC 0.7359
+      step  14400    0.7 min  loss 0.5375  val AUC 0.7329
+      step  14700    0.7 min  loss 0.5544  val AUC 0.7344
+      step  15000    0.7 min  loss 0.5110  val AUC 0.7327
+      step  15300    0.8 min  loss 0.5607  val AUC 0.7338
+      step  15600    0.8 min  loss 0.5300  val AUC 0.7317
+      step  15900    0.8 min  loss 0.5586  val AUC 0.7356
+      step  16200    0.8 min  loss 0.5909  val AUC 0.7332
+      step  16500    0.8 min  loss 0.5163  val AUC 0.7348
+      step  16800    0.8 min  loss 0.5376  val AUC 0.7340
+      step  17100    0.9 min  loss 0.5206  val AUC 0.7352
+      step  17400    0.9 min  loss 0.5035  val AUC 0.7349
+      step  17700    0.9 min  loss 0.5276  val AUC 0.7345
+      step  18000    0.9 min  loss 0.5290  val AUC 0.7330
+      step  18300    0.9 min  loss 0.5236  val AUC 0.7346
+      step  18600    0.9 min  loss 0.5087  val AUC 0.7344
+      step  18900    0.9 min  loss 0.5478  val AUC 0.7335
+      step  19200    1.0 min  loss 0.5654  val AUC 0.7344
+      step  19500    1.0 min  loss 0.5702  val AUC 0.7335
+      step  19800    1.0 min  loss 0.5496  val AUC 0.7344
+      step  20100    1.0 min  loss 0.5538  val AUC 0.7346
+      step  20400    1.0 min  loss 0.5800  val AUC 0.7344
+      step  20700    1.0 min  loss 0.5646  val AUC 0.7319
+      step  21000    1.0 min  loss 0.5241  val AUC 0.7344
+      step  21300    1.1 min  loss 0.5216  val AUC 0.7326
+      step  21600    1.1 min  loss 0.5841  val AUC 0.7350
+      step  21900    1.1 min  loss 0.5615  val AUC 0.7326
+      step  22200    1.1 min  loss 0.5576  val AUC 0.7329
+      step  22500    1.1 min  loss 0.5552  val AUC 0.7338
+      step  22800    1.1 min  loss 0.4971  val AUC 0.7323
+      step  23100    1.2 min  loss 0.5377  val AUC 0.7314
+      step  23400    1.2 min  loss 0.5139  val AUC 0.7346
+      step  23700    1.2 min  loss 0.5268  val AUC 0.7336
+      step  24000    1.2 min  loss 0.5280  val AUC 0.7322
+      step  24300    1.2 min  loss 0.5115  val AUC 0.7328
+      step  24600    1.2 min  loss 0.5360  val AUC 0.7326
+      step  24900    1.2 min  loss 0.5703  val AUC 0.7332
+      step  25200    1.3 min  loss 0.5446  val AUC 0.7301
+      step  25500    1.3 min  loss 0.5427  val AUC 0.7320
+      step  25800    1.3 min  loss 0.5481  val AUC 0.7314
+      step  26100    1.3 min  loss 0.5328  val AUC 0.7319
+      step  26400    1.3 min  loss 0.5335  val AUC 0.7323
+      step  26700    1.3 min  loss 0.5389  val AUC 0.7322
+      step  27000    1.3 min  loss 0.5422  val AUC 0.7327
+      step  27300    1.4 min  loss 0.5681  val AUC 0.7335
+      step  27600    1.4 min  loss 0.5628  val AUC 0.7323
+      step  27900    1.4 min  loss 0.5482  val AUC 0.7328
+      step  28200    1.4 min  loss 0.5321  val AUC 0.7330
+      step  28500    1.4 min  loss 0.5236  val AUC 0.7322
+      step  28800    1.4 min  loss 0.5366  val AUC 0.7324
+      step  29100    1.5 min  loss 0.5799  val AUC 0.7321
+      step  29400    1.5 min  loss 0.5271  val AUC 0.7313
+      step  29700    1.5 min  loss 0.5569  val AUC 0.7311
+      step  30000    1.5 min  loss 0.5405  val AUC 0.7322
+      step  30300    1.5 min  loss 0.5780  val AUC 0.7318
+      step  30600    1.5 min  loss 0.5083  val AUC 0.7316
+      step  30900    1.5 min  loss 0.5575  val AUC 0.7318
+      step  31200    1.6 min  loss 0.5247  val AUC 0.7318
+      step  31500    1.6 min  loss 0.5589  val AUC 0.7310
+      step  31800    1.6 min  loss 0.5226  val AUC 0.7323
+      step  32100    1.6 min  loss 0.5431  val AUC 0.7327
+      step  32400    1.6 min  loss 0.5171  val AUC 0.7323
+      step  32700    1.6 min  loss 0.5570  val AUC 0.7321
+      step  33000    1.6 min  loss 0.5109  val AUC 0.7320
+      step  33300    1.7 min  loss 0.5548  val AUC 0.7322
+      step  33600    1.7 min  loss 0.5460  val AUC 0.7318
+      step  33900    1.7 min  loss 0.5476  val AUC 0.7313
+      step  34200    1.7 min  loss 0.5614  val AUC 0.7315
+      step  34500    1.7 min  loss 0.5249  val AUC 0.7320
+      step  34800    1.7 min  loss 0.5372  val AUC 0.7313
+      step  35100    1.8 min  loss 0.5203  val AUC 0.7315
+      step  35400    1.8 min  loss 0.5242  val AUC 0.7319
+      step  35700    1.8 min  loss 0.5486  val AUC 0.7313
+      step  36000    1.8 min  loss 0.5175  val AUC 0.7316
+      step  36300    1.8 min  loss 0.5168  val AUC 0.7324
+      step  36600    1.8 min  loss 0.5741  val AUC 0.7321
+      step  36900    1.8 min  loss 0.5759  val AUC 0.7319
+      step  37200    1.9 min  loss 0.5453  val AUC 0.7320
+      step  37500    1.9 min  loss 0.5027  val AUC 0.7316
+      step  37800    1.9 min  loss 0.5590  val AUC 0.7317
+      step  38100    1.9 min  loss 0.5128  val AUC 0.7318
+      step  38400    1.9 min  loss 0.5471  val AUC 0.7317
+      step  38700    1.9 min  loss 0.5192  val AUC 0.7317
+      step  39000    1.9 min  loss 0.5485  val AUC 0.7317
+      step  39300    2.0 min  loss 0.5351  val AUC 0.7317
+      step  39600    2.0 min  loss 0.5545  val AUC 0.7317
+      step  39900    2.0 min  loss 0.5137  val AUC 0.7317
+  training SGT readout (warm start, encoder trainable)
+      step      1    0.0 min  loss 0.7318  val AUC 0.3762
+      step    300    0.0 min  loss 0.5229  val AUC 0.7173
+      step    600    0.1 min  loss 0.5416  val AUC 0.7259
+      step    900    0.1 min  loss 0.5075  val AUC 0.7256
+      step   1200    0.2 min  loss 0.5140  val AUC 0.7275
+      step   1500    0.2 min  loss 0.4993  val AUC 0.7226
+      step   1800    0.3 min  loss 0.4896  val AUC 0.7208
+      step   2100    0.3 min  loss 0.5306  val AUC 0.7210
+      step   2400    0.4 min  loss 0.5926  val AUC 0.7228
+      step   2700    0.4 min  loss 0.5143  val AUC 0.7191
+      step   3000    0.5 min  loss 0.4429  val AUC 0.7142
+      step   3300    0.5 min  loss 0.5459  val AUC 0.7060
+      step   3600    0.6 min  loss 0.4693  val AUC 0.7029
+      step   3900    0.6 min  loss 0.5301  val AUC 0.6951
+      step   4200    0.7 min  loss 0.4748  val AUC 0.6964
+      step   4500    0.7 min  loss 0.4459  val AUC 0.6844
+      step   4800    0.8 min  loss 0.4345  val AUC 0.6755
+      step   5100    0.8 min  loss 0.3855  val AUC 0.6688
+      step   5400    0.8 min  loss 0.3558  val AUC 0.6706
+      step   5700    0.9 min  loss 0.4589  val AUC 0.6735
+      step   6000    0.9 min  loss 0.3751  val AUC 0.6662
+      step   6300    1.0 min  loss 0.2845  val AUC 0.6726
+      step   6600    1.0 min  loss 0.4345  val AUC 0.6611
+      step   6900    1.1 min  loss 0.3690  val AUC 0.6602
+      step   7200    1.1 min  loss 0.3069  val AUC 0.6537
+      step   7500    1.2 min  loss 0.3702  val AUC 0.6619
+      step   7800    1.2 min  loss 0.3075  val AUC 0.6518
+      step   8100    1.3 min  loss 0.3312  val AUC 0.6485
+      step   8400    1.3 min  loss 0.2441  val AUC 0.6486
+      step   8700    1.4 min  loss 0.2712  val AUC 0.6492
+      step   9000    1.4 min  loss 0.2691  val AUC 0.6562
+      step   9300    1.5 min  loss 0.2853  val AUC 0.6413
+      step   9600    1.5 min  loss 0.1911  val AUC 0.6431
+      step   9900    1.5 min  loss 0.1742  val AUC 0.6521
+      step  10200    1.6 min  loss 0.1852  val AUC 0.6429
+      step  10500    1.6 min  loss 0.2044  val AUC 0.6445
+      step  10800    1.7 min  loss 0.1889  val AUC 0.6389
+      step  11100    1.7 min  loss 0.0915  val AUC 0.6426
+      step  11400    1.8 min  loss 0.1509  val AUC 0.6372
+      step  11700    1.8 min  loss 0.1669  val AUC 0.6361
+      step  12000    1.9 min  loss 0.1317  val AUC 0.6347
+      step  12300    1.9 min  loss 0.1074  val AUC 0.6356
+      step  12600    2.0 min  loss 0.1319  val AUC 0.6424
+      step  12900    2.0 min  loss 0.1100  val AUC 0.6472
+      step  13200    2.1 min  loss 0.0484  val AUC 0.6371
+      step  13500    2.1 min  loss 0.0845  val AUC 0.6302
+      step  13800    2.2 min  loss 0.0750  val AUC 0.6387
+      step  14100    2.2 min  loss 0.0649  val AUC 0.6341
+      step  14400    2.3 min  loss 0.0733  val AUC 0.6357
+      step  14700    2.3 min  loss 0.1031  val AUC 0.6330
+      step  15000    2.3 min  loss 0.0862  val AUC 0.6319
+      step  15300    2.4 min  loss 0.0782  val AUC 0.6242
+      step  15600    2.4 min  loss 0.0664  val AUC 0.6335
+      step  15900    2.5 min  loss 0.0734  val AUC 0.6268
+      step  16200    2.5 min  loss 0.0748  val AUC 0.6253
+      step  16500    2.6 min  loss 0.0193  val AUC 0.6334
+      step  16800    2.6 min  loss 0.0655  val AUC 0.6339
+      step  17100    2.7 min  loss 0.0224  val AUC 0.6262
+      step  17400    2.7 min  loss 0.0156  val AUC 0.6309
+      step  17700    2.8 min  loss 0.0808  val AUC 0.6267
+      step  18000    2.8 min  loss 0.0754  val AUC 0.6178
+      step  18300    2.9 min  loss 0.0216  val AUC 0.6366
+      step  18600    2.9 min  loss 0.0223  val AUC 0.6315
+      step  18900    3.0 min  loss 0.0450  val AUC 0.6254
+      step  19200    3.0 min  loss 0.0689  val AUC 0.6293
+      step  19500    3.1 min  loss 0.0350  val AUC 0.6219
+      step  19800    3.1 min  loss 0.0152  val AUC 0.6257
+      step  20100    3.2 min  loss 0.0193  val AUC 0.6259
+      step  20400    3.2 min  loss 0.0134  val AUC 0.6231
+      step  20700    3.2 min  loss 0.0393  val AUC 0.6248
+      step  21000    3.3 min  loss 0.0552  val AUC 0.6298
+      step  21300    3.3 min  loss 0.0267  val AUC 0.6236
+      step  21600    3.4 min  loss 0.0178  val AUC 0.6220
+      step  21900    3.4 min  loss 0.0563  val AUC 0.6216
+      step  22200    3.5 min  loss 0.0947  val AUC 0.6235
+      step  22500    3.5 min  loss 0.0170  val AUC 0.6357
+      step  22800    3.6 min  loss 0.0085  val AUC 0.6323
+      step  23100    3.6 min  loss 0.0255  val AUC 0.6324
+      step  23400    3.7 min  loss 0.0387  val AUC 0.6311
+      step  23700    3.7 min  loss 0.0776  val AUC 0.6269
+      step  24000    3.8 min  loss 0.0045  val AUC 0.6257
+      step  24300    3.8 min  loss 0.0176  val AUC 0.6255
+      step  24600    3.9 min  loss 0.0364  val AUC 0.6249
+      step  24900    3.9 min  loss 0.0165  val AUC 0.6291
+      step  25200    3.9 min  loss 0.0078  val AUC 0.6237
+      step  25500    4.0 min  loss 0.0248  val AUC 0.6250
+      step  25800    4.0 min  loss 0.0554  val AUC 0.6257
+      step  26100    4.1 min  loss 0.0160  val AUC 0.6286
+      step  26400    4.1 min  loss 0.0026  val AUC 0.6212
+      step  26700    4.2 min  loss 0.0359  val AUC 0.6200
+      step  27000    4.2 min  loss 0.0263  val AUC 0.6268
+      step  27300    4.3 min  loss 0.0108  val AUC 0.6279
+      step  27600    4.3 min  loss 0.0676  val AUC 0.6229
+      step  27900    4.4 min  loss 0.0096  val AUC 0.6218
+      step  28200    4.4 min  loss 0.0329  val AUC 0.6258
+      step  28500    4.5 min  loss 0.0279  val AUC 0.6224
+      step  28800    4.5 min  loss 0.0234  val AUC 0.6248
+      step  29100    4.6 min  loss 0.0023  val AUC 0.6207
+      step  29400    4.6 min  loss 0.0322  val AUC 0.6213
+      step  29700    4.7 min  loss 0.0822  val AUC 0.6212
+      step  30000    4.7 min  loss 0.0133  val AUC 0.6244
+      step  30300    4.8 min  loss 0.0117  val AUC 0.6218
+      step  30600    4.8 min  loss 0.0430  val AUC 0.6234
+      step  30900    4.8 min  loss 0.0436  val AUC 0.6291
+      step  31200    4.9 min  loss 0.0145  val AUC 0.6274
+      step  31500    4.9 min  loss 0.0326  val AUC 0.6184
+      step  31800    5.0 min  loss 0.0098  val AUC 0.6178
+      step  32100    5.0 min  loss 0.0048  val AUC 0.6346
+      step  32400    5.1 min  loss 0.0067  val AUC 0.6271
+      step  32700    5.1 min  loss 0.0323  val AUC 0.6206
+      step  33000    5.2 min  loss 0.0088  val AUC 0.6240
+      step  33300    5.2 min  loss 0.0083  val AUC 0.6223
+      step  33600    5.3 min  loss 0.0072  val AUC 0.6284
+      step  33900    5.3 min  loss 0.0105  val AUC 0.6228
+      step  34200    5.4 min  loss 0.0535  val AUC 0.6259
+      step  34500    5.4 min  loss 0.0036  val AUC 0.6255
+      step  34800    5.5 min  loss 0.0312  val AUC 0.6309
+      step  35100    5.5 min  loss 0.0308  val AUC 0.6253
+      step  35400    5.6 min  loss 0.0219  val AUC 0.6292
+      step  35700    5.6 min  loss 0.0027  val AUC 0.6264
+      step  36000    5.7 min  loss 0.0206  val AUC 0.6249
+      step  36300    5.7 min  loss 0.0100  val AUC 0.6249
+      step  36600    5.7 min  loss 0.0238  val AUC 0.6267
+      step  36900    5.8 min  loss 0.0485  val AUC 0.6297
+      step  37200    5.8 min  loss 0.0032  val AUC 0.6280
+      step  37500    5.9 min  loss 0.0006  val AUC 0.6262
+      step  37800    5.9 min  loss 0.0181  val AUC 0.6221
+      step  38100    6.0 min  loss 0.0018  val AUC 0.6321
+      step  38400    6.0 min  loss 0.0024  val AUC 0.6217
+      step  38700    6.1 min  loss 0.0106  val AUC 0.6225
+      step  39000    6.1 min  loss 0.0296  val AUC 0.6263
+      step  39300    6.2 min  loss 0.0131  val AUC 0.6275
+      step  39600    6.2 min  loss 0.0111  val AUC 0.6180
+      step  39900    6.3 min  loss 0.0257  val AUC 0.6309
+      step  40200    6.3 min  loss 0.0140  val AUC 0.6340
+      step  40500    6.4 min  loss 0.0359  val AUC 0.6252
+      step  40800    6.4 min  loss 0.0021  val AUC 0.6272
+      step  41100    6.5 min  loss 0.0480  val AUC 0.6280
+      step  41400    6.5 min  loss 0.0323  val AUC 0.6298
+      step  41700    6.5 min  loss 0.0403  val AUC 0.6288
+      step  42000    6.6 min  loss 0.0035  val AUC 0.6318
+      step  42300    6.6 min  loss 0.0203  val AUC 0.6307
+      step  42600    6.7 min  loss 0.0142  val AUC 0.6258
+      step  42900    6.7 min  loss 0.0216  val AUC 0.6301
+      step  43200    6.8 min  loss 0.0200  val AUC 0.6272
+      step  43500    6.8 min  loss 0.0073  val AUC 0.6276
+      step  43800    6.9 min  loss 0.0209  val AUC 0.6318
+      step  44100    6.9 min  loss 0.0040  val AUC 0.6326
+      step  44400    7.0 min  loss 0.0068  val AUC 0.6311
+      step  44700    7.0 min  loss 0.0183  val AUC 0.6326
+      step  45000    7.1 min  loss 0.0013  val AUC 0.6298
+      step  45300    7.1 min  loss 0.0072  val AUC 0.6288
+      step  45600    7.2 min  loss 0.0010  val AUC 0.6290
+      step  45900    7.2 min  loss 0.0019  val AUC 0.6353
+      step  46200    7.3 min  loss 0.0002  val AUC 0.6284
+      step  46500    7.3 min  loss 0.0017  val AUC 0.6297
+      step  46800    7.3 min  loss 0.0322  val AUC 0.6319
+      step  47100    7.4 min  loss 0.0012  val AUC 0.6277
+      step  47400    7.4 min  loss 0.0120  val AUC 0.6324
+      step  47700    7.5 min  loss 0.0037  val AUC 0.6252
+      step  48000    7.5 min  loss 0.0112  val AUC 0.6312
+      step  48300    7.6 min  loss 0.0015  val AUC 0.6226
+      step  48600    7.6 min  loss 0.0010  val AUC 0.6311
+      step  48900    7.7 min  loss 0.0660  val AUC 0.6298
+      step  49200    7.7 min  loss 0.0178  val AUC 0.6286
+      step  49500    7.8 min  loss 0.0029  val AUC 0.6235
+      step  49800    7.8 min  loss 0.0022  val AUC 0.6248
+      step  50100    7.9 min  loss 0.0028  val AUC 0.6283
+      step  50400    7.9 min  loss 0.0186  val AUC 0.6333
+      step  50700    8.0 min  loss 0.0035  val AUC 0.6274
+      step  51000    8.0 min  loss 0.0024  val AUC 0.6260
+      step  51300    8.1 min  loss 0.0116  val AUC 0.6299
+      step  51600    8.1 min  loss 0.0018  val AUC 0.6282
+      step  51900    8.2 min  loss 0.0041  val AUC 0.6269
+      step  52200    8.2 min  loss 0.0373  val AUC 0.6302
+      step  52500    8.2 min  loss 0.0035  val AUC 0.6318
+      step  52800    8.3 min  loss 0.0113  val AUC 0.6335
+      step  53100    8.3 min  loss 0.0046  val AUC 0.6209
+      step  53400    8.4 min  loss 0.0010  val AUC 0.6274
+      step  53700    8.4 min  loss 0.0005  val AUC 0.6253
+      step  54000    8.5 min  loss 0.0072  val AUC 0.6322
+      step  54300    8.5 min  loss 0.0007  val AUC 0.6334
+      step  54600    8.6 min  loss 0.0010  val AUC 0.6290
+      step  54900    8.6 min  loss 0.0041  val AUC 0.6321
+      step  55200    8.7 min  loss 0.0006  val AUC 0.6326
+      step  55500    8.7 min  loss 0.0054  val AUC 0.6381
+      step  55800    8.8 min  loss 0.0007  val AUC 0.6261
+      step  56100    8.8 min  loss 0.0004  val AUC 0.6357
+      step  56400    8.9 min  loss 0.0007  val AUC 0.6240
+      step  56700    8.9 min  loss 0.0164  val AUC 0.6230
+      step  57000    9.0 min  loss 0.0001  val AUC 0.6315
+      step  57300    9.0 min  loss 0.0002  val AUC 0.6288
+      step  57600    9.0 min  loss 0.0121  val AUC 0.6224
+      step  57900    9.1 min  loss 0.0003  val AUC 0.6316
+      step  58200    9.1 min  loss 0.0016  val AUC 0.6292
+      step  58500    9.2 min  loss 0.0111  val AUC 0.6389
+      step  58800    9.2 min  loss 0.0003  val AUC 0.6261
+      step  59100    9.3 min  loss 0.0008  val AUC 0.6288
+      step  59400    9.3 min  loss 0.0001  val AUC 0.6247
+      step  59700    9.4 min  loss 0.0001  val AUC 0.6261
+      step  60000    9.4 min  loss 0.0174  val AUC 0.6254
+      step  60300    9.5 min  loss 0.0004  val AUC 0.6300
+      step  60600    9.5 min  loss 0.0002  val AUC 0.6301
+      step  60900    9.6 min  loss 0.0056  val AUC 0.6271
+      step  61200    9.6 min  loss 0.0005  val AUC 0.6290
+      step  61500    9.7 min  loss 0.0029  val AUC 0.6237
+      step  61800    9.7 min  loss 0.0031  val AUC 0.6300
+      step  62100    9.8 min  loss 0.0001  val AUC 0.6321
+      step  62400    9.8 min  loss 0.0005  val AUC 0.6256
+      step  62700    9.9 min  loss 0.0190  val AUC 0.6318
+      step  63000    9.9 min  loss 0.0372  val AUC 0.6187
+      step  63300    9.9 min  loss 0.0002  val AUC 0.6213
+      step  63600   10.0 min  loss 0.0009  val AUC 0.6321
+      step  63900   10.0 min  loss 0.0000  val AUC 0.6254
+      step  64200   10.1 min  loss 0.0004  val AUC 0.6316
+      step  64500   10.1 min  loss 0.0717  val AUC 0.6274
+      step  64800   10.2 min  loss 0.0030  val AUC 0.6303
+      step  65100   10.2 min  loss 0.0002  val AUC 0.6303
+      step  65400   10.3 min  loss 0.0000  val AUC 0.6256
+      step  65700   10.3 min  loss 0.0007  val AUC 0.6211
+      step  66000   10.4 min  loss 0.0032  val AUC 0.6203
+      step  66300   10.4 min  loss 0.0003  val AUC 0.6266
+      step  66600   10.5 min  loss 0.0004  val AUC 0.6297
+      step  66900   10.5 min  loss 0.0002  val AUC 0.6265
+      step  67200   10.6 min  loss 0.0002  val AUC 0.6245
+      step  67500   10.6 min  loss 0.0001  val AUC 0.6212
+      step  67800   10.7 min  loss 0.0000  val AUC 0.6275
+      step  68100   10.7 min  loss 0.0003  val AUC 0.6247
+      step  68400   10.7 min  loss 0.0003  val AUC 0.6252
+      step  68700   10.8 min  loss 0.0021  val AUC 0.6317
+      step  69000   10.8 min  loss 0.0003  val AUC 0.6265
+      step  69300   10.9 min  loss 0.0001  val AUC 0.6265
+      step  69600   10.9 min  loss 0.0000  val AUC 0.6350
+      step  69900   11.0 min  loss 0.0001  val AUC 0.6278
+      step  70200   11.0 min  loss 0.0001  val AUC 0.6250
+      step  70500   11.1 min  loss 0.0002  val AUC 0.6262
+      step  70800   11.1 min  loss 0.0047  val AUC 0.6286
+      step  71100   11.2 min  loss 0.0051  val AUC 0.6254
+      step  71400   11.2 min  loss 0.0000  val AUC 0.6268
+      step  71700   11.3 min  loss 0.0000  val AUC 0.6274
+      step  72000   11.3 min  loss 0.0001  val AUC 0.6272
+      step  72300   11.4 min  loss 0.0004  val AUC 0.6283
+      step  72600   11.4 min  loss 0.0000  val AUC 0.6251
+      step  72900   11.5 min  loss 0.0012  val AUC 0.6315
+      step  73200   11.5 min  loss 0.0005  val AUC 0.6278
+      step  73500   11.5 min  loss 0.0503  val AUC 0.6228
+      step  73800   11.6 min  loss 0.0000  val AUC 0.6339
+      step  74100   11.6 min  loss 0.0000  val AUC 0.6248
+      step  74400   11.7 min  loss 0.0010  val AUC 0.6244
+      step  74700   11.7 min  loss 0.0000  val AUC 0.6268
+      step  75000   11.8 min  loss 0.0001  val AUC 0.6274
+      step  75300   11.8 min  loss 0.0001  val AUC 0.6201
+      step  75600   11.9 min  loss 0.0000  val AUC 0.6257
+      step  75900   11.9 min  loss 0.0014  val AUC 0.6231
+      step  76200   12.0 min  loss 0.0000  val AUC 0.6280
+      step  76500   12.0 min  loss 0.0001  val AUC 0.6250
+      step  76800   12.1 min  loss 0.0001  val AUC 0.6260
+      step  77100   12.1 min  loss 0.0000  val AUC 0.6252
+      step  77400   12.2 min  loss 0.0001  val AUC 0.6274
+      step  77700   12.2 min  loss 0.0005  val AUC 0.6253
+      step  78000   12.3 min  loss 0.0000  val AUC 0.6249
+      step  78300   12.3 min  loss 0.0001  val AUC 0.6271
+      step  78600   12.3 min  loss 0.0001  val AUC 0.6200
+      step  78900   12.4 min  loss 0.0000  val AUC 0.6229
+      step  79200   12.4 min  loss 0.0001  val AUC 0.6249
+      step  79500   12.5 min  loss 0.0000  val AUC 0.6295
+      step  79800   12.5 min  loss 0.0001  val AUC 0.6219
+      step  80100   12.6 min  loss 0.0010  val AUC 0.6320
+      step  80400   12.6 min  loss 0.0000  val AUC 0.6300
+      step  80700   12.7 min  loss 0.0000  val AUC 0.6354
+      step  81000   12.7 min  loss 0.0000  val AUC 0.6259
+      step  81300   12.8 min  loss 0.0000  val AUC 0.6295
+      step  81600   12.8 min  loss 0.0000  val AUC 0.6292
+      step  81900   12.9 min  loss 0.0000  val AUC 0.6290
+      step  82200   12.9 min  loss 0.0000  val AUC 0.6290
+      step  82500   13.0 min  loss 0.0000  val AUC 0.6288
+      step  82800   13.0 min  loss 0.0000  val AUC 0.6288
+      step  83100   13.1 min  loss 0.0000  val AUC 0.6289
+      step  83400   13.1 min  loss 0.0000  val AUC 0.6289
+      step  83700   13.1 min  loss 0.0000  val AUC 0.6289
+      step  84000   13.2 min  loss 0.0000  val AUC 0.6289
+      step  84300   13.2 min  loss 0.0000  val AUC 0.6290
+      step  84600   13.3 min  loss 0.0000  val AUC 0.6288
+      step  84900   13.3 min  loss 0.0000  val AUC 0.6287
+      step  85200   13.4 min  loss 0.0000  val AUC 0.6288
+      step  85500   13.4 min  loss 0.0000  val AUC 0.6288
+      step  85800   13.5 min  loss 0.0000  val AUC 0.6286
+      step  86100   13.5 min  loss 0.0000  val AUC 0.6288
+      step  86400   13.6 min  loss 0.0000  val AUC 0.6287
+      step  86700   13.6 min  loss 0.0000  val AUC 0.6288
+      step  87000   13.7 min  loss 0.0000  val AUC 0.6288
+      step  87300   13.7 min  loss 0.0000  val AUC 0.6289
+      step  87600   13.8 min  loss 0.0000  val AUC 0.6289
+      step  87900   13.8 min  loss 0.0000  val AUC 0.6289
+      step  88200   13.9 min  loss 0.0000  val AUC 0.6290
+      step  88500   13.9 min  loss 0.0000  val AUC 0.6290
+      step  88800   13.9 min  loss 0.0000  val AUC 0.6289
+      step  89100   14.0 min  loss 0.0000  val AUC 0.6291
+      step  89400   14.0 min  loss 0.0000  val AUC 0.6290
+      step  89700   14.1 min  loss 0.0000  val AUC 0.6289
+      step  90000   14.1 min  loss 0.0000  val AUC 0.6291
+      step  90300   14.2 min  loss 0.0000  val AUC 0.6292
+      step  90600   14.2 min  loss 0.0000  val AUC 0.6292
+      step  90900   14.3 min  loss 0.0000  val AUC 0.6292
+      step  91200   14.3 min  loss 0.0000  val AUC 0.6292
+      step  91500   14.4 min  loss 0.0000  val AUC 0.6294
+      step  91800   14.4 min  loss 0.0000  val AUC 0.6291
+      step  92100   14.5 min  loss 0.0000  val AUC 0.6292
+      step  92400   14.5 min  loss 0.0000  val AUC 0.6291
+      step  92700   14.6 min  loss 0.0000  val AUC 0.6293
+      step  93000   14.6 min  loss 0.0000  val AUC 0.6293
+      step  93300   14.7 min  loss 0.0000  val AUC 0.6294
+      step  93600   14.7 min  loss 0.0000  val AUC 0.6295
+      step  93900   14.8 min  loss 0.0000  val AUC 0.6297
+      step  94200   14.8 min  loss 0.0000  val AUC 0.6298
+      step  94500   14.8 min  loss 0.0000  val AUC 0.6298
+      step  94800   14.9 min  loss 0.0000  val AUC 0.6298
+      step  95100   14.9 min  loss 0.0000  val AUC 0.6299
+      step  95400   15.0 min  loss 0.0000  val AUC 0.6299
+      step  95700   15.0 min  loss 0.0000  val AUC 0.6299
+      step  96000   15.1 min  loss 0.0000  val AUC 0.6299
+      step  96300   15.1 min  loss 0.0000  val AUC 0.6299
+      step  96600   15.2 min  loss 0.0000  val AUC 0.6299
+      step  96900   15.2 min  loss 0.0000  val AUC 0.6300
+      step  97200   15.3 min  loss 0.0000  val AUC 0.6301
+      step  97500   15.3 min  loss 0.0000  val AUC 0.6300
+      step  97800   15.4 min  loss 0.0000  val AUC 0.6301
+      step  98100   15.4 min  loss 0.0000  val AUC 0.6302
+      step  98400   15.5 min  loss 0.0000  val AUC 0.6302
+      step  98700   15.5 min  loss 0.0000  val AUC 0.6303
+      step  99000   15.6 min  loss 0.0000  val AUC 0.6305
+      step  99300   15.6 min  loss 0.0000  val AUC 0.6302
+      step  99600   15.7 min  loss 0.0000  val AUC 0.6303
+      step  99900   15.7 min  loss 0.0000  val AUC 0.6302
+      step 100200   15.7 min  loss 0.0000  val AUC 0.6306
+      step 100500   15.8 min  loss 0.0000  val AUC 0.6306
+      step 100800   15.8 min  loss 0.0000  val AUC 0.6307
+      step 101100   15.9 min  loss 0.0000  val AUC 0.6308
+      step 101400   15.9 min  loss 0.0000  val AUC 0.6304
+      step 101700   16.0 min  loss 0.0000  val AUC 0.6304
+      step 102000   16.0 min  loss 0.0000  val AUC 0.6306
+      step 102300   16.1 min  loss 0.0000  val AUC 0.6301
+      step 102600   16.1 min  loss 0.0000  val AUC 0.6303
+      step 102900   16.2 min  loss 0.0000  val AUC 0.6304
+      step 103200   16.2 min  loss 0.0000  val AUC 0.6303
+      step 103500   16.3 min  loss 0.0000  val AUC 0.6309
+      step 103800   16.3 min  loss 0.0000  val AUC 0.6309
+      step 104100   16.4 min  loss 0.0000  val AUC 0.6306
+      step 104400   16.4 min  loss 0.0000  val AUC 0.6306
+      step 104700   16.5 min  loss 0.0000  val AUC 0.6302
+      step 105000   16.5 min  loss 0.0000  val AUC 0.6305
+      step 105300   16.5 min  loss 0.0000  val AUC 0.6301
+      step 105600   16.6 min  loss 0.0000  val AUC 0.6304
+      step 105900   16.6 min  loss 0.0000  val AUC 0.6305
+      step 106200   16.7 min  loss 0.0000  val AUC 0.6305
+      step 106500   16.7 min  loss 0.0000  val AUC 0.6306
+      step 106800   16.8 min  loss 0.0000  val AUC 0.6304
+      step 107100   16.8 min  loss 0.0000  val AUC 0.6305
+      step 107400   16.9 min  loss 0.0000  val AUC 0.6304
+      step 107700   16.9 min  loss 0.0000  val AUC 0.6305
+      step 108000   17.0 min  loss 0.0000  val AUC 0.6303
+      step 108300   17.0 min  loss 0.0000  val AUC 0.6303
+      step 108600   17.1 min  loss 0.0000  val AUC 0.6305
+      step 108900   17.1 min  loss 0.0000  val AUC 0.6305
+      step 109200   17.2 min  loss 0.0000  val AUC 0.6305
+      step 109500   17.2 min  loss 0.0000  val AUC 0.6307
+      step 109800   17.3 min  loss 0.0000  val AUC 0.6304
+      step 110100   17.3 min  loss 0.0000  val AUC 0.6305
+      step 110400   17.3 min  loss 0.0000  val AUC 0.6304
+      step 110700   17.4 min  loss 0.0000  val AUC 0.6306
+      step 111000   17.4 min  loss 0.0000  val AUC 0.6306
+      step 111300   17.5 min  loss 0.0000  val AUC 0.6304
+      step 111600   17.5 min  loss 0.0000  val AUC 0.6304
+      step 111900   17.6 min  loss 0.0000  val AUC 0.6303
+      step 112200   17.6 min  loss 0.0000  val AUC 0.6305
+      step 112500   17.7 min  loss 0.0000  val AUC 0.6305
+      step 112800   17.7 min  loss 0.0000  val AUC 0.6304
+      step 113100   17.8 min  loss 0.0000  val AUC 0.6304
+      step 113400   17.8 min  loss 0.0000  val AUC 0.6304
+      step 113700   17.9 min  loss 0.0000  val AUC 0.6305
+      step 114000   17.9 min  loss 0.0000  val AUC 0.6304
+      step 114300   18.0 min  loss 0.0000  val AUC 0.6305
+      step 114600   18.0 min  loss 0.0000  val AUC 0.6305
+      step 114900   18.1 min  loss 0.0000  val AUC 0.6305
+      step 115200   18.1 min  loss 0.0000  val AUC 0.6304
+      step 115500   18.1 min  loss 0.0000  val AUC 0.6305
+      step 115800   18.2 min  loss 0.0000  val AUC 0.6304
+      step 116100   18.2 min  loss 0.0000  val AUC 0.6305
+      step 116400   18.3 min  loss 0.0000  val AUC 0.6306
+      step 116700   18.3 min  loss 0.0000  val AUC 0.6305
+      step 117000   18.4 min  loss 0.0000  val AUC 0.6305
+      step 117300   18.4 min  loss 0.0000  val AUC 0.6305
+      step 117600   18.5 min  loss 0.0000  val AUC 0.6305
+      step 117900   18.5 min  loss 0.0000  val AUC 0.6306
+      step 118200   18.6 min  loss 0.0000  val AUC 0.6305
+      step 118500   18.6 min  loss 0.0000  val AUC 0.6306
+      step 118800   18.7 min  loss 0.0000  val AUC 0.6305
+      step 119100   18.7 min  loss 0.0000  val AUC 0.6305
+      step 119400   18.8 min  loss 0.0000  val AUC 0.6305
+      step 119700   18.8 min  loss 0.0000  val AUC 0.6305
+      step 120000   18.9 min  loss 0.0000  val AUC 0.6304
+      step 120300   18.9 min  loss 0.0000  val AUC 0.6305
+      step 120600   18.9 min  loss 0.0000  val AUC 0.6305
+      step 120900   19.0 min  loss 0.0000  val AUC 0.6305
+      step 121200   19.0 min  loss 0.0000  val AUC 0.6305
+      step 121500   19.1 min  loss 0.0000  val AUC 0.6305
+      step 121800   19.1 min  loss 0.0000  val AUC 0.6305
+      step 122100   19.2 min  loss 0.0000  val AUC 0.6305
+      step 122400   19.2 min  loss 0.0000  val AUC 0.6305
+      step 122700   19.3 min  loss 0.0000  val AUC 0.6305
+      step 123000   19.3 min  loss 0.0000  val AUC 0.6305
+      step 123300   19.4 min  loss 0.0000  val AUC 0.6305
+      step 123600   19.4 min  loss 0.0000  val AUC 0.6305
+      step 123900   19.5 min  loss 0.0000  val AUC 0.6305
+      step 124200   19.5 min  loss 0.0000  val AUC 0.6305
+      step 124500   19.6 min  loss 0.0000  val AUC 0.6305
+      step 124800   19.6 min  loss 0.0000  val AUC 0.6305
+      step 125100   19.7 min  loss 0.0000  val AUC 0.6305
+      step 125400   19.7 min  loss 0.0000  val AUC 0.6305
+      step 125700   19.7 min  loss 0.0000  val AUC 0.6305
+      step 126000   19.8 min  loss 0.0000  val AUC 0.6305
+      step 126300   19.8 min  loss 0.0000  val AUC 0.6305
+      step 126600   19.9 min  loss 0.0000  val AUC 0.6305
+      step 126900   19.9 min  loss 0.0000  val AUC 0.6305
+      step 127200   20.0 min  loss 0.0000  val AUC 0.6305
+  2.000 dB val: 65536 frames, errors {'ens': 1383, 'k1': 1928, 'bp200': 1930}, tail 4538, AUC {"rule": 0.6273, "mlp": 0.6996, "sgt": 0.6146}
+  2.000 dB test: 131072 frames, errors {'ens': 2857, 'k1': 3952, 'bp200': 3954}, tail 9359, AUC {"rule": 0.6201, "mlp": 0.7122, "sgt": 0.6063}
+    matched (143 false give-ups each): caught of 2812 tail failures {'rule': 72, 'mlp': 300, 'sgt': 119} | sgt_vs_rule 118/71 p=0.000776, sgt_vs_mlp 75/256 p=2.83e-24, mlp_vs_rule 295/67 p=3.01e-35
+    ens|rule|0.05: FER x1.058, caught 83/2812, false 167
+    ens|mlp|0.05: FER x1.049, caught 295/2812, false 141
+    ens|sgt|0.05: FER x1.057, caught 135/2812, false 163
+    k1|rule|0.05: FER x1.048, caught 236/3907, false 190
+    k1|mlp|0.05: FER x1.052, caught 677/3907, false 206
+    k1|sgt|0.05: FER x1.059, caught 326/3907, false 234
+    gate check (K1 + rule, batched, 8192 frames): offline 256 errors (19 given up), gated decoder 256 -> OK
+    B=1 BP(200)                                      mean 0.110 ms p99 1.489
+    B=1 K16 ensemble, no give-up                     mean 0.145 ms p99 1.311 | given up 0 / tail 144
+    B=1 K1 plain cap 201, no give-up                 mean 0.173 ms p99 2.108 | given up 0 / tail 144
+    B=1 ens + rule give-up @ 0.02                    mean 0.157 ms p99 1.464 | given up 2 / tail 142
+      predicted give-ups on these frames 2 (front-unsolved 144)
+    B=1 ens + rule give-up @ 0.05                    mean 0.154 ms p99 1.459 | given up 3 / tail 141
+      predicted give-ups on these frames 3 (front-unsolved 144)
+    B=1 ens + rule give-up @ 0.1                     mean 0.160 ms p99 1.464 | given up 10 / tail 134
+      predicted give-ups on these frames 10 (front-unsolved 144)
+    B=1 ens + mlp give-up @ 0.02                     mean 0.157 ms p99 1.475 | given up 2 / tail 142
+      predicted give-ups on these frames 2 (front-unsolved 144)
+    B=1 ens + mlp give-up @ 0.05                     mean 0.156 ms p99 1.476 | given up 3 / tail 141
+      predicted give-ups on these frames 3 (front-unsolved 144)
+    B=1 ens + mlp give-up @ 0.1                      mean 0.151 ms p99 1.470 | given up 7 / tail 137
+      predicted give-ups on these frames 7 (front-unsolved 144)
+    B=1 ens + sgt give-up @ 0.02                     mean 0.180 ms p99 1.787 | given up 0 / tail 144
+      predicted give-ups on these frames 0 (front-unsolved 144)
+    B=1 ens + sgt give-up @ 0.05                     mean 0.178 ms p99 1.784 | given up 1 / tail 143
+      predicted give-ups on these frames 1 (front-unsolved 144)
+    B=1 ens + sgt give-up @ 0.1                      mean 0.178 ms p99 1.781 | given up 2 / tail 142
+      predicted give-ups on these frames 2 (front-unsolved 144)
+    B=1 k1 + rule give-up @ 0.02                     mean 0.181 ms p99 2.269 | given up 3 / tail 141
+      predicted give-ups on these frames 3 (front-unsolved 144)
+    B=1 k1 + rule give-up @ 0.05                     mean 0.176 ms p99 2.266 | given up 8 / tail 136
+      predicted give-ups on these frames 8 (front-unsolved 144)
+    B=1 k1 + rule give-up @ 0.1                      mean 0.171 ms p99 2.263 | given up 15 / tail 129
+      predicted give-ups on these frames 15 (front-unsolved 144)
+  2.250 dB val: 81920 frames, errors {'ens': 610, 'k1': 933, 'bp200': 935}, tail 2956, AUC {"rule": 0.6021, "mlp": 0.6897, "sgt": 0.5902}
+  2.250 dB test: 196608 frames, errors {'ens': 1521, 'k1': 2232, 'bp200': 2233}, tail 6922, AUC {"rule": 0.603, "mlp": 0.6974, "sgt": 0.6085}
+    matched (76 false give-ups each): caught of 1472 tail failures {'rule': 18, 'mlp': 110, 'sgt': 44} | sgt_vs_rule 44/18 p=0.0013, sgt_vs_mlp 29/95 p=2.2e-09, mlp_vs_rule 109/17 p=1.28e-17
+    ens|rule|0.05: FER x1.054, caught 19/1472, false 82
+    ens|mlp|0.05: FER x1.062, caught 132/1472, false 94
+    ens|sgt|0.05: FER x1.051, caught 44/1472, false 77
+    k1|rule|0.05: FER x1.054, caught 73/2183, false 121
+    k1|mlp|0.05: FER x1.057, caught 300/2183, false 128
+    k1|sgt|0.05: FER x1.048, caught 97/2183, false 108
+    gate check (K1 + rule, batched, 8192 frames): offline 97 errors (6 given up), gated decoder 97 -> OK
+    B=1 BP(200)                                      mean 0.078 ms p99 1.484
+    B=1 K16 ensemble, no give-up                     mean 0.112 ms p99 0.736 | given up 0 / tail 60
+    B=1 K1 plain cap 201, no give-up                 mean 0.123 ms p99 2.098 | given up 0 / tail 60
+    B=1 ens + rule give-up @ 0.02                    mean 0.115 ms p99 0.914 | given up 0 / tail 60
+      predicted give-ups on these frames 0 (front-unsolved 60)
+    B=1 ens + rule give-up @ 0.05                    mean 0.119 ms p99 0.890 | given up 0 / tail 60
+      predicted give-ups on these frames 0 (front-unsolved 60)
+    B=1 ens + rule give-up @ 0.1                     mean 0.117 ms p99 0.885 | given up 0 / tail 60
+      predicted give-ups on these frames 0 (front-unsolved 60)
+    B=1 ens + mlp give-up @ 0.02                     mean 0.116 ms p99 0.933 | given up 1 / tail 59
+      predicted give-ups on these frames 1 (front-unsolved 60)
+    B=1 ens + mlp give-up @ 0.05                     mean 0.124 ms p99 0.970 | given up 1 / tail 59
+      predicted give-ups on these frames 1 (front-unsolved 60)
+    B=1 ens + mlp give-up @ 0.1                      mean 0.114 ms p99 0.894 | given up 3 / tail 57
+      predicted give-ups on these frames 3 (front-unsolved 60)
+    B=1 ens + sgt give-up @ 0.02                     mean 0.127 ms p99 1.220 | given up 0 / tail 60
+      predicted give-ups on these frames 0 (front-unsolved 60)
+    B=1 ens + sgt give-up @ 0.05                     mean 0.126 ms p99 1.238 | given up 0 / tail 60
+      predicted give-ups on these frames 0 (front-unsolved 60)
+    B=1 ens + sgt give-up @ 0.1                      mean 0.126 ms p99 1.207 | given up 1 / tail 59
+      predicted give-ups on these frames 1 (front-unsolved 60)
+    B=1 k1 + rule give-up @ 0.02                     mean 0.128 ms p99 2.256 | given up 0 / tail 60
+      predicted give-ups on these frames 0 (front-unsolved 60)
+    B=1 k1 + rule give-up @ 0.05                     mean 0.127 ms p99 2.251 | given up 0 / tail 60
+      predicted give-ups on these frames 0 (front-unsolved 60)
+    B=1 k1 + rule give-up @ 0.1                      mean 0.128 ms p99 2.249 | given up 0 / tail 60
+      predicted give-ups on these frames 0 (front-unsolved 60)
+  5G_BG2_k128_n256 done in 22.6 min
+done
+exit code 0
+/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+  cells[i][c] = re.sub('\\\\\|', '|', cell)
+/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+  text = re.sub(r'_', '\_', text) # Escape underscores in display text
+[NbConvertApp] Converting notebook __script__.ipynb to html
+[NbConvertApp] Writing 436816 bytes to __results__.html

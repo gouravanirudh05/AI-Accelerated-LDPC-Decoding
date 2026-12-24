@@ -68,7 +68,8 @@ def main():
         args.train_tail, args.mlp_minutes, args.sgt_minutes = 96, 0.02, 0.03
         args.val_min_err, args.val_frames, args.test_min_err, args.test_frames = 0, 128, 0, 128
         args.b1_frames = 6
-    out = args.out or os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "exp31")
+    out = args.out or ("/kaggle/working/results/exp31" if os.path.isdir("/kaggle/working")
+                       else os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "exp31"))
     os.makedirs(os.path.join(out, "models"), exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a")
 
