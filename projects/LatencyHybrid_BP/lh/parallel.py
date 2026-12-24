@@ -266,6 +266,18 @@ def gauss_offsets(sigma):
     return fn
 
 
+def gauss_shared_offsets(sigma, K):
+    """exp28: like gauss_offsets, but all K rows of a frame get the SAME draw (rows are frame-major with stride K), so the
+    perturbed copies are identical to each other. Tests whether diversity among copies matters."""
+    def fn(runner, st):
+        pr = st["prior"]
+        S = pr.shape[0]
+        p0 = pr[0:S:K].float()                       # copy-0 row of every frame (all copies share the channel llr)
+        rms = p0.pow(2).mean(1, keepdim=True).sqrt()
+        return (sigma * rms * torch.randn_like(p0)).repeat_interleave(K, 0).to(pr.dtype)
+    return fn
+
+
 def learned_offsets(hyb, chunk=None):
     """offset_fn from a lh.hybrid.Hybrid whose OffsetNet has n_copies > 0. chunk: rows per module call
     (bounds the memory of OffsetNetV2's [rows, m, dc, d] tensors on long codes)."""

@@ -102,6 +102,9 @@ def main():
     ap.add_argument("--noise-train", type=float, default=0.0,
                     help="exp27: train NoiseNet (learned per-bit noise scale/mean, one call per frame, init = gauss "
                          "sigma 0.3) for this many minutes per code at K = 16 and compare with gauss K = 16")
+    ap.add_argument("--sigsweep", action="store_true",
+                    help="exp28: Gaussian ensemble sigma sweep at K = 16 (0, 1e-3 ... 3) + K = 1 reference + one shared "
+                         "draw for all copies; no training")
     ap.add_argument("--tput", action="store_true", help="also measure B = 4096 throughput at the last Eb/N0 point")
     ap.add_argument("--only", default=None, help="comma list of row-label prefixes to keep")
     ap.add_argument("--quick", action="store_true")
@@ -111,7 +114,7 @@ def main():
     em = dev.type != "cuda" or not HAVE_TRITON
     if args.quick:
         args.min_errors, args.max_frames, args.max_frames_slow, args.b1_frames = 2, 64, 64, 3
-    out = args.out or (("/kaggle/working/results/" + ("exp27" if args.noise_train else "exp26" if args.ksweep else "exp25" if args.ablate2 else "exp24" if args.ablate else "exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
+    out = args.out or (("/kaggle/working/results/" + ("exp28" if args.sigsweep else "exp27" if args.noise_train else "exp26" if args.ksweep else "exp25" if args.ablate2 else "exp24" if args.ablate else "exp23" if args.pert_list else "exp22" if args.fast_b1 else "exp20" if args.round_kernel else "exp19" if args.warm else "exp18")) if os.path.isdir("/kaggle/working")
                        else os.path.join(HERE, "results", "exp18_local"))
     os.makedirs(out, exist_ok=True)
     logf = open(os.path.join(out, "log.txt"), "a")
@@ -131,7 +134,7 @@ def main():
     for name in args.codes.split(","):
         code = load(name, dev)
         g = code.graph
-        grid = ABL_GRID[name] if (args.ablate or args.ablate2 or args.ksweep or args.noise_train) else GRID[name]
+        grid = ABL_GRID[name] if (args.ablate or args.ablate2 or args.ksweep or args.noise_train or args.sigsweep) else GRID[name]
         w = WARPS[name]
         log(f"\n=== {name}: n={g.n} m={g.m} | Eb/N0 {grid} | RegBP warps {w} ===")
         res = dict(grid=grid, rows={})
@@ -353,6 +356,25 @@ def main():
             for pr in (1, 3):
                 lab = f"Gauss 0.3 K=16, {pr} round{'s' if pr > 1 else ''}, cleared"
                 rows.append((lab, 4096, False, mk2(lab, 0.3, 16, pr)))
+        if args.sigsweep:
+            from lh.fastb1 import FastHybridB1
+            from lh.parallel import gauss_shared_offsets
+            rows = [r for r in rows if r[0] == "Layered BP(200)"]
+
+            def mk4(label, offf, K):
+                def f():
+                    o = diag_offsets(offf(), K, dev)
+                    h = FastHybridB1(g, dec, 12, 28, 3, K, o, ex, pert_rounds=2, warps=w)
+                    h.ref.tail.diag = {}
+                    diags[label] = (h, o)
+                    return h
+                return f
+            rows.append(("K=1 (plain, same cap)", 4096, False, mk4("K=1 (plain, same cap)", lambda: gauss_offsets(0.0), 1)))
+            for sg in (0.0, 1e-3, 1e-2, 0.03, 0.1, 0.3, 1.0, 3.0):
+                lab = f"Gauss {sg:g} K=16"
+                rows.append((lab, 4096, False, mk4(lab, lambda sg=sg: gauss_offsets(sg), 16)))
+            lab = "Gauss 0.3 K=16, one draw shared by all copies"
+            rows.append((lab, 4096, False, mk4(lab, lambda: gauss_shared_offsets(0.3, 16), 16)))
         if args.only:
             keep = [x.strip() for x in args.only.split(",")]
             rows = [r for r in rows if any(r[0].startswith(k) for k in keep)]

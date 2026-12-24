@@ -26,7 +26,14 @@ FER (frame errors):
 * Sanity: untrained NoiseNet == Gaussian K16 within noise everywhere (it is the same decoder; small differences come
   from different random draws).
 * Trained NoiseNet: equal to Gaussian at both K on every code (differences <= 7%, inside +-12% MC noise at 300 errors).
-* B = 1 mean / p99 are equal too (e.g. 704 @ 3.5 dB: 0.121 / 0.212 Gauss vs 0.128 / 0.224 trained).
+* Paired test (exact McNemar on the frames both rows decoded; frame errors only Gauss / only trained):
+  704 53 / 58 (p 0.70) and 47 / 54 (p 0.55); 1408 31 / 31 (p 1.0) and 35 / 55 (p 0.04); 256 40 / 42 (p 0.91) and
+  38 / 50 (p 0.24). No point where the trained net is better; on 1408 @ 3.0 dB it is significantly worse.
+* B = 1 latency is worse with the network call. Near the operating points the means are close (704 @ 3.5 dB: 0.121 /
+  0.212 ms Gauss vs 0.128 / 0.224 trained), but at low Eb/N0 every NoiseNet row, the untrained one included, has a much
+  higher p99: 1408 @ 2.75 dB 1.82 (Gauss) vs 2.50 / 2.49 ms (untrained / trained); 256 @ 2.5 dB 0.73 vs 1.16 / 1.14 ms.
+  The untrained net produces exactly the Gaussian offsets, so that gap is the cost of the network call itself (one
+  OffsetNet body per perturbation round on every hard frame).
 
 ## Why: training did not find a useful proposal, and FER is insensitive to the noise level
 
@@ -37,11 +44,17 @@ Training was unstable on two of three codes:
 * 256: settled at ~0.4 x sigma0 (offset rms 0.12 x llr rms).
 The fraction of training frames with a correct perturbed copy stayed noisy (batch 32) and did not trend up.
 
-Yet the three trained models -- offset rms 0.12, 2.2 and 3.0 x llr rms, i.e. 25x apart -- all give the Gaussian
-ensemble's FER. With copy 0 plain, perturbation cleared after 2 rounds and ML selection, the perturbation only has to
-kick a copy out of BP's attractor; its size and shape barely matter (consistent with Exp 26: sigma 0.3 == 0.45).
-A learned per-bit proposal has little to win in this decoder, and the winner-takes-all signal from 16-32 hard frames
-per step is too weak to find what there is.
+Yet each trained model gives its code's Gaussian FER, although their offsets differ widely (rms 0.12, 2.2 and 3.0 x
+llr rms on 256, 704 and 1408). Hypothesis, not yet tested in a controlled sweep: with copy 0 plain, perturbation cleared
+after 2 rounds and ML selection, the perturbation only has to push copies onto different BP trajectories, and its size
+and shape barely matter (Exp 26: sigma 0.3 == 0.45). A warning sign: the 1408 model's noise scale sits at the lower
+clamp (0.015 x llr rms) under a bias shared by all copies, so its 15 perturbed copies get almost identical offsets --
+yet trained K16 still beats trained K4 (1.40e-4 vs 2.04e-4 at 3.0 dB). Either BP amplifies tiny differences, or
+something other than the offsets makes the copies differ. Exp 28 (sigma sweep from 0 to 3, plus bias only) tests this.
+
+Training caveat: copy 0 alone solves ~20-60% of the training frames by the end of the 6-iteration continuation, so the
+winner-takes-all loss mostly trains on frames that did not need help, and the signal from 16-32 hard frames per step is
+weak. This limits the conclusion to "this training did not find a better proposal", not "learning cannot help".
 
 ## Error classes (what is left to win)
 
@@ -56,8 +69,8 @@ codeword found:
 | 256, 3.0 | 45 (15%) | 40 (13%) | 215 (72%) | 300 |
 
 Layered BP(200) for comparison: 704 @ 3.5 dB 3 / 10 / 287; 1408 @ 3.0 dB 0 / 6 / 294; 256 @ 3.0 dB 25 / 18 / 261.
-Most remaining errors are still "no codeword found": the ensemble is far from ML on 704 and 1408 (ML-certified errors
-are 5% and 0.3% of the total), so a stronger search could still cut FER several-fold; on 256 it is closer (15%).
+Most remaining errors are still "no codeword found". The ML-certified fraction bounds how much FER any decoder could
+still win at these points: at most ~20x on 704, ~300x on 1408 and ~7x on 256 (an upper bound, not a prediction).
 
 ## Throughput at B = 4096 (copies cost compute once the GPU is full)
 

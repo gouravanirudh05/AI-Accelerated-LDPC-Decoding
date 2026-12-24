@@ -500,6 +500,18 @@ def test_regkernel():
         L, used = kr(llr)
         ok &= check(f"KRunner keeps K = {K} copies (block size {kr.blk})", kr.K == K and kr.blk == 3,
                     f"K {kr.K}, tail frames {kr.diag.get('tail_frames')}")
+    # exp28: sigma = 0 with K = 16 must give exactly the K = 1 decoder; a shared draw gives identical perturbed copies
+    from lh.parallel import gauss_shared_offsets
+    torch.manual_seed(5)
+    _, llr = code.sample(64, 1.0)
+    L1, u1 = KRunner(dec, 3, 4, 3, 1, gauss_offsets(0.0), check_every=3, select="ml", pert_rounds=2)(llr)
+    L16, u16 = KRunner(dec, 3, 4, 3, 16, gauss_offsets(0.0), check_every=3, select="ml", pert_rounds=2)(llr)
+    nd = int(((L1 < 0) != (L16 < 0)).any(1).sum())
+    ok &= check("gauss sigma 0, K = 16 == K = 1 (same decisions and iterations)", nd == 0 and torch.equal(u1, u16),
+                f"{nd} frames with other bits")
+    st = dict(prior=torch.randn(8, 20).repeat_interleave(4, 0))
+    o = gauss_shared_offsets(0.3, 4)(None, st).view(8, 4, 20)
+    ok &= check("shared draw: all copies of a frame get the same offsets", bool((o == o[:, :1]).all()), "")
     # exp27: untrained NoiseNet == gauss sigma0 offsets (same RNG draws); NoiseNet trains
     from lh.hybrid import FailurePool, GraphCtx
     from lh.noisenet import NoiseNet, noise_offsets, train_noise
